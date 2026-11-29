@@ -56,6 +56,13 @@ async function initApp() {
   renderAll();
 }
 
+function stripTicketMediaForStorage(ticket) {
+  if (!ticket || typeof ticket !== "object") return ticket;
+  if (!ticket.previewUrl) return ticket;
+  const { previewUrl, ...rest } = ticket;
+  return { ...rest, previewUrl: null };
+}
+
 function loadPermanentCustomerAndHistoryDb() {
   try {
     const rawCust = localStorage.getItem(CUSTOMER_DB_KEY);
@@ -63,13 +70,37 @@ function loadPermanentCustomerAndHistoryDb() {
   } catch (_) {}
   try {
     const rawHist = localStorage.getItem(HISTORY_DB_KEY);
-    if (rawHist) state.history = Array.isArray(JSON.parse(rawHist)) ? JSON.parse(rawHist) : [];
+    if (rawHist) {
+      const parsed = JSON.parse(rawHist);
+      if (Array.isArray(parsed)) {
+        let freedBytes = false;
+        state.history = parsed.map((h) => {
+          if (h?.previewUrl) {
+            freedBytes = true;
+            return stripTicketMediaForStorage(h);
+          }
+          return h;
+        });
+        if (freedBytes) {
+          savePermanentCustomerAndHistoryDb();
+        }
+      }
+    }
   } catch (_) {}
 }
 
 function savePermanentCustomerAndHistoryDb() {
-  localStorage.setItem(CUSTOMER_DB_KEY, JSON.stringify(state.customers));
-  localStorage.setItem(HISTORY_DB_KEY, JSON.stringify(state.history));
+  try {
+    localStorage.setItem(CUSTOMER_DB_KEY, JSON.stringify(state.customers));
+  } catch (err) {
+    console.warn("Customer DB storage warning:", err);
+  }
+  const leanHistory = (state.history || []).map(stripTicketMediaForStorage);
+  try {
+    localStorage.setItem(HISTORY_DB_KEY, JSON.stringify(leanHistory));
+  } catch (err) {
+    console.warn("History DB storage warning:", err);
+  }
 }
 
 async function loadMapRules() {
@@ -113,30 +144,55 @@ function loadPersistedShiftState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      let freedShiftMedia = false;
       state.tickets = (Array.isArray(parsed.tickets) ? parsed.tickets : []).map((t) => {
         if (!t.status || !TICKET_STATUSES.includes(t.status)) {
           t.status = t.status === "End Delivery" ? "Delivered" : "On Order";
         }
+        if (t.previewUrl) {
+          freedShiftMedia = true;
+          return stripTicketMediaForStorage(t);
+        }
         return t;
       });
-      state.ignoredTickets = Array.isArray(parsed.ignoredTickets) ? parsed.ignoredTickets : [];
+      state.ignoredTickets = (Array.isArray(parsed.ignoredTickets) ? parsed.ignoredTickets : []).map(stripTicketMediaForStorage);
       state.trainContingencyActive = Boolean(parsed.trainContingencyActive);
       if (parsed.shift) state.shift = { ...state.shift, ...parsed.shift };
       sortActiveTickets();
+      if (freedShiftMedia) saveShiftState();
     }
   } catch (_) {}
 }
 
 function saveShiftState() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({
-      tickets: state.tickets,
-      ignoredTickets: state.ignoredTickets,
-      trainContingencyActive: state.trainContingencyActive,
-      shift: state.shift
-    })
-  );
+  // Never persist large base64 ticket previewUrl images in localStorage (5 MB browser cap).
+  // Previews stay in RAM during the active session; all text/order/financial data persists safely.
+  const leanTickets = (state.tickets || []).map(stripTicketMediaForStorage);
+  const leanIgnored = (state.ignoredTickets || []).map(stripTicketMediaForStorage);
+  const payload = {
+    tickets: leanTickets,
+    ignoredTickets: leanIgnored,
+    trainContingencyActive: state.trainContingencyActive,
+    shift: state.shift
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (err) {
+    // Fallback: strip odometer base64 photos from localStorage so shift tickets/mileage NEVER fail to save
+    try {
+      const ultraLeanPayload = {
+        ...payload,
+        shift: {
+          ...state.shift,
+          startOdoPhoto: null,
+          endOdoPhoto: null
+        }
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ultraLeanPayload));
+    } catch (err2) {
+      console.error("Failed to persist shift state:", err2);
+    }
+  }
 }
 
 function bindEvents() {
@@ -940,10 +996,10 @@ function recordCustomerAndHistoryOnDelivery(ticket) {
   existing.lastDeliveredAt = nowIso;
   state.customers[key] = existing;
 
-  // Upsert into permanent delivery history
+  // Upsert into permanent delivery history (without base64 photo blob to keep localStorage tiny)
   const shiftDate = state.shift.date || nowIso.slice(0, 10);
   const histEntry = {
-    ...JSON.parse(JSON.stringify(ticket)),
+    ...JSON.parse(JSON.stringify(stripTicketMediaForStorage(ticket))),
     shiftDate,
     customerProfileKey: key
   };
