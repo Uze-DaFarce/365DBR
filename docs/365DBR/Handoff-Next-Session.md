@@ -1,4 +1,4 @@
-# START HERE — 2026-11-26
+# START HERE — 2026-11-29
 
 Read this section only. The paragraphs below it are history. Their counts are stale. Do not rebuild `db/review/speaker-names.tsv`. The name generator is not on disk. `temp/task.py` is a read-only scanner and does not write the review file. Rebuilding the file would erase `reply`, `heading`, `named`, and `not-quotation`.
 
@@ -6,7 +6,9 @@ The review file is not loaded. Do not load it. Do not start the vault or 365DBR.
 
 ## Counts
 
-4,118 explicit. 7,326 carried. 11 reply. 11 heading. 37 named. 3 not-quotation. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back.
+4,155 explicit. 6,966 carried. 11 reply. 13 heading. 240 named. 116 not-quotation. 5 not-spoken. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back. The carried-class edits of 2026-11-29 are in the file, including the Leviticus 23, Numbers 14, and Judges 4 slice, both Uios slices, the Aner slice, the Anthropos slice, the Mathetes slice, the Ammi slice, and the Pater slice below. Do not put the old names back. Do not put Uios back. Do not put Aner back. Do not put Anthropos back. Do not put Mathetes back. Do not put Ammi back. Do not put Pater back.
+
+Rowley's English is a check of the name. It is not a ruling. If his English and the written words disagree, the written words win, and the disagreement is written here. Do not store a speaker in order to agree with him.
 
 Rowley, 2026-11-29. The 53 are done. The updates in the file stay, including Hannah at 1 Samuel 2:3 and Ephesians 2:11. The three rows with no speaker stay empty. Do not fill them.
 
@@ -89,26 +91,147 @@ Still no speaker stored:
 
 Reply, the name stops on that word: Genesis 21:30 Abraham. Genesis 4:9 Kain. Genesis 37:13 Joseph. Exodus 8:10 word 1 Pharaoh, and word 3 stays Moses. Numbers 23:12 Balaam on "answered" and "said." The "spoke" in that verse stays YHWH. 1 Samuel 16:11 Jesse. 1 Kings 21:20 Elijah. 2 Kings 6:22 Elisha. 2 Chronicles 18:3 Jehoshaphat. Jonah 4:9 Jonah. Twenty other question-shaped hits were left because the same speaker continues, the word is inside the quotation, or the next speech is a later scene.
 
-Heading, speaker David, not explicit: Psalm 16:2, 17:6, 27:7, 28:1, 32:5, 86:3, 86:7, 122:8, 138:3, 139:11, 141:1. "Answer me" in those verses was left.
+Heading, speaker David, not explicit: Psalm 16:2, 17:6, 27:7, 28:1, 32:5, 86:3, 86:7, 122:8, 138:3, 139:11, 141:1. Psalm 3:4 "I call" and Psalm 141:1 "when I call" are also heading David. "Answer me" in those verses was left, except where the 2026-11-29 note below names a change.
 
 Checked earlier and still standing: Genesis 1:28 God. Genesis 1:5 Night is not the speaker. Genesis 1:10 Seas is not the speaker. Genesis 4:25 Seth is not the speaker. Genesis 4:1 the woman. Genesis 23 Abraham. Numbers 17:1 YHWH. Jonah 3:4 Jonah. Matthew 5:2 Jesus. John 14:6 Jesus.
 
-## Carried rows already known to be wrong
+## Carried class, 2026-11-29. Do not redo
 
-Do not rediscover these. They were left because they are `carried`, not part of the 53.
+Changed. The old name was the person spoken to, or a noun inside the quotation.
 
-- Exodus 2:18 "he says" is stored as Moses. The man is Reuel.
-- Exodus 2:20 word 1 "he says" is stored as Egyptian. The man is Reuel. Word 10 is already Reuel.
-- Joshua 1:16 "saying" is still Joshua. Word 1 of that verse is already the Reubenite, the Gadite, and the half of the tribe of Manasseh.
-- Psalm 3:4 "I call" is stored as way. That "I" is David. "He answers" on the next word is already YHWH.
-- Hosea 1:9 "said" and "called" are stored as Israel. YHWH is speaking to Hosea.
-- "Answer me" still carries the old name in Psalm 17:6, 27:7, 86:7, 138:3, and 141:1. The "you" there is YHWH being asked. Psalm 141:1 "when I call" is still the old carried name.
-- Genesis 32:27 "dawn." Genesis 32:28 carries Jacob on the speech that renames him.
-- 1 Samuel 20:4 carries Merab. 1 Kings 1:13 carries virgin. 2 Kings 18:36 carries Ivvah.
+- Exodus 2:18, Reuel, basis `named`. Exodus 2:20 word 1, Reuel, basis `named`. Word 10 was already Reuel.
+- Joshua 1:16 "saying" is the Reubenite, the Gadite, and the half of the tribe of Manasseh, basis `carried` from word 1 of that verse. "You commanded us" stays Joshua. He is the subject of that verb.
+- Psalm 3:4 "I call," David, basis `heading`. "He answers" stays YHWH.
+- Hosea 1:6 and Hosea 1:9, "said" and "called," YHWH, basis `carried` from Hosea 1:4. Israel was the name inside the speech. Hosea 1:6 was the same false carry as 1:9.
+- Psalm 17:6 "you will answer me," God, basis `named`. The written word is El. Psalm 27:7 "answer me," YHWH, basis `named`. Psalm 86:1 "answer me," YHWH, basis `named`.
+- Psalm 141:1 "when I call," David, basis `heading`. YHWH is the one called.
+- 1 Samuel 20:4 "your soul says," David, basis `named`. The soul is not the speaker.
+- 1 Kings 1:13 "saying," David, basis `named`. That is the oath he swore. Adonijah is not the speaker.
+- 2 Kings 18:36, "they answered" and "you shall not answer him" are the people, basis `named`. "Saying" is the king, basis `named`. Ivvah is a noun inside the earlier speech.
+- Genesis 32:28 word 4, "shall be called," basis `not-quotation`. No speaker is stored. Jacob is the name being changed.
+
+Hebrew check, 2026-11-29. Rowley gave the English. The written words decided the cells below. Where they disagree, the cell was not changed to his English.
+
+Changed from the written words:
+
+- Genesis 32:24 writes "a man." It does not write "angel." Genesis 32:26 word 1, 32:27 word 1, 32:28 word 1, and 32:29 word 7 are the man. Genesis 32:26 word 6 is Jacob. Dawn was a noun inside the man's speech. Genesis 32:28 word 4 stays empty. Jacob there is the name being changed. "God" in that sentence is who Jacob strove with, not the speaker. Genesis 32:29 word 3 is explicit Jacob. He is written before the verb. Genesis 32:30 stays Jacob.
+- Psalm 3:2, "many" is written before "are saying." David is the "my" of "my soul." He is not the speaker of that line.
+- Psalm 86:7 "I call you" was already David. "You will answer me" is YHWH, named in Psalm 86:6. That verb is not David's "I."
+- 1 Samuel 19:17 word 12 is Michal. The verse writes her name. 1 Samuel 19:11 "saying" is Michal. 1 Samuel 19:14 "she said" is Michal. 2 Samuel 6:20 and 6:22 are Michal. Merab is not the woman in these verses.
+
+Clarified by Rowley, 2026-11-29, after he had the words in front of him. His earlier English was not a ruling.
+
+- Psalm 86:7 "you will answer me" stays YHWH. "I call you" stays David. He had been looking at the "I."
+- Psalm 138:3 "you answered me" is YHWH, named in the next verse, Psalm 138:4. "I called" stays David. Do not put David on "you answered me."
+- Genesis 32 stays the man. He was not asking to store God or an angel. The wrestling verse writes "a man."
+- 1 Kings 1:13 word 6 is Bathsheba. The verb is "you, a woman, shall say." Nathan is instructing her from 1 Kings 1:11. She says it at 1 Kings 1:17. Word 14 stays David, the oath. 1 Kings 1:34 stores David on "you shall say" because that row treats the charge as his. This row follows the subject of the verb.
+- 1 Samuel 19:17 word 12 stays Michal. Word 17, "he said to me," is David. It is not Michal, and it is not Saul. Saul is the person she is speaking to.
+
+Cross-chapter noun carry, 2026-11-29. The stored name was "land," carried from another chapter. The written words decided these cells. Do not put "land" back.
+
+- Leviticus 23:2, 23:4, 23:21, and 23:37, "you shall proclaim," the sons of Israel, basis `named`. They are the "you." YHWH stays on "speak" and "you shall say" in Leviticus 23:2. Leviticus 23:1 stays YHWH.
+- Numbers 14:2, "said," the congregation, basis `explicit`. The congregation is written after the verb. Numbers 14:4, "said," the congregation, basis `named` from 14:2. "A man to his brother" is not a new speaker. The land was inside the spies' report.
+- Judges 4:6 "she called" and Judges 4:9 "she said," Deborah, basis `named`. Judges 4:6 "she said" is Deborah, basis `carried` from the call in the same verse. Judges 4:8 stays explicit Barak. "Commanded" in 4:6 stays explicit YHWH.
+
+Uios, 2026-11-29. Uios is the lemma "son." It is not a person. 38 rows were changed because the clause writes the subject, or the word is not a quotation. Rowley then gave the English for the unnamed "he said" cluster. The written name was stored. A second slice wrote 73 more. Two rows are still Uios. They are named under Next session. Do not put Uios back.
+
+Written subject, now stored: another of his disciples (Matthew 8:21). All the crowds (Matthew 12:23). James and John (Mark 10:35). Some of those standing there (Mark 11:5). Those who went ahead and those who followed (Mark 11:9). David (Mark 12:36). The devil (Luke 4:3, "the devil said"). Someone (Luke 9:57). A lawyer (Luke 10:25). Someone from the crowd (Luke 12:13, the first word). Some of the scribes (Luke 20:39). All (Luke 22:70, "they all said," and "you say"). Nathanael (John 1:49, "says"). Jesus (John 5:19, "I say," and John 10:36, "I said"). His parents (John 9:19, "you say," and John 9:20). The Jews (John 10:36, "you say"). The thing formed (Romans 9:20). Your leaders (Hebrews 13:7). The Son of God (Revelation 2:18). The Spirit (Revelation 2:29). He who has the seven spirits of God and the seven stars (Revelation 3:1).
+
+Not a quotation, speaker empty: Matthew 12:46 and 26:47, Mark 14:43, Acts 23:7, "while he was speaking." Matthew 12:47, "to speak to you." Matthew 26:3, "called Caiaphas." Luke 4:41, "to speak." Luke 12:11 and 12:12, "what you should say." John 1:49 word 5, the word is "to him." 2 Thessalonians 2:4, "called god." Hebrews 11:24, Moses refused to be called the son of Pharaoh's daughter.
+
+Rowley's English, checked against the written words, 2026-11-29:
+
+- Matthew 15:3, "he answered and said," Jesus, basis `named` from Matthew 15:1. Matthew 15:1 "said" is the scribes and Pharisees. They came to Jesus.
+- Matthew 4:4, "he answered," Jesus, basis `named` from Matthew 4:1. Son of God is what the tempter called him in Matthew 4:3. Matthew 4:6 "says to him, If you are the Son of God" is the devil, basis `named` from Matthew 4:5.
+- Luke 4:3, "the devil said" stays the devil. Luke 12:14 "he said" is Teacher. The verse writes Teacher. The name Jesus is not written in Luke 11 or Luke 12.
+
+Instructed speech, 2026-11-29. When one person tells another to say something, store that person only if they later say it. If they do not, the inner verb has no speaker, basis `not-spoken`. This is not a negative response. The refusal, when it is spoken, stays on the verb where it is spoken. The outer verb keeps the person who gave the instruction. Bathsheba stays on 1 Kings 1:13 because she says it at 1 Kings 1:17. Basis `not-spoken`, no speaker: Matthew 4:3 "command the stones." Luke 4:3 "say to this stone." Luke 12:13 "tell my brother." Matthew 20:21 "Say that these two sons of mine may sit." Matthew 20:21 "What do you want?" is Jesus, named from Matthew 20:17. "She says" is the mother of the sons of Zebedee, named from Matthew 20:20. His answer is Matthew 20:22, already Jesus.
+- Luke 22:70 "he said to them" is Jesus, basis `named` from Luke 22:63. The name is not in 22:70.
+- John 19:26 "says" is explicit Jesus. "Your son" is the disciple he loved. John 19:27 "says to the disciple, Behold your mother" is the same Jesus. The name Mary and the name John are not written on these verbs.
+- Hebrews 1:5 "did he ever say" is God, basis `named` from Hebrews 1:1. The Son is the one addressed. Father is inside the quotation "I will be to him a Father."
+- Romans 9:15 "to Moses he says" is God, basis `named` from Romans 9:14. Moses is the one spoken to.
+
+Second Uios slice, 2026-11-29. 73 rows that still said Uios were written from the Greek subject. "Son of David," "Son of Man," "Son of God," and "son of Joseph" inside the sentence are not the speaker. Parable speakers stay the person in the parable: a householder (Matthew 20:1–7), a certain rich man (Luke 12:16–19), the younger son (Luke 15:13–18), his father (Luke 15:20–31). Luke 12:14–16 and 12:54 stay Teacher, carried from Luke 12:14, because the name Jesus is not written in Luke 11 or Luke 12. Luke 9:27 "I say to you truly" is Jesus, named from Luke 8:50. The distance is a chapter, and it is written in the evidence. Luke 9:59 word 1 is Jesus. Word 9 is another. Do not swap them.
+
+Empty on purpose in this slice. Do not fill them.
+
+- Matthew 5:11, "when they say every evil word." No person is named.
+- Matthew 12:48. The one who said is the person being answered. Not a new quotation.
+- Luke 10:28, "you have answered." It points back to the lawyer's answer.
+- Luke 20:41, "how do they say that the Christ is David's son?" No person is named.
+- Luke 23:2 word 16. The word is inside their accusation. Do not store Jesus as the one saying the charge.
+- Romans 9:12, "it was said to her." No subject is written. God in Romans 9:11 is named for his purpose, not as the subject of "it was said." Do not store God.
+- Romans 9:19, "you will say to me then." The you is unnamed.
+
+Aner, 2026-11-29. Aner is the lemma "man" (ἀνήρ). It is not a person. 45 rows were written. The man inside the sentence is not the speaker. Do not put Aner back.
+
+Written subject, now stored: the disciples (Matthew 14:26). Those in the boat (Matthew 14:33). Jesus (Luke 5:10, and Luke 5:13 named from 5:12). A man full of leprosy (Luke 5:12). A certain man (Luke 8:28, named from 8:27; he had demons, and the demons are not the subject of this verb). Moses and Elijah (Luke 9:31, named from 9:30). A man from the crowd (Luke 9:38). Ten leprous men (Luke 17:13). The men who were holding Jesus (Luke 22:64). Jesus (Luke 24:6, named from 24:3, and 24:7 carried). Two men in white clothing (Acts 1:11). The disciples (Acts 1:24, named from 1:15; Peter's speech is 1:16–22). All (Acts 2:7). All who heard (Acts 9:21). The Spirit (Acts 10:19; three men are inside the speech). Paul (Acts 14:10, named from 14:9; Acts 14:11 says the crowds saw what Paul did; and Acts 22:2, named from 21:40). A Macedonian man (Acts 16:9). Seven sons of Sceva (Acts 19:13, named from 19:14). The disciples (Acts 21:4). James and the elders (Acts 21:23, named from 21:18; four men with a vow are inside the speech). Ananias (Acts 22:13). Their own prophet (Titus 1:12). His name is not written.
+
+Empty on purpose. Do not fill them. Matthew 14:26 "they cried out." Luke 5:14 "to tell no one." Luke 9:39 "a spirit cries out." Luke 17:21 and 17:23 "they will say." No person is named. Luke 22:65 "many other things." Acts 2:7 "who are speaking." Acts 3:2 "called Beautiful." Acts 14:9 "Paul speaking." Acts 18:25 Apollos was speaking. Acts 20:30 "speaking perverse things." 1 Corinthians 14:2–6. Those verbs do not quote a speech. "A man" in 1 Corinthians 13:11 is "when I became a man."
+
+Anthropos, 2026-11-29. Anthropos is the lemma "a human" (ἄνθρωπος). It is not a person. 115 rows were written. Where the verse writes the human as the subject, the English of that subject is stored. Where the human is inside the sentence, the real subject is stored. Do not put Anthropos back.
+
+Written subject, now stored, among others: the men (Matthew 8:27). The centurion (Matthew 8:9 and Luke 7:8). Jesus, where the name is written or the same speech continues and the distance is in the evidence (Matthew 12:11 from 12:1; Matthew 13:31 from 13:1; Mark 3:3 from 2:19; Luke 14:16 from 14:3; Luke 15:11 from 14:3, and Luke 15 does not write the name; Luke 19:12 carried from 19:11). The householder (Matthew 13:29). A man, the first, and the second (Matthew 21:28–30). The one who had received the one talent (Matthew 25:24). A man in an unclean spirit (Mark 1:24 and 5:7). Jesus says "Come out of the man" (Mark 5:8). The centurion (Mark 15:39). Simeon (Luke 2:28). The devil (Luke 4:6). The Lord (Luke 13:20, from 13:15; Luke 13:14 writes that Jesus healed). Someone (Luke 13:23). His servant, the first, and another (Luke 14:17–20). The younger son (Luke 15:12). A certain rich man and the steward (Luke 16:2–3). A certain nobleman and the servants (Luke 19:13–26). Luke 19:26 "I say to you" stays the nobleman. The verse does not start a new speaker. The master of the feast (John 2:10). John (John 3:27). The man, and the one who made me well (John 5:11; he says it at John 5:8). The blind man, the man who was blind, and the man (John 9). Others (John 9:16). Stephen (Acts 6:14). Peter (Acts 10:28). A slave girl (Acts 16:17). Her masters (Acts 16:20). The city clerk (Acts 19:35). Agrippa (Acts 26:32). The righteousness of faith (Romans 10:8, from 10:6). No one (1 Corinthians 12:3). Someone (Hebrews 2:6). His name is not written. The four living creatures (Revelation 4:8). A face as a man is the third creature.
+
+Empty on purpose. Do not fill them. Matthew 11:19 "they say, a glutton." No person is named. Matthew 12:34 and Luke 6:45, the mouth speaks. Matthew 16:13 and Mark 8:27, "who do men say." Mark 8:30 "tell no one." Luke 19:15 and 19:28. John 9:11 "called Jesus." John 9:29, God has spoken to Moses, and the words are not written. Do not store God there. John 16:25. Acts 14:18. 1 Corinthians 3:1. Ephesians 5:32. Hebrews 2:5. James 1:19. 1 Peter 3:10.
+
+Mathetes, 2026-11-29. Mathetes is the lemma "a disciple" (μαθητής). It is not a person. 85 rows were written. Where the verse writes the disciples as the subject, "the disciples" or "his disciples" is stored. Where the disciple is inside the sentence, or the label was carried from the audience, the real subject is stored. Do not put Mathetes back.
+
+Written subject, now stored, among others: his disciples, where the noun is the subject (Matthew 8:25, 13:36, 14:15, 15:23, 15:33, 17:10, 19:10, 19:25, 26:8; Mark 5:31, 8:4, 14:12; Luke 8:9; John 9:2, 11:12, 16:29). The disciples of John (Matthew 9:14, and John 3:26 from 3:25). Two blind men, then the blind men (Matthew 9:27–28). The Pharisees (Matthew 12:2). Some of the Pharisees (Luke 6:2). Others standing idle, and the first ones (Matthew 20:7 and 20:12). Many (Matthew 24:5 and Mark 6:2). All the disciples (Matthew 26:35). All (Mark 14:31 and Luke 7:16 and Luke 19:7). The chief priests, and the soldiers (Matthew 28:13; the soldiers do as instructed at 28:15). Those from the synagogue ruler (Mark 5:35). Jesus (Mark 5:31 "you say, Who touched me," from 5:30; Luke 8:22 from 7:40, and Luke 8:1–21 do not write the name; Luke 15:3 from 14:3, and Luke 15 does not write the name; John 6:61). Those who heard (Luke 18:26). Two of John's disciples (John 1:38, from 1:37 and 1:35). The crowd (John 6:25–30). The Jews who had believed him (John 8:33 and 8:41). The Jews (John 9:28 and 9:34, from 9:18). Those of the Pharisees who were with him (John 9:40). Some of his disciples (John 16:17–18). The cohort and the officers (John 18:5 and 18:7). Peter (John 18:17). Two angels, and Mary Magdalene (John 20:13). The other disciples (John 20:25). The list at John 21:2 answers Peter at 21:3, and the same list including Simon Peter answers at 21:5. The disciple whom Jesus loved (John 21:7). The name John is not written.
+
+Empty on purpose. Do not fill them. Matthew 15:23 "she cries after us." Matthew 27:64, the disciples do not say "He is risen." Mark 2:18, they come and ask why John's disciples fast, and no asker is named. John 2:22, they remembered that he was saying this. John 16:29 "you speak" and "you say." John 18:16, the other disciple spoke to the doorkeeper, and no words are written.
+
+Ammi, 2026-11-29. Ammi is the Hebrew label עַם, a people. It is not a person. 72 rows were written. Where the verse writes the people as the subject, "the people" or "all the people" is stored. Where the people hear, or are inside the sentence, the real subject is stored. Do not put Ammi back.
+
+Written subject, now stored, among others: the taskmasters (Exodus 5:13). Pharaoh's taskmasters (Exodus 5:14 and 5:16). The officers of the sons of Israel (Exodus 5:15). Pharaoh (Exodus 5:17 and 5:19). The people (Exodus 17:3, Numbers 20:3, Numbers 21:5, Joshua 24, 1 Samuel 10:11, 11:12, 14:45, 17:27, 2 Samuel 18:3). All the people (Exodus 24:3, Deuteronomy 27:16–26, Judges 20:8, 2 Samuel 19:9, 1 Kings 18:24, Psalm 106:48). YHWH (Exodus 19:23, Exodus 34:10–11 from 34:6, Jeremiah 23:33 and 23:38). The priest (Deuteronomy 20:3, from 20:2). The officers (Deuteronomy 20:5). This people (Deuteronomy 31:17, from 31:16; Isaiah 8:12). The sons of Israel (Judges 20:23). The men of Israel (Judges 21:5, from 21:1). The congregation (Judges 21:10). Saul (1 Samuel 13:12 and 14:33). Joab (2 Samuel 10:11 and 1 Chronicles 19:12). The king (2 Kings 6:31, from 6:30). Many peoples (Isaiah 2:3). No one (Isaiah 42:22). This people, or the prophet, or a priest (Jeremiah 23:33). The priests and the prophets (Jeremiah 26:11).
+
+Empty on purpose. Do not fill them. Exodus 5:17 "you say, Let us go sacrifice." Exodus 19:9 "when I speak with you." Exodus 20:19 "Speak, you, with us." Exodus 34:15 and 34:18. Leviticus 10:1, which he had not commanded them. Deuteronomy 4:33, God speaking from the fire. Deuteronomy 13:12, if you hear, saying. Deuteronomy 28:1 "which I command you." 1 Samuel 9:13, the invited ones eat. 1 Samuel 11:12, who is the one saying. 1 Samuel 14:33, they told Saul. 2 Samuel 19:2 and 1 Kings 16:16, the people heard, saying. Nehemiah 5:14, he commanded me to be governor. Jeremiah 35:16, which he commanded them. Jeremiah 23:33 "you shall say" is not-spoken. The book does not show him saying it. Declares YHWH on that verse stays YHWH.
+
+Pater, 2026-11-29. Pater is the Greek label already stored. The word in these verses is πατήρ, a father. It is not a person. 55 rows were written. Where the verse writes a father as the subject of the speech word, that father is stored. Where the Father, a father, or "Father" is inside the sentence, the address, or a simile, the real subject is stored, or the cell is empty because the verb quotes nothing. Do not put Pater back. Do not store the Father on "I say to you."
+
+Written subject, now stored: Jesus, where the name is written or the same speech continues and the distance is in the evidence (Matthew 6:2, 6:5, and 6:16 from 4:23; Matthew 10:23 from 10:5; Luke 2:49 from 2:43; Luke 6:39 from 6:9; John 5:17; John 5:24 from 5:19; John 6:47 from 6:43; John 12:27 from 12:23; John 14:12 from 14:9; John 16:15 and the inner "he says" of John 16:17 and 16:18 from 14:23, and John 15 does not write the name; John 20:22 "Receive the Holy Spirit" from 20:21). The father of the child (Mark 9:24). Zechariah (Luke 1:67; "his father" names him). The son (Luke 15:21; he is the younger son, and Father is the address). The father (Luke 15:22; the father in the parable, not God). His older son (Luke 15:29, from 15:25). The crowd (John 6:34, from 6:30). Many of his disciples (John 6:60). The Pharisees (John 8:19, from 8:13). The Jews who had believed him (John 8:39, from 8:33). Simon Peter (John 13:6). Our fathers (Acts 7:40, from 7:39).
+
+Empty on purpose. Do not fill them. Matthew 7:4, how will you say to your brother. No person is named. Mark 13:14, spoken by Daniel the prophet. His words are not written. Luke 2:33, the things spoken about him. Luke 2:50, the word which he spoke. Luke 6:26, when all men speak well of you. Luke 11:14, the mute man spoke. John 8:28, these things I speak. John 8:30, as he was speaking. John 8:45 and 8:46, I say the truth. John 12:49 and 12:50. He did not speak from himself, and what he should say is not a written speech. "As the Father has said to me" does not write the Father's words. The word "I" in John 12:50 is not a speech. John 14:10, the words which I speak. John 14:26, all that I said. John 14:29, I have told you. John 14:30, I will no longer speak much. John 16:33, these things I have spoken. John 20:22, having said this. Acts 1:9, having said these things. Romans 4:18, according to what had been said. God in Romans 4:17 is the one Abraham believed. He is not written as the subject. Do not store God. Ephesians 4:8, therefore it says. No person is the subject. 1 Thessalonians 2:16, forbidding us to speak. As a father in 1 Thessalonians 2:11 is a simile.
 
 ## Next session
 
-The 53 are closed. The work is the 7,326 carried rows, by class, starting from the list above. A carried name that is the person spoken to, or a noun inside the quotation, is the class to find. Do not flip every unnamed "and he said." The person who asked often speaks again after the answer. Do not fill the three empty rows above. Do not load the vault. Genre, validation queries, the API, Pass 4, and tiers 2–4 stay unbuilt. Before ending that session, replace this START HERE section. Do not leave the next session to rebuild this from the chat.
+End of week, 2026-11-29. Read this and the Counts section. Do not rebuild the review file. Do not load it. Do not start the vault or 365DBR. The file stays a review file until Rowley asks for a checked snapshot.
+
+Closed. Do not reopen. The 53. The heading pass. The reply pass. Instructed speech and the five not-spoken rows. Uios, except the two leftovers below. Aner, 45 rows. Anthropos, 115. Mathetes, 85. Ammi, 72. Pater, 55. Do not put those labels back.
+
+Counted from the file on 2026-11-29. A row whose evidence still says "(in the clause)" has the machine's text. It has not been rewritten.
+
+- 2,666 rows still have that machine evidence. 1,052 are basis explicit. 1,614 are basis carried.
+- 1,275 of those 2,666 already store an English name. Jesus 685. Lord 129. God 128. Peter 91. Paul 54. Christ 38. Simon 26. Satan 21. Moses 18. Smaller English names make up the rest. Leave this class closed. A carry of Jesus is often the same speech. Do not treat a YHWH or God carry across a chapter as false without reading the speech.
+- 1,391 of those 2,666 still store a transliterated label. 285 labels. This is the queue. 5,352 carried rows already have rewritten evidence. The 6,966 carried rows are the open set. They are not 6,966 wrong people.
+
+Next label, not started: Ochlos, 55 rows. Do not gloss it from the spelling. Read the Greek subject, then write. One label, then update this section, then stop. If Rowley says to continue in the same sitting, take the next label on this list. Do not skip. Do not combine two labels in one write.
+
+Queue after Ochlos. The number is rows.
+
+- Ioannes 48. Ioudaios 48. Aggelos 47. Pilatos 40. Archiereus 39.
+- Logos 36. Pharisaios 36. Basileus 32. Prophetes 28. Didaskalos 28.
+- Grammateus 25. Presbuteros 22. Adelphos 21.
+- Erodes 17. Nomos 17. Doulos 17. Laos 17. Archon 16. Gune 16.
+- Meter 13. Phone 12. Ophthalmos 12. Esaias 12. Oikos 12. Topos 12. Philippos 12. Desmios 11.
+- Ergates 10. Elias 10. Graphe 10. Apostolos 10. Alektor 10. Martus 10. Phestos 10.
+
+The rest are 9 rows or fewer, down to 1. 285 labels, 1,391 rows. Do not recount unless the file changed. Some spellings are already the right person. Pilatos, Ioannes, Philippos, Elias, Esaias, and Saulos are that kind. The label was often carried onto the wrong verb. Do not bulk-rename them.
+
+Pace. Those closed slices were one label per session because the weekly cap died mid-write, and because the cell was a dictionary word for the wrong person. That class is the 1,391 rows. A session of this size finished 55 to 115 rows. At that size the label queue is on the order of 15 to 25 sessions, and the labels under 10 rows are shorter. It is a finite queue. It is not a pass through all 6,966 carried rows.
+
+Two leftovers stay the label Uios. Do not decide them. The verse does not name the subject.
+
+- Mark 10:49 word 12, "they call the blind man, saying, Take courage." Jesus ordered the call. He is not the one saying those words. The blind man is the one called. No noun is the subject of "saying."
+- Luke 21:7 word 4, "they asked him, saying, Teacher." Jesus is the one addressed. Luke 21:5 writes "some." This verb does not name the askers.
+
+Rowley does not choose these. His English is a check. If it disagrees with the written words, tell him. Nothing is required of him on these two.
+
+Neighbors already seen and not changed: Romans 9:14 word 3 is still Adikia. John 9:20 word 1 is still Goneus. Exodus 20:19 word 1 is still YHWH, and the verse says they said to Moses. Exodus 24:3 word 17 is still word. Deuteronomy 20:5 word 1 is still man. Jeremiah 23:38 word 20 is still prophet. Mark 9:24 word 3 is still Jesus on "crying out." The father of the child cried out. John 6:42 word 2 is still Jesus on "they were saying." Jesus is who they asked about. John 12:23 word 4 is still Ora on "Jesus answered." The hour is what he said had come. John 14:9 word 24 is still Jesus on "you say, Show us the Father." Philip says that at John 14:8. Luke 15:27 word 3 is still Adelphos. The servant says, Your brother has come. Brother is inside. Work one checked cluster at a time. Do not scan-edit the rest. Do not flip every unnamed "and he said." Do not fill an empty speaker cell. Do not store a name the written words do not support. Do not store Jesus on a not-spoken command.
+
+Matthew 20:22 "We are able" is the sons of Zebedee, named from Matthew 20:20. Mark 10:37 "Grant that we may sit" and Mark 10:39 "We are able" are James and John, carried from Mark 10:35, where the names are written. Mark 10:36 "What do you want me to do for you?" is Jesus, named from Mark 10:38. John is one of the two spoken to.
+
+Do not load the vault. Genre, validation queries, the API, Pass 4, and tiers 2–4 stay unbuilt. Before ending that session, replace this START HERE section. Do not leave the next session to rebuild this from the chat.
 
 ## History below this line. Counts in it are stale.
 
