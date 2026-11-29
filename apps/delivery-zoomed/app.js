@@ -11,7 +11,7 @@ import {
   isUuidKeyId,
   isValidShift4OrderNumber,
   applyMapRulesToTicket
-} from "./ocr-parser.js?v=20261123_1";
+} from "./ocr-parser.js?v=20261129_3";
 
 const STORAGE_KEY = "delivery_zoomed_state_v1";
 const SETTINGS_KEY = "delivery_zoomed_settings_v1";
@@ -54,6 +54,7 @@ async function initApp() {
   loadPersistedShiftState();
   bindEvents();
   renderAll();
+  state.tickets.filter((t) => t.status !== "Delivered").forEach((t) => resolveFrontStreet911Pin(t));
 }
 
 function stripTicketMediaForStorage(ticket) {
@@ -90,16 +91,26 @@ function loadPermanentCustomerAndHistoryDb() {
 }
 
 function savePermanentCustomerAndHistoryDb() {
-  try {
-    localStorage.setItem(CUSTOMER_DB_KEY, JSON.stringify(state.customers));
-  } catch (err) {
-    console.warn("Customer DB storage warning:", err);
-  }
   const leanHistory = (state.history || []).map(stripTicketMediaForStorage);
   try {
     localStorage.setItem(HISTORY_DB_KEY, JSON.stringify(leanHistory));
   } catch (err) {
-    console.warn("History DB storage warning:", err);
+    try {
+      localStorage.removeItem(HISTORY_DB_KEY);
+      localStorage.setItem(HISTORY_DB_KEY, JSON.stringify(leanHistory.slice(0, 400)));
+    } catch (err2) {
+      console.warn("History DB storage warning:", err2);
+    }
+  }
+  try {
+    localStorage.setItem(CUSTOMER_DB_KEY, JSON.stringify(state.customers));
+  } catch (err) {
+    try {
+      localStorage.removeItem(CUSTOMER_DB_KEY);
+      localStorage.setItem(CUSTOMER_DB_KEY, JSON.stringify(state.customers));
+    } catch (err2) {
+      console.warn("Customer DB storage warning:", err2);
+    }
   }
 }
 
@@ -109,8 +120,19 @@ async function loadMapRules() {
     const baseRules = await res.json();
     const savedCustom = localStorage.getItem(CUSTOM_RULES_KEY);
     if (savedCustom) {
-      const customRules = JSON.parse(savedCustom);
-      baseRules.addressRules = customRules;
+      let customRules = JSON.parse(savedCustom);
+      if (Array.isArray(customRules)) {
+        // Purge the broken legacy RURAL WEST BENCH RD rule (which hijacked Hwy 91 / Main St)
+        // and ensure verified repo rules (218 S MARYLAND, 340 EDGEWOOD, 682 HIGHWAY 91 NORTH) are present
+        customRules = customRules.filter((r) => r.normalizedKey !== "RURAL WEST BENCH RD" && r.normalizedKey !== "TAMARACK APARTMENTS");
+        for (const baseRule of baseRules.addressRules || []) {
+          if (!customRules.some((r) => r.normalizedKey === baseRule.normalizedKey)) {
+            customRules.push(baseRule);
+          }
+        }
+        baseRules.addressRules = customRules;
+        localStorage.setItem(CUSTOM_RULES_KEY, JSON.stringify(customRules));
+      }
     }
     state.mapRules = baseRules;
   } catch (err) {
@@ -178,8 +200,11 @@ function saveShiftState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch (err) {
-    // Fallback: strip odometer base64 photos from localStorage so shift tickets/mileage NEVER fail to save
+    // Free existing oversized key & scrub history first, then write ultra-lean payload
     try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("delivery_zoomed_hydrogen_cooldown_v1");
+      savePermanentCustomerAndHistoryDb();
       const ultraLeanPayload = {
         ...payload,
         shift: {
@@ -243,6 +268,9 @@ function bindEvents() {
     window.open(url, "_blank", "noopener");
   });
 
+  // Add Manual Ticket (Instant fallback if Vision API has an outage during rush)
+  document.getElementById("btnAddManualTicket")?.addEventListener("click", createAndOpenManualTicket);
+
   // Post-Rush Review Quick Modal / Form
   document.getElementById("btnOpenPostRushForm")?.addEventListener("click", () => {
     openPostRushModal("");
@@ -265,11 +293,13 @@ function bindEvents() {
     const gStatus = geminiKey
       ? `✅ Google Key: ${geminiKey.slice(0, 6)}... (${geminiKey.length} chars)`
       : "⚠️ Google Key: empty";
-    let xStatus = "⚠️ xAI Key: empty";
-    if (isUuidKeyId(xVal)) {
-      xStatus = "❌ xAI box has the Table Row ID (c8eb460f...), not the secret 'xai-...' key";
+    let xStatus = "⚠️ Groq Key: empty";
+    if (xVal.startsWith("xai-")) {
+      xStatus = "⚠️ Replace old xAI key with your free Groq key (starts with gsk_...)";
+    } else if (isUuidKeyId(xVal)) {
+      xStatus = "❌ Box has a UUID, not a secret 'gsk_...' Groq key";
     } else if (grokKey) {
-      xStatus = `✅ xAI Key: ${grokKey.slice(0, 6)}... (${grokKey.length} chars)`;
+      xStatus = `✅ Groq Key: ${grokKey.slice(0, 7)}... (${grokKey.length} chars)`;
     }
     diagEl.textContent = `${gStatus}  |  ${xStatus}`;
   };
@@ -332,13 +362,45 @@ function bindEvents() {
     e.target.value = "";
   });
   document.getElementById("btnReminderStartShift")?.addEventListener("click", () => {
-    document.getElementById("shiftStartPhotoInput")?.click();
+    if (!state.settings.uploadFromGallery) {
+      openRearCameraModal("odo-start");
+    } else {
+      document.getElementById("shiftStartPhotoInput")?.click();
+    }
   });
   document.getElementById("btnDismissStartShiftReminder")?.addEventListener("click", () => {
     document.getElementById("startShiftReminderBanner")?.classList.add("hidden");
   });
   document.getElementById("historySearchInput")?.addEventListener("input", renderHistoryModal);
   document.getElementById("historyDateFilter")?.addEventListener("change", renderHistoryModal);
+
+  // Intercept SnapTix / Start Odo / End Odo labels to use In-App Rear Camera when not in Upload mode
+  document.getElementById("snapTixLabel")?.addEventListener("click", (e) => {
+    if (!state.settings.uploadFromGallery && e.target.id !== "ticketPhotoInput") {
+      e.preventDefault();
+      openRearCameraModal("tickets");
+    }
+  });
+  document.getElementById("shiftStartLabel")?.addEventListener("click", (e) => {
+    if (!state.settings.uploadFromGallery && e.target.id !== "shiftStartPhotoInput") {
+      e.preventDefault();
+      openRearCameraModal("odo-start");
+    }
+  });
+  document.getElementById("shiftEndLabel")?.addEventListener("click", (e) => {
+    if (!state.settings.uploadFromGallery && e.target.id !== "shiftEndPhotoInput") {
+      e.preventDefault();
+      openRearCameraModal("odo-end");
+    }
+  });
+
+  document.getElementById("btnCloseRearCamera")?.addEventListener("click", closeRearCameraModal);
+  document.getElementById("btnCaptureRearCamera")?.addEventListener("click", captureRearCameraPhoto);
+  document.getElementById("btnFallbackFilePicker")?.addEventListener("click", () => {
+    const mode = activeCameraMode;
+    closeRearCameraModal();
+    triggerFallbackFileInput(mode);
+  });
 
   // Start Shift & End Shift Odometer Photo Inputs
   document.getElementById("shiftStartPhotoInput")?.addEventListener("change", async (e) => {
@@ -351,10 +413,7 @@ function bindEvents() {
   document.getElementById("shiftEndPhotoInput")?.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!confirm("Confirm End Shift? This will record your ending odometer photo and archive tonight's orders into History.")) {
-      e.target.value = "";
-      return;
-    }
+    // Read file immediately before any modal prompt so Android doesn't expire the temp content:// URI
     await handleOdometerPhotoUpload(file, "end");
     e.target.value = "";
   });
@@ -463,6 +522,115 @@ function bindEvents() {
   });
 }
 
+let activeCameraStream = null;
+let activeCameraMode = "tickets";
+
+function triggerFallbackFileInput(mode) {
+  if (mode === "odo-start") {
+    document.getElementById("shiftStartPhotoInput")?.click();
+  } else if (mode === "odo-end") {
+    document.getElementById("shiftEndPhotoInput")?.click();
+  } else {
+    document.getElementById("ticketPhotoInput")?.click();
+  }
+}
+
+async function openRearCameraModal(mode = "tickets") {
+  activeCameraMode = mode;
+  if (!navigator.mediaDevices?.getUserMedia) {
+    triggerFallbackFileInput(mode);
+    return;
+  }
+
+  const modal = document.getElementById("rearCameraModal");
+  const video = document.getElementById("rearCameraVideo");
+  const titleEl = document.getElementById("rearCameraTitle");
+  if (!modal || !video) {
+    triggerFallbackFileInput(mode);
+    return;
+  }
+
+  if (titleEl) {
+    titleEl.textContent =
+      mode === "odo-start"
+        ? "🚗 Snap Start Odometer (Rear Camera)"
+        : mode === "odo-end"
+        ? "🏁 Snap End Odometer (Rear Camera)"
+        : "📷 Snap 1–4 Tickets (Rear Camera)";
+  }
+
+  stopRearCameraStream();
+
+  try {
+    let stream;
+    try {
+      // Request exact rear ("environment") camera first so Android never picks the selfie lens
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { exact: "environment" },
+          width: { ideal: 1920 },
+          height: { ideal: 1440 }
+        },
+        audio: false
+      });
+    } catch (_) {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: "environment" },
+          width: { ideal: 1920 },
+          height: { ideal: 1440 }
+        },
+        audio: false
+      });
+    }
+    activeCameraStream = stream;
+    video.srcObject = stream;
+    modal.classList.remove("hidden");
+  } catch (err) {
+    console.warn("In-app rear camera unavailable, falling back to system picker:", err);
+    triggerFallbackFileInput(mode);
+  }
+}
+
+function stopRearCameraStream() {
+  if (activeCameraStream) {
+    activeCameraStream.getTracks().forEach((tr) => tr.stop());
+    activeCameraStream = null;
+  }
+  const video = document.getElementById("rearCameraVideo");
+  if (video) video.srcObject = null;
+}
+
+function closeRearCameraModal() {
+  stopRearCameraStream();
+  document.getElementById("rearCameraModal")?.classList.add("hidden");
+}
+
+async function captureRearCameraPhoto() {
+  const video = document.getElementById("rearCameraVideo");
+  if (!video || !video.videoWidth || !video.videoHeight) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  const mode = activeCameraMode;
+  closeRearCameraModal();
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+  if (!blob) return;
+
+  if (mode === "odo-start") {
+    await handleOdometerPhotoUpload(blob, "start");
+  } else if (mode === "odo-end") {
+    await handleOdometerPhotoUpload(blob, "end");
+  } else {
+    await handlePhotoUpload(blob);
+  }
+}
+
 function openOdometerViewer(mode) {
   const modal = document.getElementById("odoViewerModal");
   const titleEl = document.getElementById("odoViewerTitle");
@@ -482,6 +650,66 @@ function openOdometerViewer(mode) {
   }
   modal.classList.remove("hidden");
   inpEl.focus();
+}
+
+function createAndOpenManualTicket() {
+  const city = state.mapRules?.defaultCity || "Conrad";
+  const st = state.mapRules?.defaultState || "MT";
+  const zip = state.mapRules?.defaultZip || "59425";
+  const newTicket = {
+    id: `tkt_manual_${Date.now()}`,
+    orderNumber: "2000",
+    createdAt: new Date().toISOString(),
+    previewUrl: null,
+    isDelivery: true,
+    ignoredBanner: null,
+    customerName: "Valued Customer",
+    customerPhone: "",
+    address: {
+      rawStreet: "",
+      normalizedKey: "",
+      city,
+      state: st,
+      zip,
+      fullFormatted: `${city}, ${st} ${zip}`
+    },
+    specialInstructions: "None",
+    allowAlleyAccess: false,
+    routing: {
+      ruleMatched: null,
+      trackSide: "SHOP_SIDE",
+      snapMode: "FRONT_CURB",
+      destinationPin: null,
+      approachWaypoint: null,
+      requireSmsBeforeStart: false
+    },
+    payment: {
+      status: "PAID_ONLINE",
+      amountDue: 0,
+      onlineTip: 0,
+      displayBanner: "CC (Paid Online) — $0.00 Due"
+    },
+    deliveryFee: {
+      chargedAmount: 3.0,
+      standardBase: 3.0,
+      extraOverStandard: 0,
+      isExtendedZone: false,
+      recommendedFee: 3.0,
+      underchargedWarning: false
+    },
+    orderSummary: { pizzaCount: 1, pizzas: [{ qty: 1, size: "Lg", crust: "Regular", name: "Pizza", optionsLines: [] }], otherItemCount: 0, otherItems: [] },
+    specialAlerts: [],
+    status: "On Order",
+    selectedForRun: false,
+    smsPreDepartureSent: false,
+    metrics: { mileageMiles: null, driveTimeMinutes: null, startDeliveryAt: null, endDeliveryAt: null, deliveredAt: null },
+    postRushReview: { flagged: false, orderNumber: "2000", note: "" },
+    financials: { driverDeliveryFeeEarned: 3.0, cashCollected: 0, onlineTip: 0, cashTip: 0 }
+  };
+  state.tickets.unshift(newTicket);
+  saveShiftState();
+  renderAll();
+  openEditTicketModal(newTicket.id);
 }
 
 function openEditTicketModal(ticketId) {
@@ -614,8 +842,13 @@ function saveEditTicketModal() {
   }
 
   // Re-apply local-map-rules.json for the edited address & learn verified customer corrections
+  if (prevStreet.toUpperCase() !== newStreet.toUpperCase() && t.routing) {
+    t.routing.destinationPin = null;
+    t.routing.frontStreet911Pin = null;
+  }
   applyMapRulesToTicket(t, state.mapRules);
   learnFromEditedTicket(t, prevName, prevStreet);
+  resolveFrontStreet911Pin(t);
 
   saveShiftState();
   renderAll();
@@ -659,8 +892,9 @@ async function handleOdometerPhotoUpload(file, mode) {
       launchShiftSummaryEmail(true);
     }
   } catch (err) {
-    statusEl.textContent = `⚠️ Odometer photo error: ${err.message}`;
+    statusEl.textContent = `⚠️ Odometer photo error: ${err.message} — Enter mileage directly in Odometer ${mode === "start" ? "Start" : "End"} box below.`;
     statusEl.className = "ocr-status error";
+    document.getElementById(mode === "start" ? "odoStart" : "odoEnd")?.focus();
   }
 }
 
@@ -789,6 +1023,7 @@ function ingestParsedBatch(batch) {
     // Enrich with permanent customer profile (keyed by customerName + customerPhone)
     enrichTicketFromCustomerDb(item);
     state.tickets.push(item);
+    resolveFrontStreet911Pin(item);
     addedCount++;
   }
 
@@ -1051,9 +1286,85 @@ function getShopOriginParam() {
 }
 
 /**
- * Builds a single-stop Google Maps turn-by-turn navigation URL from the driver's LIVE current GPS location.
- * Omitting &origin= and adding &dir_action=navigate prevents Google Maps from opening in "Preview" mode
- * when departing from a previous customer's driveway instead of the shop.
+ * Queries the free ArcGIS 911 Address Point / Street Centerline geocoder for Conrad, MT
+ * so Google Maps & Waze route to the FRONT STREET CURB instead of back alleys or broken street-range guesses.
+ * Custom pins from local-map-rules.json (or 📍 Pin Here) always take top priority.
+ */
+async function resolveFrontStreet911Pin(ticket) {
+  if (!ticket || !ticket.isDelivery) return;
+  if (ticket.routing?.destinationPin && ticket.routing?.snapMode === "CUSTOM_PIN") return;
+  if (ticket.allowAlleyAccess) return;
+
+  const rawStreet = (ticket.address?.rawStreet || "").trim();
+  if (!rawStreet || rawStreet === "Unknown Street" || rawStreet === "See Ticket") return;
+
+  const city = ticket.address?.city || state.mapRules?.defaultCity || "Conrad";
+  const st = ticket.address?.state || state.mapRules?.defaultState || "MT";
+  const zip = ticket.address?.zip || state.mapRules?.defaultZip || "59425";
+  const query = encodeURIComponent(`${rawStreet}, ${city}, ${st} ${zip}`);
+  const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&singleLine=${query}&location=-111.9443,48.1651&distance=25000&maxLocations=1&outFields=Addr_type,StAddr,Score`;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const data = await res.json();
+    const cand = data?.candidates?.[0];
+    if (!cand || Number(cand.score || 0) < 85) return;
+
+    const addrType = String(cand.attributes?.Addr_type || "");
+    if (!/^(PointAddress|StreetAddress|Subaddress|StreetInt)$/i.test(addrType)) return;
+
+    const lat = Number(cand.location?.y);
+    const lng = Number(cand.location?.x);
+    // Sanity check: must be within Pondera County / Conrad vicinity
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < 48.0 || lat > 48.35 || lng < -112.25 || lng > -111.65) {
+      return;
+    }
+
+    const pin = { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+    ticket.routing = ticket.routing || {};
+    ticket.routing.frontStreet911Pin = pin;
+    if (!ticket.routing.destinationPin) {
+      ticket.routing.destinationPin = pin;
+      ticket.routing.snapMode = "911_FRONT_CURB_PIN";
+    }
+    if (!ticket.routing.ruleMatched && state.mapRules?.railroadContingency?.trackBisectLongitude) {
+      ticket.routing.trackSide =
+        lng < state.mapRules.railroadContingency.trackBisectLongitude ? "ACROSS_TRACKS" : "SHOP_SIDE";
+    }
+    saveShiftState();
+    renderDeliveryCards();
+    renderTrainBar();
+  } catch (_) {}
+}
+
+/**
+ * Builds a single-stop Waze native Android turn-by-turn navigation URL.
+ */
+function buildWazeNavUrl(ticket) {
+  if (ticket.routing?.destinationPin) {
+    const { lat, lng } = ticket.routing.destinationPin;
+    return `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
+  }
+  return `https://waze.com/ul?q=${encodeURIComponent(ticket.address.fullFormatted)}&navigate=yes`;
+}
+
+/**
+ * Builds a single-stop Apple Maps URL for visual pin verification on maps.apple.com.
+ */
+function buildAppleMapsNavUrl(ticket) {
+  let destStr;
+  if (ticket.routing?.destinationPin) {
+    destStr = `${ticket.routing.destinationPin.lat},${ticket.routing.destinationPin.lng}`;
+  } else {
+    destStr = encodeURIComponent(ticket.address.fullFormatted);
+  }
+  return `https://maps.apple.com/?daddr=${destStr}&dirflg=d`;
+}
+
+/**
+ * Builds a single-stop Google Maps turn-by-turn navigation URL from the driver's LIVE current GPS location (Primary).
+ * Uses Custom Pin or 911 Front-Street Pin when available so Google Maps does not snap to back alleys.
  */
 function buildSingleStopNavUrl(ticket) {
   let destStr;
@@ -1226,15 +1537,16 @@ function renderSnapTixButton() {
 
   const photoInputs = [input, startOdoInput, endOdoInput].filter(Boolean);
 
+  // Always strip the broken HTML capture attribute so Android Chrome never passes CAMERA_FACING_BACK=0 (selfie cam)
+  photoInputs.forEach((el) => el.removeAttribute("capture"));
+
   if (state.settings.uploadFromGallery) {
-    photoInputs.forEach((el) => el.removeAttribute("capture"));
     labelText.textContent = "📁 Upload";
     if (labelWrap) labelWrap.title = "Upload ticket photo from gallery/files";
     if (reminderBtn) reminderBtn.textContent = "📁 Upload Odo";
   } else {
-    photoInputs.forEach((el) => el.setAttribute("capture", "environment"));
     labelText.textContent = "📷 SnapTix";
-    if (labelWrap) labelWrap.title = "Snap 1–4 Tickets";
+    if (labelWrap) labelWrap.title = "Snap 1–4 Tickets (Rear Camera)";
     if (reminderBtn) reminderBtn.textContent = "📸 Snap Odo";
   }
 }
@@ -1328,7 +1640,9 @@ function renderDeliveryCards() {
       const fullIndex = state.tickets.findIndex((x) => x.id === t.id);
       const currentStatus = t.status || "On Order";
       const statusSlug = currentStatus.toLowerCase().replace(/[^a-z]+/g, "-");
-      const navUrl = buildSingleStopNavUrl(t);
+      const googleNavUrl = buildSingleStopNavUrl(t);
+      const wazeNavUrl = buildWazeNavUrl(t);
+      const appleNavUrl = buildAppleMapsNavUrl(t);
 
       // 1. Special Alerts Banners with Dismiss (✕) button once verified
       const alertsHtml = (t.specialAlerts || [])
@@ -1471,7 +1785,7 @@ function renderDeliveryCards() {
 
         <div class="address-routing-block">
           <div class="address-main">
-            <a href="${navUrl}" target="_blank" rel="noopener" class="address-nav-link">
+            <a href="${googleNavUrl}" target="_blank" rel="noopener" class="address-nav-link" title="Start turn-by-turn navigation in Google Maps">
               📍 ${escapeHtml(t.address.rawStreet)}, ${escapeHtml(t.address.city)}, ${escapeHtml(t.address.state)} ${escapeHtml(t.address.zip)}
             </a>
             <span class="track-badge ${t.routing?.trackSide === "ACROSS_TRACKS" ? "across" : "shop-side"}">
@@ -1532,9 +1846,13 @@ function renderDeliveryCards() {
         </div>
 
         <div class="status-progression-bar">
-          <div class="status-label-row">
+          <div class="status-label-row" style="flex-wrap:wrap; gap:0.4rem;">
             <span>Status: <strong>${escapeHtml(t.status)}</strong></span>
-            <a href="${navUrl}" target="_blank" rel="noopener" class="btn-one-tap-nav">🗺️ Navigate Stop</a>
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+              <a href="${googleNavUrl}" target="_blank" rel="noopener" class="btn-one-tap-nav" title="Live Turn-by-Turn Navigation (Google Maps with 911 Front-Curb Pin)">🗺️ Navigate</a>
+              <a href="${wazeNavUrl}" target="_blank" rel="noopener" class="btn-secondary btn-nav-compact" style="text-decoration:none;" title="Live Turn-by-Turn in Waze Android App">🚗 Waze</a>
+              <a href="${appleNavUrl}" target="_blank" rel="noopener" class="btn-secondary btn-nav-compact" style="text-decoration:none;" title="Visual Pin Check on Apple Maps">🍎 Apple Pin</a>
+            </div>
           </div>
           <div class="status-pills-wrap">
             ${statusButtonsHtml}
@@ -2331,7 +2649,7 @@ async function importHistoryJson(file) {
     let addedHist = 0;
     for (const h of incomingHist) {
       if (h?.id && !existingIds.has(h.id)) {
-        state.history.push(h);
+        state.history.push(stripTicketMediaForStorage(h));
         existingIds.add(h.id);
         addedHist++;
       }

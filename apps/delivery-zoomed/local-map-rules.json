@@ -149,16 +149,16 @@
       }
     },
     {
-      "normalizedKey": "RURAL WEST BENCH RD",
-      "displayName": "West Bench / Out-of-Town Extended Zone",
-      "matchPatterns": ["BENCH RD", "COUNTY RD", "HWY 91", "LEDGER"],
-      "trackSide": "ACROSS_TRACKS",
-      "isExtendedDistance": true,
-      "recommendedFee": 6.00,
+      "normalizedKey": "682 HIGHWAY 91 NORTH",
+      "displayName": "682 Highway 91 North",
+      "matchPatterns": ["682 HIGHWAY 91", "682 HWY 91", "682 N MAIN", "682 NORTH HIGHWAY 91"],
+      "trackSide": "SHOP_SIDE",
+      "isExtendedDistance": false,
+      "recommendedFee": 3.00,
       "geofence": {
-        "frontCurbPin": { "lat": 48.17450, "lng": -111.96800 },
-        "customOverridePin": null,
-        "snapPolicy": "FRONT_CURB",
+        "frontCurbPin": { "lat": 48.188333, "lng": -111.939018 },
+        "customOverridePin": { "lat": 48.188333, "lng": -111.939018 },
+        "snapPolicy": "CUSTOM_PIN",
         "approachWaypoint": null
       },
       "preDepartureRule": {
@@ -168,14 +168,14 @@
       },
       "driverNotes": {
         "accessCode": "",
-        "parkingSpot": "Front driveway turnaround.",
-        "permanentAlert": "Extended distance across tracks — check if ticket only charged $3.00."
+        "parkingSpot": "Exact verified pin on Hwy 91 North (48.188333, -111.939018).",
+        "permanentAlert": "CUSTOM PIN ACTIVE — Verified location on Hwy 91 N."
       },
       "tipHistory": {
-        "totalDeliveries": 3,
-        "averageTip": 6.00,
-        "lastTip": 6.00,
-        "generousRegular": true
+        "totalDeliveries": 0,
+        "averageTip": 0,
+        "lastTip": 0,
+        "generousRegular": false
       }
     }
   ]

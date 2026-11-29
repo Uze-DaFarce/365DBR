@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Delivery Zoomed — Small-Town Driver PWA</title>
-  <link rel="stylesheet" href="./styles.css?v=20261123_1" />
+  <link rel="stylesheet" href="./styles.css?v=20261128_2" />
 </head>
 <body>
   <header class="app-header">
@@ -28,7 +28,7 @@
     <div class="header-actions">
       <label class="btn-nav-snap" id="snapTixLabel" title="Snap 1–4 Tickets">
         <span id="snapTixBtnText">📷 SnapTix</span>
-        <input id="ticketPhotoInput" type="file" accept="image/*" capture="environment" />
+        <input id="ticketPhotoInput" type="file" accept="image/*" />
       </label>
       <button id="btnTrainToggle" class="btn-nav-train" title="Toggle Railroad Crossing Contingency">🚂 Train?Pivot!</button>
       <button id="btnOpenSettings" class="btn-secondary btn-nav-compact" title="Vision API, History & Display Settings">⚙️</button>
@@ -52,6 +52,7 @@
         <span id="trainStatusSubtext" class="train-subtext-inline"></span>
       </div>
       <div class="multi-run-actions">
+        <button id="btnAddManualTicket" class="btn-action" title="Add a ticket manually if Vision OCR is down">➕ Manual</button>
         <button id="btnQueueSelectedRun" class="btn-action">📋 Queue Checked</button>
         <button id="btnLaunchMultiRunNav" class="btn-action primary-green">🗺️ Launch Route</button>
         <button id="btnOpenHistory" class="btn-action" title="Search Delivered Orders & Customer History">📜 History (<span id="deliveredHistoryCount">0</span>)</button>
@@ -68,13 +69,13 @@
     <section class="section-card">
       <h3>📊 End-of-Night 1099 Settlement & Shift Ledger</h3>
       <div class="scanner-btn-row">
-        <label class="btn-secondary" style="text-align:center; cursor:pointer;">
+        <label id="shiftStartLabel" class="btn-secondary" style="text-align:center; cursor:pointer;">
           <span id="shiftStartBtnText">🚗 Start Shift (Odometer Photo)</span>
-          <input id="shiftStartPhotoInput" type="file" accept="image/*" capture="environment" style="display:none;" />
+          <input id="shiftStartPhotoInput" type="file" accept="image/*" style="display:none;" />
         </label>
-        <label class="btn-secondary" style="text-align:center; cursor:pointer;">
+        <label id="shiftEndLabel" class="btn-secondary" style="text-align:center; cursor:pointer;">
           <span id="shiftEndBtnText">🏁 End Shift (Odometer Photo)</span>
-          <input id="shiftEndPhotoInput" type="file" accept="image/*" capture="environment" style="display:none;" />
+          <input id="shiftEndPhotoInput" type="file" accept="image/*" style="display:none;" />
         </label>
       </div>
       <div id="odoPhotosPreview" class="odo-photos-row"></div>
@@ -326,6 +327,21 @@
     </div>
   </div>
 
+  <!-- In-App Rear Camera Viewfinder Modal (Bypasses Android capture="environment" Selfie-Cam Bug) -->
+  <div id="rearCameraModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="rearCameraTitle">📷 Rear Camera</h3>
+        <button id="btnCloseRearCamera" type="button" class="btn-secondary btn-nav-compact">✕ Cancel</button>
+      </div>
+      <video id="rearCameraVideo" autoplay playsinline muted style="width:100%; max-height:60vh; object-fit:contain; border-radius:8px; border:1px solid var(--border-color); background:#000;"></video>
+      <div class="modal-actions" style="justify-content:space-between; flex-wrap:wrap;">
+        <button id="btnFallbackFilePicker" type="button" class="btn-secondary">🖼️ Gallery / System Picker</button>
+        <button id="btnCaptureRearCamera" type="button" class="btn-action primary-green" style="font-size:1rem; padding:0.75rem 1.25rem;">📸 Snap Photo</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -334,8 +350,8 @@
       <label>
         Primary Vision OCR Provider (Auto-fails over if both keys are saved):
         <select id="settingProvider">
-          <option value="google">Google Vision Cascade (Auto-Promotes Fastest Working Model)</option>
-          <option value="grok">xAI Grok Vision Primary (Auto-Fallback to Google)</option>
+          <option value="google">Google Vision Cascade (Auto-Fallback to Groq)</option>
+          <option value="grok">Groq Cloud Llama-4 Vision Primary (Auto-Fallback to Google)</option>
         </select>
       </label>
       <label>
@@ -343,8 +359,8 @@
         <input id="settingGeminiApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste full AQ.Ab... Google API key string" />
       </label>
       <label>
-        xAI Grok API Key (Starts with xai-...):
-        <input id="settingGrokApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste full xai-... secret key string" />
+        Groq Cloud Vision API Key (Free at console.groq.com — starts with gsk_...):
+        <input id="settingGrokApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste full gsk_... Groq API key string" />
       </label>
       <div id="keyDiagnosticStatus" class="muted"></div>
       <label style="flex-direction: row; align-items: center; gap: 0.5rem;">
@@ -366,6 +382,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261128_1"></script>
+  <script type="module" src="./app.js?v=20261129_4"></script>
 </body>
 </html>

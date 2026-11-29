@@ -20,39 +20,74 @@ const SOUP_SALAD_DRINK_REGEX = /\b(salad|soup|cup of soup|bowl of soup|chili|cho
 const ALLEY_KEYWORD_REGEX = /\b(alley|back|rear)\b/i;
 
 /**
+ * Loads an image File/Blob into an HTMLImageElement using URL.createObjectURL first
+ * (avoids Android Chrome FileReader "Failed to read image file" errors on content:// URIs),
+ * falling back to FileReader if needed.
+ */
+function loadImageFromFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error("No image file selected."));
+      return;
+    }
+
+    const tryFileReader = () => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Failed to read image file."));
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Invalid image format."));
+        img.onload = () => resolve(img);
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    if (typeof URL !== "undefined" && URL.createObjectURL) {
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve(img);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        tryFileReader();
+      };
+      img.src = objUrl;
+    } else {
+      tryFileReader();
+    }
+  });
+}
+
+function renderImageToJpeg(img, maxDim = 1200, quality = 0.78) {
+  let { width, height } = img;
+  if (width > maxDim || height > maxDim) {
+    if (width >= height) {
+      height = Math.round((height * maxDim) / width);
+      width = maxDim;
+    } else {
+      width = Math.round((width * maxDim) / height);
+      height = maxDim;
+    }
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, width, height);
+  const dataUrl = canvas.toDataURL("image/jpeg", quality);
+  const base64Data = dataUrl.split(",")[1];
+  return { base64Data, mimeType: "image/jpeg", width, height, previewUrl: dataUrl };
+}
+
+/**
  * Downscales a camera photo to maxDim (default 1200px) JPEG 0.78 for fast upload & lower vision latency.
  */
 export async function compressTicketPhoto(file, maxDim = 1200, quality = 0.78) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Failed to read image file."));
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Invalid image format."));
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxDim || height > maxDim) {
-          if (width >= height) {
-            height = Math.round((height * maxDim) / width);
-            width = maxDim;
-          } else {
-            width = Math.round((width * maxDim) / height);
-            height = maxDim;
-          }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL("image/jpeg", quality);
-        const base64Data = dataUrl.split(",")[1];
-        resolve({ base64Data, mimeType: "image/jpeg", width, height, previewUrl: dataUrl });
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
+  const img = await loadImageFromFile(file);
+  return renderImageToJpeg(img, maxDim, quality);
 }
 
 /**
@@ -100,32 +135,33 @@ export function isUuidKeyId(str) {
 }
 
 /**
- * Auto-detects and normalizes Google (AQ.Ab... / AQ.... / AIza...) vs xAI (xai-...) keys.
+ * Auto-detects and normalizes Google (AQ.Ab... / AQ.... / AIza...) vs Groq Cloud (gsk_...) keys.
  */
 export function resolveApiKeys(settings = {}) {
   const clean = (val) => String(val || "").trim().replace(/^["']|["']$/g, "");
   const rawGem = clean(settings.geminiApiKey);
-  const rawGrok = clean(settings.grokApiKey);
+  const rawGroq = clean(settings.groqApiKey || settings.grokApiKey);
   const rawLegacy = clean(settings.apiKey);
 
   const isGoogleKey = (k) => k.startsWith("AQ.") || k.startsWith("AIza");
-  const isGrokKey = (k) => k.startsWith("xai-");
+  const isGroqKey = (k) => k.startsWith("gsk_");
+  const isOldXaiKey = (k) => k.startsWith("xai-");
 
   let geminiKey = "";
   let grokKey = "";
 
-  for (const k of [rawGem, rawGrok, rawLegacy].filter(Boolean)) {
-    if (isUuidKeyId(k)) continue; // Ignore 36-char xAI table Key ID UUIDs
+  for (const k of [rawGem, rawGroq, rawLegacy].filter(Boolean)) {
+    if (isUuidKeyId(k) || isOldXaiKey(k)) continue;
     if (isGoogleKey(k) && !geminiKey) {
       geminiKey = k;
-    } else if (isGrokKey(k) && !grokKey) {
+    } else if (isGroqKey(k) && !grokKey) {
       grokKey = k;
     }
   }
 
-  if (!geminiKey && rawGem && !isGrokKey(rawGem) && !isUuidKeyId(rawGem)) geminiKey = rawGem;
-  if (!geminiKey && rawLegacy && !isGrokKey(rawLegacy) && !isUuidKeyId(rawLegacy)) geminiKey = rawLegacy;
-  if (!grokKey && rawGrok && !isGoogleKey(rawGrok) && !isUuidKeyId(rawGrok)) grokKey = rawGrok;
+  if (!geminiKey && rawGem && !isGroqKey(rawGem) && !isOldXaiKey(rawGem) && !isUuidKeyId(rawGem)) geminiKey = rawGem;
+  if (!geminiKey && rawLegacy && !isGroqKey(rawLegacy) && !isOldXaiKey(rawLegacy) && !isUuidKeyId(rawLegacy)) geminiKey = rawLegacy;
+  if (!grokKey && rawGroq && !isGoogleKey(rawGroq) && !isOldXaiKey(rawGroq) && !isUuidKeyId(rawGroq)) grokKey = rawGroq;
 
   return { geminiKey, grokKey };
 }
@@ -140,7 +176,7 @@ export async function extractTicketsFromPhoto(file, settings, mapRules, onProgre
   const { geminiKey, grokKey } = resolveApiKeys(settings);
 
   if (!geminiKey && !grokKey) {
-    throw new Error("No valid Vision API key found. Open ⚙️ Settings to verify your AQ.Ab... Google key.");
+    throw new Error("No valid Vision API key found. Open ⚙️ Settings to verify your Google (AQ.Ab...) or Groq (gsk_...) key.");
   }
 
   let rawTickets = [];
@@ -161,12 +197,12 @@ export async function extractTicketsFromPhoto(file, settings, mapRules, onProgre
       }
     } else if (engine === "grok" && grokKey) {
       try {
-        const res = await callGrokVision(compressed, grokKey, onProgress);
+        const res = await callGroqVision(compressed, grokKey, onProgress);
         rawTickets = res.tickets;
         winningModel = res.modelName;
         break;
       } catch (err) {
-        errors.push(`xAI Grok: ${err.message}`);
+        errors.push(`Groq Vision: ${err.message}`);
       }
     }
   }
@@ -191,15 +227,18 @@ export async function extractTicketsFromPhoto(file, settings, mapRules, onProgre
  */
 export async function extractOdometerFromPhoto(file, settings, onProgress = () => {}) {
   onProgress("📸 Compressing odometer photo...");
-  const compressed = await compressTicketPhoto(file, 1200, 0.82);
+  // Decode file ONCE (concurrent FileReaders on the same Android content:// URI cause "Failed to read image file")
+  const img = await loadImageFromFile(file);
+  const compressed = renderImageToJpeg(img, 1200, 0.82);
+  const thumb = renderImageToJpeg(img, 420, 0.6);
   const timestamp = new Date().toISOString();
-  const { geminiKey } = resolveApiKeys(settings);
+  const { geminiKey, grokKey } = resolveApiKeys(settings);
 
-  if (!geminiKey) {
-    return { previewUrl: compressed.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
+  if (!geminiKey && !grokKey) {
+    return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
   }
 
-  const modelsToTry = getOrderedGoogleModels();
+  const modelsToTry = geminiKey ? getOrderedGoogleModels() : [];
 
   const payload = {
     contents: [
@@ -240,31 +279,78 @@ export async function extractOdometerFromPhoto(file, settings, onProgress = () =
         lastWorkingGoogleModel = modelName;
         if (modelName === HYDROGEN_MODEL) recordHydrogenSuccess();
         if (num > 0) {
-          return { previewUrl: compressed.previewUrl, timestamp, odometerReading: num, modelName };
+          return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName };
         }
         // Valid response from model, just couldn't read digits -> open manual photo viewer
         break;
       }
-      if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
+      if (modelName === HYDROGEN_MODEL && res.status === 429) recordHydrogenFailure();
     } catch (_) {
       if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
     }
   }
 
-  return { previewUrl: compressed.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
+  // Fallback to Groq Vision for odometer reading if Google failed/unavailable
+  if (grokKey) {
+    try {
+      onProgress("⚡ Reading odometer with Groq Llama-4 Vision...");
+      const groqRes = await fetchWithTimeout(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${grokKey}`
+          },
+          body: JSON.stringify({
+            model: "meta-llama/llama-4-scout-17b-16e-instruct",
+            temperature: 0,
+            response_format: { type: "json_object" },
+            messages: [
+              {
+                role: "user",
+                content: [
+                  {
+                    type: "text",
+                    text: 'Read the main vehicle total odometer mileage number from this dashboard photo (ignore trip meter A/B, clock, temperature, and MPH/RPM). Return ONLY valid JSON like {"odometer": 142510} or {"odometer": null} if unreadable.'
+                  },
+                  {
+                    type: "image_url",
+                    image_url: { url: `data:${compressed.mimeType};base64,${compressed.base64Data}` }
+                  }
+                ]
+              }
+            ]
+          })
+        },
+        20000
+      );
+      if (groqRes.ok) {
+        const gData = await groqRes.json();
+        const text = gData?.choices?.[0]?.message?.content || "{}";
+        const parsed = extractJsonObject(text);
+        const num = Number(String(parsed.odometer ?? "").replace(/[^0-9.]/g, ""));
+        if (num > 0) {
+          return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName: "Groq llama-4-scout" };
+        }
+      }
+    } catch (_) {}
+  }
+
+  return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
 }
 
-// Verified working models on your key: gemini-4-hydrogen first, with Flash models as backup.
-// After 2 consecutive Hydrogen failures, prioritize Flash for 12 hours, then auto-retry Hydrogen.
+// Verified working models on your key: gemini-4-hydrogen & gemini-3.8-flash first (fast response),
+// plus gemma-3-27b-it and flash backups with short timeouts so a dead endpoint never stalls for 2+ minutes.
 const HYDROGEN_MODEL = "gemini-4-hydrogen";
-const HYDROGEN_COOLDOWN_KEY = "delivery_zoomed_hydrogen_cooldown_v1";
-const HYDROGEN_COOLDOWN_MS = 12 * 60 * 60 * 1000;
+const HYDROGEN_COOLDOWN_KEY = "delivery_zoomed_hydrogen_cooldown_v2";
+const HYDROGEN_COOLDOWN_MS = 15 * 60 * 1000; // 15-minute cooldown on 429/timeout (never 12h on temporary 503 spikes)
 const LIVE_PRIORITY_MODELS = [
   HYDROGEN_MODEL,
-  "gemini-3.6-flash",
-  "gemini-3.7-flash",
-  "gemini-3.5-flash",
-  "gemini-3.8-flash"
+  "gemini-3.8-flash",
+  "gemma-3-27b-it",
+  "gemini-2.5-flash",
+  "gemini-3.6-flash"
 ];
 
 let lastWorkingGoogleModel = "";
@@ -297,7 +383,12 @@ function recordHydrogenFailure() {
 function getOrderedGoogleModels() {
   const st = readHydrogenState();
   if (st.cooldownUntil && Date.now() < st.cooldownUntil) {
-    return [...LIVE_PRIORITY_MODELS.filter((m) => m !== HYDROGEN_MODEL), HYDROGEN_MODEL];
+    // Move gemini-3.8-flash directly to #1 and keep gemini-4-hydrogen at #2 (ahead of slower fallbacks)
+    return [
+      "gemini-3.8-flash",
+      HYDROGEN_MODEL,
+      ...LIVE_PRIORITY_MODELS.filter((m) => m !== HYDROGEN_MODEL && m !== "gemini-3.8-flash")
+    ];
   }
   return LIVE_PRIORITY_MODELS;
 }
@@ -414,40 +505,59 @@ async function callGoogleVisionCascade(compressed, apiKey, onProgress = () => {}
   for (const modelName of modelsToTry) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const payload = buildGooglePayloadForModel(modelName, compressed);
+    const isPrimaryFast = modelName === HYDROGEN_MODEL || modelName === "gemini-3.8-flash";
+    const timeoutMs = isPrimaryFast ? 22000 : 14000;
+    const maxAttempts = isPrimaryFast ? 2 : 1; // Auto-retry once after 2s on temporary HTTP 503 demand spikes
 
-    onProgress(`⚡ Scanning with ${modelName}...`);
-    let res;
-    try {
-      res = await fetchWithTimeout(
-        endpoint,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        },
-        45000,
-        (sec) => onProgress(`⚡ Waiting on ${modelName} (${sec}s elapsed)...`)
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      onProgress(
+        attempt > 1
+          ? `⚡ High demand (503) on ${modelName} — quick retry #2...`
+          : `⚡ Scanning with ${modelName}...`
       );
-    } catch (timeoutErr) {
-      if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
-      modelErrors.push(`(${modelName}): ${timeoutErr.message}`);
-      continue;
-    }
+      let res;
+      try {
+        res = await fetchWithTimeout(
+          endpoint,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          },
+          timeoutMs,
+          (sec) => onProgress(`⚡ Waiting on ${modelName} (${sec}s elapsed)...`)
+        );
+      } catch (timeoutErr) {
+        if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
+        modelErrors.push(`(${modelName}): ${timeoutErr.message}`);
+        break;
+      }
 
-    if (res.ok) {
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-      const parsed = extractJsonObject(text);
-      const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
-      lastWorkingGoogleModel = modelName;
-      if (modelName === HYDROGEN_MODEL) recordHydrogenSuccess();
-      console.log(`✅ OCR succeeded with model: ${modelName}`, tickets);
-      return { tickets, modelName };
-    }
+      if (res.ok) {
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = extractJsonObject(text);
+        const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
+        lastWorkingGoogleModel = modelName;
+        if (modelName === HYDROGEN_MODEL) recordHydrogenSuccess();
+        console.log(`✅ OCR succeeded with model: ${modelName}`, tickets);
+        return { tickets, modelName };
+      }
 
-    if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
-    const errText = await res.text();
-    modelErrors.push(`(${modelName} • HTTP ${res.status}): ${errText}`);
+      // Temporary 503 demand spike: wait 2s and retry before falling through
+      if (res.status === 503 && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 2000));
+        continue;
+      }
+
+      // Only demote Hydrogen on quota/rate-limit (429), not momentary 503 demand spikes
+      if (modelName === HYDROGEN_MODEL && res.status === 429) {
+        recordHydrogenFailure();
+      }
+      const errText = await res.text();
+      modelErrors.push(`(${modelName} • HTTP ${res.status}): ${errText}`);
+      break;
+    }
   }
 
   const masked = apiKey.length > 8 ? `${apiKey.slice(0, 6)}...${apiKey.slice(-3)} (len ${apiKey.length})` : apiKey;
@@ -456,46 +566,34 @@ async function callGoogleVisionCascade(compressed, apiKey, onProgress = () => {}
   );
 }
 
-async function callGrokVision(compressed, apiKey, onProgress = () => {}) {
-  const endpoint = "https://api.x.ai/v1/chat/completions";
-  let candidateModels = ["grok-2-vision-1212", "grok-2-vision-latest"];
-
-  try {
-    const modelsRes = await fetch("https://api.x.ai/v1/models", {
-      headers: { Authorization: `Bearer ${apiKey}` }
-    });
-    if (modelsRes.ok) {
-      const mData = await modelsRes.json();
-      const visionIds = (mData.data || [])
-        .map((m) => m.id)
-        .filter((id) => /vision/i.test(id));
-      if (visionIds.length > 0) {
-        candidateModels = [...new Set([...visionIds, ...candidateModels])];
-      }
-    }
-  } catch (_) {}
+async function callGroqVision(compressed, apiKey, onProgress = () => {}) {
+  const endpoint = "https://api.groq.com/openai/v1/chat/completions";
+  const candidateModels = [
+    "meta-llama/llama-4-scout-17b-16e-instruct",
+    "meta-llama/llama-4-maverick-17b-128e-instruct"
+  ];
 
   const errors = [];
   for (const modelId of candidateModels) {
-    onProgress(`⚡ Scanning with xAI Grok (${modelId})...`);
+    const shortName = modelId.split("/").pop();
+    onProgress(`⚡ Scanning with Groq Vision (${shortName})...`);
     const payload = {
       model: modelId,
       temperature: 0,
+      response_format: { type: "json_object" },
       messages: [
-        { role: "system", content: buildExtractionSystemPrompt() },
         {
           role: "user",
           content: [
             {
-              type: "image_url",
-              image_url: {
-                url: `data:${compressed.mimeType};base64,${compressed.base64Data}`,
-                detail: "high"
-              }
+              type: "text",
+              text: `${buildExtractionSystemPrompt()}\n\nExtract all Shift4 / SkyTab POS tickets in this photo into strict JSON with top-level key 'tickets'. Output raw JSON only.`
             },
             {
-              type: "text",
-              text: "Extract all Shift4 / SkyTab POS tickets in this photo into strict JSON with top-level key 'tickets'. Output raw JSON only."
+              type: "image_url",
+              image_url: {
+                url: `data:${compressed.mimeType};base64,${compressed.base64Data}`
+              }
             }
           ]
         }
@@ -514,11 +612,11 @@ async function callGrokVision(compressed, apiKey, onProgress = () => {}) {
           },
           body: JSON.stringify(payload)
         },
-        40000,
-        (sec) => onProgress(`⚡ Waiting on xAI Grok (${modelId} • ${sec}s elapsed)...`)
+        25000,
+        (sec) => onProgress(`⚡ Waiting on Groq (${shortName} • ${sec}s elapsed)...`)
       );
     } catch (timeoutErr) {
-      errors.push(`(${modelId}): ${timeoutErr.message}`);
+      errors.push(`(${shortName}): ${timeoutErr.message}`);
       continue;
     }
 
@@ -527,17 +625,17 @@ async function callGrokVision(compressed, apiKey, onProgress = () => {}) {
       const content = data?.choices?.[0]?.message?.content || "{}";
       const parsed = extractJsonObject(content);
       const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
-      console.log(`✅ OCR succeeded with model: ${modelId}`, tickets);
-      return { tickets, modelName: modelId };
+      console.log(`✅ OCR succeeded with Groq model: ${modelId}`, tickets);
+      return { tickets, modelName: `Groq ${shortName}` };
     }
 
     const errText = await res.text();
-    console.warn(`⚠️ xAI Grok (${modelId}) HTTP ${res.status}:`, errText);
-    errors.push(`(${modelId} • ${res.status}): ${errText}`);
+    console.warn(`⚠️ Groq (${modelId}) HTTP ${res.status}:`, errText);
+    errors.push(`(${shortName} • ${res.status}): ${errText}`);
     if (res.status === 401 || res.status === 403) break;
   }
 
-  throw new Error(`Grok Vision API error: ${errors.join(" → ")}`);
+  throw new Error(`Groq Vision API error: ${errors.join(" → ")}`);
 }
 
 export function isValidShift4OrderNumber(orderNum) {
@@ -846,7 +944,8 @@ function resolveTicketCoordinates(streetRaw, matchedRule, allowAlleyAccess, mapR
   }
 
   // Default Conrad front-street curb geocoding heuristic (no alley snapping unless Rule #3 says alley/back)
-  const isWestOfTracks = /\b(bench|west|w\s+|RR|rural|hwy\s*91)\b/i.test(streetRaw);
+  // Note: Hwy 91 is Main St on SHOP_SIDE — never mark Hwy 91 as across tracks!
+  const isWestOfTracks = /\b(bench|west|w\s+|RR|rural)\b/i.test(streetRaw);
   const isApartment = /\b(apt|apartment|unit)\b/i.test(streetRaw);
   return {
     ruleMatched: null,
