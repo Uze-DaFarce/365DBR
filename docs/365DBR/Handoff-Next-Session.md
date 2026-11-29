@@ -8,6 +8,12 @@ The review file is not loaded. Do not load it. Do not start the vault or 365DBR.
 
 4,118 explicit. 7,326 carried. 11 reply. 11 heading. 37 named. 3 not-quotation. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back.
 
+Rowley, 2026-11-29. The 53 are done. The updates in the file stay, including Hannah at 1 Samuel 2:3 and Ephesians 2:11. The three rows with no speaker stay empty. Do not fill them.
+
+- Ecclesiastes 7:21, "they speak." No person is named.
+- Malachi 1:4, word 16, "they shall call them." No person is named. Edom and YHWH are already named on the other speech words in that verse.
+- Ephesians 2:11, word 15, "called Circumcision." That is a label, not a speaker, and it is not God. Word 11 stays "the circumcision," basis `named`. Uncircumcision is the label they use.
+
 ## What each basis means
 
 - `explicit`: the name is written as the subject of this speech word.
@@ -24,7 +30,7 @@ The Word is true in every book. Poetry is not fiction. Chapters and verses are a
 
 Psalm 16:2 is settled. The pointed word in the vault is אָמַרְתְּ, "you (feminine) said." The word soul is not in Psalm 16:1 or 16:2. "O my soul" is the King James supply. The old Greek reads "I said," and some Hebrew copies spell אמרתי. No other person is named. Speaker David, basis `heading`, not `explicit`.
 
-## The 53 to verify in English
+## The 53, checked. Do not reopen.
 
 Explicit, the subject is written on the word:
 
@@ -102,7 +108,7 @@ Do not rediscover these. They were left because they are `carried`, not part of 
 
 ## Next session
 
-Wait for Rowley's notes on the 53. Change only the verses he marks. Then the work is the 7,328 carried rows, by class, starting from the list above. A carried name that is the person spoken to, or a noun inside the quotation, is the class to find. Do not flip every unnamed "and he said." The person who asked often speaks again after the answer. Do not load the vault. Genre, validation queries, the API, Pass 4, and tiers 2–4 stay unbuilt. Before ending that session, replace this START HERE section. Do not leave the next session to rebuild this from the chat.
+The 53 are closed. The work is the 7,326 carried rows, by class, starting from the list above. A carried name that is the person spoken to, or a noun inside the quotation, is the class to find. Do not flip every unnamed "and he said." The person who asked often speaks again after the answer. Do not fill the three empty rows above. Do not load the vault. Genre, validation queries, the API, Pass 4, and tiers 2–4 stay unbuilt. Before ending that session, replace this START HERE section. Do not leave the next session to rebuild this from the chat.
 
 ## History below this line. Counts in it are stale.
 

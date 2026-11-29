@@ -88,23 +88,41 @@ BIBLE_BOOKS = {
 }
 
 BOOK_NAMES_SORTED = sorted(BIBLE_BOOKS.keys(), key=len, reverse=True)
-BOOK_PATTERN = "|".join(re.escape(b) for b in BOOK_NAMES_SORTED)
 NUMBERED_BOOK_STEMS = "Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John"
-SINGLE_REF_PART = (
-    rf"\d+(?:[-–—]\d+)?(?::\d+(?:[-–—]\d+)?"
-    rf"(?:\s*,\s*\d+(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+)?)*)?"
+ONE_CHAPTER_BOOKS = {"Obadiah", "Philemon", "2 John", "3 John", "Jude"}
+ONE_CHAPTER_CODES = {"OBA", "PHM", "2JN", "3JN", "JUD"}
+
+MULTI_CH_BOOKS = [b for b in BOOK_NAMES_SORTED if b not in ONE_CHAPTER_BOOKS]
+ONE_CH_BOOKS_SORTED = [b for b in BOOK_NAMES_SORTED if b in ONE_CHAPTER_BOOKS]
+MULTI_BOOK_PATTERN = "|".join(re.escape(b) for b in MULTI_CH_BOOKS)
+ONE_CH_BOOK_PATTERN = "|".join(re.escape(b) for b in ONE_CH_BOOKS_SORTED)
+
+# Require explicit chapter:verse for multi-chapter books so prose mentions ("Genesis 1-11", "Luke 10") never link to verse=1
+CH_VERSE_PART = (
+    rf"\d+:\d+(?:[-–—]\d+)?"
+    rf"(?:\s*,\s*\d+(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+)?)*"
+)
+ONE_CH_REF_PART = (
+    rf"(?:\d+:)?\d+(?:[-–—]\d+)?"
+    rf"(?:\s*,\s*\d+(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+)?)*"
 )
 
 CITATION_REGEX = re.compile(
-    rf"\b(?P<book>{BOOK_PATTERN})\s+(?P<ref>{SINGLE_REF_PART})"
-    rf"(?P<tail>(?:\s*;\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){SINGLE_REF_PART})*)"
+    rf"\b(?:"
+    rf"(?P<mbook>{MULTI_BOOK_PATTERN})\s+(?P<mref>{CH_VERSE_PART})"
+    rf"(?P<mtail>(?:\s*;\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){CH_VERSE_PART})*)"
+    rf"|"
+    rf"(?P<obook>{ONE_CH_BOOK_PATTERN})\s+(?P<oref>{ONE_CH_REF_PART})"
+    rf"(?P<otail>(?:\s*;\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){ONE_CH_REF_PART})*)"
+    rf")"
 )
 
 def build_365dbr_url(book_code: str, ch_verse_str: str) -> str:
   clean = ch_verse_str.strip().replace("—", "-").replace("–", "-")
-  if book_code == "JUD" and ":" not in clean:
+  if book_code in ONE_CHAPTER_CODES and ":" not in clean:
     first_v = re.split(r"[-\s,]", clean)[0]
-    return f"/365DBR/bible.html?book=JUD&chapter=1&verse={first_v}&fullverse=1"
+    first_v = re.sub(r"\D", "", first_v) or "1"
+    return f"/365DBR/bible.html?book={book_code}&chapter=1&verse={first_v}&fullverse=1"
   if ":" in clean:
     ch_part, v_part = clean.split(":", 1)
     ch = re.sub(r"\D", "", ch_part) or "1"
@@ -165,9 +183,9 @@ def linkify_scripture_references(html_text: str) -> str:
             continue
 
         def _replace_match(m: re.Match) -> str:
-            book_name = m.group("book")
-            ref = m.group("ref")
-            tail = m.group("tail") or ""
+            book_name = m.group("mbook") or m.group("obook")
+            ref = m.group("mref") or m.group("oref")
+            tail = (m.group("mtail") if m.group("mbook") else m.group("otail")) or ""
             book_code = BIBLE_BOOKS[book_name]
             linked = _format_ref_group(book_name, book_code, ref, include_book=True)
 
@@ -2965,6 +2983,7 @@ self.addEventListener('activate', (event) => {{
 self.addEventListener('fetch', (event) => {{
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
 
   // Explicit 365DBR pass-through
   if (url.pathname.startsWith('/365DBR/')) return;

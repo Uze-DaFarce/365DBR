@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fl-v-20261128_015524'; // seed_ns=1795856124935449400
+const CACHE_NAME = 'fl-v-20261129_014134'; // seed_ns=1795941694432580800
 const CORE_ASSETS = [
   '/foundations/index.html',
   '/foundations/what-does-the-bible-say-about-god.html',
@@ -36,6 +36,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
 
   // Explicit 365DBR pass-through
   if (url.pathname.startsWith('/365DBR/')) return;
