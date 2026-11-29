@@ -62,6 +62,10 @@ const FLApp = (() => {
       window.location.replace("/foundations/what-does-the-bible-say-about-love.html" + search + hash);
       return;
     }
+    if (lower.indexOf("church") !== -1) {
+      window.location.replace("/foundations/what-does-the-bible-say-about-the-church.html" + search + hash);
+      return;
+    }
     if (path !== lower) {
       window.location.replace(lower + search + hash);
     }
@@ -357,6 +361,10 @@ const FLApp = (() => {
       shortUrl = "https://mt-sin.ai/fl/love";
       title = "Book 4: What Does the Bible Say About Love? (Foundational Truths, Biblically Backed)";
       desc = "4 Parts, 12 Chapters, 12 Personal & Family Heart Checks & the 1 Corinthians 13 Love Audit — testing cultural counterfeits against the infallible Word of God. 100% free to read, print & share.";
+    } else if (path.indexOf("church") !== -1) {
+      shortUrl = "https://mt-sin.ai/fl/church";
+      title = "Book 5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)";
+      desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Biblical Church Health Audit — testing local churches, offices, ordinances, worship, and cults against the infallible Word of God. 100% free to read, print & share.";
     }
 
     if (triggerEl) {

@@ -60,6 +60,13 @@ LOVE_CANONICAL_PATH = BASE_DIR / LOVE_CANONICAL_SLUG
 LOVE_RAW_MD_PATH = BASE_DIR / "raw" / "love_manuscript.md"
 LOVE_JSON_OUT_PATH = BASE_DIR / "data" / "love.json"
 
+# Book 5: What Does the Bible Say About the Church?
+CHURCH_CANONICAL_SLUG = "what-does-the-bible-say-about-the-church.html"
+CHURCH_CANONICAL_URL = f"https://mt-sin.ai/foundations/{CHURCH_CANONICAL_SLUG}"
+CHURCH_CANONICAL_PATH = BASE_DIR / CHURCH_CANONICAL_SLUG
+CHURCH_RAW_MD_PATH = BASE_DIR / "raw" / "church_manuscript.md"
+CHURCH_JSON_OUT_PATH = BASE_DIR / "data" / "church.json"
+
 # Redirect & Server Config Paths
 REDIRECT_365DBR_PATH = MONOREPO_APPS_DIR / "365DBR" / "What_We_Know.html"
 HTACCESS_PATH = BASE_DIR / ".htaccess"
@@ -1083,6 +1090,8 @@ def build_education_html(doc_data: dict) -> str:
       <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
       <span class="fl-topbar-sep">|</span>
       <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
     </div>
   </header>
 
@@ -1564,6 +1573,8 @@ def build_god_html(doc_data: dict) -> str:
       <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
       <span class="fl-topbar-sep">|</span>
       <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
     </div>
   </header>
 
@@ -2133,6 +2144,8 @@ def build_government_html(doc_data: dict) -> str:
       <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 3: What Does the Bible Say About Government?<span class="fl-book-sub"> — Foundational Laws, Biblically Backed</span></span><span class="fl-lbl-short">📖 #3: Government</span></a>
       <span class="fl-topbar-sep">|</span>
       <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
     </div>
   </header>
 
@@ -2704,6 +2717,8 @@ def build_love_html(doc_data: dict) -> str:
       <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
       <span class="fl-topbar-sep">|</span>
       <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 4: What Does the Bible Say About Love?<span class="fl-book-sub"> — Foundational Truths, Biblically Backed</span></span><span class="fl-lbl-short">📖 #4: Love</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
     </div>
   </header>
 
@@ -2795,6 +2810,583 @@ def sync_book4_love_html(dry_run: bool = False):
 
 
 # ==============================================================================
+# 7D. BOOK 5 COMPILER (WHAT DOES THE BIBLE SAY ABOUT THE CHURCH?)
+# ==============================================================================
+def parse_church_manuscript_to_json(raw_md: str) -> dict:
+    cleaned = raw_md.lstrip("\ufeff").replace("\r\n", "\n").replace("\u00a0", " ")
+    lines = cleaned.split("\n")
+
+    doc_data = {
+        "schema_version": "1.2.0",
+        "app": {
+            "name": "Foundations Library",
+            "abbr": "FL",
+            "slug": "foundations",
+            "storage_prefix": "fl_church_",
+            "base_url": "https://mt-sin.ai/foundations/",
+            "canonical_url": CHURCH_CANONICAL_URL,
+            "short_url": "https://mt-sin.ai/fl/church",
+            "sibling_god_url": GOD_CANONICAL_URL,
+            "sibling_education_url": EDU_CANONICAL_URL,
+            "sibling_government_url": GOV_CANONICAL_URL,
+            "sibling_love_url": LOVE_CANONICAL_URL,
+            "scripture_engine_url": "https://mt-sin.ai/365DBR/"
+        },
+        "metadata": {
+            "id": "fl-book-church",
+            "slug": "what-does-the-bible-say-about-the-church",
+            "short_slug": "church",
+            "title": "What Does the Bible Say About the Church?",
+            "subtitle": "Foundational Facts, Biblically Backed",
+            "series_label": "Foundations Library — Book 5 — Foundational Facts, Biblically Backed",
+            "authors": ["Rowley Shaw", "Patty Shaw"],
+            "publisher": "Mt. Sinai LLC",
+            "attributions": [
+                "Ken Ham",
+                "Patricia Engler",
+                "Dr. Nathaniel Jeanson",
+                "Answers in Genesis (AiG)",
+                "Dr. John MacArthur",
+                "Dr. Voddie Baucham Jr.",
+                "Paul Washer",
+                "Ray Comfort",
+                "Living Waters",
+                "Justin Peters",
+                "Rosaria Butterfield",
+                "Nick Freitas",
+                "Gemini"
+            ],
+            "anchor_scriptures": [
+                "Matthew 16:18",
+                "Matthew 27:51",
+                "1 Timothy 3:15",
+                "Acts 2:42",
+                "Acts 20:28–31"
+            ]
+        },
+        "intro": {
+            "title": "Introduction: Measuring Every Church by the Maker's Blueprint",
+            "blocks": [],
+            "sections": []
+        },
+        "parts": [],
+        "attribution_notes": {
+            "title": "Scripture & Attribution Notes",
+            "blocks": []
+        },
+        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    }
+
+    mode = "frontmatter"
+    current_part = None
+    current_chapter = None
+    current_section = None
+    current_sc = None
+    last_header_obj = None
+
+    def add_church_block(target_list: list, raw_line: str, in_sc: bool = False):
+        s = raw_line.strip()
+        if not s or s == "---":
+            return
+
+        if in_sc:
+            m_chk = re.match(r"^[\*\-]\s+\[\s*\]\s*\(`(fl_church_[a-zA-Z0-9_]+)`\)\s*(.+)$", s)
+            if m_chk:
+                target_list.append({
+                    "type": "audit_checkbox",
+                    "input_id": m_chk.group(1).strip(),
+                    "label": m_chk.group(2).strip()
+                })
+                return
+
+            m_q = re.match(r"^[\*\-]\s+\*\*(.+?)\s*\(`(fl_church_[a-zA-Z0-9_]+)`\)\s*:\*\*\s*(.+)$", s)
+            if not m_q:
+                m_q = re.match(r"^[\*\-]\s+\*\*(.+?)\s*\(`(fl_church_[a-zA-Z0-9_]+)`\)\*\*\s*:?\s*(.+)$", s)
+            if m_q:
+                q_heading = m_q.group(1).strip().rstrip(":")
+                fid = m_q.group(2).strip()
+                q_prompt = m_q.group(3).strip()
+                target_list.append({
+                    "type": "lab_input",
+                    "input_id": fid,
+                    "label": f"**{q_heading}:** {q_prompt}",
+                    "input_kind": "textarea",
+                    "prompt_items": []
+                })
+                return
+
+        if s.startswith(">"):
+            target_list.append({"type": "callout", "text": s.lstrip(">").strip()})
+            return
+        if s.startswith("#### "):
+            target_list.append({"type": "h4", "text": s[5:].strip()})
+            return
+        if re.match(r"^[\*\-]\s+", s):
+            content = re.sub(r"^[\*\-]\s+", "", s).strip()
+            target_list.append({"type": "ul_item", "text": content})
+            return
+        if re.match(r"^\d+\.\s+", s):
+            content = re.sub(r"^\d+\.\s+", "", s).strip()
+            target_list.append({"type": "ol_item", "text": content})
+            return
+
+        target_list.append({"type": "paragraph", "text": s})
+
+    for raw_line in lines:
+        s = raw_line.strip()
+        if not s or s == "---":
+            continue
+
+        if s.startswith("# What Does the Bible Say About the Church?"):
+            last_header_obj = doc_data["metadata"]
+            continue
+        if mode == "frontmatter" and s.startswith(">"):
+            doc_data["metadata"]["subtitle"] = s.lstrip(">").strip()
+            continue
+        if mode == "frontmatter" and (s.startswith("**Authors:**") or s.startswith("**Series:**") or s.startswith("**Scripture Standard:**")):
+            continue
+
+        if s.startswith("## Introduction:"):
+            mode = "intro"
+            doc_data["intro"]["title"] = s[3:].strip()
+            current_section = None
+            last_header_obj = None
+            continue
+
+        if s.startswith("## Scripture & Attribution Notes"):
+            mode = "attribution"
+            doc_data["attribution_notes"]["title"] = s[3:].strip()
+            current_section = None
+            current_sc = None
+            last_header_obj = None
+            continue
+
+        m_part = re.match(r"^#\s+(Part\s+(?:I|II|III|IV)\s*:\s*.+)$", s, re.IGNORECASE)
+        if m_part:
+            mode = "body"
+            p_num = len(doc_data["parts"]) + 1
+            current_part = {
+                "part_number": p_num,
+                "id": f"part-{p_num}",
+                "title": m_part.group(1).strip(),
+                "subtitle": "",
+                "chapters": []
+            }
+            doc_data["parts"].append(current_part)
+            current_chapter = None
+            current_section = None
+            current_sc = None
+            last_header_obj = current_part
+            continue
+
+        m_sc = re.match(r"^##\s+(.+?(?:Study Check|Church Health Audit).*?)\s*(?:\(`(fl_church_[a-zA-Z0-9_]+)`\))?\s*$", s)
+        if m_sc and current_chapter is not None:
+            mode = "sc"
+            sc_title_raw = m_sc.group(1).strip()
+            ch_num = current_chapter["chapter_number"]
+            sc_id = m_sc.group(2).strip() if m_sc.group(2) else f"fl_church_sc{ch_num}"
+            is_capstone = "Audit" in sc_title_raw or "Capstone" in sc_title_raw
+            badge_str = f"Chapter {ch_num} Capstone Study Check & Church Health Audit" if is_capstone else f"Chapter {ch_num} Personal & Family Study Check"
+            current_sc = {
+                "sc_number": ch_num,
+                "id": sc_id,
+                "badge": badge_str,
+                "title": sc_title_raw,
+                "blocks": []
+            }
+            current_chapter["study_check"] = current_sc
+            current_section = None
+            last_header_obj = current_sc
+            continue
+
+        m_ch = re.match(r"^##\s+Chapter\s+(\d+)\s*:\s*(.+)$", s, re.IGNORECASE)
+        if m_ch:
+            mode = "body"
+            ch_num = int(m_ch.group(1))
+            ch_title = f"Chapter {ch_num}: {m_ch.group(2).strip()}"
+            current_chapter = {
+                "chapter_number": ch_num,
+                "id": f"ch-{ch_num}",
+                "title": ch_title,
+                "subtitle": "",
+                "blocks": [],
+                "sections": [],
+                "study_check": None
+            }
+            current_part["chapters"].append(current_chapter)
+            current_section = None
+            current_sc = None
+            last_header_obj = current_chapter
+            continue
+
+        if s.startswith(">") and last_header_obj is not None and "subtitle" in last_header_obj and not last_header_obj["subtitle"]:
+            last_header_obj["subtitle"] = s.lstrip(">").strip()
+            last_header_obj = None
+            continue
+
+        if s.startswith("### "):
+            sec_heading = s[4:].strip()
+            if mode == "intro":
+                sec_idx = len(doc_data["intro"]["sections"]) + 1
+                current_section = {
+                    "id": f"intro-sec-{sec_idx}",
+                    "heading": sec_heading,
+                    "blocks": []
+                }
+                doc_data["intro"]["sections"].append(current_section)
+            elif current_chapter is not None:
+                sec_idx = len(current_chapter["sections"]) + 1
+                current_section = {
+                    "id": f"ch-{current_chapter['chapter_number']}-sec-{sec_idx}",
+                    "heading": sec_heading,
+                    "blocks": []
+                }
+                current_chapter["sections"].append(current_section)
+            last_header_obj = None
+            continue
+
+        last_header_obj = None
+        if mode == "intro":
+            if current_section is not None:
+                add_church_block(current_section["blocks"], raw_line)
+            else:
+                add_church_block(doc_data["intro"]["blocks"], raw_line)
+        elif mode == "sc" and current_sc is not None:
+            add_church_block(current_sc["blocks"], raw_line, in_sc=True)
+        elif mode == "attribution":
+            add_church_block(doc_data["attribution_notes"]["blocks"], raw_line)
+        elif current_section is not None:
+            add_church_block(current_section["blocks"], raw_line)
+        elif current_chapter is not None:
+            add_church_block(current_chapter["blocks"], raw_line)
+
+    return doc_data
+
+
+def build_church_html(doc_data: dict) -> str:
+    toc_items = []
+    body_sections = []
+    total_chapters = sum(len(p["chapters"]) for p in doc_data["parts"])
+
+    intro_sub_html = []
+    for isec_idx, isec in enumerate(doc_data["intro"].get("sections", []), 1):
+        intro_sub_html.append(f"""
+        <div id="{isec['id']}" class="fl-chapter-subsection">
+          <h3>{format_inline_md(isec['heading'])}</h3>
+          {render_blocks_html(isec['blocks'], pid_prefix=f"church-intro-s{isec_idx}")}
+        </div>
+        """)
+
+    intro_html = f"""
+    <section id="about-resource" class="fl-intro-card">
+      <h2>{format_inline_md(doc_data['intro']['title'])}</h2>
+      {render_blocks_html(doc_data['intro']['blocks'], pid_prefix="church-intro")}
+      {"".join(intro_sub_html)}
+    </section>
+    """
+    body_sections.append(intro_html)
+
+    part_badges = {
+        1: "Part I • Identity & Foundation",
+        2: "Part II • Biblical Offices & Ordinances",
+        3: "Part III • Corporate Worship & Gathering",
+        4: "Part IV • Body Life, Discernment & Mission"
+    }
+
+    for part in doc_data["parts"]:
+        pid = part["id"]
+        pnum = part["part_number"]
+        toc_items.append(f'<li class="fl-toc-part"><a href="#{pid}">{html.escape(part["title"])}</a></li>')
+
+        p_badge = part_badges.get(pnum, f"Part {pnum}")
+        part_header_html = f"""
+        <section id="{pid}" class="fl-part-section fl-page-break-before">
+          <div class="fl-part-banner">
+            <span class="fl-part-badge">{html.escape(p_badge)}</span>
+            <h1>{format_inline_md(part['title'])}</h1>
+            {f'<h2 class="fl-part-subtitle">{format_inline_md(part["subtitle"])}</h2>' if part.get("subtitle") else ''}
+          </div>
+        </section>
+        """
+        body_sections.append(part_header_html)
+
+        for ch in part["chapters"]:
+            cid = ch["id"]
+            cnum = ch["chapter_number"]
+            toc_items.append(f'<li class="fl-toc-ch" data-toc-unit="{cid}"><a href="#{cid}">{html.escape(ch["title"])}</a></li>')
+
+            sec_html_list = []
+            for s_idx, sec in enumerate(ch["sections"], 1):
+                sec_html_list.append(f"""
+                <div id="{sec['id']}" class="fl-chapter-subsection">
+                  <h3>{format_inline_md(sec['heading'])}</h3>
+                  {render_blocks_html(sec['blocks'], pid_prefix=f"church-c{cnum}-s{s_idx}")}
+                </div>
+                """)
+
+            sc_html = ""
+            if ch.get("study_check"):
+                sc = ch["study_check"]
+                sid = sc["id"]
+                snum = sc["sc_number"]
+                toc_label = f"↳ Ch {snum} Study Check & Church Audit" if "Audit" in sc["title"] else f"↳ Ch {snum} Study Check"
+                toc_items.append(f'<li class="fl-toc-lab"><a href="#{sid}">{html.escape(toc_label)}</a></li>')
+                sc_html = f"""
+                <section id="{sid}" class="fl-lab-card fl-page-break-before" data-lab-num="{snum}">
+                  <div class="fl-lab-header">
+                    <span class="fl-lab-badge">{html.escape(sc['badge'])}</span>
+                    <h3>{format_inline_md(sc['title'])}</h3>
+                  </div>
+                  <div class="fl-lab-body">
+                    {render_blocks_html(sc['blocks'], pid_prefix=f"church-sc{snum}")}
+                  </div>
+                  <div class="fl-lab-actions no-print">
+                    <button type="button" class="fl-btn fl-btn-primary" data-fl-print-lab="{sid}">🖨️ Print / Save Study Check #{snum}</button>
+                    <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/church#{sid}" data-share-title="{html.escape(sc['title'])} | What Does the Bible Say About the Church?" data-share-desc="Interactive &amp; printable Sola Scriptura personal, family &amp; elder Study Check from Foundations Library Book 5 — 100% free to use, print, and share.">{SHARE_BTN_SVG} <span>Share Study Check #{snum}</span></button>
+                    <button type="button" class="fl-btn fl-btn-outline" data-fl-clear-lab="{sid}">Clear Study Check #{snum}</button>
+                  </div>
+                </section>
+                """
+
+            ch_intro_html = ""
+            if ch.get("blocks"):
+                ch_intro_html = f'<div class="fl-chapter-intro">{render_blocks_html(ch["blocks"], pid_prefix=f"church-c{cnum}")}</div>'
+
+            ch_html = f"""
+            <article id="{cid}" class="fl-chapter-article fl-page-break-before" data-fl-unit="{cid}" data-fl-unit-num="{cnum}" data-fl-unit-title="{html.escape(ch['title'], quote=True)}">
+              <header class="fl-chapter-header">
+                <h2>{format_inline_md(ch['title'])}</h2>
+                {f'<p class="fl-chapter-subtitle">{format_inline_md(ch["subtitle"])}</p>' if ch.get("subtitle") else ''}
+              </header>
+              {ch_intro_html}
+              {"".join(sec_html_list)}
+              {sc_html}
+            </article>
+            """
+            body_sections.append(ch_html)
+
+    if doc_data.get("attribution_notes") and doc_data["attribution_notes"].get("blocks"):
+        toc_items.append('<li><a href="#scripture-attribution-notes">Scripture &amp; Attribution Notes</a></li>')
+        attr_html = f"""
+        <section id="scripture-attribution-notes" class="fl-attribution-card">
+          <h2>{html.escape(doc_data['attribution_notes']['title'])}</h2>
+          {render_blocks_html(doc_data['attribution_notes']['blocks'], pid_prefix="church-attr")}
+        </section>
+        """
+        body_sections.append(attr_html)
+
+    schema_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": ["Book", "LearningResource"],
+                "@id": f"{CHURCH_CANONICAL_URL}#book",
+                "name": "What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed",
+                "headline": "What Does the Bible Say About the Church?",
+                "alternativeHeadline": doc_data["metadata"]["subtitle"],
+                "author": [
+                    {"@type": "Person", "name": "Rowley Shaw"},
+                    {"@type": "Person", "name": "Patty Shaw"}
+                ],
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Mt. Sinai LLC",
+                    "url": "https://mt-sin.ai/"
+                },
+                "contributor": [
+                    {"@type": "Person", "name": "Ken Ham"},
+                    {"@type": "Person", "name": "Dr. John MacArthur"},
+                    {"@type": "Person", "name": "Dr. Voddie Baucham Jr."},
+                    {"@type": "Person", "name": "Paul Washer"},
+                    {"@type": "Person", "name": "Ray Comfort"},
+                    {"@type": "Person", "name": "Justin Peters"},
+                    {"@type": "Person", "name": "Rosaria Butterfield"},
+                    {"@type": "Person", "name": "Nick Freitas"},
+                    {"@type": "Organization", "name": "Answers in Genesis"}
+                ],
+                "inLanguage": "en-US",
+                "isAccessibleForFree": True,
+                "url": CHURCH_CANONICAL_URL,
+                "sameAs": "https://mt-sin.ai/foundations/church.html",
+                "educationalUse": ["Discipleship", "Local Church Equipping", "Elder & Family Study", "Biblical Discernment"],
+                "about": ["Biblical Church", "Ekklesia", "Elders and Deacons", "Baptism and Lord's Supper", "Testing False Teachers", "Sola Scriptura"]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": f"{CHURCH_CANONICAL_URL}#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What does the Greek word ekklesia mean, and why did God tear the temple curtain from top to bottom?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Ekklesia means a called-out assembly of born-again believers—never a physical building or state institution (Acts 17:24; 1 Corinthians 1:2). When Jesus finished our redemption on the cross, God tore the temple curtain (katapetasma) from top to bottom (Matthew 27:50–51), confirming Jesus Christ as our sole Mediator and High Priest so every believer has direct access to God without an earthly priesthood (1 Timothy 2:5; Hebrews 10:19–22)."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Are elders, overseers, and pastors separate church hierarchies in the New Testament?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. Acts 20:17, 28, Titus 1:5–7, and 1 Peter 5:1–2 use presbyteros (elder), episkopos (overseer), and poimen (shepherd/pastor) interchangeably for one local-church office held by a plurality of biblically qualified men, served alongside tested deacons (1 Timothy 3:1–13)."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What is the fastest biblical way to identify a religious cult?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "A cult exposes itself immediately whenever it places any human leader, governing board, or extra book between ordinary people and the plain text of the Bible. Scripture commands reading God's Word directly to all men, women, and children (Deuteronomy 31:11–13) and commends the Bereans for testing even the Apostle Paul daily against open Scripture (Acts 17:11; Galatians 1:8–9)."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed | Foundations Library</title>
+  <meta name="description" content="What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed by Rowley and Patty Shaw (Mt. Sinai LLC), with 11 Study Checks and the 10-Point Biblical Church Health Audit." />
+  <link rel="canonical" href="{CHURCH_CANONICAL_URL}" />
+  <meta property="og:title" content="What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed" />
+  <meta property="og:description" content="A 4-Part, 11-Chapter Sola Scriptura guide on Christ's Called-Out Assembly, the Torn Temple Curtain, Elders &amp; Deacons, Baptism &amp; the Lord's Supper, Reverent Worship, Exposing Cults, and the 10-Point Church Health Audit." />
+  <meta property="og:url" content="{CHURCH_CANONICAL_URL}" />
+  <meta property="og:type" content="book" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=6" />
+  <link rel="stylesheet" href="/foundations/fl-church.css" />
+  <script type="application/ld+json">
+{json.dumps(schema_ld, indent=2)}
+  </script>
+</head>
+<body data-fl-book="church" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
+
+  <header class="fl-topbar no-print">
+    <div class="fl-topbar-row1">
+      <div class="fl-brand-group">
+        <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
+        <span class="fl-topbar-sep">|</span>
+        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        <span class="fl-topbar-sep">|</span>
+        <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
+        <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
+      </div>
+      <div class="fl-top-actions">
+        <a href="#support-fl" class="fl-btn fl-btn-support" title="Support Rowley &amp; Patty Shaw's independent writing"><span class="fl-lbl-full">❤️ Support FL 🏛️</span><span class="fl-lbl-short">❤️ FL</span></a>
+        <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" title="Freely share or co-brand this book">{SHARE_BTN_SVG} <span class="fl-lbl-full">Share</span><span class="fl-lbl-short">Share</span></button>
+        <button type="button" class="fl-btn fl-btn-light" data-fl-action="print-all-labs" title="Print only the 11 Study Checks &amp; Biblical Church Health Audit"><span class="fl-lbl-full">🖨️ Print All 11 Study Checks</span><span class="fl-lbl-short">🖨️ 11 Checks</span></button>
+        <button type="button" class="fl-btn fl-btn-light" data-fl-action="print-page" title="Print full book and Study Checks"><span class="fl-lbl-full">🖨️ Print</span><span class="fl-lbl-short">🖨️ Print</span></button>
+      </div>
+    </div>
+    <div class="fl-topbar-row2">
+      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{GOD_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">1: What About God? ↗</span><span class="fl-lbl-short">1: God ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{EDU_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">2: Biblical Education ↗</span><span class="fl-lbl-short">2: Education ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
+      <span class="fl-topbar-sep">|</span>
+      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 5: What Does the Bible Say About the Church?<span class="fl-book-sub"> — Foundational Facts, Biblically Backed</span></span><span class="fl-lbl-short">📖 #5: Church</span></a>
+    </div>
+  </header>
+
+  <div class="fl-layout">
+    <aside id="toc-drawer" class="fl-sidebar no-print" aria-label="Table of Contents">
+      <h3>Contents &amp; 11 Study Checks</h3>
+      <ul class="fl-toc-list">
+        <li><a href="#about-resource">Introduction &amp; Blueprint</a></li>
+        {"".join(toc_items)}
+      </ul>
+    </aside>
+
+    <main class="fl-main">
+      <div class="fl-hero-header">
+        <h1>{html.escape(doc_data['metadata']['title'])}</h1>
+        <p class="fl-hero-subtitle">{html.escape(doc_data['metadata']['subtitle'])}</p>
+        <p class="fl-hero-meta">
+          By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>) &bull;
+          Attributing <strong>Ken Ham &amp; Answers in Genesis (AiG)</strong>, <strong>Dr. John MacArthur</strong>, <strong>Dr. Voddie Baucham Jr.</strong>, <strong>Paul Washer</strong>, <strong>Ray Comfort (Living Waters)</strong>, <strong>Justin Peters</strong>, <strong>Rosaria Butterfield</strong>, and <strong>Nick Freitas</strong>, with <strong>Gemini</strong>
+        </p>
+      </div>
+
+      {"".join(body_sections)}
+
+      {load_support_footer_partial()}
+
+      <div class="print-qr">
+        <div class="print-qr-item">
+          <div class="print-qr-title">Foundations Library</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2F" alt="Foundations Library QR"/>
+          <div class="print-qr-desc">100% free to read, print, duplicate &amp; share</div>
+          <div class="print-qr-url">mt-sin.ai/fl/</div>
+        </div>
+        <div class="print-qr-item">
+          <div class="print-qr-title">Book 5 Online</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fchurch" alt="Book 5 Online QR"/>
+          <div class="print-qr-desc">Tap any verse online for live Hebrew/Greek interlinear</div>
+          <div class="print-qr-url">mt-sin.ai/fl/church</div>
+        </div>
+        <div class="print-qr-item">
+          <div class="print-qr-title">365 Daily Bible Plan</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2F365DBR%2F" alt="365DBR Daily QR"/>
+          <div class="print-qr-desc">OT, NT, Psalms &amp; Proverbs (~15 min/day)</div>
+          <div class="print-qr-url">mt-sin.ai/365DBR/</div>
+        </div>
+        <div class="print-qr-item">
+          <div class="print-qr-title">Bible &amp; Interlinear Lookup</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2F365DBR%2Fbible.html" alt="Multi-Translation Lookup QR"/>
+          <div class="print-qr-desc">Hebrew/Greek + LSB &amp; KJV side-by-side</div>
+          <div class="print-qr-url">mt-sin.ai/365DBR/bible.html</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Live 365DBR Scripture Reader (100% Free & Non-Commercial) -->
+  <aside id="bible-drawer" aria-hidden="true" inert>
+    <div class="drawer-header">
+      <span id="drawer-title">Scripture Reader</span>
+      <div class="drawer-actions">
+        <a id="drawer-ext" href="/365DBR/bible.html" target="_blank" rel="noopener">Open Full Tab ↗</a>
+        <button class="drawer-close" id="drawer-close-btn" type="button">✕ Close</button>
+      </div>
+    </div>
+    <iframe
+      id="bible-frame"
+      src="about:blank"
+      title="365DBR Multi-Translation Bible">
+    </iframe>
+  </aside>
+
+  <script src="/foundations/fl-core.js?v=6"></script>
+</body>
+</html>
+"""
+
+
+def sync_book5_church_html(dry_run: bool = False):
+    """Compiles raw/church_manuscript.md -> data/church.json and what-does-the-bible-say-about-the-church.html."""
+    if not CHURCH_RAW_MD_PATH.exists():
+        raise FileNotFoundError(f"Book 5 source manuscript not found at: {CHURCH_RAW_MD_PATH}")
+    raw_md = CHURCH_RAW_MD_PATH.read_text(encoding="utf-8")
+    church_data = parse_church_manuscript_to_json(raw_md)
+    write_json_if_changed(CHURCH_JSON_OUT_PATH, church_data, dry_run=dry_run)
+
+    html_out = build_church_html(church_data)
+    html_out = inject_pwa_tags(sync_support_footer_in_html(html_out))
+    write_if_changed(CHURCH_CANONICAL_PATH, html_out, dry_run=dry_run)
+
+
+# ==============================================================================
 # 8. REDIRECT STUBS, GODADDY .HTACCESS & CASE-INSENSITIVE ROUTER (CSP-SAFE)
 # ==============================================================================
 def make_redirect_stub(target_path: str, title_label: str) -> str:
@@ -2860,6 +3452,10 @@ RewriteRule ^(what-does-the-bible-say-about-government|biblical-government|gover
 RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-love\\.html$
 RewriteRule ^(what-does-the-bible-say-about-love|biblical-love|love)(\\.html)?$ /foundations/what-does-the-bible-say-about-love.html [R=301,L,NC,QSA]
 
+# 3D. Case-Insensitive [NC] 301 Redirects for Book 5 (What Does the Bible Say About the Church?)
+RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-the-church\\.html$
+RewriteRule ^(what-does-the-bible-say-about-the-church|biblical-church|the-church|church)(\\.html)?$ /foundations/what-does-the-bible-say-about-the-church.html [R=301,L,NC,QSA]
+
 # 4. Fallback Case-Normalizer for any other future Foundations Library guide
 RewriteRule ^support(\.html)?/?$ /foundations/#support-fl [R=302,L,NC,NE]
 RewriteRule ^(coffee|support5)(\.html)?/?$ https://connect.intuit.com/portal/app/CommerceNetwork/view/scs-v1-455b9660e2924c238018ff5e2d3b67933b548fe02d4945ed9ccdb365515b6a6f28ed8416a246409d93f611b3a965160d-1?locale=EN_US&cta [R=302,L,NC,NE]
@@ -2887,6 +3483,7 @@ CASE_ROUTER_HTML = """<!DOCTYPE html>
     <li><a href="/foundations/what-does-the-bible-say-about-education.html">2: What Does the Bible Say About Education? (Foundational Truths for Parents &amp; Students)</a></li>
     <li><a href="/foundations/what-does-the-bible-say-about-government.html">3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)</a></li>
     <li><a href="/foundations/what-does-the-bible-say-about-love.html">4: What Does the Bible Say About Love? (Foundational Truths on True Devotion, Relationships &amp; Testing Counterfeits)</a></li>
+    <li><a href="/foundations/what-does-the-bible-say-about-the-church.html">5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)</a></li>
   </ul>
   <script src="/foundations/fl-core.js?v=6"></script>
 </body>
@@ -2952,11 +3549,13 @@ const CORE_ASSETS = [
   '/foundations/what-does-the-bible-say-about-education.html',
   '/foundations/what-does-the-bible-say-about-government.html',
   '/foundations/what-does-the-bible-say-about-love.html',
+  '/foundations/what-does-the-bible-say-about-the-church.html',
   '/foundations/fl-core.css?v=6',
   '/foundations/fl-god.css',
   '/foundations/fl-education.css',
   '/foundations/fl-government.css',
   '/foundations/fl-love.css',
+  '/foundations/fl-church.css',
   '/foundations/fl-core.js?v=6',
   '/foundations/fl-pwa.js',
   '/foundations/manifest.webmanifest',
@@ -3033,11 +3632,13 @@ SITEMAP_EXCLUDED_LOCS = {
     "https://mt-sin.ai/fl/edu",
     "https://mt-sin.ai/fl/gov",
     "https://mt-sin.ai/fl/love",
+    "https://mt-sin.ai/fl/church",
     "https://mt-sin.ai/foundations/index.html",
     "https://mt-sin.ai/foundations/god.html",
     "https://mt-sin.ai/foundations/education.html",
     "https://mt-sin.ai/foundations/government.html",
     "https://mt-sin.ai/foundations/love.html",
+    "https://mt-sin.ai/foundations/church.html",
     "https://mt-sin.ai/foundations/what-we-know.html",
     "https://mt-sin.ai/foundations/what-we-know-about-god.html",
     "https://mt-sin.ai/foundations/404-case-router.html",
@@ -3129,6 +3730,12 @@ def sync_sitemap(dry_run: bool = False):
             "priority": "0.9",
         },
         {
+            "loc": CHURCH_CANONICAL_URL,
+            "lastmod": _file_lastmod_ymd(CHURCH_CANONICAL_PATH, today_ymd),
+            "changefreq": "monthly",
+            "priority": "0.9",
+        },
+        {
             "loc": "https://mt-sin.ai/365DBR/",
             "lastmod": _file_lastmod_ymd(MONOREPO_APPS_DIR / "365DBR" / "index.html", today_ymd),
             "changefreq": "daily",
@@ -3182,6 +3789,7 @@ FL_ROOT_REWRITE_BLOCK = r"""
   RewriteRule ^fl/edu(\.html)?/?$ /foundations/what-does-the-bible-say-about-education.html [R=301,L,NC,QSA]
   RewriteRule ^fl/gov(\.html)?/?$ /foundations/what-does-the-bible-say-about-government.html [R=301,L,NC,QSA]
   RewriteRule ^fl/love(\.html)?/?$ /foundations/what-does-the-bible-say-about-love.html [R=301,L,NC,QSA]
+  RewriteRule ^fl/church(\.html)?/?$ /foundations/what-does-the-bible-say-about-the-church.html [R=301,L,NC,QSA]
 </IfModule>
 """
 
@@ -3194,6 +3802,7 @@ def sync_root_htaccess(dry_run: bool = False):
     edu_rule = "RewriteRule ^fl/edu(\\.html)?/?$ /foundations/what-does-the-bible-say-about-education.html [R=301,L,NC,QSA]"
     gov_rule = "RewriteRule ^fl/gov(\\.html)?/?$ /foundations/what-does-the-bible-say-about-government.html [R=301,L,NC,QSA]"
     love_rule = "RewriteRule ^fl/love(\\.html)?/?$ /foundations/what-does-the-bible-say-about-love.html [R=301,L,NC,QSA]"
+    church_rule = "RewriteRule ^fl/church(\\.html)?/?$ /foundations/what-does-the-bible-say-about-the-church.html [R=301,L,NC,QSA]"
     if "RewriteRule ^fl/god" not in root_content:
         root_content = root_content.rstrip() + "\n" + FL_ROOT_REWRITE_BLOCK
     else:
@@ -3201,6 +3810,8 @@ def sync_root_htaccess(dry_run: bool = False):
             root_content = root_content.replace(edu_rule, edu_rule + "\n  " + gov_rule)
         if "RewriteRule ^fl/love" not in root_content:
             root_content = root_content.replace(gov_rule, gov_rule + "\n  " + love_rule)
+        if "RewriteRule ^fl/church" not in root_content:
+            root_content = root_content.replace(love_rule, love_rule + "\n  " + church_rule)
     write_if_changed(MTSINAI_HTACCESS_PATH, root_content, dry_run=dry_run)
     write_if_changed(MONOREPO_HTACCESS_PATH, root_content, dry_run=dry_run)
 
@@ -3211,9 +3822,9 @@ def main():
     )
     parser.add_argument(
         "--target",
-        choices=["all", "bks", "bk-1", "bk-2", "bk-3", "bk-4", "stubs", "htaccess", "pwa", "sitemap"],
+        choices=["all", "bks", "bk-1", "bk-2", "bk-3", "bk-4", "bk-5", "stubs", "htaccess", "pwa", "sitemap"],
         default=None,
-        help="Build scope: all, bks (all books), bk-1..bk-4, stubs, htaccess, pwa, or sitemap."
+        help="Build scope: all, bks (all books), bk-1..bk-5, stubs, htaccess, pwa, or sitemap."
     )
     parser.add_argument(
         "--bk-1",
@@ -3236,6 +3847,11 @@ def main():
         help="Compile Foundations Book 4 (What Does the Bible Say About Love?)"
     )
     parser.add_argument(
+        "--bk-5",
+        action="store_true",
+        help="Compile Foundations Book 5 (What Does the Bible Say About the Church?)"
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Report which files would be modified vs. unchanged without writing to disk."
@@ -3243,20 +3859,21 @@ def main():
     args = parser.parse_args()
 
     target = args.target
-    if target is None and not (args.bk_1 or args.bk_2 or args.bk_3 or args.bk_4):
+    if target is None and not (args.bk_1 or args.bk_2 or args.bk_3 or args.bk_4 or args.bk_5):
         target = "bks"
 
     do_bk1 = args.bk_1 or (target in ("all", "bks", "bk-1"))
     do_bk2 = args.bk_2 or (target in ("all", "bks", "bk-2"))
     do_bk3 = args.bk_3 or (target in ("all", "bks", "bk-3"))
     do_bk4 = args.bk_4 or (target in ("all", "bks", "bk-4"))
+    do_bk5 = args.bk_5 or (target in ("all", "bks", "bk-5"))
     do_stubs = target in ("all", "stubs")
-    do_htaccess = target in ("all", "bks", "htaccess") or do_bk1 or do_bk2 or do_bk3 or do_bk4
+    do_htaccess = target in ("all", "bks", "htaccess") or do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5
     do_pwa = target in ("all", "bks", "pwa")
-    do_sitemap = target in ("all", "bks", "sitemap") or do_bk1 or do_bk2 or do_bk3 or do_bk4
+    do_sitemap = target in ("all", "bks", "sitemap") or do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5
 
     mode_label = "DRY-RUN" if args.dry_run else "WRITE"
-    print(f"[FL Build Start — Mode: {mode_label} | bk1={do_bk1}, bk2={do_bk2}, bk3={do_bk3}, bk4={do_bk4}, stubs={do_stubs}, htaccess={do_htaccess}, sitemap={do_sitemap}]")
+    print(f"[FL Build Start — Mode: {mode_label} | bk1={do_bk1}, bk2={do_bk2}, bk3={do_bk3}, bk4={do_bk4}, bk5={do_bk5}, stubs={do_stubs}, htaccess={do_htaccess}, sitemap={do_sitemap}]")
 
     if do_bk2:
         if not RAW_MD_PATH.exists():
@@ -3275,11 +3892,15 @@ def main():
     if do_bk4:
         sync_book4_love_html(dry_run=args.dry_run)
 
+    if do_bk5:
+        sync_book5_church_html(dry_run=args.dry_run)
+
     if do_bk1:
         sync_book1_god_html(dry_run=args.dry_run)
 
     if do_stubs:
         stubs = [
+            (BASE_DIR / "church.html", f"/foundations/{CHURCH_CANONICAL_SLUG}", "What Does the Bible Say About the Church?"),
             (BASE_DIR / "love.html", f"/foundations/{LOVE_CANONICAL_SLUG}", "What Does the Bible Say About Love?"),
             (BASE_DIR / "government.html", f"/foundations/{GOV_CANONICAL_SLUG}", "What Does the Bible Say About Government?"),
             (BASE_DIR / "education.html", f"/foundations/{EDU_CANONICAL_SLUG}", "What Does the Bible Say About Education?"),
