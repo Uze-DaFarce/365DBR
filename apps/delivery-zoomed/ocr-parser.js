@@ -16,7 +16,8 @@ export const TICKET_STATUSES = [
   "Issue/Redelivery"
 ];
 
-const SOUP_SALAD_DRINK_REGEX = /\b(salad|soup|cup of soup|bowl of soup|chili|chowder|pepsi|coke|cola|sprite|dr\.?\s*pepper|mt\.?\s*dew|mountain dew|root beer|lemonade|tea|2-?liter|2l|can|bottle|drink|soda|water)\b/i;
+const SOUP_SALAD_DRINK_REGEX =
+  /\b(salads?|side\s*sal|chef\s*sal|garden\s*sal|caesar|taco\s*sal|dressing|cole\s*slaw|coleslaw|soups?|cup\s+of\s+soup|bowl\s+of\s+soup|chilis?|chowders?|pepsis?|cokes?|colas?|sprites?|dr\.?\s*peppers?|mt\.?\s*dews?|mountain\s+dews?|root\s*beers?|lemonades?|iced\s*teas?|sweet\s*teas?|teas?|fanta|starry|sierra\s*mist|crush|gatorades?|powerades?|2-?liters?|2l|cans?|bottles?|drinks?|sodas?|waters?)\b/i;
 const ALLEY_KEYWORD_REGEX = /\b(alley|back|rear)\b/i;
 
 /**
@@ -82,20 +83,62 @@ function renderImageToJpeg(img, maxDim = 1200, quality = 0.78) {
   return { base64Data, mimeType: "image/jpeg", width, height, previewUrl: dataUrl };
 }
 
+const DIAG_LOG_KEY = "delivery_zoomed_diag_logs_v1";
+const MAX_DIAG_LOGS = 100;
+
+export function getDiagLogs() {
+  try {
+    const raw = localStorage.getItem(DIAG_LOG_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (_) {}
+  return [];
+}
+
+export function appendDiagLog(msg) {
+  try {
+    const now = new Date();
+    const ts = `${now.toTimeString().slice(0, 8)}.${String(now.getMilliseconds()).padStart(3, "0")}`;
+    const entry = `[${ts}] ${msg}`;
+    console.log(entry);
+    const logs = getDiagLogs();
+    logs.unshift(entry);
+    if (logs.length > MAX_DIAG_LOGS) logs.length = MAX_DIAG_LOGS;
+    localStorage.setItem(DIAG_LOG_KEY, JSON.stringify(logs));
+  } catch (_) {}
+}
+
+export function clearDiagLogs() {
+  try {
+    localStorage.removeItem(DIAG_LOG_KEY);
+  } catch (_) {}
+}
+
 /**
- * Downscales a camera photo to maxDim (default 1200px) JPEG 0.78 for fast upload & lower vision latency.
+ * Downscales a camera photo to maxDim (default 1600px) JPEG 0.85 so small thermal font digits
+ * ("10 N Maryland" vs "110", phone digits) and slanted pen handwriting stay crisp!
  */
-export async function compressTicketPhoto(file, maxDim = 1200, quality = 0.78) {
+export async function compressTicketPhoto(file, maxDim = 1600, quality = 0.85) {
   const img = await loadImageFromFile(file);
   return renderImageToJpeg(img, maxDim, quality);
 }
 
 /**
- * Strict extraction prompt shared by Gemini 2.5 Flash and Grok Vision.
+ * Precision extraction prompt shared by Gemini, Mistral Pixtral, and Groq Vision.
  */
 function buildExtractionSystemPrompt() {
-  return `You are a strict POS thermal receipt OCR extractor for Shift4 / SkyTab POS tickets at Coach's Pizza in Conrad, MT 59425.
-An image may contain 1 to 4 separate POS tickets. Inspect EVERY ticket visible in the photo.
+  return `You are a precision POS thermal receipt OCR extractor for Shift4 / SkyTab POS tickets at Coach's Pizza in Conrad, MT 59425.
+An image may contain 1 to 4 separate POS tickets side-by-side. Inspect EVERY ticket INDEPENDENTLY (the same customer name/phone may appear on 2 separate tickets going to 2 DIFFERENT addresses with different items — NEVER copy an address or items from one ticket to another).
+
+ACCURACY & HANDWRITING / CROSSED-OUT TEXT RULES (CRITICAL):
+- Read house numbers, directional prefixes (N, S, E, W), street names, and phone digits with 100% character-level precision (e.g., do NOT turn "10 N Maryland" into "110 S Maryland").
+- CROSSED-OUT / HANDWRITTEN OVERRIDES: Staff sometimes cross out or scribble over printed address lines with pen and handwrite a new house number + street name nearby or at an angle in the margin (for example, crossing out "10 N Maryland" and "113" and handwriting "601" above "S Michigan").
+  1. COMPLETELY IGNORE all printed words and digits that have pen lines/scribbles through them (never combine a leftover printed number like "113" with a handwritten street like "S Michigan").
+  2. Read the COMPLETE handwritten house number + street name together as "streetAddress" (e.g., "601 S Michigan").
+  3. Whenever pen scribbles or handwritten address text appear on a ticket, MUST add "⚠️ HANDWRITTEN ADDRESS EDIT — Verify against paper ticket!" to "rawAlertLines".
+- TWO PRINTED STREET ADDRESSES ON ONE TICKET: SkyTab sometimes prints two different street addresses stacked above "Conrad, MT" (e.g., "Address: 10 N Maryland" on line 1 and "113 Solid Rd" on line 2, with neither crossed out). If both lines look like full street addresses (not an Apt #, Unit #, or delivery instruction), use the "Address:" line as "streetAddress", put the second line in "specialDeliveryInstructions", and MUST add "⚠️ TWO ADDRESSES PRINTED (<Line 1> vs <Line 2>) — Confirm destination!" to "rawAlertLines".
 
 STRICT DELIVERY FILTER:
 - A ticket is ONLY a valid delivery if it explicitly contains the word "Delivery" OR has a Delivery / Total Surcharge of $3.00 or more (typically $3.00 up to $10.00).
@@ -106,21 +149,22 @@ STRICT DELIVERY FILTER:
   and leave other fields empty.
 
 FOR EVERY VALID DELIVERY TICKET, EXTRACT verbatim:
-1. "orderNumber": string (Shift4 daily order numbers start at 2000 and count upward, e.g. "2001", "2018", "2045". If the top of the ticket is cut off/unreadable, output whatever partial characters are visible.)
+1. "orderNumber": string (Shift4 daily order numbers start at 2000 and count upward, e.g. "2001", "2002", "2018".)
 2. "customerName": string
-3. "customerPhone": string (if printed, else "")
-4. "streetAddress": string (the street line, e.g. "412 S Main St")
-5. "specialDeliveryInstructions": Look specifically between the street address line and "Conrad, MT". If any text is there (e.g. "in the alley", gate codes, door notes, apartment #), extract it verbatim. If nothing extra is between the street address and "Conrad, MT", output "None".
-6. "deliverySurcharge": number (default 3.00 if standard delivery, or exact dollar surcharge from $3.00 to $10.00+ printed on ticket).
+3. "customerPhone": string (exact digits printed, e.g. "(406) 470-2641", else "")
+4. "streetAddress": string (the active street address — handwritten override if present, else primary printed street line)
+5. "specialDeliveryInstructions": Any un-crossed text between the street address line and "Conrad, MT" (e.g. "in the alley", gate codes, door notes, apartment #). Output "None" if nothing extra is un-crossed.
+6. "deliverySurcharge": number (default 3.00 if standard delivery, or exact dollar surcharge printed).
 7. "paymentType": "PAID_ONLINE" if "Credit - st-online" or online pre-payment is shown; otherwise "COLLECT".
 8. "totalDue": number (0.00 if paid online, or exact dollar total due if unpaid).
 9. "onlineTip": number (any online/pre-authorized tip shown on receipt, else 0).
 10. "pizzas": array of objects { "qty": number, "name": string, "size": "Sm"|"Med"|"Lg"|string, "crust": "Double Crust"|"Regular"|"Thin"|string, "optionsLines": [string] }
-11. "otherItems": array of objects { "qty": number, "name": string, "modifierLines": [string] }
+11. "otherItems": array of objects { "qty": number, "name": string, "modifierLines": [string] } (include burgers, poppers, wedges, tacos, salads, soups, drinks, etc.)
 12. "rawAlertLines": array of verbatim lines from the ticket that:
-    - start with an asterisk "*" (e.g., "* Salt The Fries :)")
+    - start with an asterisk "*" (e.g., "* Mayo On Side", "* Salt The Fries :)")
     - start with "Pizza Options:" or contain any exclamation marks "!" (e.g., "Pie Cut!!!")
-    - mention any Salad, Soup (including "Cup Of Soup"), or Drink.
+    - mention any Salad, Soup (including "Cup Of Soup"), or Drink
+    - plus any handwritten-edit or dual-address warning required above.
 
 Return ONLY valid JSON with a top-level key "tickets" containing an array of extracted ticket objects.`;
 }
@@ -135,270 +179,319 @@ export function isUuidKeyId(str) {
 }
 
 /**
- * Auto-detects and normalizes Google (AQ.Ab... / AQ.... / AIza...) vs Groq Cloud (gsk_...) keys.
+ * Auto-detects and normalizes Google (AQ.Ab... / AIza...) vs Backup Vision keys:
+ *  - Groq Cloud: gsk_...
+ *  - OpenRouter Free: sk-or-...
+ *  - Mistral AI Free (Pixtral Vision): 32-char alphanumeric key from console.mistral.ai
  */
 export function resolveApiKeys(settings = {}) {
   const clean = (val) => String(val || "").trim().replace(/^["']|["']$/g, "");
   const rawGem = clean(settings.geminiApiKey);
-  const rawGroq = clean(settings.groqApiKey || settings.grokApiKey);
+  const rawBackup = clean(settings.groqApiKey || settings.grokApiKey);
   const rawLegacy = clean(settings.apiKey);
 
   const isGoogleKey = (k) => k.startsWith("AQ.") || k.startsWith("AIza");
-  const isGroqKey = (k) => k.startsWith("gsk_");
+  const isBackupPrefix = (k) => k.startsWith("gsk_") || k.startsWith("sk-or-");
   const isOldXaiKey = (k) => k.startsWith("xai-");
 
   let geminiKey = "";
   let grokKey = "";
 
-  for (const k of [rawGem, rawGroq, rawLegacy].filter(Boolean)) {
+  for (const k of [rawGem, rawBackup, rawLegacy].filter(Boolean)) {
     if (isUuidKeyId(k) || isOldXaiKey(k)) continue;
     if (isGoogleKey(k) && !geminiKey) {
       geminiKey = k;
-    } else if (isGroqKey(k) && !grokKey) {
+    } else if (isBackupPrefix(k) && !grokKey) {
       grokKey = k;
     }
   }
 
-  if (!geminiKey && rawGem && !isGroqKey(rawGem) && !isOldXaiKey(rawGem) && !isUuidKeyId(rawGem)) geminiKey = rawGem;
-  if (!geminiKey && rawLegacy && !isGroqKey(rawLegacy) && !isOldXaiKey(rawLegacy) && !isUuidKeyId(rawLegacy)) geminiKey = rawLegacy;
-  if (!grokKey && rawGroq && !isGoogleKey(rawGroq) && !isOldXaiKey(rawGroq) && !isUuidKeyId(rawGroq)) grokKey = rawGroq;
+  if (!geminiKey && rawGem && !isBackupPrefix(rawGem) && !isOldXaiKey(rawGem) && !isUuidKeyId(rawGem)) geminiKey = rawGem;
+  if (!geminiKey && rawLegacy && !isBackupPrefix(rawLegacy) && !isOldXaiKey(rawLegacy) && !isUuidKeyId(rawLegacy)) geminiKey = rawLegacy;
+  // Allow Mistral keys (no gsk_ prefix) in the Backup Key box
+  if (!grokKey && rawBackup && !isGoogleKey(rawBackup) && !isOldXaiKey(rawBackup) && !isUuidKeyId(rawBackup)) grokKey = rawBackup;
 
   return { geminiKey, grokKey };
 }
 
-export async function extractTicketsFromPhoto(file, settings, mapRules, onProgress = () => {}) {
-  onProgress("📸 Compressing ticket photo...");
-  const compressed = await compressTicketPhoto(file);
-  const sizeKb = Math.round((compressed.base64Data.length * 3) / 4 / 1024);
-  onProgress(`📸 Photo compressed (${compressed.width}×${compressed.height}, ${sizeKb} KB). Sending to Vision OCR...`);
-
-  const provider = settings.visionProvider || "google";
-  const { geminiKey, grokKey } = resolveApiKeys(settings);
-
-  if (!geminiKey && !grokKey) {
-    throw new Error("No valid Vision API key found. Open ⚙️ Settings to verify your Google (AQ.Ab...) or Groq (gsk_...) key.");
-  }
-
-  let rawTickets = [];
-  let winningModel = "";
-  const errors = [];
-
-  const order = provider === "grok" && grokKey ? ["grok", "google"] : ["google", "grok"];
-
-  for (const engine of order) {
-    if (engine === "google" && geminiKey) {
-      try {
-        const res = await callGoogleVisionCascade(compressed, geminiKey, onProgress);
-        rawTickets = res.tickets;
-        winningModel = res.modelName;
-        break;
-      } catch (err) {
-        errors.push(`Google Vision: ${err.message}`);
-      }
-    } else if (engine === "grok" && grokKey) {
-      try {
-        const res = await callGroqVision(compressed, grokKey, onProgress);
-        rawTickets = res.tickets;
-        winningModel = res.modelName;
-        break;
-      } catch (err) {
-        errors.push(`Groq Vision: ${err.message}`);
-      }
-    }
-  }
-
-  if (!rawTickets || rawTickets.length === 0) {
-    throw new Error(errors.join(" | ") || "Vision extraction returned no tickets.");
-  }
-
-  onProgress(`✅ Parsed ${rawTickets.length} ticket(s) using ${winningModel}!`);
-
-  return rawTickets.map((raw, idx) => {
-    const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
-    t.parsedByModel = winningModel;
-    t.failoverNotice = errors.length > 0 ? errors[0] : null;
-    return t;
-  });
+export function detectBackupProviderName(key) {
+  if (!key) return "None";
+  if (key.startsWith("gsk_")) return "Groq";
+  if (key.startsWith("sk-or-")) return "OpenRouter";
+  return "Mistral Pixtral";
 }
 
-/**
- * Compresses an odometer photo and reads the mileage digits via gemini-4-hydrogen.
- * Always returns { previewUrl, timestamp, odometerReading, modelName } so photo proof is saved even if OCR is skipped.
- */
-export async function extractOdometerFromPhoto(file, settings, onProgress = () => {}) {
-  onProgress("📸 Compressing odometer photo...");
-  // Decode file ONCE (concurrent FileReaders on the same Android content:// URI cause "Failed to read image file")
-  const img = await loadImageFromFile(file);
-  const compressed = renderImageToJpeg(img, 1200, 0.82);
-  const thumb = renderImageToJpeg(img, 420, 0.6);
-  const timestamp = new Date().toISOString();
-  const { geminiKey, grokKey } = resolveApiKeys(settings);
-
-  if (!geminiKey && !grokKey) {
-    return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
-  }
-
-  const modelsToTry = geminiKey ? getOrderedGoogleModels() : [];
-
-  const payload = {
-    contents: [
-      {
-        role: "user",
-        parts: [
-          { inlineData: { mimeType: compressed.mimeType, data: compressed.base64Data } },
-          {
-            text: 'Read the main vehicle total odometer mileage number from this dashboard photo (ignore trip meter A/B, clock, temperature, and MPH/RPM). Return ONLY valid JSON like {"odometer": 142510} or {"odometer": null} if unreadable.'
-          }
-        ]
-      }
-    ],
-    generationConfig: {
-      temperature: 0,
-      responseMimeType: "application/json"
+async function withScreenWakeLock(fn) {
+  let wakeLock = null;
+  try {
+    if (typeof navigator !== "undefined" && navigator.wakeLock?.request) {
+      wakeLock = await navigator.wakeLock.request("screen");
     }
-  };
-
-  for (const modelName of modelsToTry) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  } catch (_) {}
+  try {
+    return await fn();
+  } finally {
     try {
-      onProgress(`⚡ Reading odometer with ${modelName}...`);
-      const res = await fetchWithTimeout(
-        endpoint,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        },
-        25000
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = extractJsonObject(text);
-        const num = Number(String(parsed.odometer ?? "").replace(/[^0-9.]/g, ""));
-        lastWorkingGoogleModel = modelName;
-        if (modelName === HYDROGEN_MODEL) recordHydrogenSuccess();
-        if (num > 0) {
-          return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName };
-        }
-        // Valid response from model, just couldn't read digits -> open manual photo viewer
-        break;
-      }
-      if (modelName === HYDROGEN_MODEL && res.status === 429) recordHydrogenFailure();
-    } catch (_) {
-      if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
-    }
+      if (wakeLock) await wakeLock.release();
+    } catch (_) {}
   }
+}
 
-  // Fallback to Groq Vision for odometer reading if Google failed/unavailable
-  if (grokKey) {
+async function waitForNetworkRecoveryIfNeeded() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    appendDiagLog("📡 Phone network offline (Wi-Fi/cell handoff) — waiting up to 4s for connection...");
+    await new Promise((resolve) => {
+      const done = () => {
+        window.removeEventListener("online", done);
+        resolve();
+      };
+      window.addEventListener("online", done, { once: true });
+      setTimeout(done, 4000);
+    });
+  } else {
+    // Brief settle delay when fetch() threw TypeError during radio switch
+    await new Promise((r) => setTimeout(r, 1800));
+  }
+}
+
+const HYDROGEN_MODEL = "gemini-4-hydrogen";
+const LAST_WORKING_MODEL_KEY = "delivery_zoomed_last_google_model_v3";
+const DEAD_404_MODELS_KEY = "delivery_zoomed_dead_models_v2";
+const GOOGLE_MODELS_CACHE_KEY = "delivery_zoomed_google_models_cache_v3";
+const BACKUP_MODELS_CACHE_KEY = "delivery_zoomed_backup_models_cache_v2";
+
+const FALLBACK_GOOGLE_MODELS = [
+  HYDROGEN_MODEL,
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.8-flash"
+];
+
+function getDead404Models() {
+  try {
+    const raw = localStorage.getItem(DEAD_404_MODELS_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return new Set(arr);
+    }
+  } catch (_) {}
+  return new Set([
+    "gemma-3-27b-it",
+    "gemini-2.5-flash",
+    "meta-llama/llama-4-scout-17b-16e-instruct",
+    "meta-llama/llama-4-maverick-17b-128e-instruct"
+  ]);
+}
+
+function markModelDead404(modelId) {
+  try {
+    const set = getDead404Models();
+    set.add(modelId);
+    localStorage.setItem(DEAD_404_MODELS_KEY, JSON.stringify([...set]));
+  } catch (_) {}
+}
+
+function getLastWorkingGoogleModel() {
+  try {
+    const saved = localStorage.getItem(LAST_WORKING_MODEL_KEY);
+    // Never promote a -lite model to #1
+    if (saved && !/lite/i.test(saved) && !getDead404Models().has(saved)) return saved;
+  } catch (_) {}
+  return "";
+}
+
+function recordWorkingGoogleModel(modelName) {
+  try {
+    // Never promote flash-lite / -lite models to #1
+    if (modelName && !/lite/i.test(modelName)) {
+      localStorage.setItem(LAST_WORKING_MODEL_KEY, modelName);
+    }
+  } catch (_) {}
+}
+
+function recordFailedGoogleModel(modelName) {
+  try {
+    if (getLastWorkingGoogleModel() === modelName) {
+      localStorage.removeItem(LAST_WORKING_MODEL_KEY);
+    }
+  } catch (_) {}
+}
+
+function scoreGoogleModelPriority(id) {
+  // ACCURACY FIRST: Move ALL flash-lite / -lite models to absolute bottom (999)
+  if (/lite/i.test(id)) return 999;
+  if (id === HYDROGEN_MODEL) return 10;
+  if (/^gemini-4.*pro/i.test(id)) return 12;
+  if (id === "gemini-3.6-flash") return 14;
+  if (id === "gemini-3.5-flash") return 16;
+  if (id === "gemini-3.8-flash") return 18;
+  if (/^gemini-(3|4).*pro/i.test(id)) return 20;
+  if (/^gemini-(3|4).*flash$/i.test(id)) return 22;
+  return 60;
+}
+
+export async function discoverLiveGoogleModels(apiKey, forceRefresh = false) {
+  const dead = getDead404Models();
+  if (!forceRefresh) {
     try {
-      onProgress("⚡ Reading odometer with Groq Llama-4 Vision...");
-      const groqRes = await fetchWithTimeout(
-        "https://api.groq.com/openai/v1/chat/completions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${grokKey}`
-          },
-          body: JSON.stringify({
-            model: "meta-llama/llama-4-scout-17b-16e-instruct",
-            temperature: 0,
-            response_format: { type: "json_object" },
-            messages: [
-              {
-                role: "user",
-                content: [
-                  {
-                    type: "text",
-                    text: 'Read the main vehicle total odometer mileage number from this dashboard photo (ignore trip meter A/B, clock, temperature, and MPH/RPM). Return ONLY valid JSON like {"odometer": 142510} or {"odometer": null} if unreadable.'
-                  },
-                  {
-                    type: "image_url",
-                    image_url: { url: `data:${compressed.mimeType};base64,${compressed.base64Data}` }
-                  }
-                ]
-              }
-            ]
-          })
-        },
-        20000
-      );
-      if (groqRes.ok) {
-        const gData = await groqRes.json();
-        const text = gData?.choices?.[0]?.message?.content || "{}";
-        const parsed = extractJsonObject(text);
-        const num = Number(String(parsed.odometer ?? "").replace(/[^0-9.]/g, ""));
-        if (num > 0) {
-          return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName: "Groq llama-4-scout" };
-        }
+      const cached = JSON.parse(localStorage.getItem(GOOGLE_MODELS_CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.ts < 6 * 60 * 60 * 1000 && Array.isArray(cached.models) && cached.models.length > 0) {
+        const filtered = cached.models.filter((m) => !dead.has(m));
+        if (filtered.length > 0) return orderGoogleModelsWithWinner(filtered);
       }
     } catch (_) {}
   }
 
-  return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
-}
-
-// Verified working models on your key: gemini-4-hydrogen & gemini-3.8-flash first (fast response),
-// plus gemma-3-27b-it and flash backups with short timeouts so a dead endpoint never stalls for 2+ minutes.
-const HYDROGEN_MODEL = "gemini-4-hydrogen";
-const HYDROGEN_COOLDOWN_KEY = "delivery_zoomed_hydrogen_cooldown_v2";
-const HYDROGEN_COOLDOWN_MS = 15 * 60 * 1000; // 15-minute cooldown on 429/timeout (never 12h on temporary 503 spikes)
-const LIVE_PRIORITY_MODELS = [
-  HYDROGEN_MODEL,
-  "gemini-3.8-flash",
-  "gemma-3-27b-it",
-  "gemini-2.5-flash",
-  "gemini-3.6-flash"
-];
-
-let lastWorkingGoogleModel = "";
-
-function readHydrogenState() {
   try {
-    const raw = localStorage.getItem(HYDROGEN_COOLDOWN_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (_) {}
-  return { consecutiveFailures: 0, cooldownUntil: 0 };
-}
+    const res = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { method: "GET" },
+      6000
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const discovered = (data.models || [])
+        .filter((m) => {
+          const methods = m.supportedGenerationMethods || [];
+          if (!methods.includes("generateContent")) return false;
+          const id = String(m.name || "").replace(/^models\//, "");
+          if (dead.has(id)) return false;
+          if (/embedding|imagen|veo|tts|audio|whisper|aqa|learnlm|robotics|computer-use|thinking/i.test(id)) return false;
+          // Keep Gemini 3.x / 4.x flash, flash-lite, and hydrogen vision-capable models
+          return /^gemini-(3|4)/i.test(id) && (/flash|hydrogen/i.test(id));
+        })
+        .map((m) => String(m.name || "").replace(/^models\//, ""));
 
-function writeHydrogenState(st) {
-  try {
-    localStorage.setItem(HYDROGEN_COOLDOWN_KEY, JSON.stringify(st));
-  } catch (_) {}
-}
-
-function recordHydrogenSuccess() {
-  writeHydrogenState({ consecutiveFailures: 0, cooldownUntil: 0 });
-}
-
-function recordHydrogenFailure() {
-  const st = readHydrogenState();
-  const nextFailures = (st.consecutiveFailures || 0) + 1;
-  const cooldownUntil = nextFailures >= 2 ? Date.now() + HYDROGEN_COOLDOWN_MS : 0;
-  writeHydrogenState({ consecutiveFailures: nextFailures, cooldownUntil });
-}
-
-function getOrderedGoogleModels() {
-  const st = readHydrogenState();
-  if (st.cooldownUntil && Date.now() < st.cooldownUntil) {
-    // Move gemini-3.8-flash directly to #1 and keep gemini-4-hydrogen at #2 (ahead of slower fallbacks)
-    return [
-      "gemini-3.8-flash",
-      HYDROGEN_MODEL,
-      ...LIVE_PRIORITY_MODELS.filter((m) => m !== HYDROGEN_MODEL && m !== "gemini-3.8-flash")
-    ];
+      if (discovered.length > 0) {
+        discovered.sort((a, b) => scoreGoogleModelPriority(a) - scoreGoogleModelPriority(b));
+        localStorage.setItem(GOOGLE_MODELS_CACHE_KEY, JSON.stringify({ ts: Date.now(), models: discovered }));
+        appendDiagLog(`🔍 Live Google models (${discovered.length}): ${discovered.slice(0, 6).join(", ")}`);
+        return orderGoogleModelsWithWinner(discovered);
+      }
+    }
+  } catch (err) {
+    appendDiagLog(`⚠️ Google /models list skipped (${err.message}) — using fallback list`);
   }
-  return LIVE_PRIORITY_MODELS;
+
+  const base = FALLBACK_GOOGLE_MODELS.filter((m) => !dead.has(m));
+  return orderGoogleModelsWithWinner(base.length > 0 ? base : FALLBACK_GOOGLE_MODELS);
 }
 
-async function discoverLiveGoogleCascade() {
-  const models = getOrderedGoogleModels();
-  return {
-    modelsToTry: models,
-    allDiscovered: LIVE_PRIORITY_MODELS
-  };
+function orderGoogleModelsWithWinner(models) {
+  const lastGood = getLastWorkingGoogleModel();
+  if (lastGood && models.includes(lastGood)) {
+    return [lastGood, ...models.filter((m) => m !== lastGood)];
+  }
+  return models;
+}
+
+export async function discoverBackupVisionCandidates(backupKey, forceRefresh = false) {
+  if (!backupKey) return [];
+  const dead = getDead404Models();
+  const providerName = detectBackupProviderName(backupKey);
+
+  // 1. Mistral AI Vision — Dynamically query /v1/models for capabilities.vision === true!
+  if (providerName === "Mistral Pixtral") {
+    let models = ["mistral-large-latest", "mistral-medium-latest", "mistral-small-latest"].filter((m) => !dead.has(m));
+    try {
+      const res = await fetchWithTimeout(
+        "https://api.mistral.ai/v1/models",
+        { headers: { Authorization: `Bearer ${backupKey}` } },
+        5000
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const liveVision = [
+          ...new Set(
+            (data.data || [])
+              .filter((m) => m?.capabilities?.vision === true && !dead.has(m.id))
+              .map((m) => m.id)
+          )
+        ];
+        if (liveVision.length > 0) {
+          liveVision.sort((a, b) => {
+            const rank = (id) =>
+              /^mistral-large/i.test(id) ? 1 : /^mistral-medium/i.test(id) ? 2 : /^mistral-small/i.test(id) ? 3 : 4;
+            return rank(a) - rank(b);
+          });
+          models = liveVision;
+          appendDiagLog(`🔍 Live Mistral vision models: ${models.slice(0, 4).join(", ")}`);
+        }
+      }
+    } catch (_) {}
+    return models.slice(0, 2).map((modelId) => ({
+      provider: "Mistral",
+      endpoint: "https://api.mistral.ai/v1/chat/completions",
+      apiKey: backupKey,
+      modelId
+    }));
+  }
+
+  // 2. OpenRouter (:free vision models)
+  if (providerName === "OpenRouter") {
+    const models = ["google/gemma-3-27b-it:free", "qwen/qwen2.5-vl-72b-instruct:free"].filter((m) => !dead.has(m));
+    return models.map((modelId) => ({
+      provider: "OpenRouter",
+      endpoint: "https://openrouter.ai/api/v1/chat/completions",
+      apiKey: backupKey,
+      modelId
+    }));
+  }
+
+  // 3. Groq Cloud (gsk_...) — Include Groq's current vision models (qwen/qwen3.8-27b & meta-models/muse-spark-open)
+  // plus any newly added vision models from /openai/v1/models, excluding any 404s!
+  const knownGroqVisionModels = [
+    "qwen/qwen3.8-27b",
+    "meta-models/muse-spark-open"
+  ];
+
+  if (!forceRefresh) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(BACKUP_MODELS_CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.ts < 2 * 60 * 60 * 1000 && Array.isArray(cached.models) && cached.models.length > 0) {
+        return cached.models
+          .filter((m) => !dead.has(m))
+          .map((modelId) => ({
+            provider: "Groq",
+            endpoint: "https://api.groq.com/openai/v1/chat/completions",
+            apiKey: backupKey,
+            modelId
+          }));
+      }
+    } catch (_) {}
+  }
+
+  let mergedIds = [...knownGroqVisionModels.filter((m) => !dead.has(m))];
+  try {
+    const res = await fetchWithTimeout(
+      "https://api.groq.com/openai/v1/models",
+      { headers: { Authorization: `Bearer ${backupKey}` } },
+      5000
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const activeSet = new Set((data.data || []).filter((m) => m.active !== false).map((m) => m.id));
+      const extraVision = [...activeSet].filter(
+        (id) => !dead.has(id) && /vision|vl|qwen3\.[89]|muse-spark|pixtral|llava/i.test(id)
+      );
+      // Keep knownGroqVisionModels that exist in activeSet (or all if activeSet didn't filter them) + any extra discovered
+      const verifiedKnown = mergedIds.filter((id) => activeSet.size === 0 || activeSet.has(id));
+      mergedIds = [...new Set([...(verifiedKnown.length > 0 ? verifiedKnown : mergedIds), ...extraVision])];
+      localStorage.setItem(BACKUP_MODELS_CACHE_KEY, JSON.stringify({ ts: Date.now(), models: mergedIds }));
+      appendDiagLog(`🔍 Live Groq vision models: ${mergedIds.join(", ") || "none"}`);
+    }
+  } catch (err) {
+    appendDiagLog(`⚠️ Groq /models check skipped (${err.message}) — using ${mergedIds.join(", ")}`);
+  }
+
+  return mergedIds
+    .filter((m) => !dead.has(m))
+    .map((modelId) => ({
+      provider: "Groq",
+      endpoint: "https://api.groq.com/openai/v1/chat/completions",
+      apiKey: backupKey,
+      modelId
+    }));
 }
 
 function extractJsonObject(rawText) {
@@ -419,9 +512,14 @@ function extractJsonObject(rawText) {
   }
 }
 
-async function fetchWithTimeout(url, options, timeoutMs = 60000, onTick = null) {
+async function fetchWithTimeout(url, options, timeoutMs = 42000, onTick = null, externalSignal = null) {
   const controller = new AbortController();
   const start = Date.now();
+  const onExtAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) controller.abort();
+    else externalSignal.addEventListener("abort", onExtAbort, { once: true });
+  }
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const ticker = onTick
     ? setInterval(() => {
@@ -433,6 +531,9 @@ async function fetchWithTimeout(url, options, timeoutMs = 60000, onTick = null) 
   try {
     return await fetch(url, { ...options, signal: controller.signal });
   } catch (err) {
+    if (externalSignal?.aborted) {
+      throw new Error("Cancelled (another model already finished)");
+    }
     if (err.name === "AbortError") {
       throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s`);
     }
@@ -440,37 +541,11 @@ async function fetchWithTimeout(url, options, timeoutMs = 60000, onTick = null) 
   } finally {
     clearTimeout(timer);
     if (ticker) clearInterval(ticker);
+    if (externalSignal) externalSignal.removeEventListener("abort", onExtAbort);
   }
 }
 
 function buildGooglePayloadForModel(modelName, compressed) {
-  const isGemma = /gemma/i.test(modelName);
-  const promptText = `${buildExtractionSystemPrompt()}\n\nExtract all Shift4 / SkyTab POS tickets in this photo into the strict JSON format with top-level key "tickets". Output ONLY valid JSON.`;
-
-  if (isGemma) {
-    // Gemma-3-27b-it requires prompt inside user contents (does not support systemInstruction or responseMimeType)
-    return {
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              inlineData: {
-                mimeType: compressed.mimeType,
-                data: compressed.base64Data
-              }
-            },
-            { text: promptText }
-          ]
-        }
-      ],
-      generationConfig: {
-        temperature: 0
-      }
-    };
-  }
-
-  // Backup: gemini-3.8-flash
   return {
     systemInstruction: {
       parts: [{ text: buildExtractionSystemPrompt() }]
@@ -498,107 +573,16 @@ function buildGooglePayloadForModel(modelName, compressed) {
   };
 }
 
-async function callGoogleVisionCascade(compressed, apiKey, onProgress = () => {}) {
-  const modelErrors = [];
-  const { modelsToTry } = await discoverLiveGoogleCascade(apiKey);
+async function runSingleGoogleCandidate(modelName, compressed, apiKey, onProgress, raceSignal) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const payload = buildGooglePayloadForModel(modelName, compressed);
+  const timeoutMs = 42000;
 
-  for (const modelName of modelsToTry) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const payload = buildGooglePayloadForModel(modelName, compressed);
-    const isPrimaryFast = modelName === HYDROGEN_MODEL || modelName === "gemini-3.8-flash";
-    const timeoutMs = isPrimaryFast ? 22000 : 14000;
-    const maxAttempts = isPrimaryFast ? 2 : 1; // Auto-retry once after 2s on temporary HTTP 503 demand spikes
-
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      onProgress(
-        attempt > 1
-          ? `⚡ High demand (503) on ${modelName} — quick retry #2...`
-          : `⚡ Scanning with ${modelName}...`
-      );
-      let res;
-      try {
-        res = await fetchWithTimeout(
-          endpoint,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          },
-          timeoutMs,
-          (sec) => onProgress(`⚡ Waiting on ${modelName} (${sec}s elapsed)...`)
-        );
-      } catch (timeoutErr) {
-        if (modelName === HYDROGEN_MODEL) recordHydrogenFailure();
-        modelErrors.push(`(${modelName}): ${timeoutErr.message}`);
-        break;
-      }
-
-      if (res.ok) {
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = extractJsonObject(text);
-        const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
-        lastWorkingGoogleModel = modelName;
-        if (modelName === HYDROGEN_MODEL) recordHydrogenSuccess();
-        console.log(`✅ OCR succeeded with model: ${modelName}`, tickets);
-        return { tickets, modelName };
-      }
-
-      // Temporary 503 demand spike: wait 2s and retry before falling through
-      if (res.status === 503 && attempt < maxAttempts) {
-        await new Promise((r) => setTimeout(r, 2000));
-        continue;
-      }
-
-      // Only demote Hydrogen on quota/rate-limit (429), not momentary 503 demand spikes
-      if (modelName === HYDROGEN_MODEL && res.status === 429) {
-        recordHydrogenFailure();
-      }
-      const errText = await res.text();
-      modelErrors.push(`(${modelName} • HTTP ${res.status}): ${errText}`);
-      break;
-    }
-  }
-
-  const masked = apiKey.length > 8 ? `${apiKey.slice(0, 6)}...${apiKey.slice(-3)} (len ${apiKey.length})` : apiKey;
-  throw new Error(
-    `Vision scan failed with key [${masked}]: ${modelErrors.join(" → ")}`
-  );
-}
-
-async function callGroqVision(compressed, apiKey, onProgress = () => {}) {
-  const endpoint = "https://api.groq.com/openai/v1/chat/completions";
-  const candidateModels = [
-    "meta-llama/llama-4-scout-17b-16e-instruct",
-    "meta-llama/llama-4-maverick-17b-128e-instruct"
-  ];
-
-  const errors = [];
-  for (const modelId of candidateModels) {
-    const shortName = modelId.split("/").pop();
-    onProgress(`⚡ Scanning with Groq Vision (${shortName})...`);
-    const payload = {
-      model: modelId,
-      temperature: 0,
-      response_format: { type: "json_object" },
-      messages: [
-        {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text: `${buildExtractionSystemPrompt()}\n\nExtract all Shift4 / SkyTab POS tickets in this photo into strict JSON with top-level key 'tickets'. Output raw JSON only.`
-            },
-            {
-              type: "image_url",
-              image_url: {
-                url: `data:${compressed.mimeType};base64,${compressed.base64Data}`
-              }
-            }
-          ]
-        }
-      ]
-    };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    if (raceSignal?.aborted) throw new Error("Cancelled");
+    const mStart = Date.now();
+    appendDiagLog(`🚀 Racing Google ${modelName}${attempt > 1 ? " (retry)" : ""}...`);
+    onProgress(`⚡ Scanning with ${modelName}...`);
 
     let res;
     try {
@@ -606,36 +590,487 @@ async function callGroqVision(compressed, apiKey, onProgress = () => {}) {
         endpoint,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         },
-        25000,
-        (sec) => onProgress(`⚡ Waiting on Groq (${shortName} • ${sec}s elapsed)...`)
+        timeoutMs,
+        (sec) => {
+          if (!raceSignal?.aborted) onProgress(`⚡ Scanning (${modelName} • ${sec}s)...`);
+        },
+        raceSignal
       );
-    } catch (timeoutErr) {
-      errors.push(`(${shortName}): ${timeoutErr.message}`);
-      continue;
+    } catch (err) {
+      if (raceSignal?.aborted) throw err;
+      const elapsed = Date.now() - mStart;
+      appendDiagLog(`⏱️ Google ${modelName} network/timeout in ${elapsed}ms: ${err.message}`);
+      // If fetch failed immediately (< 1.5s), wait for Wi-Fi -> cellular recovery and retry once!
+      if (attempt === 1 && /failed to fetch|network/i.test(err.message)) {
+        await waitForNetworkRecoveryIfNeeded();
+        continue;
+      }
+      recordFailedGoogleModel(modelName);
+      throw new Error(`(${modelName}): ${err.message}`);
     }
 
     if (res.ok) {
       const data = await res.json();
-      const content = data?.choices?.[0]?.message?.content || "{}";
-      const parsed = extractJsonObject(content);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      const parsed = extractJsonObject(text);
       const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
-      console.log(`✅ OCR succeeded with Groq model: ${modelId}`, tickets);
-      return { tickets, modelName: `Groq ${shortName}` };
+      recordWorkingGoogleModel(modelName);
+      appendDiagLog(`✅ Google ${modelName} WON in ${Date.now() - mStart}ms (${tickets.length} ticket(s))`);
+      return { tickets, modelName };
     }
 
+    const elapsed = Date.now() - mStart;
     const errText = await res.text();
-    console.warn(`⚠️ Groq (${modelId}) HTTP ${res.status}:`, errText);
-    errors.push(`(${shortName} • ${res.status}): ${errText}`);
-    if (res.status === 401 || res.status === 403) break;
+    if (res.status === 404) {
+      markModelDead404(modelName);
+      recordFailedGoogleModel(modelName);
+      appendDiagLog(`🚫 Google ${modelName} HTTP 404 — permanently blacklisted`);
+      throw new Error(`(${modelName} • 404)`);
+    }
+    if (res.status === 503 && attempt === 1 && elapsed < 4000 && !raceSignal?.aborted) {
+      appendDiagLog(`⚠️ Google ${modelName} HTTP 503 in ${elapsed}ms — quick retry...`);
+      await new Promise((r) => setTimeout(r, 1200));
+      continue;
+    }
+    recordFailedGoogleModel(modelName);
+    appendDiagLog(`❌ Google ${modelName} HTTP ${res.status} in ${elapsed}ms: ${errText.slice(0, 120)}`);
+    throw new Error(`(${modelName} • HTTP ${res.status})`);
+  }
+  throw new Error(`(${modelName}): exhausted`);
+}
+
+async function runSingleOpenAiVisionCandidate(cand, compressed, onProgress, raceSignal) {
+  const shortName = `${cand.provider} ${cand.modelId.split("/").pop()}`;
+  const mStart = Date.now();
+  appendDiagLog(`🚀 Racing ${shortName}...`);
+  onProgress(`⚡ Scanning with ${shortName}...`);
+
+  const imageUrlField =
+    cand.provider === "Mistral"
+      ? `data:${compressed.mimeType};base64,${compressed.base64Data}`
+      : { url: `data:${compressed.mimeType};base64,${compressed.base64Data}` };
+
+  const payload = {
+    model: cand.modelId,
+    temperature: 0,
+    response_format: { type: "json_object" },
+    messages: [
+      {
+        role: "user",
+        content: [
+          {
+            type: "text",
+            text: `${buildExtractionSystemPrompt()}\n\nExtract all Shift4 / SkyTab POS tickets in this photo into strict JSON with top-level key 'tickets'. Output raw JSON only.`
+          },
+          {
+            type: "image_url",
+            image_url: imageUrlField
+          }
+        ]
+      }
+    ]
+  };
+
+  const res = await fetchWithTimeout(
+    cand.endpoint,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${cand.apiKey}`
+      },
+      body: JSON.stringify(payload)
+    },
+    28000,
+    (sec) => {
+      if (!raceSignal?.aborted) onProgress(`⚡ Scanning (${shortName} • ${sec}s)...`);
+    },
+    raceSignal
+  );
+
+  if (res.ok) {
+    const data = await res.json();
+    const content = data?.choices?.[0]?.message?.content || "{}";
+    const parsed = extractJsonObject(content);
+    const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
+    appendDiagLog(`✅ ${shortName} WON in ${Date.now() - mStart}ms (${tickets.length} ticket(s))`);
+    return { tickets, modelName: shortName };
   }
 
-  throw new Error(`Groq Vision API error: ${errors.join(" → ")}`);
+  const errText = await res.text();
+  if (res.status === 404 || (res.status === 400 && /invalid_model/i.test(errText))) {
+    markModelDead404(cand.modelId);
+    appendDiagLog(`🚫 ${shortName} HTTP ${res.status} (invalid model) — permanently blacklisted`);
+  } else {
+    appendDiagLog(`❌ ${shortName} HTTP ${res.status} in ${Date.now() - mStart}ms: ${errText.slice(0, 120)}`);
+  }
+  throw new Error(`(${shortName} • HTTP ${res.status})`);
+}
+
+/**
+ * Staggered Parallel Racer:
+ * Launches Candidate #1 immediately. Every 5.5s (OR immediately if the active candidate fails fast),
+ * launches the next live candidate in parallel while keeping slower ones alive up to 42s.
+ * First valid JSON response wins and immediately aborts all remaining in-flight requests!
+ */
+async function raceVisionCandidates(candidates, onProgress) {
+  const raceController = new AbortController();
+  let settled = false;
+  let nextIdx = 0;
+  let inFlight = 0;
+  const errors = [];
+
+  return new Promise((resolve, reject) => {
+    let staggerTimer = null;
+
+    const launchNext = () => {
+      if (settled || nextIdx >= candidates.length) {
+        if (!settled && inFlight === 0) {
+          reject(new Error(errors.join(" → ") || "All vision models failed."));
+        }
+        return;
+      }
+
+      const fn = candidates[nextIdx++];
+      inFlight++;
+
+      if (nextIdx < candidates.length) {
+        clearTimeout(staggerTimer);
+        staggerTimer = setTimeout(() => {
+          if (!settled) launchNext();
+        }, 5500);
+      }
+
+      fn(raceController.signal)
+        .then((res) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(staggerTimer);
+          raceController.abort();
+          resolve(res);
+        })
+        .catch((err) => {
+          inFlight--;
+          if (settled) return;
+          errors.push(err.message || String(err));
+          // Fast failure (< 5.5s): launch the next candidate right away with zero dead wait!
+          clearTimeout(staggerTimer);
+          if (nextIdx < candidates.length) {
+            launchNext();
+          } else if (inFlight === 0) {
+            reject(new Error(errors.join(" → ")));
+          }
+        });
+    };
+
+    launchNext();
+  });
+}
+
+async function callServerOcrProxy(mode, compressed, serverPin, onProgress = () => {}) {
+  const pin = String(serverPin || "").trim();
+  if (!pin) return null;
+
+  const t0 = Date.now();
+  appendDiagLog(`🌐 Sending photo to Server Fiber Proxy (ocr-proxy.php, mode=${mode})...`);
+  onProgress("🌐 Racing Google + Groq + Mistral on Server Fiber...");
+
+  let res;
+  try {
+    res = await fetchWithTimeout(
+      "./ocr-proxy.php",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pin,
+          mode,
+          base64Data: compressed.base64Data,
+          mimeType: compressed.mimeType
+        })
+      },
+      44000,
+      (sec) => onProgress(`🌐 Server Fiber OCR racing (${sec}s)...`)
+    );
+  } catch (err) {
+    appendDiagLog(`⚠️ Server Proxy unreachable in ${Date.now() - t0}ms (${err.message}) — checking phone fallback`);
+    return { ok: false, error: err.message, unavailable: true };
+  }
+
+  const rawText = await res.text();
+  // Detect local Python http.server returning raw PHP source code or 404/501
+  if (rawText.trimStart().startsWith("<?php") || res.status === 404 || res.status === 405 || res.status === 501) {
+    appendDiagLog("ℹ️ Local static dev server detected (PHP not active) — falling back to direct browser OCR.");
+    return { ok: false, error: "PHP not active on local static server", unavailable: true };
+  }
+
+  let data = null;
+  try {
+    data = JSON.parse(rawText);
+  } catch (_) {
+    appendDiagLog(`⚠️ Server Proxy returned non-JSON (HTTP ${res.status})`);
+    return { ok: false, error: `Server proxy HTTP ${res.status}` };
+  }
+
+  if (Array.isArray(data?.trace)) {
+    for (const line of data.trace) {
+      appendDiagLog(`[Server] ${line}`);
+    }
+  }
+
+  if (res.ok && data?.ok) {
+    appendDiagLog(`✅ Server Proxy finished in ${Date.now() - t0}ms via ${data.modelName}`);
+    return data;
+  }
+
+  const errMsg = data?.error || `Server proxy HTTP ${res.status}`;
+  appendDiagLog(`❌ Server Proxy error: ${errMsg}`);
+  return { ok: false, code: data?.code, error: errMsg };
+}
+
+export async function extractTicketsFromPhoto(file, settings, mapRules, onProgress = () => {}) {
+  return withScreenWakeLock(async () => {
+    const t0 = Date.now();
+    onProgress("📸 Compressing ticket photo...");
+    const compressed = await compressTicketPhoto(file);
+    const sizeKb = Math.round((compressed.base64Data.length * 3) / 4 / 1024);
+    const compMs = Date.now() - t0;
+    appendDiagLog(`📸 Ticket photo compressed: ${compressed.width}×${compressed.height} (${sizeKb} KB) in ${compMs}ms`);
+    onProgress(`📸 Photo compressed (${compressed.width}×${compressed.height}, ${sizeKb} KB). Starting parallel OCR...`);
+
+    const serverPin = String(settings.serverPin || "").trim();
+    const provider = settings.visionProvider || "google";
+    const { geminiKey, grokKey } = resolveApiKeys(settings);
+    const mistralKey = String(settings.mistralApiKey || "").trim();
+
+    // 1. Try Server Fiber Proxy FIRST whenever Driver Server PIN is set!
+    let proxyError = null;
+    if (serverPin) {
+      const proxyRes = await callServerOcrProxy("tickets", compressed, serverPin, onProgress);
+      if (proxyRes?.ok && Array.isArray(proxyRes.tickets) && proxyRes.tickets.length > 0) {
+        onProgress(`✅ Parsed ${proxyRes.tickets.length} ticket(s) using ${proxyRes.modelName}!`);
+        return proxyRes.tickets.map((raw, idx) => {
+          const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
+          t.parsedByModel = proxyRes.modelName;
+          t.failoverNotice = null;
+          return t;
+        });
+      }
+      proxyError = proxyRes?.error || null;
+      if (!geminiKey && !grokKey && !mistralKey) {
+        throw new Error(proxyError || "Server OCR Proxy failed and no fallback API keys are saved on this phone.");
+      }
+    }
+
+    // 2. Browser-Direct Staggered Parallel Race (Used on localhost or if Server Proxy isn't configured yet)
+    const backupName = detectBackupProviderName(grokKey);
+    appendDiagLog(
+      `🔑 Direct OCR | Primary=${provider} | Google=${geminiKey ? `${geminiKey.slice(0, 6)}...` : "none"} | ${backupName}=${grokKey ? `${grokKey.slice(0, 6)}...` : "none"} | Mistral=${mistralKey ? `${mistralKey.slice(0, 5)}...` : "none"}`
+    );
+
+    if (!geminiKey && !grokKey && !mistralKey) {
+      appendDiagLog("❌ No Server PIN or Vision API keys configured.");
+      throw new Error("Open ⚙️ Settings and enter either your 6-digit Driver Server PIN or a Vision API key.");
+    }
+
+    const [googleModels, backupCands, mistralCands] = await Promise.all([
+      geminiKey ? discoverLiveGoogleModels(geminiKey) : Promise.resolve([]),
+      grokKey ? discoverBackupVisionCandidates(grokKey) : Promise.resolve([]),
+      mistralKey ? discoverBackupVisionCandidates(mistralKey) : Promise.resolve([])
+    ]);
+
+    const allBackupCands = [...backupCands, ...mistralCands];
+
+    const nonLiteGoogleModels = googleModels.filter((m) => !/lite/i.test(m));
+    const liteGoogleModels = googleModels.filter((m) => /lite/i.test(m));
+
+    const nonLiteGoogleRunners = nonLiteGoogleModels.slice(0, 4).map(
+      (m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig)
+    );
+    const backupRunners = allBackupCands.slice(0, 4).map(
+      (c) => (sig) => runSingleOpenAiVisionCandidate(c, compressed, onProgress, sig)
+    );
+    const liteEmergencyRunners = liteGoogleModels.slice(0, 1).map(
+      (m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig)
+    );
+
+    // Accuracy-first ordering: accurate Google models + Backup models first, and flash-lite strictly dead last!
+    let candidates = [];
+    if (provider === "grok" && backupRunners.length > 0) {
+      candidates = [...backupRunners, ...nonLiteGoogleRunners, ...liteEmergencyRunners];
+    } else {
+      candidates = [...nonLiteGoogleRunners, ...backupRunners, ...liteEmergencyRunners];
+    }
+
+    if (candidates.length === 0) {
+      throw new Error("No live Vision models discovered on your API key(s). Tap 🧪 Test Vision in Settings.");
+    }
+
+    let res;
+    try {
+      res = await raceVisionCandidates(candidates, onProgress);
+    } catch (err) {
+      appendDiagLog(`❌ Scan failed after ${Date.now() - t0}ms: ${err.message}`);
+      throw new Error(`Vision scan failed: ${err.message}`);
+    }
+
+    const rawTickets = res.tickets;
+    const winningModel = res.modelName;
+    if (!rawTickets || rawTickets.length === 0) {
+      appendDiagLog(`❌ Empty ticket list after ${Date.now() - t0}ms`);
+      throw new Error("Vision extraction returned no tickets.");
+    }
+
+    appendDiagLog(`✅ Scan complete: ${rawTickets.length} ticket(s) via ${winningModel} in ${Date.now() - t0}ms total`);
+    onProgress(`✅ Parsed ${rawTickets.length} ticket(s) using ${winningModel}!`);
+
+    return rawTickets.map((raw, idx) => {
+      const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
+      t.parsedByModel = winningModel;
+      t.failoverNotice = null;
+      return t;
+    });
+  });
+}
+
+export async function extractOdometerFromPhoto(file, settings, onProgress = () => {}) {
+  return withScreenWakeLock(async () => {
+    onProgress("📸 Compressing odometer photo...");
+    const img = await loadImageFromFile(file);
+    const compressed = renderImageToJpeg(img, 1000, 0.8);
+    const thumb = renderImageToJpeg(img, 420, 0.6);
+    const timestamp = new Date().toISOString();
+    const serverPin = String(settings.serverPin || "").trim();
+    const { geminiKey, grokKey } = resolveApiKeys(settings);
+
+    if (serverPin) {
+      const proxyRes = await callServerOcrProxy("odometer", compressed, serverPin, onProgress);
+      if (proxyRes?.ok) {
+        const num = Number(String(proxyRes.odometer ?? "").replace(/[^0-9.]/g, ""));
+        if (num > 0) {
+          return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName: proxyRes.modelName };
+        }
+      }
+    }
+
+    if (!geminiKey && !grokKey) {
+      return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
+    }
+
+    const modelsToTry = geminiKey ? (await discoverLiveGoogleModels(geminiKey)).slice(0, 3) : [];
+    const payload = {
+      contents: [
+        {
+          role: "user",
+          parts: [
+            { inlineData: { mimeType: compressed.mimeType, data: compressed.base64Data } },
+            {
+              text: 'Read the main vehicle total odometer mileage number from this dashboard photo (ignore trip meter A/B, clock, temperature, and MPH/RPM). Return ONLY valid JSON like {"odometer": 142510} or {"odometer": null} if unreadable.'
+            }
+          ]
+        }
+      ],
+      generationConfig: {
+        temperature: 0,
+        responseMimeType: "application/json"
+      }
+    };
+
+    for (const modelName of modelsToTry) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+      try {
+        onProgress(`⚡ Reading odometer with ${modelName}...`);
+        const res = await fetchWithTimeout(
+          endpoint,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          },
+          18000
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = extractJsonObject(text);
+          const num = Number(String(parsed.odometer ?? "").replace(/[^0-9.]/g, ""));
+          recordWorkingGoogleModel(modelName);
+          if (num > 0) {
+            return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName };
+          }
+          break;
+        }
+        if (res.status === 404) markModelDead404(modelName);
+        recordFailedGoogleModel(modelName);
+      } catch (_) {
+        recordFailedGoogleModel(modelName);
+      }
+    }
+
+    return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
+  });
+}
+
+export async function testVisionConnections(settings, onProgress = () => {}) {
+  const serverPin = String(settings.serverPin || "").trim();
+  const { geminiKey, grokKey } = resolveApiKeys(settings);
+  const mistralKey = String(settings.mistralApiKey || "").trim();
+  appendDiagLog("🧪 Running live Vision API & Model Discovery self-test...");
+  onProgress("🧪 Checking live models on your key(s)...");
+
+  // Build tiny synthetic receipt image in memory to verify sub-5s real vision inference
+  const canvas = document.createElement("canvas");
+  canvas.width = 320;
+  canvas.height = 180;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 320, 180);
+  ctx.fillStyle = "#000000";
+  ctx.font = "bold 16px monospace";
+  ctx.fillText("Order #2099 Delivery", 14, 34);
+  ctx.fillText("Test Customer 406-555-0199", 14, 62);
+  ctx.fillText("608 S Front St", 14, 90);
+  ctx.fillText("Conrad, MT 59425", 14, 116);
+  ctx.fillText("1x Lg Regular Cheese", 14, 144);
+  ctx.fillText("Delivery $3.00 Paid Online", 14, 168);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+  const compressed = { base64Data: dataUrl.split(",")[1], mimeType: "image/jpeg" };
+
+  if (serverPin) {
+    const tProxy = Date.now();
+    const proxyRes = await callServerOcrProxy("tickets", compressed, serverPin, onProgress);
+    if (proxyRes?.ok) {
+      const ms = Date.now() - tProxy;
+      appendDiagLog(`✅ SERVER PROXY SELF-TEST PASSED in ${ms}ms via ${proxyRes.modelName}!`);
+      return { winningModel: proxyRes.modelName, elapsedMs: ms, googleCount: 1, backupCount: 1 };
+    }
+    if (!geminiKey && !grokKey && !mistralKey) {
+      throw new Error(proxyRes?.error || "Server Proxy test failed.");
+    }
+  }
+
+  const gModels = geminiKey ? await discoverLiveGoogleModels(geminiKey, true) : [];
+  const bModels = grokKey ? await discoverBackupVisionCandidates(grokKey, true) : [];
+  const mModels = mistralKey ? await discoverBackupVisionCandidates(mistralKey, true) : [];
+  const allBackups = [...bModels, ...mModels];
+
+  const runners = [
+    ...gModels.slice(0, 3).map((m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig)),
+    ...allBackups.slice(0, 3).map((c) => (sig) => runSingleOpenAiVisionCandidate(c, compressed, onProgress, sig))
+  ];
+
+  if (runners.length === 0) {
+    throw new Error("No live Vision models found on your saved PIN/key(s).");
+  }
+
+  const t0 = Date.now();
+  const res = await raceVisionCandidates(runners, onProgress);
+  const ms = Date.now() - t0;
+  appendDiagLog(`✅ SELF-TEST PASSED in ${ms}ms via ${res.modelName}! Ready for shift.`);
+  return { winningModel: res.modelName, elapsedMs: ms, googleCount: gModels.length, backupCount: allBackups.length };
 }
 
 export function isValidShift4OrderNumber(orderNum) {
@@ -856,20 +1291,34 @@ function findMatchingAddressRule(normalizedStreetKey, customerName, mapRules) {
   return null;
 }
 
-function buildSpecialAlerts(pizzas, otherItems, rawAlertLines, matchedRule) {
+export function buildSpecialAlerts(pizzas, otherItems, rawAlertLines, matchedRule) {
   const alerts = [];
   const seen = new Set();
 
+  // Normalizes "DON'T FORGET: 1x CUP OF SOUP" and "DON'T FORGET: CUP OF SOUP" to the same dedupe key
+  const normalizeAlertKey = (category, text) => {
+    const core = String(text || "")
+      .toUpperCase()
+      .replace(/^DON'T FORGET:\s*/i, "")
+      .replace(/^\d+\s*X?\s+/i, "")
+      .replace(/[^A-Z0-9]/g, "");
+    return `${category}::${core}`;
+  };
+
   const pushUnique = (category, bannerText) => {
-    const key = `${category}::${bannerText.toUpperCase()}`;
+    const key = normalizeAlertKey(category, bannerText);
     if (!seen.has(key)) {
       seen.add(key);
       alerts.push({ category, bannerText });
     }
   };
 
-  // 1. Check Pizzas for "Pizza Options:" or "!"
+  // 1. Check Pizzas for "Pizza Options:", "!", "*", or a misplaced salad/soup/drink
   for (const p of pizzas) {
+    const pName = String(p.name || "").trim();
+    if (SOUP_SALAD_DRINK_REGEX.test(pName)) {
+      pushUnique("SOUP_SALAD_DRINK", `DON'T FORGET: ${p.qty || 1}x ${pName.toUpperCase()}`);
+    }
     for (const opt of p.optionsLines || []) {
       const trimmed = String(opt).trim();
       if (!trimmed) continue;
@@ -877,15 +1326,30 @@ function buildSpecialAlerts(pizzas, otherItems, rawAlertLines, matchedRule) {
         pushUnique("PIZZA_OPTION", trimmed.startsWith("Pizza Options") ? trimmed : `Pizza Options: ${trimmed}`);
       } else if (trimmed.startsWith("*")) {
         pushUnique("ASTERISK_NOTE", trimmed);
+      } else if (SOUP_SALAD_DRINK_REGEX.test(trimmed)) {
+        pushUnique("SOUP_SALAD_DRINK", `DON'T FORGET: ${trimmed.toUpperCase()}`);
       }
     }
   }
 
-  // 2. Check Other Items for Salads, Soups ("Cup Of Soup"), Drinks, or "*" modifiers
+  // 2. Check Other Items for Salads, Soups ("Cup Of Soup"), Drinks, or "*" modifiers.
+  // Aggregate quantities across multiple lines of the same item (e.g. two separate "1x Cup Of Soup" lines -> "2x CUP OF SOUP").
+  const aggregatedFoodAlerts = new Map();
   for (const item of otherItems) {
     const name = String(item.name || "").trim();
-    if (SOUP_SALAD_DRINK_REGEX.test(name)) {
-      pushUnique("SOUP_SALAD_DRINK", `DON'T FORGET: ${item.qty || 1}x ${name.toUpperCase()}`);
+    const qty = Number(item.qty || 1);
+    const parentMatchedFoodAlert = SOUP_SALAD_DRINK_REGEX.test(name);
+    if (parentMatchedFoodAlert) {
+      const coreKey = name.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const existing = aggregatedFoodAlerts.get(coreKey) || { qty: 0, label: name.toUpperCase(), mods: [] };
+      existing.qty += qty;
+      for (const mod of item.modifierLines || []) {
+        const tm = String(mod || "").trim();
+        if (tm && !tm.startsWith("*") && !tm.includes("!") && !existing.mods.includes(tm)) {
+          existing.mods.push(tm);
+        }
+      }
+      aggregatedFoodAlerts.set(coreKey, existing);
     }
     for (const mod of item.modifierLines || []) {
       const trimmed = String(mod).trim();
@@ -894,17 +1358,31 @@ function buildSpecialAlerts(pizzas, otherItems, rawAlertLines, matchedRule) {
         pushUnique("ASTERISK_NOTE", trimmed);
       } else if (trimmed.includes("!")) {
         pushUnique("PIZZA_OPTION", trimmed);
-      } else if (SOUP_SALAD_DRINK_REGEX.test(trimmed)) {
-        pushUnique("SOUP_SALAD_DRINK", `DON'T FORGET: ${trimmed.toUpperCase()}`);
+      } else if (!parentMatchedFoodAlert && SOUP_SALAD_DRINK_REGEX.test(trimmed)) {
+        const label = `${name.toUpperCase()} (${trimmed.toUpperCase()})`;
+        const coreKey = label.replace(/[^A-Z0-9]/g, "");
+        const existing = aggregatedFoodAlerts.get(coreKey) || { qty: 0, label, mods: [] };
+        existing.qty += qty;
+        aggregatedFoodAlerts.set(coreKey, existing);
       }
     }
   }
 
-  // 3. Scan rawAlertLines for anything starting with "*", containing "!", or matching Soup/Salad/Drink
+  for (const entry of aggregatedFoodAlerts.values()) {
+    const modSuffix = entry.mods.length > 0 ? ` (${entry.mods.join(", ")})` : "";
+    const banner = `DON'T FORGET: ${entry.qty}x ${entry.label}${modSuffix}`;
+    // Register both the bare item key and the full banner key so rawAlertLines won't duplicate it
+    seen.add(normalizeAlertKey("SOUP_SALAD_DRINK", entry.label));
+    pushUnique("SOUP_SALAD_DRINK", banner);
+  }
+
+  // 3. Scan rawAlertLines for handwritten/dual-address warnings, "*", "!", or Soup/Salad/Drink
   for (const line of rawAlertLines) {
     const trimmed = String(line || "").trim();
     if (!trimmed) continue;
-    if (trimmed.startsWith("*")) {
+    if (/handwritten|two addresses/i.test(trimmed)) {
+      pushUnique("SOUP_SALAD_DRINK", trimmed);
+    } else if (trimmed.startsWith("*")) {
       pushUnique("ASTERISK_NOTE", trimmed);
     } else if (/pizza options/i.test(trimmed) || trimmed.includes("!")) {
       pushUnique("PIZZA_OPTION", trimmed);

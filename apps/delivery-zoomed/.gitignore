@@ -1,1 +1,5 @@
 /test
+.ocr-secrets.json
+ocr-secrets.json
+*secrets.json
+/coaches-web

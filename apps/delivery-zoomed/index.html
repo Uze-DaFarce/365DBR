@@ -344,25 +344,34 @@
 
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop hidden">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <h3>⚙️ Vision OCR & Driver Preferences</h3>
       <button id="btnOpenHistoryFromSettings" class="btn-action" style="width:100%;">📜 Open Delivery & Customer History</button>
       <label>
-        Primary Vision OCR Provider (Auto-fails over if both keys are saved):
+        🌐 Driver Server PIN (Recommended — Uses ocr-proxy.php over Server Fiber; no API keys needed on phone):
+        <input id="settingServerPin" type="password" inputmode="numeric" autocomplete="off" placeholder="e.g. 406594 (from .ocr-secrets.json)" />
+      </label>
+      <label>
+        Primary Vision OCR Provider (Fallback / Local Dev Mode):
         <select id="settingProvider">
-          <option value="google">Google Vision Cascade (Auto-Fallback to Groq)</option>
-          <option value="grok">Groq Cloud Llama-4 Vision Primary (Auto-Fallback to Google)</option>
+          <option value="google">Google + Groq + Mistral Parallel Race</option>
+          <option value="grok">Groq / Mistral Primary (Google Parallel Backup)</option>
         </select>
       </label>
       <label>
-        Google Gemini API Key (Starts with AQ.Ab...):
-        <input id="settingGeminiApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste full AQ.Ab... Google API key string" />
+        Google Gemini API Key (Optional if Server PIN is set — AQ.Ab... or AIza...):
+        <input id="settingGeminiApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional fallback: AQ.Ab... or AIza..." />
       </label>
       <label>
-        Groq Cloud Vision API Key (Free at console.groq.com — starts with gsk_...):
-        <input id="settingGrokApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Paste full gsk_... Groq API key string" />
+        Groq Cloud API Key (Optional fallback — uses qwen/qwen3.8-27b & meta-models/muse-spark-open):
+        <input id="settingGrokApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional fallback: gsk_..." />
+      </label>
+      <label>
+        Mistral AI API Key (Optional fallback — Free Pixtral Vision at console.mistral.ai):
+        <input id="settingMistralApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional fallback: Mistral API key" />
       </label>
       <div id="keyDiagnosticStatus" class="muted"></div>
+      <button id="btnTestVisionOcr" type="button" class="btn-action primary-green" style="width:100%;">🧪 Test Live Vision Models Now (3s Pre-Shift Check)</button>
       <label style="flex-direction: row; align-items: center; gap: 0.5rem;">
         <input id="settingEncouragementOnly" type="checkbox" checked />
         <span><strong>Encouragement-Only Tip Display</strong> (Only show generous pre-tips; keep full data in JSON)</span>
@@ -375,6 +384,16 @@
         End-of-Shift Summary Email (auto-opens prefilled email at End Shift):
         <input id="settingSummaryEmail" type="email" autocomplete="email" placeholder="e.g. patty@example.com" />
       </label>
+      <div style="border-top: 1px solid var(--border-color); padding-top: 0.65rem; display:flex; flex-direction:column; gap:0.4rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+          <strong>📋 Scan & Failover Diagnostic Log</strong>
+          <div style="display:flex; gap:0.35rem;">
+            <button id="btnCopyDiagLogs" type="button" class="btn-secondary btn-nav-compact">📋 Copy Log</button>
+            <button id="btnClearDiagLogs" type="button" class="btn-secondary btn-nav-compact">🗑️ Clear</button>
+          </div>
+        </div>
+        <textarea id="diagLogsTextarea" rows="5" readonly style="font-family: monospace; font-size: 0.76rem; white-space: pre;" placeholder="No scan logs recorded yet."></textarea>
+      </div>
       <div class="modal-actions">
         <button id="btnCloseSettings" class="btn-secondary">Cancel</button>
         <button id="btnSaveSettings" class="btn-action primary-green">Save Settings</button>
@@ -382,6 +401,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261129_4"></script>
+  <script type="module" src="./app.js?v=20261201_4"></script>
 </body>
 </html>

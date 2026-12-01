@@ -3,7 +3,7 @@
  * Uses Network-First with Cache Fallback so online users always get fresh updates,
  * while rural/offline dead zones still load the full app shell and queued stops.
  */
-const CACHE_NAME = "delivery-zoomed-shell-v7";
+const CACHE_NAME = "delivery-zoomed-shell-v17";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -46,7 +46,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res && res.ok) {
           const clone = res.clone();

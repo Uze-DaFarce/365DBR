@@ -8,10 +8,15 @@ import {
   extractTicketsFromPhoto,
   extractOdometerFromPhoto,
   resolveApiKeys,
+  detectBackupProviderName,
+  testVisionConnections,
   isUuidKeyId,
   isValidShift4OrderNumber,
-  applyMapRulesToTicket
-} from "./ocr-parser.js?v=20261129_3";
+  applyMapRulesToTicket,
+  getDiagLogs,
+  appendDiagLog,
+  clearDiagLogs
+} from "./ocr-parser.js?v=20261201_4";
 
 const STORAGE_KEY = "delivery_zoomed_state_v1";
 const SETTINGS_KEY = "delivery_zoomed_settings_v1";
@@ -38,8 +43,10 @@ const state = {
   },
   settings: {
     visionProvider: "google",
+    serverPin: "",
     geminiApiKey: "",
     grokApiKey: "",
+    mistralApiKey: "",
     apiKey: "",
     encouragementOnlyTips: true,
     uploadFromGallery: false,
@@ -287,47 +294,110 @@ function bindEvents() {
   const updateKeyDiagnostics = () => {
     const diagEl = document.getElementById("keyDiagnosticStatus");
     if (!diagEl) return;
+    const pinVal = document.getElementById("settingServerPin")?.value.trim() || "";
     const gVal = document.getElementById("settingGeminiApiKey")?.value.trim() || "";
     const xVal = document.getElementById("settingGrokApiKey")?.value.trim() || "";
+    const mVal = document.getElementById("settingMistralApiKey")?.value.trim() || "";
     const { geminiKey, grokKey } = resolveApiKeys({ geminiApiKey: gVal, grokApiKey: xVal });
-    const gStatus = geminiKey
-      ? `✅ Google Key: ${geminiKey.slice(0, 6)}... (${geminiKey.length} chars)`
-      : "⚠️ Google Key: empty";
-    let xStatus = "⚠️ Groq Key: empty";
-    if (xVal.startsWith("xai-")) {
-      xStatus = "⚠️ Replace old xAI key with your free Groq key (starts with gsk_...)";
-    } else if (isUuidKeyId(xVal)) {
-      xStatus = "❌ Box has a UUID, not a secret 'gsk_...' Groq key";
-    } else if (grokKey) {
-      xStatus = `✅ Groq Key: ${grokKey.slice(0, 7)}... (${grokKey.length} chars)`;
+
+    const parts = [];
+    if (pinVal) {
+      parts.push(`🌐 Server Proxy PIN: set (${pinVal.length} chars)`);
     }
-    diagEl.textContent = `${gStatus}  |  ${xStatus}`;
+    if (geminiKey) parts.push(`✅ Google: ${geminiKey.slice(0, 6)}...`);
+    if (grokKey) parts.push(`✅ ${detectBackupProviderName(grokKey)}: ${grokKey.slice(0, 6)}...`);
+    if (mVal) parts.push(`✅ Mistral: ${mVal.slice(0, 5)}...`);
+    if (parts.length === 0) {
+      parts.push("⚠️ Enter your 6-digit Driver Server PIN (or paste API keys below)");
+    }
+    diagEl.textContent = parts.join("  |  ");
   };
 
   // Settings Modal
   document.getElementById("btnOpenSettings")?.addEventListener("click", () => {
     const { geminiKey, grokKey } = resolveApiKeys(state.settings);
     document.getElementById("settingProvider").value = state.settings.visionProvider;
+    const pinEl = document.getElementById("settingServerPin");
+    if (pinEl) pinEl.value = state.settings.serverPin || "";
     document.getElementById("settingGeminiApiKey").value = geminiKey;
     document.getElementById("settingGrokApiKey").value = grokKey;
+    const misEl = document.getElementById("settingMistralApiKey");
+    if (misEl) misEl.value = state.settings.mistralApiKey || "";
     document.getElementById("settingEncouragementOnly").checked = state.settings.encouragementOnlyTips;
     document.getElementById("settingUploadFromGallery").checked = Boolean(state.settings.uploadFromGallery);
     const emailEl = document.getElementById("settingSummaryEmail");
     if (emailEl) emailEl.value = state.settings.summaryEmail || "";
     updateKeyDiagnostics();
+    renderDiagLogsTextarea();
     document.getElementById("settingsModal")?.classList.remove("hidden");
   });
 
+  document.getElementById("btnTestVisionOcr")?.addEventListener("click", async () => {
+    const btn = document.getElementById("btnTestVisionOcr");
+    if (!btn) return;
+    const rawPin = document.getElementById("settingServerPin")?.value.trim() || "";
+    const rawGem = document.getElementById("settingGeminiApiKey")?.value.trim() || "";
+    const rawGrok = document.getElementById("settingGrokApiKey")?.value.trim() || "";
+    const rawMis = document.getElementById("settingMistralApiKey")?.value.trim() || "";
+    const tempSettings = {
+      ...state.settings,
+      visionProvider: document.getElementById("settingProvider")?.value || "google",
+      serverPin: rawPin,
+      geminiApiKey: rawGem,
+      grokApiKey: rawGrok,
+      mistralApiKey: rawMis
+    };
+    const origLabel = btn.textContent;
+    btn.disabled = true;
+    try {
+      const res = await testVisionConnections(tempSettings, (msg) => {
+        btn.textContent = msg;
+        renderDiagLogsTextarea();
+      });
+      renderDiagLogsTextarea();
+      alert(`✅ Vision Self-Test Passed in ${(res.elapsedMs / 1000).toFixed(1)}s via ${res.winningModel}!`);
+    } catch (err) {
+      renderDiagLogsTextarea();
+      alert(`❌ Self-Test Failed: ${err.message}`);
+    } finally {
+      btn.textContent = origLabel;
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("btnCopyDiagLogs")?.addEventListener("click", async () => {
+    const text = getDiagLogs().join("\n") || "No logs recorded.";
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("📋 Copied diagnostic log to clipboard!");
+    } catch (_) {
+      document.getElementById("diagLogsTextarea")?.select();
+      document.execCommand("copy");
+      alert("📋 Copied diagnostic log!");
+    }
+  });
+
+  document.getElementById("btnClearDiagLogs")?.addEventListener("click", () => {
+    clearDiagLogs();
+    renderDiagLogsTextarea();
+  });
+
+  document.getElementById("settingServerPin")?.addEventListener("input", updateKeyDiagnostics);
   document.getElementById("settingGeminiApiKey")?.addEventListener("input", updateKeyDiagnostics);
   document.getElementById("settingGrokApiKey")?.addEventListener("input", updateKeyDiagnostics);
+  document.getElementById("settingMistralApiKey")?.addEventListener("input", updateKeyDiagnostics);
 
   document.getElementById("btnSaveSettings")?.addEventListener("click", () => {
+    const rawPin = document.getElementById("settingServerPin")?.value.trim() || "";
     const rawGem = document.getElementById("settingGeminiApiKey").value.trim();
     const rawGrok = document.getElementById("settingGrokApiKey").value.trim();
+    const rawMis = document.getElementById("settingMistralApiKey")?.value.trim() || "";
     const { geminiKey, grokKey } = resolveApiKeys({ geminiApiKey: rawGem, grokApiKey: rawGrok });
     state.settings.visionProvider = document.getElementById("settingProvider").value;
+    state.settings.serverPin = rawPin;
     state.settings.geminiApiKey = geminiKey;
     state.settings.grokApiKey = grokKey;
+    state.settings.mistralApiKey = rawMis;
     state.settings.apiKey = geminiKey;
     state.settings.encouragementOnlyTips = document.getElementById("settingEncouragementOnly").checked;
     state.settings.uploadFromGallery = document.getElementById("settingUploadFromGallery").checked;
@@ -915,6 +985,9 @@ async function handlePhotoUpload(file) {
     const winningModel = parsedBatch[0]?.parsedByModel || "Vision API";
     const failover = parsedBatch[0]?.failoverNotice;
     const parts = [`✅ Added ${summary.addedCount} new ticket(s)`];
+    if (summary.repairedOrders?.length > 0) {
+      parts.push(`🔧 auto-fixed Order #${summary.repairedOrders.join(", #")} on rescan`);
+    }
     if (summary.skippedDuplicates.length > 0) {
       parts.push(`skipped ${summary.skippedDuplicates.length} active duplicate(s) (#${summary.skippedDuplicates.join(", #")})`);
     }
@@ -944,51 +1017,166 @@ function normalizeNameForCompare(name) {
 
 function compareAndMergeRescanDetails(existing, incoming) {
   const diffs = [];
+  let orderNumberRepaired = false;
 
+  // 1. Order Number: Auto-heal missing/invalid (< 2000 / UNREAD), or flag diff if both valid & different
+  const exValidOrder = isValidShift4OrderNumber(existing.orderNumber);
+  const inValidOrder = isValidShift4OrderNumber(incoming.orderNumber);
+  if (!exValidOrder && (inValidOrder || (incoming.orderNumber && incoming.orderNumber !== "UNREAD" && existing.orderNumber === "UNREAD"))) {
+    existing.orderNumber = incoming.orderNumber;
+    if (existing.postRushReview) existing.postRushReview.orderNumber = incoming.orderNumber;
+    if (inValidOrder) {
+      existing.specialAlerts = (existing.specialAlerts || []).filter((al) => !al.isOrderNumWarning);
+    }
+    orderNumberRepaired = true;
+    appendDiagLog(`🔧 Rescan auto-fixed missing/invalid Order # -> #${incoming.orderNumber}`);
+  } else if (
+    exValidOrder &&
+    inValidOrder &&
+    String(existing.orderNumber) !== String(incoming.orderNumber)
+  ) {
+    diffs.push(`Order # (#${existing.orderNumber} vs #${incoming.orderNumber})`);
+  }
+
+  // 2. Customer Name: Auto-heal placeholder "Valued Customer", or flag diff
   const exName = normalizeNameForCompare(existing.customerName);
   const inName = normalizeNameForCompare(incoming.customerName);
-  if (exName && inName && exName !== inName) {
+  if ((!exName || existing.customerName === "Valued Customer") && inName && incoming.customerName !== "Valued Customer") {
+    existing.customerName = incoming.customerName;
+    orderNumberRepaired = true;
+  } else if (exName && inName && exName !== inName && incoming.customerName !== "Valued Customer") {
     diffs.push(`Customer Name ("${existing.customerName}" vs "${incoming.customerName}")`);
   }
 
+  // 3. Street Address: Auto-heal placeholder "Unknown Street", or flag diff if street differs
+  const exRawStreet = (existing.address?.rawStreet || "").trim();
+  const inRawStreet = (incoming.address?.rawStreet || "").trim();
   const exAddr = String(existing.address?.normalizedKey || "");
   const inAddr = String(incoming.address?.normalizedKey || "");
-  if (exAddr && inAddr && exAddr !== inAddr) {
-    diffs.push(`Address ("${existing.address?.rawStreet}" vs "${incoming.address?.rawStreet}")`);
+  if ((!exRawStreet || exRawStreet === "Unknown Street") && inRawStreet && inRawStreet !== "Unknown Street") {
+    existing.address = { ...existing.address, ...incoming.address };
+    applyMapRulesToTicket(existing, state.mapRules);
+    resolveFrontStreet911Pin(existing);
+    orderNumberRepaired = true;
+    appendDiagLog(`🔧 Rescan auto-filled missing address -> ${inRawStreet}`);
+  } else if (exAddr && inAddr && exAddr !== inAddr && inRawStreet !== "Unknown Street") {
+    diffs.push(`Address ("${exRawStreet}" vs "${inRawStreet}")`);
   }
 
-  if (existing.orderSummary?.pizzaCount !== incoming.orderSummary?.pizzaCount) {
-    diffs.push(`Pizza count (${existing.orderSummary?.pizzaCount} vs ${incoming.orderSummary?.pizzaCount})`);
+  // 4. Customer Phone: Auto-fill if missing, or flag diff if digits disagree
+  const exPhone = normalizePhone10(existing.customerPhone);
+  const inPhone = normalizePhone10(incoming.customerPhone);
+  if (!exPhone && incoming.customerPhone) {
+    existing.customerPhone = incoming.customerPhone;
+    orderNumberRepaired = true;
+  } else if (exPhone && inPhone && exPhone !== inPhone) {
+    diffs.push(`Phone ("${existing.customerPhone}" vs "${incoming.customerPhone}")`);
   }
 
-  if (existing.orderSummary?.otherItemCount !== incoming.orderSummary?.otherItemCount) {
-    diffs.push(`Other items count (${existing.orderSummary?.otherItemCount} vs ${incoming.orderSummary?.otherItemCount})`);
+  // 5. Special Delivery Instructions: Auto-fill if "None", or flag diff
+  const exInstr = (existing.specialInstructions || "None").trim();
+  const inInstr = (incoming.specialInstructions || "None").trim();
+  if ((exInstr === "" || exInstr === "None") && inInstr !== "" && inInstr !== "None") {
+    existing.specialInstructions = inInstr;
+    existing.allowAlleyAccess = /\b(alley|back|rear)\b/i.test(inInstr);
+    orderNumberRepaired = true;
+  } else if (
+    exInstr !== "None" &&
+    inInstr !== "None" &&
+    exInstr.toUpperCase() !== inInstr.toUpperCase()
+  ) {
+    diffs.push(`Instructions ("${exInstr}" vs "${inInstr}")`);
   }
 
+  if (incoming.previewUrl) {
+    existing.previewUrl = incoming.previewUrl;
+  }
+
+  // 6. Pizzas & Modifiers: Compare actual pizza names/sizes/options and auto-merge any missed pizzas
+  const exPizzas = existing.orderSummary?.pizzas || [];
+  const inPizzas = incoming.orderSummary?.pizzas || [];
+  const formatPizzaSig = (p) =>
+    `${p.qty || 1}x ${p.size || ""} ${p.crust || ""} ${p.name || ""} ${(p.optionsLines || []).join(",")}`
+      .toUpperCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  const exPizzaSigs = exPizzas.map(formatPizzaSig);
+  const inPizzaSigs = inPizzas.map(formatPizzaSig);
+
+  if (exPizzaSigs.join(" | ") !== inPizzaSigs.join(" | ")) {
+    for (const p of inPizzas) {
+      const sig = formatPizzaSig(p);
+      if (!exPizzaSigs.includes(sig)) {
+        // If rescan found a pizza or option that wasn't on the card, merge or flag it
+        if (inPizzas.length > exPizzas.length) {
+          existing.orderSummary.pizzas.push(p);
+          existing.orderSummary.pizzaCount = existing.orderSummary.pizzas.reduce((s, x) => s + Number(x.qty || 1), 0);
+          orderNumberRepaired = true;
+        }
+        diffs.push(`Pizza diff/added: "${p.qty || 1}x ${p.size || ""} ${p.name || ""}${p.optionsLines?.length ? ` (${p.optionsLines.join(", ")})` : ""}"`);
+      }
+    }
+    if (existing.orderSummary?.pizzaCount !== incoming.orderSummary?.pizzaCount) {
+      diffs.push(`Pizza count (${existing.orderSummary?.pizzaCount} vs ${incoming.orderSummary?.pizzaCount})`);
+    }
+  }
+
+  // 7. Other Items (Soda, Salad, Soup, Sides): Auto-merge any missed item & flag diff
+  const exOthers = existing.orderSummary?.otherItems || [];
+  const inOthers = incoming.orderSummary?.otherItems || [];
+  const formatOtherSig = (it) =>
+    `${it.qty || 1}x ${it.name || ""} ${(it.modifierLines || []).join(",")}`
+      .toUpperCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  const exOtherSigs = exOthers.map(formatOtherSig);
+  const inOtherSigs = inOthers.map(formatOtherSig);
+
+  if (exOtherSigs.join(" | ") !== inOtherSigs.join(" | ")) {
+    for (const it of inOthers) {
+      const sig = formatOtherSig(it);
+      if (!exOtherSigs.includes(sig)) {
+        existing.orderSummary.otherItems.push(it);
+        existing.orderSummary.otherItemCount = existing.orderSummary.otherItems.reduce((s, x) => s + Number(x.qty || 1), 0);
+        orderNumberRepaired = true;
+        diffs.push(`Added/Diff Item: "${it.qty || 1}x ${it.name || ""}${it.modifierLines?.length ? ` (${it.modifierLines.join(", ")})` : ""}"`);
+      }
+    }
+  }
+
+  // 8. Payment & Delivery Fee
   const exDue = Number(existing.payment?.amountDue || 0).toFixed(2);
   const inDue = Number(incoming.payment?.amountDue || 0).toFixed(2);
   if (exDue !== inDue || existing.payment?.status !== incoming.payment?.status) {
     diffs.push(`Payment (${existing.payment?.displayBanner} vs ${incoming.payment?.displayBanner})`);
   }
+  const exFee = Number(existing.deliveryFee?.chargedAmount || 3).toFixed(2);
+  const inFee = Number(incoming.deliveryFee?.chargedAmount || 3).toFixed(2);
+  if (exFee !== inFee) {
+    diffs.push(`Delivery Fee ($${exFee} vs $${inFee})`);
+  }
 
-  // Merge any newly discovered special alerts from the re-scan
+  // 9. Merge any newly discovered special alerts from the re-scan (e.g., DON'T FORGET: SOUP / SALAD / DRINK, *, !!!)
   const existingAlertSet = new Set(
     (existing.specialAlerts || []).map((a) => `${a.category}::${a.bannerText.toUpperCase()}`)
   );
   for (const al of incoming.specialAlerts || []) {
+    if (al.isOrderNumWarning && isValidShift4OrderNumber(existing.orderNumber)) continue;
     const key = `${al.category}::${al.bannerText.toUpperCase()}`;
     if (!existingAlertSet.has(key)) {
       existing.specialAlerts.push(al);
+      orderNumberRepaired = true;
       diffs.push(`Added missed alert "${al.bannerText}"`);
     }
   }
 
-  return diffs;
+  return { diffs, orderNumberRepaired };
 }
 
 function ingestParsedBatch(batch) {
   let addedCount = 0;
   const skippedDuplicates = [];
+  const repairedOrders = [];
   const diffWarnings = [];
 
   for (const item of batch) {
@@ -1000,19 +1188,30 @@ function ingestParsedBatch(batch) {
       continue;
     }
 
-    // Active tickets are any with status other than "Delivered" or "Issue/Redelivery"
+    // Active tickets are any with status other than "Delivered" or "Issue/Redelivery".
+    // CRITICAL: If BOTH tickets have valid Shift4 order numbers (>= 2000) and they DIFFER (e.g. #2001 vs #2002
+    // when one mom places two separate orders for herself & her kids), they are ALWAYS separate tickets — never merge!
     const activeMatch = state.tickets.find((t) => {
       if (t.status === "Delivered" || t.status === "Issue/Redelivery") return false;
-      const sameOrder = String(t.orderNumber) === String(item.orderNumber);
+      const tValidOrder = isValidShift4OrderNumber(t.orderNumber);
+      const itemValidOrder = isValidShift4OrderNumber(item.orderNumber);
+      if (tValidOrder && itemValidOrder) {
+        return String(t.orderNumber) === String(item.orderNumber);
+      }
+      // Fallback to Name + Street match ONLY when at least one scan missed/clipped the Order #
       const sameName =
         normalizeNameForCompare(t.customerName) !== "" &&
         normalizeNameForCompare(t.customerName) === normalizeNameForCompare(item.customerName);
-      return sameOrder || (sameName && t.address?.normalizedKey === item.address?.normalizedKey);
+      return sameName && t.address?.normalizedKey === item.address?.normalizedKey;
     });
 
     if (activeMatch) {
-      skippedDuplicates.push(activeMatch.orderNumber);
-      const diffs = compareAndMergeRescanDetails(activeMatch, item);
+      const { diffs, orderNumberRepaired } = compareAndMergeRescanDetails(activeMatch, item);
+      if (orderNumberRepaired) {
+        repairedOrders.push(activeMatch.orderNumber);
+      } else {
+        skippedDuplicates.push(activeMatch.orderNumber);
+      }
       if (diffs.length > 0) {
         activeMatch.rescanDiffNotice = `⚠️ Re-Scan Double-Check: ${diffs.join(" • ")}`;
         diffWarnings.push(activeMatch.orderNumber);
@@ -1030,7 +1229,7 @@ function ingestParsedBatch(batch) {
   sortActiveTickets();
   saveShiftState();
   renderAll();
-  return { addedCount, skippedDuplicates, diffWarnings };
+  return { addedCount, skippedDuplicates, repairedOrders, diffWarnings };
 }
 
 function normalizePhone10(phone) {
@@ -1515,6 +1714,13 @@ function savePostRushNoteFromModal() {
   saveShiftState();
   document.getElementById("postRushModal")?.classList.add("hidden");
   renderAll();
+}
+
+function renderDiagLogsTextarea() {
+  const el = document.getElementById("diagLogsTextarea");
+  if (!el) return;
+  const logs = getDiagLogs();
+  el.value = logs.length > 0 ? logs.join("\n") : "No scan logs recorded yet.";
 }
 
 function renderAll() {
