@@ -1062,7 +1062,7 @@ def render_unit_feedback_html(
     unit_id: str,
     unit_kind: str = "chapter",
 ) -> str:
-    clean_title = re.sub(r"\s+", " ", unit_title).strip()
+    clean_title = re.sub(r"\s+", " ", re.sub(r"\*+", "", unit_title)).strip()
     section_url = f"{canonical_url}#{unit_id}"
     subject = f"[FL Feedback] Book {book_num} — {clean_title}"
     body = (
@@ -1126,11 +1126,20 @@ def render_reader_challenges_html(doc_data: dict, book_key: str) -> tuple:
             linked_verses = linkify_scripture_references(html.escape(verses_joined, quote=False))
             verses_html = f'<p class="fl-challenge-verses"><strong>Scripture Anchors:</strong> {linked_verses}</p>'
 
+        resp_paras = [p.strip() for p in re.split(r"\n\s*\n", response_raw) if p.strip()]
+        if len(resp_paras) <= 1:
+            resp_html = f'  <p class="fl-challenge-a" data-pid="{book_key}-rc{idx}">{format_inline_md(response_raw)}</p>'
+        else:
+            resp_html = "\n".join(
+                f'  <p class="fl-challenge-a" data-pid="{book_key}-rc{idx}-p{p_idx}">{format_inline_md(p_txt)}</p>'
+                for p_idx, p_txt in enumerate(resp_paras, 1)
+            )
+
         cards.append(
             f'<article id="{safe_id}" class="fl-challenge-item">\n'
             f"  {ref_badge_html}\n"
             f'  <h3 class="fl-challenge-q">{format_inline_md(question_raw)}</h3>\n'
-            f'  <p class="fl-challenge-a" data-pid="{book_key}-rc{idx}">{format_inline_md(response_raw)}</p>\n'
+            f"{resp_html}\n"
             f"  {verses_html}\n"
             f"</article>"
         )
@@ -3936,6 +3945,32 @@ HUB_CARD_TEMPLATES = {
 }
 
 
+def sync_sibling_book_topbars(
+    dry_run: bool = False,
+    book_statuses: dict | None = None,
+    skip_keys: set | None = None,
+):
+    """Idempotently syncs `.fl-topbar-row2` on existing canonical book HTMLs not recompiled in this run."""
+    st_map = book_statuses or load_book_statuses()
+    skipped = skip_keys or set()
+    row2_open = '<div class="fl-topbar-row2">'
+    after_row2 = "</header>"
+    for bk in FL_BOOK_REGISTRY:
+        bkey = bk["key"]
+        if bkey in skipped:
+            continue
+        cpath = bk["canonical_path"]
+        if not cpath.exists():
+            continue
+        content = cpath.read_text(encoding="utf-8")
+        r2_idx = content.find(row2_open)
+        hdr_end = content.find(after_row2, r2_idx) if r2_idx != -1 else -1
+        if r2_idx != -1 and hdr_end != -1:
+            new_row2 = f'{row2_open}\n{render_book_topbar_row2(bkey, st_map)}\n    </div>\n  '
+            updated = content[:r2_idx] + new_row2 + content[hdr_end:]
+            write_if_changed(cpath, updated, dry_run=dry_run)
+
+
 def sync_hub_index(dry_run: bool = False, book_statuses: dict | None = None):
     """Idempotently syncs `apps/foundations/index.html` cards and topbar links, excluding 'preview' books."""
     if not HUB_INDEX_PATH.exists():
@@ -4174,6 +4209,9 @@ def sync_sitemap(dry_run: bool = False, book_statuses: dict | None = None):
     for p in (MTSINAI_SITEMAP_PATH, MONOREPO_SITEMAP_PATH):
         if p.exists():
             source_paths.append(p)
+    if not source_paths:
+        print(f" [!] Skipping sitemap sync: {MTSINAI_SITEMAP_PATH} not found.")
+        return
     source_paths.sort(key=lambda p: p.stat().st_size, reverse=True)
 
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -4392,6 +4430,18 @@ def main():
         sync_book1_god_html(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_hub:
+        compiled_keys = set()
+        if do_bk1:
+            compiled_keys.add("god")
+        if do_bk2:
+            compiled_keys.add("edu")
+        if do_bk3:
+            compiled_keys.add("gov")
+        if do_bk4:
+            compiled_keys.add("love")
+        if do_bk5:
+            compiled_keys.add("church")
+        sync_sibling_book_topbars(dry_run=args.dry_run, book_statuses=book_statuses, skip_keys=compiled_keys)
         sync_hub_index(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_stubs:

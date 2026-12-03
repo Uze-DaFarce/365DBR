@@ -1578,6 +1578,16 @@ aside[data-pid] > .fl-study-trigger {
   font-size: 0.88rem;
   color: var(--muted);
 }
+.fl-challenges-appendix .fl-scripture-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fl-challenges-appendix:target,
+.fl-challenge-item:target {
+  box-shadow: 0 0 0 2px var(--gold);
+  scroll-margin-top: calc(var(--fl-topbar-height, 76px) + 16px);
+}
 
 @media print {
   .fl-preview-banner,
