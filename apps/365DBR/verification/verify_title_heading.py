@@ -1,7 +1,9 @@
 """One-off check: Psalm 17 heading visible once on daily reader + bible browser."""
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 PHRASE = "A Prayer of David"
+VERIF_DIR = Path(__file__).resolve().parent
 
 
 def inspect(page, label):
@@ -40,7 +42,7 @@ def main():
         page.wait_for_timeout(1500)
         inspect(page, "index")
         page.screenshot(
-            path="D:\\Users\\uzeda\\Mt. Sinai LLC\\monorepo\\apps\\365DBR\\verification\\title_index_0123.png"
+            path=str(VERIF_DIR / "title_index_0123.png")
         )
 
         page.goto(
@@ -59,7 +61,7 @@ def main():
         page.wait_for_timeout(1000)
         inspect(page, "bible")
         page.screenshot(
-            path="D:\\Users\\uzeda\\Mt. Sinai LLC\\monorepo\\apps\\365DBR\\verification\\title_bible_psa17.png"
+            path=str(VERIF_DIR / "title_bible_psa17.png")
         )
 
         mobile = browser.new_page(viewport={"width": 390, "height": 844})
@@ -74,7 +76,7 @@ def main():
         mobile.wait_for_timeout(400)
         print("mobile Heading labels:", mobile.locator("span", has_text="Heading").count())
         mobile.screenshot(
-            path="D:\\Users\\uzeda\\Mt. Sinai LLC\\monorepo\\apps\\365DBR\\verification\\title_index_0123_mobile.png"
+            path=str(VERIF_DIR / "title_index_0123_mobile.png")
         )
         mobile.close()
         browser.close()

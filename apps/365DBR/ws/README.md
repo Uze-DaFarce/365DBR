@@ -6,10 +6,10 @@ GoDaddy shared hosting **cannot** run PostgreSQL or `serve_query_api.py`. These 
 
 ## Generate (on your PC)
 
-```powershell
-cd "D:\Users\uzeda\Mt. Sinai LLC\monorepo"
+```bash
+cd /home/uze/projects/monorepo
 docker compose up -d
-python db/scripts/export_word_study_static.py
+python3 db/scripts/export_word_study_static.py
 ```
 
 Creates (gitignored except this README):

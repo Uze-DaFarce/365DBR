@@ -1,9 +1,10 @@
 """Verify focal-only bookmark, per-translation copy, and Aa on Hebrew and Greek."""
 import json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:8000/apps/365DBR"
-OUT = r"D:\Users\uzeda\Mt. Sinai LLC\monorepo\apps\365DBR\verification"
+OUT = str(Path(__file__).resolve().parent)
 AA = "button[aria-label=\"Word study — original words and Strong's numbers\"]"
 BM = "button[aria-label='Bookmark verse']"
 COPY = "button[aria-label='Copy verse']"

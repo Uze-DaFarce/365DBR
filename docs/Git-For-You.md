@@ -9,7 +9,7 @@ Grok sometimes uses a **second folder** (worktree) so it does not wreck your mai
 ## Your monorepo (the only place that matters)
 
 ```
-D:\Users\uzeda\Mt. Sinai LLC\monorepo
+/home/uze/projects/monorepo
 ```
 
 - Branch: **main** only  

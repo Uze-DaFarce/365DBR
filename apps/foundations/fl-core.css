@@ -1476,4 +1476,132 @@ aside[data-pid] > .fl-study-trigger {
   }
 }
 
+/* ==========================================================================
+   Preview Publish Mode Banner, Per-Chapter Feedback Trigger &
+   Reader Challenges & Q&A Static Appendix
+   ========================================================================== */
+.fl-preview-banner {
+  background: #fff8eb;
+  border: 1px solid var(--gold);
+  border-left: 4px solid var(--crimson);
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin: 0 0 20px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.fl-preview-banner strong {
+  color: var(--crimson);
+}
+
+.fl-chapter-feedback {
+  margin: 18px 0 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.fl-feedback-prompt {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.fl-feedback-btn {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  margin-left: auto;
+}
+.fl-chapter-feedback + .fl-unit-complete-bar {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.fl-challenges-appendix {
+  margin: 36px 0 28px;
+  padding: 24px 26px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 8px;
+}
+.fl-challenges-appendix > h2 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--accent);
+  margin: 0 0 8px 0;
+  font-size: 1.45rem;
+}
+.fl-challenges-lead {
+  margin: 0 0 18px 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.fl-challenge-item {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+}
+.fl-challenge-item:last-child {
+  margin-bottom: 0;
+}
+.fl-challenge-meta {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+.fl-challenge-q {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.fl-challenge-a {
+  margin: 0 0 10px 0;
+  line-height: 1.68;
+}
+.fl-challenge-verses {
+  margin: 8px 0 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+@media print {
+  .fl-preview-banner,
+  .fl-chapter-feedback {
+    display: none !important;
+  }
+  body.fl-print-single-lab .fl-challenges-appendix,
+  body.fl-print-all-labs .fl-challenges-appendix {
+    display: none !important;
+  }
+  .fl-challenges-appendix {
+    page-break-before: always;
+    break-before: page;
+    border: 1pt solid #444 !important;
+    background: #fff !important;
+    padding: 12pt 14pt !important;
+  }
+  .fl-challenge-item {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    background: #fff !important;
+    border: 1pt solid #bbb !important;
+    border-left: 2.5pt solid #000 !important;
+    padding: 8pt 10pt !important;
+  }
+}
 

@@ -1,5 +1,6 @@
 {
   "schema_version": "1.2.0",
+  "status": "published",
   "app": {
     "name": "Foundations Library",
     "abbr": "FL",
@@ -2356,5 +2357,6 @@
       }
     }
   ],
-  "generated_at": "2026-11-19T10:02:51.964020Z"
+  "reader_challenges": [],
+  "generated_at": "2026-12-02T03:49:01.522278Z"
 }

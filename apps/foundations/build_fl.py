@@ -3,7 +3,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 #!/usr/bin/env python3
 """
 Foundations Library (FL) Compiler — build_fl.py
-Mt. Sinai LLC Monorepo (D:\\Users\\uzeda\\Mt. Sinai LLC\\monorepo\\apps\\foundations\\)
+Mt. Sinai LLC Monorepo (/home/uze/projects/monorepo/apps/foundations/)
 
 Outputs & Maintains:
 1. apps/foundations/data/education.json (Canonical Structured Data Layer - 2 Parts, 8 Chapters, 8 Labs)
@@ -25,6 +25,7 @@ import html
 import time
 from pathlib import Path
 from datetime import datetime, timezone
+from urllib.parse import quote as url_quote
 
 # ==============================================================================
 # 1. PATH & URL CONFIGURATION
@@ -33,6 +34,7 @@ BASE_DIR = Path(__file__).resolve().parent
 MONOREPO_APPS_DIR = BASE_DIR.parent
 RAW_MD_PATH = BASE_DIR / "raw" / "education_manuscript.md"
 JSON_OUT_PATH = BASE_DIR / "data" / "education.json"
+FEEDBACK_EMAIL = "truth@mt-sin.ai"
 
 # Book 1: What Does the Bible Say About God? (What We Know About God)
 GOD_CANONICAL_SLUG = "what-does-the-bible-say-about-god.html"
@@ -872,9 +874,284 @@ def render_blocks_html(blocks: list, pid_prefix: str = "") -> str:
     return "\n".join(html_out)
 
 # ==============================================================================
+# 5B. CENTRAL BOOK REGISTRY, PREVIEW MODE, FEEDBACK & READER CHALLENGES HELPERS
+# ==============================================================================
+FL_BOOK_REGISTRY = [
+    {
+        "num": 1,
+        "key": "god",
+        "json_path": GOD_JSON_OUT_PATH,
+        "canonical_slug": GOD_CANONICAL_SLUG,
+        "canonical_url": GOD_CANONICAL_URL,
+        "canonical_path": GOD_CANONICAL_PATH,
+        "css_asset": "/foundations/fl-god.css",
+        "sibling_full": "1: What About God? ↗",
+        "sibling_short": "1: God ↗",
+        "hub_full": "📖 1: What About God? ↗",
+        "hub_short": "📖 1: God ↗",
+        "active_full": '📖 Book 1: What We Know About God<span class="fl-book-sub"> — Foundational Facts, Biblically Backed</span>',
+        "active_short": "📖 #1: God",
+        "router_label": "1: What Does the Bible Say About God? (What We Know About God — Foundational Facts, Biblically Backed)",
+    },
+    {
+        "num": 2,
+        "key": "edu",
+        "json_path": JSON_OUT_PATH,
+        "canonical_slug": EDU_CANONICAL_SLUG,
+        "canonical_url": EDU_CANONICAL_URL,
+        "canonical_path": EDU_CANONICAL_PATH,
+        "css_asset": "/foundations/fl-education.css",
+        "sibling_full": "2: Biblical Education ↗",
+        "sibling_short": "2: Education ↗",
+        "hub_full": "📖 2: Biblical Education ↗",
+        "hub_short": "📖 2: Education ↗",
+        "active_full": '📖 Book 2: What Does the Bible Say About Education?<span class="fl-book-sub"> — Foundational Truths, Biblically Backed</span>',
+        "active_short": "📖 #2: Education",
+        "router_label": "2: What Does the Bible Say About Education? (Foundational Truths for Parents &amp; Students)",
+    },
+    {
+        "num": 3,
+        "key": "gov",
+        "json_path": GOV_JSON_OUT_PATH,
+        "canonical_slug": GOV_CANONICAL_SLUG,
+        "canonical_url": GOV_CANONICAL_URL,
+        "canonical_path": GOV_CANONICAL_PATH,
+        "css_asset": "/foundations/fl-government.css",
+        "sibling_full": "3: Biblical Government ↗",
+        "sibling_short": "3: Government ↗",
+        "hub_full": "📖 3: Biblical Government ↗",
+        "hub_short": "📖 3: Government ↗",
+        "active_full": '📖 Book 3: What Does the Bible Say About Government?<span class="fl-book-sub"> — Foundational Laws, Biblically Backed</span>',
+        "active_short": "📖 #3: Government",
+        "router_label": "3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)",
+    },
+    {
+        "num": 4,
+        "key": "love",
+        "json_path": LOVE_JSON_OUT_PATH,
+        "canonical_slug": LOVE_CANONICAL_SLUG,
+        "canonical_url": LOVE_CANONICAL_URL,
+        "canonical_path": LOVE_CANONICAL_PATH,
+        "css_asset": "/foundations/fl-love.css",
+        "sibling_full": "4: Biblical Love ↗",
+        "sibling_short": "4: Love ↗",
+        "hub_full": "📖 4: Biblical Love ↗",
+        "hub_short": "📖 4: Love ↗",
+        "active_full": '📖 Book 4: What Does the Bible Say About Love?<span class="fl-book-sub"> — Foundational Truths, Biblically Backed</span>',
+        "active_short": "📖 #4: Love",
+        "router_label": "4: What Does the Bible Say About Love? (Foundational Truths on True Devotion, Relationships &amp; Testing Counterfeits)",
+    },
+    {
+        "num": 5,
+        "key": "church",
+        "json_path": CHURCH_JSON_OUT_PATH,
+        "canonical_slug": CHURCH_CANONICAL_SLUG,
+        "canonical_url": CHURCH_CANONICAL_URL,
+        "canonical_path": CHURCH_CANONICAL_PATH,
+        "css_asset": "/foundations/fl-church.css",
+        "sibling_full": "5: The Church ↗",
+        "sibling_short": "5: Church ↗",
+        "hub_full": "📖 5: The Church ↗",
+        "hub_short": "📖 5: Church ↗",
+        "active_full": '📖 Book 5: What Does the Bible Say About the Church?<span class="fl-book-sub"> — Foundational Facts, Biblically Backed</span>',
+        "active_short": "📖 #5: Church",
+        "router_label": "5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)",
+    },
+]
+
+
+def normalize_book_status(raw_status) -> str:
+    if isinstance(raw_status, str) and raw_status.strip().lower() == "preview":
+        return "preview"
+    return "published"
+
+
+def preserve_book_json_fields(json_path: Path, doc_data: dict) -> dict:
+    """Preserves `status` (defaulting missing to 'published') and `reader_challenges` (defaulting to []) across builds."""
+    status_val = normalize_book_status(doc_data.get("status"))
+    challenges_val = doc_data.get("reader_challenges")
+    if not isinstance(challenges_val, list):
+        challenges_val = []
+
+    if json_path.exists():
+        try:
+            existing = json.loads(json_path.read_text(encoding="utf-8"))
+            if "status" in existing:
+                status_val = normalize_book_status(existing.get("status"))
+            if isinstance(existing.get("reader_challenges"), list):
+                challenges_val = existing["reader_challenges"]
+        except Exception:
+            pass
+
+    ordered = {
+        "schema_version": doc_data.get("schema_version", "1.2.0"),
+        "status": status_val,
+    }
+    for k, v in doc_data.items():
+        if k in ("schema_version", "status", "reader_challenges", "generated_at"):
+            continue
+        ordered[k] = v
+    ordered["reader_challenges"] = challenges_val
+    ordered["generated_at"] = doc_data.get(
+        "generated_at",
+        datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    )
+    return ordered
+
+
+def load_book_statuses(overrides: dict | None = None) -> dict:
+    """Reads `status` for all 5 books from `data/*.json` (defaulting missing to 'published')."""
+    statuses = {}
+    for bk in FL_BOOK_REGISTRY:
+        st = "published"
+        jp = bk["json_path"]
+        if jp.exists():
+            try:
+                raw_json = json.loads(jp.read_text(encoding="utf-8"))
+                st = normalize_book_status(raw_json.get("status"))
+            except Exception:
+                st = "published"
+        statuses[bk["key"]] = st
+    if overrides:
+        for k, v in overrides.items():
+            statuses[k] = normalize_book_status(v)
+    return statuses
+
+
+def render_book_topbar_row2(active_key: str, statuses: dict | None = None) -> str:
+    """Renders `.fl-topbar-row2` inner links, hiding sibling books whose status is 'preview'."""
+    st_map = statuses or load_book_statuses()
+    items = [
+        '      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>'
+    ]
+    for bk in FL_BOOK_REGISTRY:
+        bkey = bk["key"]
+        if bkey == active_key:
+            items.append('      <span class="fl-topbar-sep">|</span>')
+            items.append(
+                f'      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">{bk["active_full"]}</span><span class="fl-lbl-short">{bk["active_short"]}</span></a>'
+            )
+        elif st_map.get(bkey, "published") != "preview":
+            items.append('      <span class="fl-topbar-sep">|</span>')
+            items.append(
+                f'      <a href="/foundations/{bk["canonical_slug"]}" class="fl-nav-link"><span class="fl-lbl-full">{bk["sibling_full"]}</span><span class="fl-lbl-short">{bk["sibling_short"]}</span></a>'
+            )
+    return "\n".join(items)
+
+
+def render_preview_robots_meta(doc_data: dict) -> str:
+    if normalize_book_status(doc_data.get("status")) == "preview":
+        return '\n  <meta name="robots" content="noindex, nofollow" />'
+    return ""
+
+
+def render_preview_banner_html(doc_data: dict) -> str:
+    if normalize_book_status(doc_data.get("status")) == "preview":
+        return (
+            '      <div class="fl-preview-banner no-print" role="status" aria-label="Author Review Preview Notice">\n'
+            '        <strong>📋 Author Review Preview:</strong> This Foundations Library guide is currently in live preview mode—unlisted from the public bookshelf and search engines while Scripture cross-references and study exercises are finalized.\n'
+            '      </div>\n'
+        )
+    return ""
+
+
+def render_unit_feedback_html(
+    book_num: int,
+    unit_title: str,
+    canonical_url: str,
+    unit_id: str,
+    unit_kind: str = "chapter",
+) -> str:
+    clean_title = re.sub(r"\s+", " ", unit_title).strip()
+    section_url = f"{canonical_url}#{unit_id}"
+    subject = f"[FL Feedback] Book {book_num} — {clean_title}"
+    body = (
+        f"Section URL: {section_url}\n"
+        f"Book {book_num} — {clean_title}\n\n"
+        f"Question, Scripture check, or pushback:\n"
+    )
+    mailto_href = (
+        f"mailto:{FEEDBACK_EMAIL}"
+        f"?subject={url_quote(subject, safe='')}"
+        f"&body={url_quote(body, safe='')}"
+    )
+    return (
+        f'<footer class="fl-chapter-feedback no-print" aria-label="{html.escape(clean_title, quote=True)} Feedback">'
+        f'<span class="fl-feedback-prompt">Berean check — spot a Scripture question or pushback in this {html.escape(unit_kind)}?</span>'
+        f'<a href="{html.escape(mailto_href, quote=True)}" class="fl-btn fl-btn-light fl-feedback-btn">✉️ Questions or Pushback?</a>'
+        f"</footer>"
+    )
+
+
+def render_reader_challenges_html(doc_data: dict, book_key: str) -> tuple:
+    """Renders static, offline-ready, print-friendly Reader Challenges & Q&A appendix when non-empty."""
+    challenges = doc_data.get("reader_challenges")
+    if not isinstance(challenges, list) or not challenges:
+        return "", ""
+
+    cards = []
+    for idx, ch_item in enumerate(challenges, 1):
+        if not isinstance(ch_item, dict):
+            continue
+        raw_id = str(ch_item.get("id") or f"rc-{idx}").strip()
+        safe_id = re.sub(r"[^a-zA-Z0-9_-]", "-", raw_id).strip("-") or f"rc-{idx}"
+        ch_ref = str(ch_item.get("chapter_ref") or "").strip()
+        question_raw = str(ch_item.get("question") or "").strip()
+        response_raw = str(ch_item.get("response") or "").strip()
+        if not question_raw and not response_raw:
+            continue
+
+        ref_badge_html = ""
+        if ch_ref:
+            anchor = ""
+            m_slug = re.match(r"^#?(ch-\d+|day-\d+)$", ch_ref, re.IGNORECASE)
+            m_word = re.search(r"\b(Chapter|Day)\s+(\d+)\b", ch_ref, re.IGNORECASE)
+            if m_slug:
+                anchor = "#" + m_slug.group(1).lower()
+            elif m_word:
+                prefix = "ch" if m_word.group(1).lower() == "chapter" else "day"
+                anchor = f"#{prefix}-{m_word.group(2)}"
+            if anchor:
+                ref_badge_html = f'<div class="fl-challenge-meta"><a href="{anchor}">{html.escape(ch_ref)}</a></div>'
+            else:
+                ref_badge_html = f'<div class="fl-challenge-meta">{html.escape(ch_ref)}</div>'
+
+        verses_raw = ch_item.get("verses") or []
+        if isinstance(verses_raw, list):
+            verses_joined = "; ".join(str(v).strip() for v in verses_raw if str(v).strip())
+        else:
+            verses_joined = str(verses_raw).strip()
+        verses_html = ""
+        if verses_joined:
+            linked_verses = linkify_scripture_references(html.escape(verses_joined, quote=False))
+            verses_html = f'<p class="fl-challenge-verses"><strong>Scripture Anchors:</strong> {linked_verses}</p>'
+
+        cards.append(
+            f'<article id="{safe_id}" class="fl-challenge-item">\n'
+            f"  {ref_badge_html}\n"
+            f'  <h3 class="fl-challenge-q">{format_inline_md(question_raw)}</h3>\n'
+            f'  <p class="fl-challenge-a" data-pid="{book_key}-rc{idx}">{format_inline_md(response_raw)}</p>\n'
+            f"  {verses_html}\n"
+            f"</article>"
+        )
+
+    if not cards:
+        return "", ""
+
+    toc_li = '<li><a href="#reader-challenges">Reader Challenges &amp; Q&amp;A</a></li>'
+    section_html = (
+        '\n    <section id="reader-challenges" class="fl-challenges-appendix fl-page-break-before">\n'
+        "      <h2>Reader Challenges &amp; Q&amp;A</h2>\n"
+        '      <p class="fl-challenges-lead">Candid reader questions and pushback tested directly against the plain text of Scripture (Acts 17:11).</p>\n'
+        f'      {chr(10).join(cards)}\n'
+        "    </section>\n"
+    )
+    return toc_li, section_html
+
+# ==============================================================================
 # 6. HTML COMPILER (BOOK 2: WHAT DOES THE BIBLE SAY ABOUT EDUCATION?)
 # ==============================================================================
-def build_education_html(doc_data: dict) -> str:
+def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     toc_items = []
     body_sections = []
     total_chapters = sum(len(p["chapters"]) for p in doc_data["parts"])
@@ -962,6 +1239,7 @@ def build_education_html(doc_data: dict) -> str:
                 </section>
                 """
 
+            feedback_html = render_unit_feedback_html(2, ch["title"], EDU_CANONICAL_URL, cid, "chapter")
             ch_html = f"""
             <article id="{cid}" class="fl-chapter-article fl-page-break-before" data-fl-unit="{cid}" data-fl-unit-num="{cnum}" data-fl-unit-title="{html.escape(ch['title'], quote=True)}">
               <header class="fl-chapter-header">
@@ -973,9 +1251,15 @@ def build_education_html(doc_data: dict) -> str:
               </div>
               {"".join(sec_html_list)}
               {lab_html}
+              {feedback_html}
             </article>
             """
             body_sections.append(ch_html)
+
+    rc_toc, rc_html = render_reader_challenges_html(doc_data, "edu")
+    if rc_toc:
+        toc_items.append(rc_toc)
+        body_sections.append(rc_html)
 
     schema_ld = {
         "@context": "https://schema.org",
@@ -1047,7 +1331,7 @@ def build_education_html(doc_data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Education?: Foundational Truths for Parents &amp; Students | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Education?: Foundational Truths for Parents and Students Survival Guide by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Ken Ham, Patricia Engler, and Answers in Genesis." />
-  <link rel="canonical" href="{EDU_CANONICAL_URL}" />
+  <link rel="canonical" href="{EDU_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta property="og:title" content="What Does the Bible Say About Education?: Foundational Truths for Parents &amp; Students" />
   <meta property="og:description" content="A Sola Scriptura survival guide for parents and students by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Ken Ham, Patricia Engler, and Answers in Genesis." />
   <meta property="og:url" content="{EDU_CANONICAL_URL}" />
@@ -1081,17 +1365,7 @@ def build_education_html(doc_data: dict) -> str:
       </div>
     </div>
     <div class="fl-topbar-row2">
-      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOD_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">1: What About God? ↗</span><span class="fl-lbl-short">1: God ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 2: What Does the Bible Say About Education?<span class="fl-book-sub"> — Foundational Truths, Biblically Backed</span></span><span class="fl-lbl-short">📖 #2: Education</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
+{render_book_topbar_row2("edu", book_statuses)}
     </div>
   </header>
 
@@ -1105,7 +1379,7 @@ def build_education_html(doc_data: dict) -> str:
     </aside>
 
     <main class="fl-main">
-      <div class="fl-hero-header">
+{render_preview_banner_html(doc_data)}      <div class="fl-hero-header">
         <h1>{html.escape(doc_data['metadata']['title'])}</h1>
         <p class="fl-hero-subtitle">{html.escape(doc_data['metadata']['subtitle'])}</p>
         <p class="fl-hero-meta">
@@ -1438,7 +1712,7 @@ def parse_god_manuscript_to_json(raw_md: str) -> dict:
 
     return doc_data
 
-def build_god_html(doc_data: dict) -> str:
+def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     toc_items = []
     body_parts = []
     rendered_parts = set()
@@ -1513,6 +1787,7 @@ def build_god_html(doc_data: dict) -> str:
     </section>"""
 
         sub_html = f'<p class="fl-day-sub">{html.escape(day["subtitle"])}</p>' if day.get("subtitle") else ""
+        feedback_html = render_unit_feedback_html(1, day["title"], GOD_CANONICAL_URL, d_id, "day's study")
         day_section_html = f"""
   <section id="{d_id}" class="fl-day-section" data-fl-unit="{d_id}" data-fl-unit-num="{d_num}" data-fl-unit-title="{html.escape(day['title'], quote=True)}">
     <header class="fl-day-header">
@@ -1521,8 +1796,14 @@ def build_god_html(doc_data: dict) -> str:
     </header>
 {chr(10).join(pts_html)}
 {rev_html}
+    {feedback_html}
   </section>"""
         body_parts.append(day_section_html)
+
+    rc_toc, rc_html = render_reader_challenges_html(doc_data, "god")
+    if rc_toc:
+        toc_items.append(rc_toc)
+        body_parts.append(rc_html)
 
     support_html = load_support_footer_partial()
 
@@ -1532,7 +1813,7 @@ def build_god_html(doc_data: dict) -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What Does the Bible Say About God?: What We Know About God — Foundational Facts, Biblically Backed | Foundations Library</title>
-  <link rel="canonical" href="{GOD_CANONICAL_URL}" />
+  <link rel="canonical" href="{GOD_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta name="description" content="A 40-point, 8-day foundational framework of Biblical truth and observational science, cross-referenced directly to the Legacy Standard Bible (LSB), KJV, and Original Hebrew/Greek.">
   <meta property="og:title" content="What We Know About God — Sola Scriptura Foundations" />
   <meta property="og:description" content="40 foundational truths of God, Creation, Mankind, and Salvation anchored directly in Scripture (LSB) with 8 Daily Personal &amp; Family Reviews." />
@@ -1564,17 +1845,7 @@ def build_god_html(doc_data: dict) -> str:
       </div>
     </div>
     <div class="fl-topbar-row2">
-      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>
-      <span class="fl-topbar-sep">|</span>
-      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 1: What We Know About God<span class="fl-book-sub"> — Foundational Facts, Biblically Backed</span></span><span class="fl-lbl-short">📖 #1: God</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{EDU_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">2: Biblical Education ↗</span><span class="fl-lbl-short">2: Education ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
+{render_book_topbar_row2("god", book_statuses)}
     </div>
   </header>
 
@@ -1588,7 +1859,7 @@ def build_god_html(doc_data: dict) -> str:
 
     <main class="fl-main">
       <div class="container">
-        <div class="page-hero">
+{render_preview_banner_html(doc_data)}        <div class="page-hero">
           <h1>What We Know About God</h1>
           <p class="subtitle">Foundational Facts, Biblically Backed — 8-Day Personal &amp; Family Study Guide</p>
         </div>
@@ -1648,22 +1919,17 @@ def build_god_html(doc_data: dict) -> str:
 </html>
 """
 
-def sync_book1_god_html(dry_run: bool = False):
+def sync_book1_god_html(dry_run: bool = False, book_statuses: dict | None = None):
     """Compiles raw/god_manuscript.md -> data/god.json and what-does-the-bible-say-about-god.html."""
     if not GOD_RAW_MD_PATH.exists():
         raise FileNotFoundError(f"Book 1 source manuscript not found at: {GOD_RAW_MD_PATH}")
     raw_md = GOD_RAW_MD_PATH.read_text(encoding="utf-8")
-    god_data = parse_god_manuscript_to_json(raw_md)
+    god_data = preserve_book_json_fields(GOD_JSON_OUT_PATH, parse_god_manuscript_to_json(raw_md))
     write_json_if_changed(GOD_JSON_OUT_PATH, god_data, dry_run=dry_run)
 
-    html_out = build_god_html(god_data)
+    html_out = build_god_html(god_data, book_statuses=book_statuses)
     html_out = inject_pwa_tags(sync_support_footer_in_html(html_out))
     write_if_changed(GOD_CANONICAL_PATH, html_out, dry_run=dry_run)
-
-    if HUB_INDEX_PATH.exists():
-        hub_content = HUB_INDEX_PATH.read_text(encoding="utf-8")
-        hub_content = inject_pwa_tags(sync_support_footer_in_html(hub_content))
-        write_if_changed(HUB_INDEX_PATH, hub_content, dry_run=dry_run)
 
 
 # ==============================================================================
@@ -1918,7 +2184,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
     return doc_data
 
 
-def build_government_html(doc_data: dict) -> str:
+def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     toc_items = []
     body_sections = []
     total_chapters = sum(len(p["chapters"]) for p in doc_data["parts"])
@@ -2003,6 +2269,7 @@ def build_government_html(doc_data: dict) -> str:
                 </section>
                 """
 
+            feedback_html = render_unit_feedback_html(3, ch["title"], GOV_CANONICAL_URL, cid, "chapter")
             ch_html = f"""
             <article id="{cid}" class="fl-chapter-article fl-page-break-before" data-fl-unit="{cid}" data-fl-unit-num="{cnum}" data-fl-unit-title="{html.escape(ch['title'], quote=True)}">
               <header class="fl-chapter-header">
@@ -2014,6 +2281,7 @@ def build_government_html(doc_data: dict) -> str:
               </div>
               {"".join(sec_html_list)}
               {lab_html}
+              {feedback_html}
             </article>
             """
             body_sections.append(ch_html)
@@ -2027,6 +2295,11 @@ def build_government_html(doc_data: dict) -> str:
         </section>
         """
         body_sections.append(attr_html)
+
+    rc_toc, rc_html = render_reader_challenges_html(doc_data, "gov")
+    if rc_toc:
+        toc_items.append(rc_toc)
+        body_sections.append(rc_html)
 
     schema_ld = {
         "@context": "https://schema.org",
@@ -2101,7 +2374,7 @@ def build_government_html(doc_data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Government?: Foundational Facts on Law, Order, Politics, and Our Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Nick Freitas, Ken Ham, Patricia Engler, Answers in Genesis, and Hillsdale College." />
-  <link rel="canonical" href="{GOV_CANONICAL_URL}" />
+  <link rel="canonical" href="{GOV_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta property="og:title" content="What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic" />
   <meta property="og:description" content="A 4-Part, 14-Chapter Sola Scriptura guide on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC)." />
   <meta property="og:url" content="{GOV_CANONICAL_URL}" />
@@ -2135,17 +2408,7 @@ def build_government_html(doc_data: dict) -> str:
       </div>
     </div>
     <div class="fl-topbar-row2">
-      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOD_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">1: What About God? ↗</span><span class="fl-lbl-short">1: God ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{EDU_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">2: Biblical Education ↗</span><span class="fl-lbl-short">2: Education ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 3: What Does the Bible Say About Government?<span class="fl-book-sub"> — Foundational Laws, Biblically Backed</span></span><span class="fl-lbl-short">📖 #3: Government</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
+{render_book_topbar_row2("gov", book_statuses)}
     </div>
   </header>
 
@@ -2159,7 +2422,7 @@ def build_government_html(doc_data: dict) -> str:
     </aside>
 
     <main class="fl-main">
-      <div class="fl-hero-header">
+{render_preview_banner_html(doc_data)}      <div class="fl-hero-header">
         <h1>{html.escape(doc_data['metadata']['title'])}</h1>
         <p class="fl-hero-subtitle">{html.escape(doc_data['metadata']['subtitle'])}</p>
         <p class="fl-hero-meta">
@@ -2222,15 +2485,15 @@ def build_government_html(doc_data: dict) -> str:
 </html>
 """
 
-def sync_book3_government_html(dry_run: bool = False):
+def sync_book3_government_html(dry_run: bool = False, book_statuses: dict | None = None):
     """Compiles raw/government_manuscript.md -> data/government.json and what-does-the-bible-say-about-government.html."""
     if not GOV_RAW_MD_PATH.exists():
         raise FileNotFoundError(f"Book 3 source manuscript not found at: {GOV_RAW_MD_PATH}")
     raw_md = GOV_RAW_MD_PATH.read_text(encoding="utf-8")
-    gov_data = parse_government_manuscript_to_json(raw_md)
+    gov_data = preserve_book_json_fields(GOV_JSON_OUT_PATH, parse_government_manuscript_to_json(raw_md))
     write_json_if_changed(GOV_JSON_OUT_PATH, gov_data, dry_run=dry_run)
 
-    html_out = build_government_html(gov_data)
+    html_out = build_government_html(gov_data, book_statuses=book_statuses)
     html_out = inject_pwa_tags(sync_support_footer_in_html(html_out))
     write_if_changed(GOV_CANONICAL_PATH, html_out, dry_run=dry_run)
 
@@ -2488,7 +2751,7 @@ def parse_love_manuscript_to_json(raw_md: str) -> dict:
     return doc_data
 
 
-def build_love_html(doc_data: dict) -> str:
+def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     toc_items = []
     body_sections = []
     total_chapters = sum(len(p["chapters"]) for p in doc_data["parts"])
@@ -2573,6 +2836,7 @@ def build_love_html(doc_data: dict) -> str:
                 </section>
                 """
 
+            feedback_html = render_unit_feedback_html(4, ch["title"], LOVE_CANONICAL_URL, cid, "chapter")
             ch_html = f"""
             <article id="{cid}" class="fl-chapter-article fl-page-break-before" data-fl-unit="{cid}" data-fl-unit-num="{cnum}" data-fl-unit-title="{html.escape(ch['title'], quote=True)}">
               <header class="fl-chapter-header">
@@ -2584,6 +2848,7 @@ def build_love_html(doc_data: dict) -> str:
               </div>
               {"".join(sec_html_list)}
               {hc_html}
+              {feedback_html}
             </article>
             """
             body_sections.append(ch_html)
@@ -2597,6 +2862,11 @@ def build_love_html(doc_data: dict) -> str:
         </section>
         """
         body_sections.append(attr_html)
+
+    rc_toc, rc_html = render_reader_challenges_html(doc_data, "love")
+    if rc_toc:
+        toc_items.append(rc_toc)
+        body_sections.append(rc_html)
 
     schema_ld = {
         "@context": "https://schema.org",
@@ -2674,7 +2944,7 @@ def build_love_html(doc_data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Love?: True Devotion, Relationships &amp; Testing Counterfeits | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Love?: Foundational Truths on True Devotion, Relationships, and Testing Counterfeits by Rowley and Patty Shaw (Mt. Sinai LLC), with 12 Personal &amp; Family Heart Checks and the 1 Corinthians 13 Love Audit." />
-  <link rel="canonical" href="{LOVE_CANONICAL_URL}" />
+  <link rel="canonical" href="{LOVE_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta property="og:title" content="What Does the Bible Say About Love?: True Devotion, Relationships &amp; Testing Counterfeits" />
   <meta property="og:description" content="A 4-Part, 12-Chapter Sola Scriptura guide on Agape, Truth vs. Flattery, the Cross, Self-Denial, Courtship, Covenant Marriage, Family Mercy, and the 1 Corinthians 13 Love Audit." />
   <meta property="og:url" content="{LOVE_CANONICAL_URL}" />
@@ -2708,17 +2978,7 @@ def build_love_html(doc_data: dict) -> str:
       </div>
     </div>
     <div class="fl-topbar-row2">
-      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOD_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">1: What About God? ↗</span><span class="fl-lbl-short">1: God ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{EDU_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">2: Biblical Education ↗</span><span class="fl-lbl-short">2: Education ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 4: What Does the Bible Say About Love?<span class="fl-book-sub"> — Foundational Truths, Biblically Backed</span></span><span class="fl-lbl-short">📖 #4: Love</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{CHURCH_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">5: The Church ↗</span><span class="fl-lbl-short">5: Church ↗</span></a>
+{render_book_topbar_row2("love", book_statuses)}
     </div>
   </header>
 
@@ -2732,7 +2992,7 @@ def build_love_html(doc_data: dict) -> str:
     </aside>
 
     <main class="fl-main">
-      <div class="fl-hero-header">
+{render_preview_banner_html(doc_data)}      <div class="fl-hero-header">
         <h1>{html.escape(doc_data['metadata']['title'])}</h1>
         <p class="fl-hero-subtitle">{html.escape(doc_data['metadata']['subtitle'])}</p>
         <p class="fl-hero-meta">
@@ -2796,15 +3056,15 @@ def build_love_html(doc_data: dict) -> str:
 """
 
 
-def sync_book4_love_html(dry_run: bool = False):
+def sync_book4_love_html(dry_run: bool = False, book_statuses: dict | None = None):
     """Compiles raw/love_manuscript.md -> data/love.json and what-does-the-bible-say-about-love.html."""
     if not LOVE_RAW_MD_PATH.exists():
         raise FileNotFoundError(f"Book 4 source manuscript not found at: {LOVE_RAW_MD_PATH}")
     raw_md = LOVE_RAW_MD_PATH.read_text(encoding="utf-8")
-    love_data = parse_love_manuscript_to_json(raw_md)
+    love_data = preserve_book_json_fields(LOVE_JSON_OUT_PATH, parse_love_manuscript_to_json(raw_md))
     write_json_if_changed(LOVE_JSON_OUT_PATH, love_data, dry_run=dry_run)
 
-    html_out = build_love_html(love_data)
+    html_out = build_love_html(love_data, book_statuses=book_statuses)
     html_out = inject_pwa_tags(sync_support_footer_in_html(html_out))
     write_if_changed(LOVE_CANONICAL_PATH, html_out, dry_run=dry_run)
 
@@ -3063,7 +3323,7 @@ def parse_church_manuscript_to_json(raw_md: str) -> dict:
     return doc_data
 
 
-def build_church_html(doc_data: dict) -> str:
+def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     toc_items = []
     body_sections = []
     total_chapters = sum(len(p["chapters"]) for p in doc_data["parts"])
@@ -3152,6 +3412,7 @@ def build_church_html(doc_data: dict) -> str:
             if ch.get("blocks"):
                 ch_intro_html = f'<div class="fl-chapter-intro">{render_blocks_html(ch["blocks"], pid_prefix=f"church-c{cnum}")}</div>'
 
+            feedback_html = render_unit_feedback_html(5, ch["title"], CHURCH_CANONICAL_URL, cid, "chapter")
             ch_html = f"""
             <article id="{cid}" class="fl-chapter-article fl-page-break-before" data-fl-unit="{cid}" data-fl-unit-num="{cnum}" data-fl-unit-title="{html.escape(ch['title'], quote=True)}">
               <header class="fl-chapter-header">
@@ -3161,6 +3422,7 @@ def build_church_html(doc_data: dict) -> str:
               {ch_intro_html}
               {"".join(sec_html_list)}
               {sc_html}
+              {feedback_html}
             </article>
             """
             body_sections.append(ch_html)
@@ -3174,6 +3436,11 @@ def build_church_html(doc_data: dict) -> str:
         </section>
         """
         body_sections.append(attr_html)
+
+    rc_toc, rc_html = render_reader_challenges_html(doc_data, "church")
+    if rc_toc:
+        toc_items.append(rc_toc)
+        body_sections.append(rc_html)
 
     schema_ld = {
         "@context": "https://schema.org",
@@ -3251,7 +3518,7 @@ def build_church_html(doc_data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed by Rowley and Patty Shaw (Mt. Sinai LLC), with 11 Study Checks and the 10-Point Biblical Church Health Audit." />
-  <link rel="canonical" href="{CHURCH_CANONICAL_URL}" />
+  <link rel="canonical" href="{CHURCH_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta property="og:title" content="What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed" />
   <meta property="og:description" content="A 4-Part, 11-Chapter Sola Scriptura guide on Christ's Called-Out Assembly, the Torn Temple Curtain, Elders &amp; Deacons, Baptism &amp; the Lord's Supper, Reverent Worship, Exposing Cults, and the 10-Point Church Health Audit." />
   <meta property="og:url" content="{CHURCH_CANONICAL_URL}" />
@@ -3285,17 +3552,7 @@ def build_church_html(doc_data: dict) -> str:
       </div>
     </div>
     <div class="fl-topbar-row2">
-      <button type="button" class="fl-btn fl-toc-toggle" data-fl-action="toggle-toc" aria-expanded="true" title="Toggle Table of Contents"><span class="fl-lbl-full">☰ Contents</span><span class="fl-lbl-short">☰ TOC</span></button>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOD_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">1: What About God? ↗</span><span class="fl-lbl-short">1: God ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{EDU_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">2: Biblical Education ↗</span><span class="fl-lbl-short">2: Education ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{GOV_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">3: Biblical Government ↗</span><span class="fl-lbl-short">3: Government ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="/foundations/{LOVE_CANONICAL_SLUG}" class="fl-nav-link"><span class="fl-lbl-full">4: Biblical Love ↗</span><span class="fl-lbl-short">4: Love ↗</span></a>
-      <span class="fl-topbar-sep">|</span>
-      <a href="#" class="fl-active-book" aria-current="page"><span class="fl-lbl-full">📖 Book 5: What Does the Bible Say About the Church?<span class="fl-book-sub"> — Foundational Facts, Biblically Backed</span></span><span class="fl-lbl-short">📖 #5: Church</span></a>
+{render_book_topbar_row2("church", book_statuses)}
     </div>
   </header>
 
@@ -3309,7 +3566,7 @@ def build_church_html(doc_data: dict) -> str:
     </aside>
 
     <main class="fl-main">
-      <div class="fl-hero-header">
+{render_preview_banner_html(doc_data)}      <div class="fl-hero-header">
         <h1>{html.escape(doc_data['metadata']['title'])}</h1>
         <p class="fl-hero-subtitle">{html.escape(doc_data['metadata']['subtitle'])}</p>
         <p class="fl-hero-meta">
@@ -3373,15 +3630,15 @@ def build_church_html(doc_data: dict) -> str:
 """
 
 
-def sync_book5_church_html(dry_run: bool = False):
+def sync_book5_church_html(dry_run: bool = False, book_statuses: dict | None = None):
     """Compiles raw/church_manuscript.md -> data/church.json and what-does-the-bible-say-about-the-church.html."""
     if not CHURCH_RAW_MD_PATH.exists():
         raise FileNotFoundError(f"Book 5 source manuscript not found at: {CHURCH_RAW_MD_PATH}")
     raw_md = CHURCH_RAW_MD_PATH.read_text(encoding="utf-8")
-    church_data = parse_church_manuscript_to_json(raw_md)
+    church_data = preserve_book_json_fields(CHURCH_JSON_OUT_PATH, parse_church_manuscript_to_json(raw_md))
     write_json_if_changed(CHURCH_JSON_OUT_PATH, church_data, dry_run=dry_run)
 
-    html_out = build_church_html(church_data)
+    html_out = build_church_html(church_data, book_statuses=book_statuses)
     html_out = inject_pwa_tags(sync_support_footer_in_html(html_out))
     write_if_changed(CHURCH_CANONICAL_PATH, html_out, dry_run=dry_run)
 
@@ -3467,7 +3724,15 @@ RewriteRule ^support50(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-
 ErrorDocument 404 /foundations/404-case-router.html
 """
 
-CASE_ROUTER_HTML = """<!DOCTYPE html>
+def make_case_router_html(book_statuses: dict | None = None) -> str:
+    st_map = book_statuses or load_book_statuses()
+    li_items = [
+        f'    <li><a href="/foundations/{bk["canonical_slug"]}">{bk["router_label"]}</a></li>'
+        for bk in FL_BOOK_REGISTRY
+        if st_map.get(bk["key"], "published") != "preview"
+    ]
+    li_block = "\n".join(li_items)
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -3479,16 +3744,241 @@ CASE_ROUTER_HTML = """<!DOCTYPE html>
   <h2>Mt. Sinai LLC — Foundations Library</h2>
   <p>Select a resource below:</p>
   <ul>
-    <li><a href="/foundations/what-does-the-bible-say-about-god.html">1: What Does the Bible Say About God? (What We Know About God — Foundational Facts, Biblically Backed)</a></li>
-    <li><a href="/foundations/what-does-the-bible-say-about-education.html">2: What Does the Bible Say About Education? (Foundational Truths for Parents &amp; Students)</a></li>
-    <li><a href="/foundations/what-does-the-bible-say-about-government.html">3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)</a></li>
-    <li><a href="/foundations/what-does-the-bible-say-about-love.html">4: What Does the Bible Say About Love? (Foundational Truths on True Devotion, Relationships &amp; Testing Counterfeits)</a></li>
-    <li><a href="/foundations/what-does-the-bible-say-about-the-church.html">5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)</a></li>
+{li_block}
   </ul>
   <script src="/foundations/fl-core.js?v=6"></script>
 </body>
 </html>
 """
+
+
+HUB_CARD_TEMPLATES = {
+    "god": """      <!-- Book 1 Card -->
+      <article class="book-card" data-fl-book-card="god" data-fl-units="8" data-fl-unit-label="Day">
+        <div>
+          <span class="book-badge">Foundations Book 1</span>
+          <h2>What Does the Bible Say About God?</h2>
+          <p class="book-card-sub">What We Know About God — Foundational Facts, Biblically Backed</p>
+          <p>
+            A concise, bedrock reference establishing who God is, why He created us with free will, how our rebellion at the Fall placed creation under entropy and decay, and how Jesus Christ—the Eternal Living Word and Last Adam—accomplished our redemption.
+          </p>
+          <ul class="book-features">
+            <li><strong>4 Core Sections:</strong> About God, About Us, About the Bible &amp; Our History, and About Redemption.</li>
+            <li><strong>Observational Science &amp; Genesis:</strong> Literal 6-day creation, genetic entropy, the global Flood, and one human race from Adam and Noah.</li>
+            <li><strong>Instant Interlinear Verification:</strong> Every foundational fact is backed by direct, clickable Scripture citations.</li>
+          </ul>
+          <div class="book-refs refs">
+            <strong class="web-only">Key Anchors (Click to Preview):</strong><strong class="print-only">Key Scripture Anchors:</strong>
+            <a href="/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1">Gen 1:1</a>
+            <a href="/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1">John 1:1–3</a>
+            <a href="/365DBR/bible.html?book=2TI&chapter=3&verse=16&fullverse=1">2 Tim 3:16–17</a>
+            <a href="/365DBR/bible.html?book=ROM&chapter=5&verse=12&fullverse=1">Rom 5:12</a>
+            <a href="/365DBR/bible.html?book=EPH&chapter=2&verse=8&fullverse=1">Eph 2:8–9</a>
+          </div>
+        </div>
+        <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/foundations/what-does-the-bible-say-about-god.html" class="fl-btn fl-btn-primary">📖 Read Book 1: What We Know About God</a>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/god" data-share-title="Book 1: What Does the Bible Say About God? (What We Know About God)" data-share-desc="A concise Sola Scriptura reference establishing who God is, why He created us, and how Jesus Christ accomplished our redemption — 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 1</span></button>
+        </div>
+        <div class="card-print-qr print-only">
+          <div class="print-qr-item">
+            <div class="print-qr-title">Read Book 1</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fgod" alt="Book 1 Online QR"/>
+            <div class="print-qr-desc">Scan to read online &amp; tap any verse for live Hebrew/Greek interlinear</div>
+            <div class="print-qr-url">mt-sin.ai/fl/god</div>
+          </div>
+        </div>
+      </article>""",
+    "edu": """      <!-- Book 2 Card -->
+      <article class="book-card" data-fl-book-card="edu" data-fl-units="8" data-fl-unit-label="Chapter">
+        <div>
+          <span class="book-badge">Foundations Book 2</span>
+          <h2>What Does the Bible Say About Education?</h2>
+          <p class="book-card-sub">Foundational Truths for Parents and Students Survival Guide</p>
+          <p>
+            By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Ken Ham</strong>, <strong>Patricia Engler</strong>, and <strong>Answers in Genesis (AiG)</strong>. Exposes the "Concordance Trap" and the myth of secular neutrality while passing the baton from Parent-Led mandate (Part I) to Student-Owned tactical survival (Part II).
+          </p>
+          <ul class="book-features">
+            <li><strong>2 Parts, 8 Chapters &amp; 8 Printable Labs:</strong> Includes interactive browser-saved family worksheets and single-lab printing.</li>
+            <li><strong>K–12 Worldview Hour Audit Calculator:</strong> Compare 12,000+ secular classroom hours against daily personal &amp; family Bible study.</li>
+            <li><strong>Babylon Survival Toolkit:</strong> Daniel &amp; Joseph blueprint, the 3 E's, 7 Checks of Critical Thinking, and answering exams without lying.</li>
+          </ul>
+          <div class="book-refs refs">
+            <strong class="web-only">Key Anchors (Click to Preview):</strong><strong class="print-only">Key Scripture Anchors:</strong>
+            <a href="/365DBR/bible.html?book=PRO&chapter=19&verse=27&fullverse=1">Prov 19:27</a>
+            <a href="/365DBR/bible.html?book=PRO&chapter=1&verse=7&fullverse=1">Prov 1:7</a>
+            <a href="/365DBR/bible.html?book=DEU&chapter=6&verse=6&fullverse=1">Deut 6:6–9</a>
+            <a href="/365DBR/bible.html?book=LUK&chapter=6&verse=40&fullverse=1">Luke 6:40</a>
+            <a href="/365DBR/bible.html?book=DAN&chapter=1&verse=8&fullverse=1">Dan 1:8</a>
+          </div>
+        </div>
+        <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/foundations/what-does-the-bible-say-about-education.html" class="fl-btn fl-btn-primary">📖 Read Book 2: Biblical Education Guide</a>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/edu" data-share-title="Book 2: What Does the Bible Say About Education? (Foundational Truths for Parents &amp; Students)" data-share-desc="Exposes the Concordance Trap and secular neutrality myth with 8 printable family &amp; student labs and the K–12 Worldview Hour Calculator — 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 2</span></button>
+        </div>
+        <div class="card-print-qr print-only">
+          <div class="print-qr-item">
+            <div class="print-qr-title">Read Book 2</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fedu" alt="Book 2 Online QR"/>
+            <div class="print-qr-desc">Scan for interactive family labs, K–12 hour calculator &amp; directory</div>
+            <div class="print-qr-url">mt-sin.ai/fl/edu</div>
+          </div>
+        </div>
+      </article>""",
+    "gov": """      <!-- Book 3 Card -->
+      <article class="book-card" data-fl-book-card="gov" data-fl-units="14" data-fl-unit-label="Chapter">
+        <div>
+          <span class="book-badge">Foundations Book 3</span>
+          <h2>What Does the Bible Say About Government?</h2>
+          <p class="book-card-sub">Foundational Facts on Law, Order, Politics &amp; Our Constitutional Republic</p>
+          <p>
+            By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Nick Freitas</strong>, <strong>Ken Ham</strong>, <strong>Patricia Engler</strong>, <strong>Dr. Nathaniel Jeanson</strong> &amp; <strong>Answers in Genesis (AiG)</strong>, and <strong>Hillsdale College</strong>. Establishes God's ordained boundaries for Family, Church, and State while contrasting Biblical &amp; Constitutional Law against Marxism, Socialism, and Sharia Law.
+          </p>
+          <ul class="book-features">
+            <li><strong>4 Parts, 14 Chapters &amp; 14 Printable Labs:</strong> Covers the Noahic Sword, Three Jurisdictions, Righteous Defiance, Honest Money, and America's Founding.</li>
+            <li><strong>Constitutional Republic vs. Mob Rule:</strong> Traces the three branches of government and Bill of Rights directly to Isaiah 33:22, Deuteronomy 1 &amp; 17, and Genesis 1:27.</li>
+            <li><strong>Platforms vs. People Audit:</strong> Evaluates globalism from Babel to modern political platforms under the uncompromising standard of Scripture.</li>
+          </ul>
+          <div class="book-refs refs">
+            <strong class="web-only">Key Anchors (Click to Preview):</strong><strong class="print-only">Key Scripture Anchors:</strong>
+            <a href="/365DBR/bible.html?book=GEN&chapter=9&verse=6&fullverse=1">Gen 9:6</a>
+            <a href="/365DBR/bible.html?book=ROM&chapter=13&verse=1&fullverse=1">Rom 13:1–4</a>
+            <a href="/365DBR/bible.html?book=ACT&chapter=5&verse=29&fullverse=1">Acts 5:29</a>
+            <a href="/365DBR/bible.html?book=ISA&chapter=33&verse=22&fullverse=1">Isa 33:22</a>
+            <a href="/365DBR/bible.html?book=PSA&chapter=146&verse=3&fullverse=1">Ps 146:3</a>
+          </div>
+        </div>
+        <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/foundations/what-does-the-bible-say-about-government.html" class="fl-btn fl-btn-primary">📖 Read Book 3: Biblical Government Guide</a>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/gov" data-share-title="Book 3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)" data-share-desc="4 Parts, 14 Chapters &amp; 14 printable family study labs on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic — 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 3</span></button>
+        </div>
+        <div class="card-print-qr print-only">
+          <div class="print-qr-item">
+            <div class="print-qr-title">Read Book 3</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fgov" alt="Book 3 Online QR"/>
+            <div class="print-qr-desc">Scan for 14 chapters &amp; printable family study labs on Biblical Government</div>
+            <div class="print-qr-url">mt-sin.ai/fl/gov</div>
+          </div>
+        </div>
+      </article>""",
+    "love": """      <!-- Book 4 Card -->
+      <article class="book-card" data-fl-book-card="love" data-fl-units="12" data-fl-unit-label="Chapter">
+        <div>
+          <span class="book-badge">Foundations Book 4</span>
+          <h2>What Does the Bible Say About Love?</h2>
+          <p class="book-card-sub">Foundational Truths on True Devotion, Relationships &amp; Testing Counterfeits</p>
+          <p>
+            By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Dr. Voddie Baucham Jr.</strong>, <strong>Ken Ham &amp; Answers in Genesis</strong>, <strong>Ray Comfort</strong>, <strong>Dr. John MacArthur</strong>, <strong>Rosaria Butterfield</strong>, <strong>Allie Beth Stuckey</strong>, <strong>Paul Washer</strong>, and <strong>Nick Freitas</strong>. Reclaims God's definition of love from cultural counterfeits, flattery, and spineless niceness.
+          </p>
+          <ul class="book-features">
+            <li><strong>4 Parts, 12 Chapters &amp; 12 Printable Heart Checks:</strong> Grounds love in the Triune Creator, the Cross, daily self-denial, and unvarnished truth.</li>
+            <li><strong>Designed Relationships &amp; Protecting the Vulnerable:</strong> Covers biblical courtship, one-team covenant marriage, life in the womb, family mercy, and church accountability.</li>
+            <li><strong>Interactive 1 Corinthians 13 Love Audit:</strong> Browser-saved and printable 7-point diagnostic testing patience, truth over flattery, and holy hatred of evil.</li>
+          </ul>
+          <div class="book-refs refs">
+            <strong class="web-only">Key Anchors (Click to Preview):</strong><strong class="print-only">Key Scripture Anchors:</strong>
+            <a href="/365DBR/bible.html?book=1JN&chapter=4&verse=8&fullverse=1">1 John 4:8–10</a>
+            <a href="/365DBR/bible.html?book=JHN&chapter=14&verse=15&fullverse=1">John 14:15</a>
+            <a href="/365DBR/bible.html?book=1CO&chapter=13&verse=4&fullverse=1">1 Cor 13:4–7</a>
+            <a href="/365DBR/bible.html?book=EPH&chapter=5&verse=25&fullverse=1">Eph 5:25</a>
+            <a href="/365DBR/bible.html?book=ROM&chapter=8&verse=38&fullverse=1">Rom 8:38–39</a>
+          </div>
+        </div>
+        <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/foundations/what-does-the-bible-say-about-love.html" class="fl-btn fl-btn-primary">📖 Read Book 4: Biblical Love Guide</a>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/love" data-share-title="Book 4: What Does the Bible Say About Love? (Foundational Truths, Biblically Backed)" data-share-desc="4 Parts, 12 Chapters, 12 Personal &amp; Family Heart Checks &amp; the 1 Corinthians 13 Love Audit — testing cultural counterfeits against the infallible Word of God. 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 4</span></button>
+        </div>
+        <div class="card-print-qr print-only">
+          <div class="print-qr-item">
+            <div class="print-qr-title">Read Book 4</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Flove" alt="Book 4 Online QR"/>
+            <div class="print-qr-desc">Scan for 12 Heart Checks &amp; the interactive 1 Corinthians 13 Love Audit</div>
+            <div class="print-qr-url">mt-sin.ai/fl/love</div>
+          </div>
+        </div>
+      </article>""",
+    "church": """      <!-- Book 5 Card -->
+      <article class="book-card" data-fl-book-card="church" data-fl-units="11" data-fl-unit-label="Chapter">
+        <div>
+          <span class="book-badge">Foundations Book 5</span>
+          <h2>What Does the Bible Say About the Church?</h2>
+          <p class="book-card-sub">Foundational Facts, Biblically Backed</p>
+          <p>
+            By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Ken Ham &amp; Answers in Genesis</strong>, <strong>Dr. John MacArthur</strong>, <strong>Dr. Voddie Baucham Jr.</strong>, <strong>Paul Washer</strong>, <strong>Ray Comfort</strong>, <strong>Justin Peters</strong>, <strong>Rosaria Butterfield</strong>, and <strong>Nick Freitas</strong>. Measures modern church traditions, offices, worship, and cults directly against the Maker's blueprint.
+          </p>
+          <ul class="book-features">
+            <li><strong>4 Parts, 11 Chapters &amp; 11 Printable Study Checks:</strong> Unpacks Christ's called-out assembly, the top-to-bottom torn temple curtain, and local covenant commitment.</li>
+            <li><strong>Biblical Leadership, Ordinances &amp; Reverent Worship:</strong> Covers qualified male elders, tested deacons, believer's immersion, the Lord's Supper, and Word-regulated worship over stage gimmicks.</li>
+            <li><strong>Instant Cult Diagnostic &amp; 10-Point Church Health Audit:</strong> Exposes any group placing a human gatekeeper between you and the Bible, paired with an interactive checklist for families and elders.</li>
+          </ul>
+          <div class="book-refs refs">
+            <strong class="web-only">Key Anchors (Click to Preview):</strong><strong class="print-only">Key Scripture Anchors:</strong>
+            <a href="/365DBR/bible.html?book=MAT&chapter=16&verse=18&fullverse=1">Matt 16:18</a>
+            <a href="/365DBR/bible.html?book=MAT&chapter=27&verse=51&fullverse=1">Matt 27:51</a>
+            <a href="/365DBR/bible.html?book=1TI&chapter=3&verse=15&fullverse=1">1 Tim 3:15</a>
+            <a href="/365DBR/bible.html?book=ACT&chapter=2&verse=42&fullverse=1">Acts 2:42</a>
+            <a href="/365DBR/bible.html?book=ACT&chapter=20&verse=28&fullverse=1">Acts 20:28–31</a>
+          </div>
+        </div>
+        <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/foundations/what-does-the-bible-say-about-the-church.html" class="fl-btn fl-btn-primary">📖 Read Book 5: Biblical Church Guide</a>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/church" data-share-title="Book 5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)" data-share-desc="4 Parts, 11 Chapters, 11 Study Checks &amp; the 10-Point Biblical Church Health Audit — testing local churches, offices, ordinances, worship, and cults against the infallible Word of God. 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 5</span></button>
+        </div>
+        <div class="card-print-qr print-only">
+          <div class="print-qr-item">
+            <div class="print-qr-title">Read Book 5</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fchurch" alt="Book 5 Online QR"/>
+            <div class="print-qr-desc">Scan for 11 Study Checks &amp; the 10-Point Biblical Church Health Audit</div>
+            <div class="print-qr-url">mt-sin.ai/fl/church</div>
+          </div>
+        </div>
+      </article>""",
+}
+
+
+def sync_hub_index(dry_run: bool = False, book_statuses: dict | None = None):
+    """Idempotently syncs `apps/foundations/index.html` cards and topbar links, excluding 'preview' books."""
+    if not HUB_INDEX_PATH.exists():
+        return
+    st_map = book_statuses or load_book_statuses()
+    hub_content = HUB_INDEX_PATH.read_text(encoding="utf-8")
+
+    # 1. Sync .fl-topbar-row2 published links
+    row2_open = '<div class="fl-topbar-row2">'
+    after_row2 = "</header>"
+    r2_idx = hub_content.find(row2_open)
+    hdr_end = hub_content.find(after_row2, r2_idx) if r2_idx != -1 else -1
+    if r2_idx != -1 and hdr_end != -1:
+        nav_parts = []
+        for bk in FL_BOOK_REGISTRY:
+            if st_map.get(bk["key"], "published") == "preview":
+                continue
+            if nav_parts:
+                nav_parts.append('      <span class="fl-topbar-sep">|</span>')
+            nav_parts.append(
+                f'      <a href="/foundations/{bk["canonical_slug"]}" class="fl-nav-link"><span class="fl-lbl-full">{bk["hub_full"]}</span><span class="fl-lbl-short">{bk["hub_short"]}</span></a>'
+            )
+        new_row2 = f'{row2_open}\n{chr(10).join(nav_parts)}\n    </div>\n  '
+        hub_content = hub_content[:r2_idx] + new_row2 + hub_content[hdr_end:]
+
+    # 2. Sync .hub-grid published book cards (round-trip safe)
+    grid_open = '<div class="hub-grid">'
+    after_grid = '<section id="fl-study-backup"'
+    g_idx = hub_content.find(grid_open)
+    backup_idx = hub_content.find(after_grid, g_idx) if g_idx != -1 else -1
+    if g_idx != -1 and backup_idx != -1:
+        published_cards = [
+            HUB_CARD_TEMPLATES[bk["key"]]
+            for bk in FL_BOOK_REGISTRY
+            if st_map.get(bk["key"], "published") != "preview" and bk["key"] in HUB_CARD_TEMPLATES
+        ]
+        cards_joined = "\n\n".join(published_cards)
+        new_grid = f"{grid_open}\n{cards_joined}\n    </div>\n\n    "
+        hub_content = hub_content[:g_idx] + new_grid + hub_content[backup_idx:]
+
+    hub_content = inject_pwa_tags(sync_support_footer_in_html(hub_content))
+    write_if_changed(HUB_INDEX_PATH, hub_content, dry_run=dry_run)
+
 
 # ==============================================================================
 # 8B. PWA MANIFEST, SERVICE WORKER & HTML TAG INJECTION
@@ -3512,8 +4002,9 @@ def inject_pwa_tags(html_text: str) -> str:
         html_text = html_text.replace("</body>", PWA_SCRIPT_TAG + "\n</body>", 1)
     return html_text
 
-def sync_pwa_assets(dry_run: bool = False):
-    """Generates manifest.webmanifest, fl-pwa.js, and dynamic date-time-seeded sw.js."""
+def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
+    """Generates manifest.webmanifest, fl-pwa.js, and dynamic date-time-seeded sw.js (excluding preview books)."""
+    st_map = book_statuses or load_book_statuses()
     manifest_obj = {
         "name": "Foundations Library",
         "short_name": "Foundations",
@@ -3539,30 +4030,39 @@ def sync_pwa_assets(dry_run: bool = False):
     )
     write_if_changed(BASE_DIR / "fl-pwa.js", pwa_js, dry_run=dry_run)
 
+    published_html_assets = [
+        f"/foundations/{bk['canonical_slug']}"
+        for bk in FL_BOOK_REGISTRY
+        if st_map.get(bk["key"], "published") != "preview"
+    ]
+    published_css_assets = [
+        bk["css_asset"]
+        for bk in FL_BOOK_REGISTRY
+        if st_map.get(bk["key"], "published") != "preview"
+    ]
+    core_assets_list = (
+        ["/foundations/index.html"]
+        + published_html_assets
+        + ["/foundations/fl-core.css?v=6"]
+        + published_css_assets
+        + [
+            "/foundations/fl-core.js?v=6",
+            "/foundations/fl-pwa.js",
+            "/foundations/manifest.webmanifest",
+            "/foundations/icons/icon-192.png",
+            "/foundations/icons/icon-512.png",
+            "/foundations/icons/apple-touch-icon.png",
+            "/foundations/icons/favicon.svg",
+        ]
+    )
+    core_assets_formatted = ",\n".join(f"  '{asset}'" for asset in core_assets_list)
+
     build_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     seed_ns = time.time_ns()
     cache_name = f"fl-v-{build_ts}"
     sw_js = f"""const CACHE_NAME = '{cache_name}'; // seed_ns={seed_ns}
 const CORE_ASSETS = [
-  '/foundations/index.html',
-  '/foundations/what-does-the-bible-say-about-god.html',
-  '/foundations/what-does-the-bible-say-about-education.html',
-  '/foundations/what-does-the-bible-say-about-government.html',
-  '/foundations/what-does-the-bible-say-about-love.html',
-  '/foundations/what-does-the-bible-say-about-the-church.html',
-  '/foundations/fl-core.css?v=6',
-  '/foundations/fl-god.css',
-  '/foundations/fl-education.css',
-  '/foundations/fl-government.css',
-  '/foundations/fl-love.css',
-  '/foundations/fl-church.css',
-  '/foundations/fl-core.js?v=6',
-  '/foundations/fl-pwa.js',
-  '/foundations/manifest.webmanifest',
-  '/foundations/icons/icon-192.png',
-  '/foundations/icons/icon-512.png',
-  '/foundations/icons/apple-touch-icon.png',
-  '/foundations/icons/favicon.svg'
+{core_assets_formatted}
 ];
 
 self.addEventListener('install', (event) => {{
@@ -3653,9 +4153,17 @@ def _file_lastmod_ymd(path: Path, fallback: str) -> str:
     return fallback
 
 
-def sync_sitemap(dry_run: bool = False):
-    """Idempotently syncs canonical sitemap.xml to apps/mtsinai/sitemap.xml and monorepo root."""
+def sync_sitemap(dry_run: bool = False, book_statuses: dict | None = None):
+    """Idempotently syncs canonical sitemap.xml to apps/mtsinai/sitemap.xml and monorepo root (excluding preview books)."""
     import xml.etree.ElementTree as ET
+
+    st_map = book_statuses or load_book_statuses()
+    preview_locs = {
+        bk["canonical_url"]
+        for bk in FL_BOOK_REGISTRY
+        if st_map.get(bk["key"], "published") == "preview"
+    }
+    excluded_locs = SITEMAP_EXCLUDED_LOCS | preview_locs
 
     today_ymd = datetime.now().strftime("%Y-%m-%d")
     existing_entries = {}
@@ -3677,7 +4185,7 @@ def sync_sitemap(dry_run: bool = False):
             if loc_el is None or not (loc_el.text or "").strip():
                 continue
             loc = loc_el.text.strip()
-            if "#" in loc or loc in SITEMAP_EXCLUDED_LOCS:
+            if "#" in loc or loc in excluded_locs:
                 continue
             lastmod_el = url_el.find("sm:lastmod", ns)
             freq_el = url_el.find("sm:changefreq", ns)
@@ -3692,6 +4200,16 @@ def sync_sitemap(dry_run: bool = False):
                 existing_order.append(loc)
 
     root_prev_lastmod = existing_entries.get("https://mt-sin.ai/", {}).get("lastmod", today_ymd)
+    published_book_entries = [
+        {
+            "loc": bk["canonical_url"],
+            "lastmod": _file_lastmod_ymd(bk["canonical_path"], today_ymd),
+            "changefreq": "monthly",
+            "priority": "0.9",
+        }
+        for bk in FL_BOOK_REGISTRY
+        if st_map.get(bk["key"], "published") != "preview"
+    ]
     canonical_head = [
         {
             "loc": "https://mt-sin.ai/",
@@ -3705,36 +4223,7 @@ def sync_sitemap(dry_run: bool = False):
             "changefreq": "weekly",
             "priority": "0.9",
         },
-        {
-            "loc": GOD_CANONICAL_URL,
-            "lastmod": _file_lastmod_ymd(GOD_CANONICAL_PATH, today_ymd),
-            "changefreq": "monthly",
-            "priority": "0.9",
-        },
-        {
-            "loc": EDU_CANONICAL_URL,
-            "lastmod": _file_lastmod_ymd(EDU_CANONICAL_PATH, today_ymd),
-            "changefreq": "monthly",
-            "priority": "0.9",
-        },
-        {
-            "loc": GOV_CANONICAL_URL,
-            "lastmod": _file_lastmod_ymd(GOV_CANONICAL_PATH, today_ymd),
-            "changefreq": "monthly",
-            "priority": "0.9",
-        },
-        {
-            "loc": LOVE_CANONICAL_URL,
-            "lastmod": _file_lastmod_ymd(LOVE_CANONICAL_PATH, today_ymd),
-            "changefreq": "monthly",
-            "priority": "0.9",
-        },
-        {
-            "loc": CHURCH_CANONICAL_URL,
-            "lastmod": _file_lastmod_ymd(CHURCH_CANONICAL_PATH, today_ymd),
-            "changefreq": "monthly",
-            "priority": "0.9",
-        },
+        *published_book_entries,
         {
             "loc": "https://mt-sin.ai/365DBR/",
             "lastmod": _file_lastmod_ymd(MONOREPO_APPS_DIR / "365DBR" / "index.html", today_ymd),
@@ -3822,9 +4311,9 @@ def main():
     )
     parser.add_argument(
         "--target",
-        choices=["all", "bks", "bk-1", "bk-2", "bk-3", "bk-4", "bk-5", "stubs", "htaccess", "pwa", "sitemap"],
+        choices=["all", "bks", "bk-1", "bk-2", "bk-3", "bk-4", "bk-5", "hub", "stubs", "htaccess", "pwa", "sitemap"],
         default=None,
-        help="Build scope: all, bks (all books), bk-1..bk-5, stubs, htaccess, pwa, or sitemap."
+        help="Build scope: all, bks (all books), bk-1..bk-5, hub, stubs, htaccess, pwa, or sitemap."
     )
     parser.add_argument(
         "--bk-1",
@@ -3867,36 +4356,43 @@ def main():
     do_bk3 = args.bk_3 or (target in ("all", "bks", "bk-3"))
     do_bk4 = args.bk_4 or (target in ("all", "bks", "bk-4"))
     do_bk5 = args.bk_5 or (target in ("all", "bks", "bk-5"))
+    any_bk = do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5
+    do_hub = target in ("all", "bks", "hub") or any_bk
     do_stubs = target in ("all", "stubs")
-    do_htaccess = target in ("all", "bks", "htaccess") or do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5
-    do_pwa = target in ("all", "bks", "pwa")
-    do_sitemap = target in ("all", "bks", "sitemap") or do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5
+    do_htaccess = target in ("all", "bks", "htaccess") or any_bk
+    do_pwa = target in ("all", "bks", "pwa") or any_bk
+    do_sitemap = target in ("all", "bks", "sitemap") or any_bk
+
+    book_statuses = load_book_statuses()
 
     mode_label = "DRY-RUN" if args.dry_run else "WRITE"
-    print(f"[FL Build Start — Mode: {mode_label} | bk1={do_bk1}, bk2={do_bk2}, bk3={do_bk3}, bk4={do_bk4}, bk5={do_bk5}, stubs={do_stubs}, htaccess={do_htaccess}, sitemap={do_sitemap}]")
+    print(f"[FL Build Start — Mode: {mode_label} | bk1={do_bk1}, bk2={do_bk2}, bk3={do_bk3}, bk4={do_bk4}, bk5={do_bk5}, hub={do_hub}, stubs={do_stubs}, htaccess={do_htaccess}, pwa={do_pwa}, sitemap={do_sitemap}]")
 
     if do_bk2:
         if not RAW_MD_PATH.exists():
             raise FileNotFoundError(f"Source manuscript not found at: {RAW_MD_PATH}")
         raw_text = RAW_MD_PATH.read_text(encoding="utf-8")
         cleaned_md = clean_manuscript_text(raw_text)
-        doc_data = parse_manuscript_to_json(cleaned_md)
+        doc_data = preserve_book_json_fields(JSON_OUT_PATH, parse_manuscript_to_json(cleaned_md))
 
         write_json_if_changed(JSON_OUT_PATH, doc_data, dry_run=args.dry_run)
-        html_output = inject_pwa_tags(build_education_html(doc_data))
+        html_output = inject_pwa_tags(sync_support_footer_in_html(build_education_html(doc_data, book_statuses=book_statuses)))
         write_if_changed(EDU_CANONICAL_PATH, html_output, dry_run=args.dry_run)
 
     if do_bk3:
-        sync_book3_government_html(dry_run=args.dry_run)
+        sync_book3_government_html(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_bk4:
-        sync_book4_love_html(dry_run=args.dry_run)
+        sync_book4_love_html(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_bk5:
-        sync_book5_church_html(dry_run=args.dry_run)
+        sync_book5_church_html(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_bk1:
-        sync_book1_god_html(dry_run=args.dry_run)
+        sync_book1_god_html(dry_run=args.dry_run, book_statuses=book_statuses)
+
+    if do_hub:
+        sync_hub_index(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_stubs:
         stubs = [
@@ -3920,14 +4416,14 @@ def main():
 
     if do_htaccess:
         write_if_changed(HTACCESS_PATH, HTACCESS_CONTENT, dry_run=args.dry_run)
-        write_if_changed(CASE_ROUTER_PATH, CASE_ROUTER_HTML, dry_run=args.dry_run)
+        write_if_changed(CASE_ROUTER_PATH, make_case_router_html(book_statuses=book_statuses), dry_run=args.dry_run)
         sync_root_htaccess(dry_run=args.dry_run)
 
     if do_pwa:
-        sync_pwa_assets(dry_run=args.dry_run)
+        sync_pwa_assets(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_sitemap:
-        sync_sitemap(dry_run=args.dry_run)
+        sync_sitemap(dry_run=args.dry_run, book_statuses=book_statuses)
 
     print("[FL Build Complete]")
 

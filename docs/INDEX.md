@@ -53,7 +53,7 @@ See full file list via tools or `docs/` directory.
 
 ### Source Control
 - GitHub: https://github.com/Uze-DaFarce/365DBR (monorepo hosted under this name)
-- Primary local: D:\Users\uzeda\Mt. Sinai LLC\monorepo
+- Primary local: /home/uze/projects/monorepo
 - AI worktree: Separate git worktree for safe editing.
 
 **Note**: All other translations to date accessed via api.bible. LSB access pending via app.library.bible after LLC clarification from 316 Publishing.
