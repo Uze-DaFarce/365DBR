@@ -1348,7 +1348,7 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=6" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
   <link rel="stylesheet" href="/foundations/fl-education.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -1832,7 +1832,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=6">
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=7">
   <link rel="stylesheet" href="/foundations/fl-god.css">
 </head>
 <body data-fl-book="god" data-fl-unit-label="Day" data-fl-units="{total_days}">
@@ -2391,7 +2391,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=6" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
   <link rel="stylesheet" href="/foundations/fl-government.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -2961,7 +2961,7 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=6" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
   <link rel="stylesheet" href="/foundations/fl-love.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -3535,7 +3535,7 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=6" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
   <link rel="stylesheet" href="/foundations/fl-church.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -3747,7 +3747,7 @@ def make_case_router_html(book_statuses: dict | None = None) -> str:
   <meta charset="UTF-8" />
   <title>Routing | Foundations Library (Mt. Sinai LLC)</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=6" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
 </head>
 <body data-fl-case-router="true" style="font-family: Georgia, serif; padding: 40px;">
   <h2>Mt. Sinai LLC — Foundations Library</h2>
@@ -4078,7 +4078,7 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     core_assets_list = (
         ["/foundations/index.html"]
         + published_html_assets
-        + ["/foundations/fl-core.css?v=6"]
+        + ["/foundations/fl-core.css?v=7"]
         + published_css_assets
         + [
             "/foundations/fl-core.js?v=6",

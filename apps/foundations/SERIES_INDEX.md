@@ -1,5 +1,5 @@
 # Foundations Library — Series Structural Map (`SERIES_INDEX.md`)
-- **Build Timestamp:** `20261129_132616` (`seed_ns=1795983976746461900`) | **Published Books Indexed:** `5` (*God*, *Education*, *Government*, *Love*, *The Church*)
+- **Build Timestamp:** `20261203_180247` (`seed_ns=1796346167847719711`) | **Published Books Indexed:** `5` (*God*, *Education*, *Government*, *Love*, *The Church*)
 - **Total Structure Count:** `18 Parts` | `53 Study Units` (`8 Study Days [40 Doctrinal Points]` in Book 1 + `45 Chapters` across Books 2–5) | `53 Interactive Reviews / Labs / Heart Checks / Study Checks`
 - **Upcoming Volumes Cross-Reference Target:** Book 6 (*Time*), Book 7 (*Work & Play*), Book 8 (*Money*)
 
@@ -172,7 +172,7 @@
 - **Ch 4 — Chapter 4: Elders, Overseers, and Shepherds — Character Over Celebrity** (*Chapter 4 Personal & Family Study Check*): Shows that elder, overseer, and pastor describe one office held by a plurality of biblically qualified men who shepherd their own homes and the flock by the Word rather than celebrity-CEO flash.
 - **Ch 5 — Chapter 5: Tested Deacons — Servants Who Free the Ministry of the Word** (*Chapter 5 Personal & Family Study Check*): Establishes deacons as spiritually tested servants of practical mercy—mirroring Levitical tabernacle helpers—who steward congregation needs so elders stay devoted to prayer and preaching.
 - **Ch 6 — Chapter 6: Baptism and the Lord's Supper — The Two Ordinances of Christ** (*Chapter 6 Personal & Family Study Check*): Grounds Christ's two covenant memorials strictly in Scripture—believer's immersion after repentance and faith, and the Lord's Supper taken in solemn self-examination—refuting infant sprinkling, baptismal regeneration, and altar re-sacrifice.
-- **Ch 7 — Chapter 7: Preaching, Prayer, and Singing — Worship Regulated by God's Word** (*Chapter 7 Personal & Family Study Check*): Contrasts Nadab and Abihu's unauthorized 'strange fire' and modern seeker-sensitive concert stages with God-ordained corporate worship: plain-text preaching, earnest prayer, and congregation-wide singing of rich truth.
+- **Ch 7 — Chapter 7: Preaching, Prayer, and Singing — Worship Regulated by God's Word** (*Chapter 7 Personal & Family Study Check*): Contrasts Nadab and Abihu's unauthorized 'strange fire,' seeker-sensitive concert stages, and out-of-context cult proof-texting with God-ordained corporate worship: rightly divided whole-counsel preaching, earnest prayer, and congregation-wide singing of rich truth.
 - **Ch 8 — Chapter 8: Faithful Gathering and Cheerful Giving — Showing Up and Pitching In** (*Chapter 8 Personal & Family Study Check*): Commands face-to-face Lord's Day gathering to sharpen one another and regular, voluntary, cheerful giving handled with multi-steward transparency—rejecting both livestream-only isolation and prosperity-gospel extortion.
 - **Ch 9 — Chapter 9: Spiritual Gifts — Every Member Equipped to Build Up the Body** (*Chapter 9 Personal & Family Study Check*): Shows how every born-again member receives Spirit-given grace-gifts for orderly building up of the church while testing chaotic showmanship and private 'God told me' claims against closed Scripture.
 - **Ch 10 — Chapter 10: Wolves and Cults — Never Let Any Human Stand Between You and the Bible** (*Chapter 10 Personal & Family Study Check*): Delivers the instant cult diagnostic—exposing any group, pope, prophet, or governing board that inserts a human gatekeeper or extra book between ordinary families and the open Bible—and commands marking doctrinal wolves openly.
@@ -182,7 +182,7 @@
 - **tsur, even pinnah / akrogōniaios & petra vs. petros (צוּר / אֶבֶן פִּנָּה / ἀκρογωνιαῖος / πέτρα / πέτρος)** — *"Chief Cornerstone"* (Ch 2, Deut 32:4, Isa 28:16, Matt 16:18 & Eph 2:20 Christ the immovable Rock)
 - **paroket, katapetasma & hierateuma (פָּרֹכֶת / καταπέτασμα / ἱεράτευμα)** — *"torn temple curtain & royal priesthood"* (Ch 2, Exod 26:31–33, Matt 27:50–51 & Exod 19:6 / Rev 1:5–6 direct access through one Mediator)
 - **sōma, kallah / nymphē & koinōnia (σῶμα / כַּלָּה / νύμφη / κοινωνία)** — *"Body, Bride & covenant fellowship"* (Ch 3, Isa 62:5, Acts 2:42, 1 Cor 12:12–13 & Eph 5:25–27)
-- **zaqen / presbyteros, episkopos, ro'eh / poimēn, anepilēptos & didaktikos (זָקֵן / πρεσβύτερος / ἐπίσκοπος / רֹעֶה / ποιμήν / ἀνεπίληπτος / διδακτικός)** — *"elder, overseer & shepherd"* (Ch 4, Exod 18:21, Acts 20:17, 28, Titus 1:5–9 & 1 Pet 5:1–2)
+- **zaqen / presbyteros, episkopos, ro'eh / poimēn, anepilēptos & didaktikos (זָקֵן / πρεσβύτερος / ἐπίσκοπος / רֹעֶה / ποιμήν / ἀνεπίληπτος / διδακτικός)** — *"elder, overseer & shepherd"* (Ch 4, Num 11:16–17, Exod 18:21, Acts 20:17, 28, Titus 1:5–9 & 1 Pet 5:1–2)
 - **sharath, diakonos & dokimazō (שָׁרַת / διάκονος / δοκιμάζω)** — *"tested practical servant"* (Ch 5–6, Num 3:6, Acts 6:1–4, 1 Tim 3:8–10 & 1 Cor 11:28)
 - **zikkaron / anamnēsis, baptizō & kyriakon deipnon (זִכָּרוֹן / ἀνάμνησις / βαπτίζω / κυριακὸν δεῖπνον)** — *"remembrance, immersion & Lord's Supper"* (Ch 6, Exod 12:14, Acts 8:38, Rom 6:3–4 & 1 Cor 11:20–25)
 - **esh zarah, eulabeia, parash / kēryssō & zamar / psallō (אֵשׁ זָרָה / εὐλάβεια / פָּרַשׁ / κηρύσσω / זָמַר / ψάλλω)** — *"strange fire vs. reverent preaching & congregational singing"* (Ch 7, Lev 10:1, Neh 8:8, Col 3:16, 2 Tim 4:2 & Heb 12:28–29)
@@ -194,14 +194,14 @@
 - **Ch 1 Anchors:** 1 Kings 8:27; Acts 17:24; Deuteronomy 9:10; Acts 7:38; 1 Corinthians 1:2; 1 Peter 2:9; Colossians 1:18; Acts 5:29
 - **Ch 2 Anchors:** Deuteronomy 32:4; Isaiah 28:16; Matthew 16:16–18; Ephesians 2:19–22; 1 Peter 2:4–6; Exodus 26:31–33; Matthew 27:50–51; 1 Timothy 2:5; Hebrews 10:19–22
 - **Ch 3 Anchors:** 1 Corinthians 12:12–13; Isaiah 62:5; Ephesians 5:25–27; Matthew 13:24–26; Acts 2:41–42; Hebrews 13:17; Proverbs 18:1; Romans 12:4–5
-- **Ch 4 Anchors:** Exodus 18:21; Titus 1:5; Titus 1:7–9; Acts 20:17; Acts 20:28; 1 Peter 5:1–3; Acts 14:23; 1 Timothy 2:12–13; 1 Timothy 3:1–5
+- **Ch 4 Anchors:** Numbers 11:16–17; Exodus 18:21; Titus 1:5; Titus 1:7–9; Acts 20:17; Acts 20:28; 1 Peter 5:1–3; Acts 14:23; 1 Timothy 2:12–13; 1 Timothy 3:1–5
 - **Ch 5 Anchors:** Numbers 3:6–8; Numbers 18:2–4; Acts 6:1–4; Acts 6:7; Philippians 1:1; 1 Timothy 3:8–13; 1 Timothy 5:8–10; Mark 10:43–45
 - **Ch 6 Anchors:** Exodus 12:14; Genesis 15:6; Luke 23:42–43; Ephesians 2:8–9; Matthew 28:19; Acts 2:38; Acts 8:36–39; Romans 6:3–4; 1 Corinthians 11:23–30; Hebrews 10:10–12
-- **Ch 7 Anchors:** Leviticus 10:1–3; Psalm 96:8–9; Hebrews 12:28–29; Nehemiah 8:8; Acts 2:42; 1 Timothy 4:13; 2 Timothy 4:1–2; Colossians 3:16
-- **Ch 8 Anchors:** Mark 16:9; Acts 20:7; Hebrews 10:24–25; Proverbs 27:17; Exodus 35:29; 1 Chronicles 29:14; 1 Corinthians 16:1–2; 2 Corinthians 9:6–7; 2 Corinthians 8:20–21
+- **Ch 7 Anchors:** Leviticus 10:1–3; Psalm 96:8–9; Hebrews 12:28–29; Nehemiah 8:8; Acts 2:42; 1 Timothy 4:13; 2 Timothy 4:1–2; Jeremiah 23:36; 2 Timothy 2:15; 2 Peter 3:16; Colossians 3:16
+- **Ch 8 Anchors:** Mark 16:9; Acts 20:7; Hebrews 10:24–25; Proverbs 27:17; Exodus 35:29; 1 Chronicles 29:14; 1 Corinthians 16:1–2; 2 Corinthians 9:6–7; 2 Kings 12:10; 2 Corinthians 8:20–21
 - **Ch 9 Anchors:** Ephesians 4:11–16; Exodus 31:1–6; 1 Corinthians 12:4–7; Romans 12:6–8; Acts 2:6–8; Deuteronomy 18:20–22; Proverbs 30:5–6; 1 Corinthians 14:26; 1 Corinthians 14:33; 1 Corinthians 14:40
-- **Ch 10 Anchors:** Genesis 3:1; Deuteronomy 31:11–13; Psalm 19:7; Acts 17:11; Galatians 1:8–9; 1 John 2:26–27; Acts 20:28–31; 2 Peter 2:1–3; Jude 1:3–4; Romans 16:17–18
-- **Ch 11 Anchors:** 1 Timothy 3:15; Zechariah 4:2; Revelation 2:4–5; Matthew 28:18–20; Psalm 67:1–3; Isaiah 49:6; Acts 13:1–3; Acts 14:21–23; 1 Peter 5:4; Revelation 22:20
+- **Ch 10 Anchors:** Genesis 3:1; Matthew 4:6–7; Deuteronomy 31:11–13; Psalm 19:7; Malachi 2:8; Acts 17:11; Galatians 1:8–9; 1 John 2:26–27; Acts 20:28–31; 2 Peter 2:1–3; Jude 1:3–4; Romans 16:17–18
+- **Ch 11 Anchors:** 1 Timothy 3:15; Zechariah 4:2; Revelation 2:4–5; Matthew 28:18–20; Psalm 67:1–3; Isaiah 49:6; Acts 13:1–3; Acts 14:21–23; Exodus 12:43; Acts 8:36–39; 1 Corinthians 11:28–29; 1 Peter 5:4; Revelation 22:20
 
 ## Cross-Book Overlap Summary (Guardrails for Books 6–8: *Time*, *Work & Play*, *Money*)
 1. **Marriage & Family:** Male-female creation design (*zakar* / *neqevah*), one-flesh covenant (*ezer kenegdo*, Gen 1:27; 2:18–24; Matt 19:4–6; Eph 5:22–33), unborn life from conception (*rachamim* / *rechem* / *brephos*, Ps 139:13–16; Luke 1:41–44), courtship vs. recreational dating, and parent-led *shanan* / *paideia* discipleship (Deut 6:6–9; Ps 127:3; Eph 6:4) are thoroughly covered in **Book 1 (Day 3)**, **Book 2 (Ch 1–4)**, **Book 3 (Ch 2, 13)**, and **Book 4 (Ch 2, 6–8)**.

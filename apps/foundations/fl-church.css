@@ -256,6 +256,16 @@ h1, h2, h3, h4 {
   background: #fff;
 }
 .fl-print-blank-line { display: none; }
+.fl-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.fl-lab-actions .fl-btn { min-height: 30px; }
 
 .fl-audit-checklist {
   list-style: none;
