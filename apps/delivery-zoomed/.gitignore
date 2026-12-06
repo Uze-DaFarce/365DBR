@@ -1,5 +1,5 @@
 /test
-.ocr-secrets.json
+*ocr-secrets*.json
 ocr-secrets.json
-*secrets.json
+*secrets*
 /coaches-web
