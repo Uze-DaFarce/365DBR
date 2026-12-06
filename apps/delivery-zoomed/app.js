@@ -8,7 +8,8 @@ import {
   extractTicketsFromPhoto,
   extractOdometerFromPhoto,
   resolveApiKeys,
-  detectBackupProviderName,
+  normalizeProviderMode,
+  isPhantomTicket,
   testVisionConnections,
   isUuidKeyId,
   isValidShift4OrderNumber,
@@ -16,7 +17,7 @@ import {
   getDiagLogs,
   appendDiagLog,
   clearDiagLogs
-} from "./ocr-parser.js?v=20261201_4";
+} from "./ocr-parser.js?v=20261206_3";
 
 const STORAGE_KEY = "delivery_zoomed_state_v1";
 const SETTINGS_KEY = "delivery_zoomed_settings_v1";
@@ -42,11 +43,10 @@ const state = {
     endOdoPhoto: null
   },
   settings: {
-    visionProvider: "google",
+    visionProvider: "google_only",
     serverPin: "",
     geminiApiKey: "",
-    grokApiKey: "",
-    mistralApiKey: "",
+    openrouterApiKey: "",
     apiKey: "",
     encouragementOnlyTips: true,
     uploadFromGallery: false,
@@ -151,14 +151,18 @@ function loadPersistedSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      const { geminiKey, grokKey } = resolveApiKeys(parsed);
+      const parsed = JSON.parse(raw) || {};
+      const { geminiKey, openrouterKey } = resolveApiKeys(parsed);
       state.settings = {
-        ...state.settings,
-        ...parsed,
+        visionProvider: normalizeProviderMode(parsed.visionProvider),
+        serverPin: String(parsed.serverPin || "").trim(),
         geminiApiKey: geminiKey,
-        grokApiKey: grokKey,
-        apiKey: geminiKey
+        openrouterApiKey: openrouterKey,
+        apiKey: geminiKey,
+        encouragementOnlyTips:
+          parsed.encouragementOnlyTips !== undefined ? Boolean(parsed.encouragementOnlyTips) : true,
+        uploadFromGallery: Boolean(parsed.uploadFromGallery),
+        summaryEmail: String(parsed.summaryEmail || "").trim()
       };
     }
   } catch (_) {}
@@ -294,20 +298,29 @@ function bindEvents() {
   const updateKeyDiagnostics = () => {
     const diagEl = document.getElementById("keyDiagnosticStatus");
     if (!diagEl) return;
+    const modeVal = normalizeProviderMode(document.getElementById("settingProvider")?.value);
     const pinVal = document.getElementById("settingServerPin")?.value.trim() || "";
     const gVal = document.getElementById("settingGeminiApiKey")?.value.trim() || "";
-    const xVal = document.getElementById("settingGrokApiKey")?.value.trim() || "";
-    const mVal = document.getElementById("settingMistralApiKey")?.value.trim() || "";
-    const { geminiKey, grokKey } = resolveApiKeys({ geminiApiKey: gVal, grokApiKey: xVal });
+    const oVal = document.getElementById("settingOpenrouterApiKey")?.value.trim() || "";
+    const { geminiKey, openrouterKey } = resolveApiKeys({
+      geminiApiKey: gVal,
+      openrouterApiKey: oVal
+    });
 
-    const parts = [];
+    const modeBadge =
+      modeVal === "backup_only_test"
+        ? "🧪 Mode: OpenRouter Test Only"
+        : modeVal === "google_then_backup"
+        ? "🔄 Mode: Google → OpenRouter"
+        : "🛡️ Mode: Google Only";
+
+    const parts = [modeBadge];
     if (pinVal) {
-      parts.push(`🌐 Server Proxy PIN: set (${pinVal.length} chars)`);
+      parts.push(`🌐 Server PIN: set (${pinVal.length} chars)`);
     }
     if (geminiKey) parts.push(`✅ Google: ${geminiKey.slice(0, 6)}...`);
-    if (grokKey) parts.push(`✅ ${detectBackupProviderName(grokKey)}: ${grokKey.slice(0, 6)}...`);
-    if (mVal) parts.push(`✅ Mistral: ${mVal.slice(0, 5)}...`);
-    if (parts.length === 0) {
+    if (openrouterKey) parts.push(`✅ OpenRouter: ${openrouterKey.slice(0, 8)}...`);
+    if (!pinVal && !geminiKey && !openrouterKey) {
       parts.push("⚠️ Enter your 6-digit Driver Server PIN (or paste API keys below)");
     }
     diagEl.textContent = parts.join("  |  ");
@@ -315,14 +328,13 @@ function bindEvents() {
 
   // Settings Modal
   document.getElementById("btnOpenSettings")?.addEventListener("click", () => {
-    const { geminiKey, grokKey } = resolveApiKeys(state.settings);
-    document.getElementById("settingProvider").value = state.settings.visionProvider;
+    const { geminiKey, openrouterKey } = resolveApiKeys(state.settings);
+    document.getElementById("settingProvider").value = normalizeProviderMode(state.settings.visionProvider);
     const pinEl = document.getElementById("settingServerPin");
     if (pinEl) pinEl.value = state.settings.serverPin || "";
     document.getElementById("settingGeminiApiKey").value = geminiKey;
-    document.getElementById("settingGrokApiKey").value = grokKey;
-    const misEl = document.getElementById("settingMistralApiKey");
-    if (misEl) misEl.value = state.settings.mistralApiKey || "";
+    const orEl = document.getElementById("settingOpenrouterApiKey");
+    if (orEl) orEl.value = openrouterKey;
     document.getElementById("settingEncouragementOnly").checked = state.settings.encouragementOnlyTips;
     document.getElementById("settingUploadFromGallery").checked = Boolean(state.settings.uploadFromGallery);
     const emailEl = document.getElementById("settingSummaryEmail");
@@ -337,15 +349,13 @@ function bindEvents() {
     if (!btn) return;
     const rawPin = document.getElementById("settingServerPin")?.value.trim() || "";
     const rawGem = document.getElementById("settingGeminiApiKey")?.value.trim() || "";
-    const rawGrok = document.getElementById("settingGrokApiKey")?.value.trim() || "";
-    const rawMis = document.getElementById("settingMistralApiKey")?.value.trim() || "";
+    const rawOr = document.getElementById("settingOpenrouterApiKey")?.value.trim() || "";
     const tempSettings = {
       ...state.settings,
-      visionProvider: document.getElementById("settingProvider")?.value || "google",
+      visionProvider: normalizeProviderMode(document.getElementById("settingProvider")?.value),
       serverPin: rawPin,
       geminiApiKey: rawGem,
-      grokApiKey: rawGrok,
-      mistralApiKey: rawMis
+      openrouterApiKey: rawOr
     };
     const origLabel = btn.textContent;
     btn.disabled = true;
@@ -382,22 +392,23 @@ function bindEvents() {
     renderDiagLogsTextarea();
   });
 
+  document.getElementById("settingProvider")?.addEventListener("change", updateKeyDiagnostics);
   document.getElementById("settingServerPin")?.addEventListener("input", updateKeyDiagnostics);
   document.getElementById("settingGeminiApiKey")?.addEventListener("input", updateKeyDiagnostics);
-  document.getElementById("settingGrokApiKey")?.addEventListener("input", updateKeyDiagnostics);
-  document.getElementById("settingMistralApiKey")?.addEventListener("input", updateKeyDiagnostics);
+  document.getElementById("settingOpenrouterApiKey")?.addEventListener("input", updateKeyDiagnostics);
 
   document.getElementById("btnSaveSettings")?.addEventListener("click", () => {
     const rawPin = document.getElementById("settingServerPin")?.value.trim() || "";
     const rawGem = document.getElementById("settingGeminiApiKey").value.trim();
-    const rawGrok = document.getElementById("settingGrokApiKey").value.trim();
-    const rawMis = document.getElementById("settingMistralApiKey")?.value.trim() || "";
-    const { geminiKey, grokKey } = resolveApiKeys({ geminiApiKey: rawGem, grokApiKey: rawGrok });
-    state.settings.visionProvider = document.getElementById("settingProvider").value;
+    const rawOr = document.getElementById("settingOpenrouterApiKey")?.value.trim() || "";
+    const { geminiKey, openrouterKey } = resolveApiKeys({
+      geminiApiKey: rawGem,
+      openrouterApiKey: rawOr
+    });
+    state.settings.visionProvider = normalizeProviderMode(document.getElementById("settingProvider").value);
     state.settings.serverPin = rawPin;
     state.settings.geminiApiKey = geminiKey;
-    state.settings.grokApiKey = grokKey;
-    state.settings.mistralApiKey = rawMis;
+    state.settings.openrouterApiKey = openrouterKey;
     state.settings.apiKey = geminiKey;
     state.settings.encouragementOnlyTips = document.getElementById("settingEncouragementOnly").checked;
     state.settings.uploadFromGallery = document.getElementById("settingUploadFromGallery").checked;
@@ -1180,6 +1191,11 @@ function ingestParsedBatch(batch) {
   const diffWarnings = [];
 
   for (const item of batch) {
+    if (isPhantomTicket(item)) {
+      appendDiagLog(`⚠️ Ignored phantom/empty ticket (#${item?.orderNumber || "UNREAD"}) in ingestParsedBatch`);
+      continue;
+    }
+
     if (!item.isDelivery) {
       const alreadyIgnored = state.ignoredTickets.some((ig) => ig.orderNumber === item.orderNumber);
       if (!alreadyIgnored) {

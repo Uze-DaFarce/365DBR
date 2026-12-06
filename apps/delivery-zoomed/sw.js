@@ -3,7 +3,7 @@
  * Uses Network-First with Cache Fallback so online users always get fresh updates,
  * while rural/offline dead zones still load the full app shell and queued stops.
  */
-const CACHE_NAME = "delivery-zoomed-shell-v17";
+const CACHE_NAME = "delivery-zoomed-shell-v20";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Only cache same-origin app assets; never intercept Google/xAI Vision API calls
+  // Only cache same-origin app assets; never intercept external Vision API calls
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Delivery Zoomed — Small-Town Driver PWA</title>
-  <link rel="stylesheet" href="./styles.css?v=20261128_2" />
+  <link rel="stylesheet" href="./styles.css?v=20261206_3" />
 </head>
 <body>
   <header class="app-header">
@@ -352,10 +352,11 @@
         <input id="settingServerPin" type="password" inputmode="numeric" autocomplete="off" placeholder="e.g. 406594 (from .ocr-secrets.json)" />
       </label>
       <label>
-        Primary Vision OCR Provider (Fallback / Local Dev Mode):
+        Vision OCR Provider Mode (Applies to Server Proxy &amp; Direct Mode):
         <select id="settingProvider">
-          <option value="google">Google + Groq + Mistral Parallel Race</option>
-          <option value="grok">Groq / Mistral Primary (Google Parallel Backup)</option>
+          <option value="google_only">Google Gemini Only (Default — Safe Shift Mode)</option>
+          <option value="google_then_backup">Google Primary → OpenRouter Free Backup (Only If All Google Fail)</option>
+          <option value="backup_only_test">Test Backup Only — OpenRouter Free Vision (Skips Google)</option>
         </select>
       </label>
       <label>
@@ -363,12 +364,8 @@
         <input id="settingGeminiApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional fallback: AQ.Ab... or AIza..." />
       </label>
       <label>
-        Groq Cloud API Key (Optional fallback — uses qwen/qwen3.8-27b & meta-models/muse-spark-open):
-        <input id="settingGrokApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional fallback: gsk_..." />
-      </label>
-      <label>
-        Mistral AI API Key (Optional fallback — Free Pixtral Vision at console.mistral.ai):
-        <input id="settingMistralApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional fallback: Mistral API key" />
+        OpenRouter Free API Key (Optional backup — sk-or-... from openrouter.ai):
+        <input id="settingOpenrouterApiKey" type="text" autocomplete="off" spellcheck="false" placeholder="Optional backup: sk-or-..." />
       </label>
       <div id="keyDiagnosticStatus" class="muted"></div>
       <button id="btnTestVisionOcr" type="button" class="btn-action primary-green" style="width:100%;">🧪 Test Live Vision Models Now (3s Pre-Shift Check)</button>
@@ -401,6 +398,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261201_4"></script>
+  <script type="module" src="./app.js?v=20261206_3"></script>
 </body>
 </html>

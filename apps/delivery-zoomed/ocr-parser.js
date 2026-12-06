@@ -1,12 +1,18 @@
 /**
  * ocr-parser.js — Shift4 / SkyTab POS Ticket Vision OCR & Deterministic Rule Engine
  * Supports:
- *  1. Gemini 2.5 Flash Vision API (Structured JSON Schema, temperature: 0)
- *  2. xAI Grok Vision API (grok-2-vision-1212, temperature: 0)
+ *  1. Google Gemini Full Vision API (gemini-4-hydrogen / 3.6-flash / 3.5-flash / 3.8-flash, temperature: 0)
+ *  2. Optional OpenRouter Free Vision Backup (strictly isolated via 3-way providerMode)
  *  3. Deterministic JS Post-Verifier ensuring 100% compliance with delivery filter,
- *     surcharge rules ($3.00 standard up to $10.00), *, !!!, Soup/Salad/Drink banners,
- *     and front-curb vs. alley pin rules.
+ *     phantom-ticket rejection, surcharge rules ($3.00 standard up to $10.00), *, !!!,
+ *     Soup/Salad/Drink banners, and front-curb vs. alley pin rules.
  */
+
+export const PROVIDER_MODES = ["google_only", "google_then_backup", "backup_only_test"];
+
+export function normalizeProviderMode(val) {
+  return PROVIDER_MODES.includes(val) ? val : "google_only";
+}
 
 export const TICKET_STATUSES = [
   "On Order",
@@ -126,7 +132,7 @@ export async function compressTicketPhoto(file, maxDim = 1600, quality = 0.85) {
 }
 
 /**
- * Precision extraction prompt shared by Gemini, Mistral Pixtral, and Groq Vision.
+ * Precision extraction prompt shared by Google Gemini and OpenRouter Free Vision.
  */
 function buildExtractionSystemPrompt() {
   return `You are a precision POS thermal receipt OCR extractor for Shift4 / SkyTab POS tickets at Coach's Pizza in Conrad, MT 59425.
@@ -179,46 +185,42 @@ export function isUuidKeyId(str) {
 }
 
 /**
- * Auto-detects and normalizes Google (AQ.Ab... / AIza...) vs Backup Vision keys:
- *  - Groq Cloud: gsk_...
- *  - OpenRouter Free: sk-or-...
- *  - Mistral AI Free (Pixtral Vision): 32-char alphanumeric key from console.mistral.ai
+ * Auto-detects and normalizes Google (AQ.Ab... / AIza...) vs optional OpenRouter Free key (sk-or-...).
+ * Strips any legacy xai- / 3-letter-underscore / UUID keys automatically.
  */
 export function resolveApiKeys(settings = {}) {
   const clean = (val) => String(val || "").trim().replace(/^["']|["']$/g, "");
   const rawGem = clean(settings.geminiApiKey);
-  const rawBackup = clean(settings.groqApiKey || settings.grokApiKey);
   const rawLegacy = clean(settings.apiKey);
+  const rawOr = clean(settings.openrouterApiKey);
 
   const isGoogleKey = (k) => k.startsWith("AQ.") || k.startsWith("AIza");
-  const isBackupPrefix = (k) => k.startsWith("gsk_") || k.startsWith("sk-or-");
-  const isOldXaiKey = (k) => k.startsWith("xai-");
+  const isOpenRouterKey = (k) => k.startsWith("sk-or-");
+  const isBannedLegacyKey = (k) => k.startsWith("xai-") || /^[a-z]{3}_/i.test(k) || isUuidKeyId(k);
 
   let geminiKey = "";
-  let grokKey = "";
+  let openrouterKey = "";
 
-  for (const k of [rawGem, rawBackup, rawLegacy].filter(Boolean)) {
-    if (isUuidKeyId(k) || isOldXaiKey(k)) continue;
+  for (const k of [rawGem, rawLegacy, rawOr].filter(Boolean)) {
+    if (isBannedLegacyKey(k)) continue;
     if (isGoogleKey(k) && !geminiKey) {
       geminiKey = k;
-    } else if (isBackupPrefix(k) && !grokKey) {
-      grokKey = k;
+    } else if (isOpenRouterKey(k) && !openrouterKey) {
+      openrouterKey = k;
     }
   }
 
-  if (!geminiKey && rawGem && !isBackupPrefix(rawGem) && !isOldXaiKey(rawGem) && !isUuidKeyId(rawGem)) geminiKey = rawGem;
-  if (!geminiKey && rawLegacy && !isBackupPrefix(rawLegacy) && !isOldXaiKey(rawLegacy) && !isUuidKeyId(rawLegacy)) geminiKey = rawLegacy;
-  // Allow Mistral keys (no gsk_ prefix) in the Backup Key box
-  if (!grokKey && rawBackup && !isGoogleKey(rawBackup) && !isOldXaiKey(rawBackup) && !isUuidKeyId(rawBackup)) grokKey = rawBackup;
+  if (!geminiKey && rawGem && !isOpenRouterKey(rawGem) && !isBannedLegacyKey(rawGem)) {
+    geminiKey = rawGem;
+  }
+  if (!geminiKey && rawLegacy && !isOpenRouterKey(rawLegacy) && !isBannedLegacyKey(rawLegacy)) {
+    geminiKey = rawLegacy;
+  }
+  if (!openrouterKey && rawOr && !isGoogleKey(rawOr) && !isBannedLegacyKey(rawOr)) {
+    openrouterKey = rawOr;
+  }
 
-  return { geminiKey, grokKey };
-}
-
-export function detectBackupProviderName(key) {
-  if (!key) return "None";
-  if (key.startsWith("gsk_")) return "Groq";
-  if (key.startsWith("sk-or-")) return "OpenRouter";
-  return "Mistral Pixtral";
+  return { geminiKey, openrouterKey };
 }
 
 async function withScreenWakeLock(fn) {
@@ -255,10 +257,10 @@ async function waitForNetworkRecoveryIfNeeded() {
 }
 
 const HYDROGEN_MODEL = "gemini-4-hydrogen";
-const LAST_WORKING_MODEL_KEY = "delivery_zoomed_last_google_model_v3";
-const DEAD_404_MODELS_KEY = "delivery_zoomed_dead_models_v2";
-const GOOGLE_MODELS_CACHE_KEY = "delivery_zoomed_google_models_cache_v3";
-const BACKUP_MODELS_CACHE_KEY = "delivery_zoomed_backup_models_cache_v2";
+const LAST_WORKING_MODEL_KEY = "delivery_zoomed_last_google_model_v4";
+const DEAD_404_MODELS_KEY = "delivery_zoomed_dead_models_v4";
+const GOOGLE_MODELS_CACHE_KEY = "delivery_zoomed_google_models_cache_v4";
+const OPENROUTER_MODELS_CACHE_KEY = "delivery_zoomed_openrouter_models_cache_v3";
 
 const FALLBACK_GOOGLE_MODELS = [
   HYDROGEN_MODEL,
@@ -266,6 +268,8 @@ const FALLBACK_GOOGLE_MODELS = [
   "gemini-3.5-flash",
   "gemini-3.8-flash"
 ];
+
+const ALLOWED_GOOGLE_WINNERS = new Set(FALLBACK_GOOGLE_MODELS);
 
 function getDead404Models() {
   try {
@@ -275,15 +279,11 @@ function getDead404Models() {
       if (Array.isArray(arr)) return new Set(arr);
     }
   } catch (_) {}
-  return new Set([
-    "gemma-3-27b-it",
-    "gemini-2.5-flash",
-    "meta-llama/llama-4-scout-17b-16e-instruct",
-    "meta-llama/llama-4-maverick-17b-128e-instruct"
-  ]);
+  return new Set(["gemma-3-27b-it", "gemini-2.5-flash"]);
 }
 
 function markModelDead404(modelId) {
+  if (!modelId || modelId === "openrouter/free") return;
   try {
     const set = getDead404Models();
     set.add(modelId);
@@ -291,19 +291,25 @@ function markModelDead404(modelId) {
   } catch (_) {}
 }
 
+function isAllowedGoogleWinner(modelName) {
+  if (!modelName || /lite/i.test(modelName)) return false;
+  return ALLOWED_GOOGLE_WINNERS.has(modelName);
+}
+
 function getLastWorkingGoogleModel() {
   try {
     const saved = localStorage.getItem(LAST_WORKING_MODEL_KEY);
-    // Never promote a -lite model to #1
-    if (saved && !/lite/i.test(saved) && !getDead404Models().has(saved)) return saved;
+    if (saved && isAllowedGoogleWinner(saved) && !getDead404Models().has(saved)) {
+      return saved;
+    }
   } catch (_) {}
   return "";
 }
 
 function recordWorkingGoogleModel(modelName) {
   try {
-    // Never promote flash-lite / -lite models to #1
-    if (modelName && !/lite/i.test(modelName)) {
+    // Strictly allow ONLY full non-lite Google Gemini models to be promoted
+    if (isAllowedGoogleWinner(modelName)) {
       localStorage.setItem(LAST_WORKING_MODEL_KEY, modelName);
     }
   } catch (_) {}
@@ -321,10 +327,10 @@ function scoreGoogleModelPriority(id) {
   // ACCURACY FIRST: Move ALL flash-lite / -lite models to absolute bottom (999)
   if (/lite/i.test(id)) return 999;
   if (id === HYDROGEN_MODEL) return 10;
-  if (/^gemini-4.*pro/i.test(id)) return 12;
-  if (id === "gemini-3.6-flash") return 14;
-  if (id === "gemini-3.5-flash") return 16;
-  if (id === "gemini-3.8-flash") return 18;
+  if (id === "gemini-3.6-flash") return 12;
+  if (id === "gemini-3.5-flash") return 14;
+  if (id === "gemini-3.8-flash") return 16;
+  if (/^gemini-4.*pro/i.test(id)) return 18;
   if (/^gemini-(3|4).*pro/i.test(id)) return 20;
   if (/^gemini-(3|4).*flash$/i.test(id)) return 22;
   return 60;
@@ -357,8 +363,7 @@ export async function discoverLiveGoogleModels(apiKey, forceRefresh = false) {
           const id = String(m.name || "").replace(/^models\//, "");
           if (dead.has(id)) return false;
           if (/embedding|imagen|veo|tts|audio|whisper|aqa|learnlm|robotics|computer-use|thinking/i.test(id)) return false;
-          // Keep Gemini 3.x / 4.x flash, flash-lite, and hydrogen vision-capable models
-          return /^gemini-(3|4)/i.test(id) && (/flash|hydrogen/i.test(id));
+          return /^gemini-(3|4)/i.test(id) && (/flash|pro|hydrogen/i.test(id));
         })
         .map((m) => String(m.name || "").replace(/^models\//, ""));
 
@@ -385,113 +390,104 @@ function orderGoogleModelsWithWinner(models) {
   return models;
 }
 
-export async function discoverBackupVisionCandidates(backupKey, forceRefresh = false) {
-  if (!backupKey) return [];
+function scoreOpenRouterFreeModel(id) {
+  let base = 24;
+  const m = String(id).match(/(?:^|[^0-9])(\d{1,3})b(?:[^a-z0-9]|$)/i);
+  if (m) {
+    const b = Number(m[1]);
+    if (b >= 70) base = 10;
+    else if (b >= 30) base = 14;
+    else if (b >= 20) base = 18;
+    else if (b >= 12) base = 24;
+    else if (b >= 7) base = 34;
+    else base = 55;
+  }
+  if (/vl|vision|qwen|internvl|kimi/i.test(id)) {
+    base -= 4;
+  }
+  return base;
+}
+
+export async function discoverBackupVisionCandidates({ openrouterKey = "" } = {}, forceRefresh = false) {
+  if (!openrouterKey) return [];
   const dead = getDead404Models();
-  const providerName = detectBackupProviderName(backupKey);
-
-  // 1. Mistral AI Vision — Dynamically query /v1/models for capabilities.vision === true!
-  if (providerName === "Mistral Pixtral") {
-    let models = ["mistral-large-latest", "mistral-medium-latest", "mistral-small-latest"].filter((m) => !dead.has(m));
-    try {
-      const res = await fetchWithTimeout(
-        "https://api.mistral.ai/v1/models",
-        { headers: { Authorization: `Bearer ${backupKey}` } },
-        5000
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const liveVision = [
-          ...new Set(
-            (data.data || [])
-              .filter((m) => m?.capabilities?.vision === true && !dead.has(m.id))
-              .map((m) => m.id)
-          )
-        ];
-        if (liveVision.length > 0) {
-          liveVision.sort((a, b) => {
-            const rank = (id) =>
-              /^mistral-large/i.test(id) ? 1 : /^mistral-medium/i.test(id) ? 2 : /^mistral-small/i.test(id) ? 3 : 4;
-            return rank(a) - rank(b);
-          });
-          models = liveVision;
-          appendDiagLog(`🔍 Live Mistral vision models: ${models.slice(0, 4).join(", ")}`);
-        }
-      }
-    } catch (_) {}
-    return models.slice(0, 2).map((modelId) => ({
-      provider: "Mistral",
-      endpoint: "https://api.mistral.ai/v1/chat/completions",
-      apiKey: backupKey,
-      modelId
-    }));
-  }
-
-  // 2. OpenRouter (:free vision models)
-  if (providerName === "OpenRouter") {
-    const models = ["google/gemma-3-27b-it:free", "qwen/qwen2.5-vl-72b-instruct:free"].filter((m) => !dead.has(m));
-    return models.map((modelId) => ({
-      provider: "OpenRouter",
-      endpoint: "https://openrouter.ai/api/v1/chat/completions",
-      apiKey: backupKey,
-      modelId
-    }));
-  }
-
-  // 3. Groq Cloud (gsk_...) — Include Groq's current vision models (qwen/qwen3.8-27b & meta-models/muse-spark-open)
-  // plus any newly added vision models from /openai/v1/models, excluding any 404s!
-  const knownGroqVisionModels = [
-    "qwen/qwen3.8-27b",
-    "meta-models/muse-spark-open"
-  ];
+  let discovered = null;
 
   if (!forceRefresh) {
     try {
-      const cached = JSON.parse(localStorage.getItem(BACKUP_MODELS_CACHE_KEY) || "null");
-      if (cached && Date.now() - cached.ts < 2 * 60 * 60 * 1000 && Array.isArray(cached.models) && cached.models.length > 0) {
-        return cached.models
-          .filter((m) => !dead.has(m))
-          .map((modelId) => ({
-            provider: "Groq",
-            endpoint: "https://api.groq.com/openai/v1/chat/completions",
-            apiKey: backupKey,
-            modelId
-          }));
+      const cached = JSON.parse(localStorage.getItem(OPENROUTER_MODELS_CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.ts < 60 * 60 * 1000 && Array.isArray(cached.models) && cached.models.length > 0) {
+        const alive = cached.models.filter((m) => !dead.has(m));
+        if (alive.length > 0) discovered = alive;
       }
     } catch (_) {}
   }
 
-  let mergedIds = [...knownGroqVisionModels.filter((m) => !dead.has(m))];
-  try {
-    const res = await fetchWithTimeout(
-      "https://api.groq.com/openai/v1/models",
-      { headers: { Authorization: `Bearer ${backupKey}` } },
-      5000
-    );
-    if (res.ok) {
-      const data = await res.json();
-      const activeSet = new Set((data.data || []).filter((m) => m.active !== false).map((m) => m.id));
-      const extraVision = [...activeSet].filter(
-        (id) => !dead.has(id) && /vision|vl|qwen3\.[89]|muse-spark|pixtral|llava/i.test(id)
+  if (!discovered) {
+    try {
+      const res = await fetchWithTimeout(
+        "https://openrouter.ai/api/v1/models?input_modalities=image",
+        { headers: { Authorization: `Bearer ${openrouterKey}` } },
+        6000
       );
-      // Keep knownGroqVisionModels that exist in activeSet (or all if activeSet didn't filter them) + any extra discovered
-      const verifiedKnown = mergedIds.filter((id) => activeSet.size === 0 || activeSet.has(id));
-      mergedIds = [...new Set([...(verifiedKnown.length > 0 ? verifiedKnown : mergedIds), ...extraVision])];
-      localStorage.setItem(BACKUP_MODELS_CACHE_KEY, JSON.stringify({ ts: Date.now(), models: mergedIds }));
-      appendDiagLog(`🔍 Live Groq vision models: ${mergedIds.join(", ") || "none"}`);
+      if (res.ok) {
+        const data = await res.json();
+        const nonReasoning = [];
+        const reasoningFallback = [];
+
+        for (const m of data.data || []) {
+          const id = String(m?.id || "");
+          if (!id || id === "openrouter/free" || dead.has(id)) continue;
+          const inMods = m?.architecture?.input_modalities || [];
+          const modStr = String(m?.architecture?.modality || "");
+          const hasImage =
+            (Array.isArray(inMods) && inMods.includes("image")) || /image/i.test(modStr);
+          if (!hasImage) continue;
+          const pPrice = String(m?.pricing?.prompt ?? "1");
+          const cPrice = String(m?.pricing?.completion ?? "1");
+          const isZero =
+            (pPrice === "0" || Number(pPrice) === 0) && (cPrice === "0" || Number(cPrice) === 0);
+          if (!id.endsWith(":free") || !isZero) continue;
+
+          if (/reasoning|thinking|-r1\b|-qwq\b/i.test(id)) {
+            reasoningFallback.push(id);
+          } else {
+            nonReasoning.push(id);
+          }
+        }
+
+        const freeVision = [
+          ...new Set(nonReasoning.length > 0 ? nonReasoning : reasoningFallback)
+        ];
+
+        if (freeVision.length > 0) {
+          freeVision.sort((a, b) => scoreOpenRouterFreeModel(a) - scoreOpenRouterFreeModel(b));
+          localStorage.setItem(OPENROUTER_MODELS_CACHE_KEY, JSON.stringify({ ts: Date.now(), models: freeVision }));
+          discovered = freeVision;
+        }
+      }
+    } catch (err) {
+      appendDiagLog(`⚠️ OpenRouter /models lookup skipped (${err.message}) — using openrouter/free`);
     }
-  } catch (err) {
-    appendDiagLog(`⚠️ Groq /models check skipped (${err.message}) — using ${mergedIds.join(", ")}`);
   }
 
-  return mergedIds
-    .filter((m) => !dead.has(m))
-    .map((modelId) => ({
-      provider: "Groq",
-      endpoint: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: backupKey,
-      modelId
-    }));
+  const finalIds = Array.isArray(discovered) && discovered.length > 0
+    ? discovered.slice(0, 9)
+    : ["openrouter/free"];
+  appendDiagLog(`🔍 OpenRouter non-reasoning vision pool (${finalIds.length}): ${finalIds.join(", ")}`);
+
+  const chunks = [];
+  for (let i = 0; i < finalIds.length; i += 3) {
+    chunks.push(finalIds.slice(i, i + 3));
+  }
+
+  return chunks.map((chunk) => ({
+    provider: "OpenRouter",
+    endpoint: "https://openrouter.ai/api/v1/chat/completions",
+    apiKey: openrouterKey,
+    modelId: chunk[0],
+    modelsFallback: chunk
+  }));
 }
 
 function extractJsonObject(rawText) {
@@ -532,7 +528,7 @@ async function fetchWithTimeout(url, options, timeoutMs = 42000, onTick = null, 
     return await fetch(url, { ...options, signal: controller.signal });
   } catch (err) {
     if (externalSignal?.aborted) {
-      throw new Error("Cancelled (another model already finished)");
+      throw new Error("Cancelled (another model in same phase finished)");
     }
     if (err.name === "AbortError") {
       throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s`);
@@ -581,7 +577,7 @@ async function runSingleGoogleCandidate(modelName, compressed, apiKey, onProgres
   for (let attempt = 1; attempt <= 2; attempt++) {
     if (raceSignal?.aborted) throw new Error("Cancelled");
     const mStart = Date.now();
-    appendDiagLog(`🚀 Racing Google ${modelName}${attempt > 1 ? " (retry)" : ""}...`);
+    appendDiagLog(`🚀 Launching Google ${modelName}${attempt > 1 ? " (retry)" : ""}...`);
     onProgress(`⚡ Scanning with ${modelName}...`);
 
     let res;
@@ -603,7 +599,6 @@ async function runSingleGoogleCandidate(modelName, compressed, apiKey, onProgres
       if (raceSignal?.aborted) throw err;
       const elapsed = Date.now() - mStart;
       appendDiagLog(`⏱️ Google ${modelName} network/timeout in ${elapsed}ms: ${err.message}`);
-      // If fetch failed immediately (< 1.5s), wait for Wi-Fi -> cellular recovery and retry once!
       if (attempt === 1 && /failed to fetch|network/i.test(err.message)) {
         await waitForNetworkRecoveryIfNeeded();
         continue;
@@ -642,32 +637,35 @@ async function runSingleGoogleCandidate(modelName, compressed, apiKey, onProgres
   throw new Error(`(${modelName}): exhausted`);
 }
 
-async function runSingleOpenAiVisionCandidate(cand, compressed, onProgress, raceSignal) {
-  const shortName = `${cand.provider} ${cand.modelId.split("/").pop()}`;
+async function runSingleOpenAiVisionCandidate(cand, compressed, onProgress, raceSignal, customPrompt = null) {
+  const chunk = Array.isArray(cand.modelsFallback) && cand.modelsFallback.length > 0 ? cand.modelsFallback : [cand.modelId];
+  const shortParts = chunk.map((m) => (m === "openrouter/free" ? "openrouter/free" : m.split("/").pop()));
+  const shortName = `${cand.provider} [${shortParts.join(" → ")}]`;
   const mStart = Date.now();
-  appendDiagLog(`🚀 Racing ${shortName}...`);
+  appendDiagLog(`🚀 Launching ${shortName}...`);
   onProgress(`⚡ Scanning with ${shortName}...`);
 
-  const imageUrlField =
-    cand.provider === "Mistral"
-      ? `data:${compressed.mimeType};base64,${compressed.base64Data}`
-      : { url: `data:${compressed.mimeType};base64,${compressed.base64Data}` };
+  const promptText =
+    customPrompt ||
+    `${buildExtractionSystemPrompt()}\n\nExtract all Shift4 / SkyTab POS tickets in this photo into strict JSON with top-level key 'tickets'. Output raw JSON only.`;
 
   const payload = {
-    model: cand.modelId,
+    model: chunk[0],
+    ...(chunk.length > 1 ? { models: chunk } : {}),
     temperature: 0,
-    response_format: { type: "json_object" },
+    max_tokens: 2200,
+    reasoning: { exclude: true },
     messages: [
       {
         role: "user",
         content: [
           {
             type: "text",
-            text: `${buildExtractionSystemPrompt()}\n\nExtract all Shift4 / SkyTab POS tickets in this photo into strict JSON with top-level key 'tickets'. Output raw JSON only.`
+            text: promptText
           },
           {
             type: "image_url",
-            image_url: imageUrlField
+            image_url: { url: `data:${compressed.mimeType};base64,${compressed.base64Data}` }
           }
         ]
       }
@@ -693,30 +691,37 @@ async function runSingleOpenAiVisionCandidate(cand, compressed, onProgress, race
 
   if (res.ok) {
     const data = await res.json();
+    if (data?.error) {
+      const upMsg = data.error?.message || JSON.stringify(data.error);
+      appendDiagLog(`❌ ${shortName} upstream error in ${Date.now() - mStart}ms: ${String(upMsg).slice(0, 120)}`);
+      throw new Error(`(${shortName}: ${String(upMsg).slice(0, 80)})`);
+    }
     const content = data?.choices?.[0]?.message?.content || "{}";
     const parsed = extractJsonObject(content);
     const tickets = Array.isArray(parsed.tickets) ? parsed.tickets : [parsed];
-    appendDiagLog(`✅ ${shortName} WON in ${Date.now() - mStart}ms (${tickets.length} ticket(s))`);
-    return { tickets, modelName: shortName };
+    const resolvedName = data?.model ? `${cand.provider} ${data.model}` : shortName;
+    appendDiagLog(`✅ ${resolvedName} WON in ${Date.now() - mStart}ms (${tickets.length} ticket(s))`);
+    return { tickets, parsed, modelName: resolvedName };
   }
 
   const errText = await res.text();
-  if (res.status === 404 || (res.status === 400 && /invalid_model/i.test(errText))) {
+  const isDataPolicy404 = res.status === 404 && /data policy/i.test(errText);
+  if (chunk.length === 1 && !isDataPolicy404 && (res.status === 404 || (res.status === 400 && /invalid_model/i.test(errText)))) {
     markModelDead404(cand.modelId);
-    appendDiagLog(`🚫 ${shortName} HTTP ${res.status} (invalid model) — permanently blacklisted`);
+    appendDiagLog(`🚫 ${shortName} HTTP ${res.status} (retired/invalid model) — permanently blacklisted`);
   } else {
-    appendDiagLog(`❌ ${shortName} HTTP ${res.status} in ${Date.now() - mStart}ms: ${errText.slice(0, 120)}`);
+    const policyHint = isDataPolicy404 ? " [Enable free endpoints at openrouter.ai/settings/privacy]" : "";
+    appendDiagLog(`❌ ${shortName} HTTP ${res.status} in ${Date.now() - mStart}ms: ${errText.slice(0, 120)}${policyHint}`);
   }
   throw new Error(`(${shortName} • HTTP ${res.status})`);
 }
 
 /**
- * Staggered Parallel Racer:
- * Launches Candidate #1 immediately. Every 5.5s (OR immediately if the active candidate fails fast),
- * launches the next live candidate in parallel while keeping slower ones alive up to 42s.
- * First valid JSON response wins and immediately aborts all remaining in-flight requests!
+ * Staggered Racer Within a Single Phase:
+ * Launches Candidate #1 immediately. Every 8.0s (OR immediately if an active candidate fails fast),
+ * launches the next candidate in the SAME phase while keeping slower ones alive up to 42s.
  */
-async function raceVisionCandidates(candidates, onProgress) {
+async function raceVisionCandidates(candidates, onProgress, staggerMs = 8000) {
   const raceController = new AbortController();
   let settled = false;
   let nextIdx = 0;
@@ -729,7 +734,7 @@ async function raceVisionCandidates(candidates, onProgress) {
     const launchNext = () => {
       if (settled || nextIdx >= candidates.length) {
         if (!settled && inFlight === 0) {
-          reject(new Error(errors.join(" → ") || "All vision models failed."));
+          reject(new Error(errors.join(" → ") || "All vision models in phase failed."));
         }
         return;
       }
@@ -741,7 +746,7 @@ async function raceVisionCandidates(candidates, onProgress) {
         clearTimeout(staggerTimer);
         staggerTimer = setTimeout(() => {
           if (!settled) launchNext();
-        }, 5500);
+        }, staggerMs);
       }
 
       fn(raceController.signal)
@@ -756,7 +761,6 @@ async function raceVisionCandidates(candidates, onProgress) {
           inFlight--;
           if (settled) return;
           errors.push(err.message || String(err));
-          // Fast failure (< 5.5s): launch the next candidate right away with zero dead wait!
           clearTimeout(staggerTimer);
           if (nextIdx < candidates.length) {
             launchNext();
@@ -770,13 +774,43 @@ async function raceVisionCandidates(candidates, onProgress) {
   });
 }
 
-async function callServerOcrProxy(mode, compressed, serverPin, onProgress = () => {}) {
+/**
+ * Strict Sequential Phase Runner:
+ * Never launches the next phase until EVERY in-flight request in the current phase has failed (inFlight === 0).
+ */
+async function runPhasedVisionCandidates(phases, onProgress) {
+  const nonEmpty = phases.filter((p) => Array.isArray(p.runners) && p.runners.length > 0);
+  if (nonEmpty.length === 0) {
+    throw new Error("No live Vision models discovered for the selected provider mode.");
+  }
+
+  const phaseErrors = [];
+  for (const phase of nonEmpty) {
+    try {
+      return await raceVisionCandidates(phase.runners, onProgress, phase.staggerMs ?? 8000);
+    } catch (err) {
+      appendDiagLog(`⚠️ Phase [${phase.name}] exhausted: ${err.message}`);
+      phaseErrors.push(`${phase.name}: ${err.message}`);
+    }
+  }
+  throw new Error(phaseErrors.join(" | "));
+}
+
+async function callServerOcrProxy(mode, compressed, serverPin, providerMode = "google_only", onProgress = () => {}) {
   const pin = String(serverPin || "").trim();
   if (!pin) return null;
 
+  const normalizedMode = normalizeProviderMode(providerMode);
+  const modeLabel =
+    normalizedMode === "backup_only_test"
+      ? "Backup Test (OpenRouter Free)"
+      : normalizedMode === "google_then_backup"
+      ? "Google Gemini Primary → OpenRouter Backup"
+      : "Google Gemini Only";
+
   const t0 = Date.now();
-  appendDiagLog(`🌐 Sending photo to Server Fiber Proxy (ocr-proxy.php, mode=${mode})...`);
-  onProgress("🌐 Racing Google + Groq + Mistral on Server Fiber...");
+  appendDiagLog(`🌐 Sending photo to Server Fiber Proxy (ocr-proxy.php, mode=${mode}, providerMode=${normalizedMode})...`);
+  onProgress(`🌐 Scanning on Server Fiber (${modeLabel})...`);
 
   let res;
   try {
@@ -788,12 +822,13 @@ async function callServerOcrProxy(mode, compressed, serverPin, onProgress = () =
         body: JSON.stringify({
           pin,
           mode,
+          providerMode: normalizedMode,
           base64Data: compressed.base64Data,
           mimeType: compressed.mimeType
         })
       },
-      44000,
-      (sec) => onProgress(`🌐 Server Fiber OCR racing (${sec}s)...`)
+      75000,
+      (sec) => onProgress(`🌐 Server Fiber OCR (${modeLabel} • ${sec}s)...`)
     );
   } catch (err) {
     appendDiagLog(`⚠️ Server Proxy unreachable in ${Date.now() - t0}ms (${err.message}) — checking phone fallback`);
@@ -831,6 +866,36 @@ async function callServerOcrProxy(mode, compressed, serverPin, onProgress = () =
   return { ok: false, code: data?.code, error: errMsg };
 }
 
+function buildPhasesForProviderMode(providerMode, nonLiteGoogleRunners, liteEmergencyRunners, backupRunners) {
+  if (providerMode === "backup_only_test") {
+    return [{ name: "Backup Test Only", runners: backupRunners, staggerMs: 8000 }];
+  }
+  if (providerMode === "google_then_backup") {
+    return [
+      { name: "Google Primary", runners: nonLiteGoogleRunners, staggerMs: 8000 },
+      { name: "Sequential Backup", runners: backupRunners, staggerMs: 8000 },
+      { name: "Google Lite Emergency", runners: liteEmergencyRunners, staggerMs: 8000 }
+    ];
+  }
+  // Default: google_only (Zero backup providers permitted)
+  return [
+    { name: "Google Full", runners: nonLiteGoogleRunners, staggerMs: 8000 },
+    { name: "Google Lite Emergency", runners: liteEmergencyRunners, staggerMs: 8000 }
+  ];
+}
+
+function hasDirectKeysForMode(providerMode, geminiKey, openrouterKey) {
+  if (providerMode === "google_only") return Boolean(geminiKey);
+  if (providerMode === "backup_only_test") return Boolean(openrouterKey);
+  return Boolean(geminiKey || openrouterKey);
+}
+
+function canFallbackAfterProxyFailure(proxyRes) {
+  if (!proxyRes) return true;
+  if (proxyRes.unavailable) return true;
+  return ["SECRETS_NOT_CONFIGURED", "NO_GOOGLE_KEY_ON_SERVER", "NO_BACKUP_KEY_ON_SERVER"].includes(proxyRes.code);
+}
+
 export async function extractTicketsFromPhoto(file, settings, mapRules, onProgress = () => {}) {
   return withScreenWakeLock(async () => {
     const t0 = Date.now();
@@ -839,50 +904,61 @@ export async function extractTicketsFromPhoto(file, settings, mapRules, onProgre
     const sizeKb = Math.round((compressed.base64Data.length * 3) / 4 / 1024);
     const compMs = Date.now() - t0;
     appendDiagLog(`📸 Ticket photo compressed: ${compressed.width}×${compressed.height} (${sizeKb} KB) in ${compMs}ms`);
-    onProgress(`📸 Photo compressed (${compressed.width}×${compressed.height}, ${sizeKb} KB). Starting parallel OCR...`);
+    onProgress(`📸 Photo compressed (${compressed.width}×${compressed.height}, ${sizeKb} KB). Starting OCR...`);
 
     const serverPin = String(settings.serverPin || "").trim();
-    const provider = settings.visionProvider || "google";
-    const { geminiKey, grokKey } = resolveApiKeys(settings);
-    const mistralKey = String(settings.mistralApiKey || "").trim();
+    const providerMode = normalizeProviderMode(settings.visionProvider);
+    const { geminiKey, openrouterKey } = resolveApiKeys(settings);
 
     // 1. Try Server Fiber Proxy FIRST whenever Driver Server PIN is set!
     let proxyError = null;
     if (serverPin) {
-      const proxyRes = await callServerOcrProxy("tickets", compressed, serverPin, onProgress);
+      const proxyRes = await callServerOcrProxy("tickets", compressed, serverPin, providerMode, onProgress);
       if (proxyRes?.ok && Array.isArray(proxyRes.tickets) && proxyRes.tickets.length > 0) {
-        onProgress(`✅ Parsed ${proxyRes.tickets.length} ticket(s) using ${proxyRes.modelName}!`);
-        return proxyRes.tickets.map((raw, idx) => {
-          const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
-          t.parsedByModel = proxyRes.modelName;
-          t.failoverNotice = null;
-          return t;
-        });
+        const verifiedProxyTickets = proxyRes.tickets
+          .map((raw, idx) => {
+            const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
+            if (!t) return null;
+            t.parsedByModel = proxyRes.modelName;
+            t.failoverNotice = null;
+            return t;
+          })
+          .filter(Boolean);
+
+        if (verifiedProxyTickets.length === 0) {
+          throw new Error("Vision extraction returned only empty/unreadable ticket objects. Please re-snap clearly.");
+        }
+        onProgress(`✅ Parsed ${verifiedProxyTickets.length} ticket(s) using ${proxyRes.modelName}!`);
+        return verifiedProxyTickets;
       }
       proxyError = proxyRes?.error || null;
-      if (!geminiKey && !grokKey && !mistralKey) {
-        throw new Error(proxyError || "Server OCR Proxy failed and no fallback API keys are saved on this phone.");
+      if (!canFallbackAfterProxyFailure(proxyRes) || !hasDirectKeysForMode(providerMode, geminiKey, openrouterKey)) {
+        throw new Error(
+          proxyError || `Server OCR Proxy failed (${providerMode}) and no matching fallback API key is saved on this phone.`
+        );
       }
     }
 
-    // 2. Browser-Direct Staggered Parallel Race (Used on localhost or if Server Proxy isn't configured yet)
-    const backupName = detectBackupProviderName(grokKey);
+    // 2. Browser-Direct Phased Execution (Honors exact 3-way providerMode)
     appendDiagLog(
-      `🔑 Direct OCR | Primary=${provider} | Google=${geminiKey ? `${geminiKey.slice(0, 6)}...` : "none"} | ${backupName}=${grokKey ? `${grokKey.slice(0, 6)}...` : "none"} | Mistral=${mistralKey ? `${mistralKey.slice(0, 5)}...` : "none"}`
+      `🔑 Direct OCR | Mode=${providerMode} | Google=${geminiKey ? `${geminiKey.slice(0, 6)}...` : "none"} | OpenRouter=${openrouterKey ? `${openrouterKey.slice(0, 8)}...` : "none"}`
     );
 
-    if (!geminiKey && !grokKey && !mistralKey) {
-      appendDiagLog("❌ No Server PIN or Vision API keys configured.");
-      throw new Error("Open ⚙️ Settings and enter either your 6-digit Driver Server PIN or a Vision API key.");
+    if (!hasDirectKeysForMode(providerMode, geminiKey, openrouterKey)) {
+      appendDiagLog(`❌ Missing required key(s) for mode=${providerMode}.`);
+      if (providerMode === "backup_only_test") {
+        throw new Error("Backup Test Mode requires an OpenRouter API key (sk-or-...) in .ocr-secrets.json or ⚙️ Settings.");
+      }
+      throw new Error("Open ⚙️ Settings and enter either your 6-digit Driver Server PIN or a Google Gemini API key.");
     }
 
-    const [googleModels, backupCands, mistralCands] = await Promise.all([
-      geminiKey ? discoverLiveGoogleModels(geminiKey) : Promise.resolve([]),
-      grokKey ? discoverBackupVisionCandidates(grokKey) : Promise.resolve([]),
-      mistralKey ? discoverBackupVisionCandidates(mistralKey) : Promise.resolve([])
-    ]);
+    const needGoogle = providerMode !== "backup_only_test" && Boolean(geminiKey);
+    const needBackup = providerMode !== "google_only" && Boolean(openrouterKey);
 
-    const allBackupCands = [...backupCands, ...mistralCands];
+    const [googleModels, backupCands] = await Promise.all([
+      needGoogle ? discoverLiveGoogleModels(geminiKey) : Promise.resolve([]),
+      needBackup ? discoverBackupVisionCandidates({ openrouterKey }) : Promise.resolve([])
+    ]);
 
     const nonLiteGoogleModels = googleModels.filter((m) => !/lite/i.test(m));
     const liteGoogleModels = googleModels.filter((m) => /lite/i.test(m));
@@ -890,28 +966,18 @@ export async function extractTicketsFromPhoto(file, settings, mapRules, onProgre
     const nonLiteGoogleRunners = nonLiteGoogleModels.slice(0, 4).map(
       (m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig)
     );
-    const backupRunners = allBackupCands.slice(0, 4).map(
-      (c) => (sig) => runSingleOpenAiVisionCandidate(c, compressed, onProgress, sig)
-    );
     const liteEmergencyRunners = liteGoogleModels.slice(0, 1).map(
       (m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig)
     );
+    const backupRunners = backupCands.slice(0, 4).map(
+      (c) => (sig) => runSingleOpenAiVisionCandidate(c, compressed, onProgress, sig)
+    );
 
-    // Accuracy-first ordering: accurate Google models + Backup models first, and flash-lite strictly dead last!
-    let candidates = [];
-    if (provider === "grok" && backupRunners.length > 0) {
-      candidates = [...backupRunners, ...nonLiteGoogleRunners, ...liteEmergencyRunners];
-    } else {
-      candidates = [...nonLiteGoogleRunners, ...backupRunners, ...liteEmergencyRunners];
-    }
-
-    if (candidates.length === 0) {
-      throw new Error("No live Vision models discovered on your API key(s). Tap 🧪 Test Vision in Settings.");
-    }
+    const phases = buildPhasesForProviderMode(providerMode, nonLiteGoogleRunners, liteEmergencyRunners, backupRunners);
 
     let res;
     try {
-      res = await raceVisionCandidates(candidates, onProgress);
+      res = await runPhasedVisionCandidates(phases, onProgress);
     } catch (err) {
       appendDiagLog(`❌ Scan failed after ${Date.now() - t0}ms: ${err.message}`);
       throw new Error(`Vision scan failed: ${err.message}`);
@@ -924,15 +990,25 @@ export async function extractTicketsFromPhoto(file, settings, mapRules, onProgre
       throw new Error("Vision extraction returned no tickets.");
     }
 
-    appendDiagLog(`✅ Scan complete: ${rawTickets.length} ticket(s) via ${winningModel} in ${Date.now() - t0}ms total`);
-    onProgress(`✅ Parsed ${rawTickets.length} ticket(s) using ${winningModel}!`);
+    const verifiedTickets = rawTickets
+      .map((raw, idx) => {
+        const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
+        if (!t) return null;
+        t.parsedByModel = winningModel;
+        t.failoverNotice = null;
+        return t;
+      })
+      .filter(Boolean);
 
-    return rawTickets.map((raw, idx) => {
-      const t = normalizeAndVerifyTicket(raw, mapRules, compressed.previewUrl, idx);
-      t.parsedByModel = winningModel;
-      t.failoverNotice = null;
-      return t;
-    });
+    if (verifiedTickets.length === 0) {
+      appendDiagLog(`❌ All extracted objects were empty/phantom after ${Date.now() - t0}ms`);
+      throw new Error("Vision extraction returned no valid tickets. Please re-snap clearly.");
+    }
+
+    appendDiagLog(`✅ Scan complete: ${verifiedTickets.length} valid ticket(s) via ${winningModel} in ${Date.now() - t0}ms total`);
+    onProgress(`✅ Parsed ${verifiedTickets.length} ticket(s) using ${winningModel}!`);
+
+    return verifiedTickets;
   });
 }
 
@@ -944,69 +1020,92 @@ export async function extractOdometerFromPhoto(file, settings, onProgress = () =
     const thumb = renderImageToJpeg(img, 420, 0.6);
     const timestamp = new Date().toISOString();
     const serverPin = String(settings.serverPin || "").trim();
-    const { geminiKey, grokKey } = resolveApiKeys(settings);
+    const providerMode = normalizeProviderMode(settings.visionProvider);
+    const { geminiKey, openrouterKey } = resolveApiKeys(settings);
+
+    const odoPrompt =
+      'Read the main vehicle total odometer mileage number from this dashboard photo (ignore trip meter A/B, clock, temperature, and MPH/RPM). Return ONLY valid JSON like {"odometer": 142510} or {"odometer": null} if unreadable.';
 
     if (serverPin) {
-      const proxyRes = await callServerOcrProxy("odometer", compressed, serverPin, onProgress);
+      const proxyRes = await callServerOcrProxy("odometer", compressed, serverPin, providerMode, onProgress);
       if (proxyRes?.ok) {
         const num = Number(String(proxyRes.odometer ?? "").replace(/[^0-9.]/g, ""));
         if (num > 0) {
           return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName: proxyRes.modelName };
         }
       }
+      if (!canFallbackAfterProxyFailure(proxyRes)) {
+        return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
+      }
     }
 
-    if (!geminiKey && !grokKey) {
+    if (!hasDirectKeysForMode(providerMode, geminiKey, openrouterKey)) {
       return { previewUrl: thumb.previewUrl, timestamp, odometerReading: null, modelName: "manual" };
     }
 
-    const modelsToTry = geminiKey ? (await discoverLiveGoogleModels(geminiKey)).slice(0, 3) : [];
-    const payload = {
-      contents: [
-        {
-          role: "user",
-          parts: [
-            { inlineData: { mimeType: compressed.mimeType, data: compressed.base64Data } },
-            {
-              text: 'Read the main vehicle total odometer mileage number from this dashboard photo (ignore trip meter A/B, clock, temperature, and MPH/RPM). Return ONLY valid JSON like {"odometer": 142510} or {"odometer": null} if unreadable.'
-            }
-          ]
-        }
-      ],
-      generationConfig: {
-        temperature: 0,
-        responseMimeType: "application/json"
-      }
-    };
-
-    for (const modelName of modelsToTry) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
-      try {
-        onProgress(`⚡ Reading odometer with ${modelName}...`);
-        const res = await fetchWithTimeout(
-          endpoint,
+    if (providerMode !== "backup_only_test" && geminiKey) {
+      const allG = await discoverLiveGoogleModels(geminiKey);
+      const nonLite = allG.filter((m) => !/lite/i.test(m)).slice(0, 3);
+      const lite = allG.filter((m) => /lite/i.test(m)).slice(0, 1);
+      const modelsToTry = providerMode === "google_only" ? [...nonLite, ...lite] : nonLite;
+      const payload = {
+        contents: [
           {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          },
-          18000
-        );
-        if (res.ok) {
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const parsed = extractJsonObject(text);
-          const num = Number(String(parsed.odometer ?? "").replace(/[^0-9.]/g, ""));
-          recordWorkingGoogleModel(modelName);
-          if (num > 0) {
-            return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName };
+            role: "user",
+            parts: [
+              { inlineData: { mimeType: compressed.mimeType, data: compressed.base64Data } },
+              { text: odoPrompt }
+            ]
           }
-          break;
+        ],
+        generationConfig: {
+          temperature: 0,
+          responseMimeType: "application/json"
         }
-        if (res.status === 404) markModelDead404(modelName);
-        recordFailedGoogleModel(modelName);
-      } catch (_) {
-        recordFailedGoogleModel(modelName);
+      };
+
+      for (const modelName of modelsToTry) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+        try {
+          onProgress(`⚡ Reading odometer with ${modelName}...`);
+          const res = await fetchWithTimeout(
+            endpoint,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            },
+            18000
+          );
+          if (res.ok) {
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            const parsed = extractJsonObject(text);
+            const num = Number(String(parsed.odometer ?? "").replace(/[^0-9.]/g, ""));
+            recordWorkingGoogleModel(modelName);
+            if (num > 0) {
+              return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName };
+            }
+            break;
+          }
+          if (res.status === 404) markModelDead404(modelName);
+          recordFailedGoogleModel(modelName);
+        } catch (_) {
+          recordFailedGoogleModel(modelName);
+        }
+      }
+    }
+
+    if (providerMode !== "google_only" && openrouterKey) {
+      const backupCands = await discoverBackupVisionCandidates({ openrouterKey });
+      for (const cand of backupCands.slice(0, 2)) {
+        try {
+          const res = await runSingleOpenAiVisionCandidate(cand, compressed, onProgress, null, odoPrompt);
+          const num = Number(String(res.parsed?.odometer ?? "").replace(/[^0-9.]/g, ""));
+          if (num > 0) {
+            return { previewUrl: thumb.previewUrl, timestamp, odometerReading: num, modelName: res.modelName };
+          }
+        } catch (_) {}
       }
     }
 
@@ -1016,12 +1115,13 @@ export async function extractOdometerFromPhoto(file, settings, onProgress = () =
 
 export async function testVisionConnections(settings, onProgress = () => {}) {
   const serverPin = String(settings.serverPin || "").trim();
-  const { geminiKey, grokKey } = resolveApiKeys(settings);
-  const mistralKey = String(settings.mistralApiKey || "").trim();
-  appendDiagLog("🧪 Running live Vision API & Model Discovery self-test...");
-  onProgress("🧪 Checking live models on your key(s)...");
+  const providerMode = normalizeProviderMode(settings.visionProvider);
+  const { geminiKey, openrouterKey } = resolveApiKeys(settings);
+  appendDiagLog(`🧪 Running live Vision self-test (mode=${providerMode})...`);
+  onProgress(`🧪 Testing live models (${providerMode})...`);
 
-  // Build tiny synthetic receipt image in memory to verify sub-5s real vision inference
+  // Build synthetic receipt image in memory with dynamic timestamp-seeded order # (>= 2000)
+  const dynOrder = 2000 + (Date.now() % 899);
   const canvas = document.createElement("canvas");
   canvas.width = 320;
   canvas.height = 180;
@@ -1030,7 +1130,7 @@ export async function testVisionConnections(settings, onProgress = () => {}) {
   ctx.fillRect(0, 0, 320, 180);
   ctx.fillStyle = "#000000";
   ctx.font = "bold 16px monospace";
-  ctx.fillText("Order #2099 Delivery", 14, 34);
+  ctx.fillText(`Order #${dynOrder} Delivery`, 14, 34);
   ctx.fillText("Test Customer 406-555-0199", 14, 62);
   ctx.fillText("608 S Front St", 14, 90);
   ctx.fillText("Conrad, MT 59425", 14, 116);
@@ -1041,33 +1141,39 @@ export async function testVisionConnections(settings, onProgress = () => {}) {
 
   if (serverPin) {
     const tProxy = Date.now();
-    const proxyRes = await callServerOcrProxy("tickets", compressed, serverPin, onProgress);
+    const proxyRes = await callServerOcrProxy("tickets", compressed, serverPin, providerMode, onProgress);
     if (proxyRes?.ok) {
       const ms = Date.now() - tProxy;
       appendDiagLog(`✅ SERVER PROXY SELF-TEST PASSED in ${ms}ms via ${proxyRes.modelName}!`);
       return { winningModel: proxyRes.modelName, elapsedMs: ms, googleCount: 1, backupCount: 1 };
     }
-    if (!geminiKey && !grokKey && !mistralKey) {
-      throw new Error(proxyRes?.error || "Server Proxy test failed.");
+    if (!canFallbackAfterProxyFailure(proxyRes) || !hasDirectKeysForMode(providerMode, geminiKey, openrouterKey)) {
+      throw new Error(proxyRes?.error || `Server Proxy test failed (${providerMode}).`);
     }
   }
 
-  const gModels = geminiKey ? await discoverLiveGoogleModels(geminiKey, true) : [];
-  const bModels = grokKey ? await discoverBackupVisionCandidates(grokKey, true) : [];
-  const mModels = mistralKey ? await discoverBackupVisionCandidates(mistralKey, true) : [];
-  const allBackups = [...bModels, ...mModels];
+  const needGoogle = providerMode !== "backup_only_test" && Boolean(geminiKey);
+  const needBackup = providerMode !== "google_only" && Boolean(openrouterKey);
 
-  const runners = [
-    ...gModels.slice(0, 3).map((m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig)),
-    ...allBackups.slice(0, 3).map((c) => (sig) => runSingleOpenAiVisionCandidate(c, compressed, onProgress, sig))
-  ];
+  const gModels = needGoogle ? await discoverLiveGoogleModels(geminiKey, true) : [];
+  const allBackups = needBackup ? await discoverBackupVisionCandidates({ openrouterKey }, true) : [];
 
-  if (runners.length === 0) {
-    throw new Error("No live Vision models found on your saved PIN/key(s).");
-  }
+  const nonLiteRunners = gModels
+    .filter((m) => !/lite/i.test(m))
+    .slice(0, 4)
+    .map((m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig));
+  const liteRunners = gModels
+    .filter((m) => /lite/i.test(m))
+    .slice(0, 1)
+    .map((m) => (sig) => runSingleGoogleCandidate(m, compressed, geminiKey, onProgress, sig));
+  const backupRunners = allBackups
+    .slice(0, 4)
+    .map((c) => (sig) => runSingleOpenAiVisionCandidate(c, compressed, onProgress, sig));
+
+  const phases = buildPhasesForProviderMode(providerMode, nonLiteRunners, liteRunners, backupRunners);
 
   const t0 = Date.now();
-  const res = await raceVisionCandidates(runners, onProgress);
+  const res = await runPhasedVisionCandidates(phases, onProgress);
   const ms = Date.now() - t0;
   appendDiagLog(`✅ SELF-TEST PASSED in ${ms}ms via ${res.modelName}! Ready for shift.`);
   return { winningModel: res.modelName, elapsedMs: ms, googleCount: gModels.length, backupCount: allBackups.length };
@@ -1078,21 +1184,71 @@ export function isValidShift4OrderNumber(orderNum) {
   return /^\d{4,}$/.test(clean) && Number(clean) >= 2000;
 }
 
+function hasValidStreetString(str) {
+  const s = String(str || "").trim();
+  if (s.replace(/[^a-z0-9]/gi, "").length < 3) return false;
+  return !/^(unknown(\s+street)?|none|n\/?a|null|undefined|see\s+ticket|-+)$/i.test(s);
+}
+
+export function isPhantomTicket(ticket) {
+  if (!ticket || typeof ticket !== "object") return true;
+  if (!ticket.isDelivery) {
+    return (!ticket.orderNumber || ticket.orderNumber === "UNREAD") && !ticket.ignoredBanner;
+  }
+  const hasValidAddr = hasValidStreetString(ticket.address?.rawStreet);
+  const totalItems =
+    Number(ticket.orderSummary?.pizzaCount || 0) + Number(ticket.orderSummary?.otherItemCount || 0);
+  return !hasValidAddr && totalItems === 0;
+}
+
 /**
  * Deterministic Post-OCR Verifier & Local Knowledge Enricher.
- * Guarantees that every rule in Part 1, Part 2, and Part 3 is enforced consistently.
+ * Guarantees that every rule in Part 1, Part 2, and Part 3 is enforced consistently,
+ * and filters out empty/phantom hallucinated ticket objects (missing both valid address and items).
  */
 export function normalizeAndVerifyTicket(raw, mapRules, previewUrl = null, batchIndex = 0) {
+  if (!raw || typeof raw !== "object") {
+    return null;
+  }
+
   const nowIso = new Date().toISOString();
   const dynamicSeed = `${Date.now()}_${batchIndex}`;
   const orderNumber = String(raw.orderNumber || "").replace(/^#/, "").trim() || "UNREAD";
   const validOrderNum = isValidShift4OrderNumber(orderNumber);
 
+  const validRawPizzas = (Array.isArray(raw.pizzas) ? raw.pizzas : []).filter((p) => {
+    if (!p || typeof p !== "object") return false;
+    if (p.qty !== undefined && Number(p.qty) <= 0) return false;
+    const nm = String(p.name || "").trim();
+    return nm.length > 0 && !/^(none|n\/?a|null|undefined)$/i.test(nm);
+  });
+
+  const validRawOtherItems = (Array.isArray(raw.otherItems) ? raw.otherItems : []).filter((it) => {
+    if (!it || typeof it !== "object") return false;
+    if (it.qty !== undefined && Number(it.qty) <= 0) return false;
+    const nm = String(it.name || "").trim();
+    return nm.length > 0 && !/^(none|n\/?a|null|undefined)$/i.test(nm);
+  });
+
+  const hasValidItems = validRawPizzas.length > 0 || validRawOtherItems.length > 0;
+  const rawStreetCandidate = String(raw.streetAddress || raw.address?.rawStreet || "").trim();
+  const hasValidAddr = hasValidStreetString(rawStreetCandidate);
+
   const deliverySurcharge = Number(raw.deliverySurcharge ?? raw.surcharge ?? 0);
   const explicitDelivery = Boolean(raw.isDelivery) || deliverySurcharge >= 3.0;
 
-  // STRICT RULE 1: Non-Delivery Filter
+  // STRICT RULE 1: Non-Delivery Filter (ignore completely empty {} phantom objects)
   if (!explicitDelivery) {
+    const rawName = String(raw.customerName || "").trim();
+    const hasPickupSignal =
+      orderNumber !== "UNREAD" ||
+      (rawName !== "" && !/^valued customer$/i.test(rawName)) ||
+      hasValidItems ||
+      Boolean(String(raw.ignoredOutput || "").trim());
+    if (!hasPickupSignal) {
+      appendDiagLog("⚠️ Filtered empty non-delivery phantom object");
+      return null;
+    }
     return {
       id: `tkt_${dynamicSeed}`,
       orderNumber,
@@ -1101,7 +1257,13 @@ export function normalizeAndVerifyTicket(raw, mapRules, previewUrl = null, batch
     };
   }
 
-  const streetRaw = (raw.streetAddress || raw.address?.rawStreet || "Unknown Street").trim();
+  // SANITY GUARD: Reject phantom hallucinated delivery objects missing BOTH valid address and items
+  if (!hasValidAddr && !hasValidItems) {
+    appendDiagLog(`⚠️ Filtered phantom delivery ticket (#${orderNumber}) — missing both valid address and items`);
+    return null;
+  }
+
+  const streetRaw = hasValidAddr ? rawStreetCandidate : "Unknown Street";
   const normalizedStreetKey = streetRaw.toUpperCase().replace(/[.,#]/g, "").replace(/\s+/g, " ").trim();
 
   // Match against local-map-rules.json
@@ -1130,8 +1292,8 @@ export function normalizeAndVerifyTicket(raw, mapRules, previewUrl = null, batch
     : `COLLECT PAYMENT (Cash or In-Person CC) — $${totalDue.toFixed(2)} Due`;
 
   // Order Summary & Deterministic Alert Scanner
-  const pizzas = Array.isArray(raw.pizzas) ? raw.pizzas : [];
-  const otherItems = Array.isArray(raw.otherItems) ? raw.otherItems : [];
+  const pizzas = validRawPizzas;
+  const otherItems = validRawOtherItems;
   const pizzaTotalCount = pizzas.reduce((sum, p) => sum + Number(p.qty || 1), 0);
   const otherTotalCount = otherItems.reduce((sum, item) => sum + Number(item.qty || 1), 0);
 
@@ -1544,5 +1706,5 @@ export function generateDynamicShiftBatch(mapRules) {
     }
   ];
 
-  return rawBatch.map((raw, idx) => normalizeAndVerifyTicket(raw, mapRules, null, idx));
+  return rawBatch.map((raw, idx) => normalizeAndVerifyTicket(raw, mapRules, null, idx)).filter(Boolean);
 }
