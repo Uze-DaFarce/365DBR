@@ -1,5 +1,3 @@
-import sys
-sys.stdout.reconfigure(encoding="utf-8")
 #!/usr/bin/env python3
 """
 Foundations Library (FL) Compiler — build_fl.py
@@ -19,14 +17,18 @@ Outputs & Maintains:
 """
 
 import argparse
+import html
+import io
 import json
 import re
-import html
+import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 from urllib.parse import quote as url_quote
 
+if isinstance(sys.stdout, io.TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8")
 # ==============================================================================
 # 1. PATH & URL CONFIGURATION
 # ==============================================================================
@@ -343,7 +345,7 @@ def parse_manuscript_to_json(cleaned_md: str) -> dict:
             "blocks": []
         },
         "parts": [],
-        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z")
     }
 
     current_part = None
@@ -994,7 +996,7 @@ def preserve_book_json_fields(json_path: Path, doc_data: dict) -> dict:
     ordered["reader_challenges"] = challenges_val
     ordered["generated_at"] = doc_data.get(
         "generated_at",
-        datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        datetime.now(UTC).isoformat().replace("+00:00", "Z"),
     )
     return ordered
 
@@ -1581,7 +1583,7 @@ def parse_god_manuscript_to_json(raw_md: str) -> dict:
         },
         "parts": [],
         "days": [],
-        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z")
     }
 
     current_part = None
@@ -1998,7 +2000,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
             "title": "Scripture & Attribution Notes",
             "blocks": []
         },
-        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z")
     }
 
     mode = "frontmatter"
@@ -2571,7 +2573,7 @@ def parse_love_manuscript_to_json(raw_md: str) -> dict:
             "title": "Scripture & Attribution Notes",
             "blocks": []
         },
-        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z")
     }
 
     mode = "frontmatter"
@@ -3143,7 +3145,7 @@ def parse_church_manuscript_to_json(raw_md: str) -> dict:
             "title": "Scripture & Attribution Notes",
             "blocks": []
         },
-        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z")
     }
 
     mode = "frontmatter"
@@ -4220,10 +4222,10 @@ def sync_sitemap(dry_run: bool = False, book_statuses: dict | None = None):
         root_el = ET.fromstring(raw_xml)
         for url_el in root_el.findall("sm:url", ns):
             loc_el = url_el.find("sm:loc", ns)
-            if loc_el is None or not (loc_el.text or "").strip():
+            if loc_el is None:
                 continue
-            loc = loc_el.text.strip()
-            if "#" in loc or loc in excluded_locs:
+            loc = (loc_el.text or "").strip()
+            if not loc or "#" in loc or loc in excluded_locs:
                 continue
             lastmod_el = url_el.find("sm:lastmod", ns)
             freq_el = url_el.find("sm:changefreq", ns)

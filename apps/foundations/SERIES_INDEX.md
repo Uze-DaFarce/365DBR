@@ -1,7 +1,8 @@
 # Foundations Library — Series Structural Map (`SERIES_INDEX.md`)
 - **Build Timestamp:** `20261203_180247` (`seed_ns=1796346167847719711`) | **Published Books Indexed:** `5` (*God*, *Education*, *Government*, *Love*, *The Church*)
 - **Total Structure Count:** `18 Parts` | `53 Study Units` (`8 Study Days [40 Doctrinal Points]` in Book 1 + `45 Chapters` across Books 2–5) | `53 Interactive Reviews / Labs / Heart Checks / Study Checks`
-- **Upcoming Volumes Cross-Reference Target:** Book 6 (*Time*), Book 7 (*Work & Play*), Book 8 (*Money*)
+- **Upcoming Volumes Cross-Reference Target:** Book 6 (*Time* — absorbing *Work & Play*), Book 7 (*Money*)
+- **Maintenance Note:** Maintain `SERIES_INDEX.md` directly when publishing new volumes (`tools/build_series_index.py` is deprecated as a safe no-op guard).
 
 ## Book 1: What Does the Bible Say About God? (What We Know About God)
 - **Canonical Slug & Routes:** `what-does-the-bible-say-about-god.html` (Short URL: `https://mt-sin.ai/fl/god`) | **Subtitle:** *Foundational Facts, Biblically Backed*
