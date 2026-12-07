@@ -66,6 +66,10 @@ const FLApp = (() => {
       window.location.replace("/foundations/what-does-the-bible-say-about-the-church.html" + search + hash);
       return;
     }
+    if (lower.indexOf("time") !== -1) {
+      window.location.replace("/foundations/what-does-the-bible-say-about-time.html" + search + hash);
+      return;
+    }
     if (path !== lower) {
       window.location.replace(lower + search + hash);
     }
@@ -365,6 +369,10 @@ const FLApp = (() => {
       shortUrl = "https://mt-sin.ai/fl/church";
       title = "Book 5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)";
       desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Biblical Church Health Audit — testing local churches, offices, ordinances, worship, and cults against the infallible Word of God. 100% free to read, print & share.";
+    } else if (path.indexOf("time") !== -1) {
+      shortUrl = "https://mt-sin.ai/fl/time";
+      title = "Book 6: What Does the Bible Say About Time? (Foundational Facts, Biblically Backed)";
+      desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Weekly Time & Household Rhythm Audit — covering God's Eternity, Redeeming Today, Work, Rest & Play, and Our Eternal Future. 100% free to read, print & share.";
     }
 
     if (triggerEl) {
