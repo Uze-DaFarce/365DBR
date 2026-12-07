@@ -223,38 +223,85 @@ function getBasePath() {
 }
 
 const STATIC_CACHE = '365dbr-static';
-async function fetchStaticJson(url) {
+function canonicalCacheUrl(url) {
   try {
-    const res = await fetch(url, { cache: 'no-cache' });
+    const u = new URL(url, window.location.href);
+    return u.origin + u.pathname;
+  } catch (_) {
+    return url;
+  }
+}
+
+async function fetchStaticJson(url, opts = {}) {
+  const { cacheOnly = false, timeoutMs = 6000 } = opts;
+  const cacheKey = canonicalCacheUrl(url);
+  const isSameOrigin = (() => {
+    try { return new URL(cacheKey).origin === window.location.origin; } catch (_) { return false; }
+  })();
+
+  if (window.caches) {
+    try {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = (await cache.match(cacheKey)) || (await cache.match(url));
+      if (cached) {
+        if (!cacheOnly && navigator.onLine !== false) {
+          const bgCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const bgTimer = setTimeout(() => { try { bgCtrl && bgCtrl.abort(); } catch (_) {} }, 5000);
+          fetch(cacheKey, {
+            cache: 'no-cache',
+            headers: isSameOrigin ? { 'x-dbr-revalidate': '1' } : undefined,
+            signal: bgCtrl ? bgCtrl.signal : undefined,
+          })
+            .then(async (fresh) => {
+              if (fresh && fresh.ok) {
+                try { await cache.put(cacheKey, fresh.clone()); } catch (_) {}
+              }
+            })
+            .catch(() => {})
+            .finally(() => clearTimeout(bgTimer));
+        }
+        return cached;
+      }
+    } catch (_) {}
+  }
+
+  if (cacheOnly || navigator.onLine === false) return null;
+
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = setTimeout(() => { try { ctrl && ctrl.abort(); } catch (_) {} }, timeoutMs);
+  try {
+    const res = await fetch(cacheKey, {
+      cache: 'no-cache',
+      signal: ctrl ? ctrl.signal : undefined,
+    });
     if (res && res.ok) {
       if (window.caches) {
         try {
           const cache = await caches.open(STATIC_CACHE);
-          await cache.put(url, res.clone());
-        } catch (e) {}
+          await cache.put(cacheKey, res.clone());
+        } catch (_) {}
       }
       return res;
     }
-  } catch (e) {}
+  } catch (_) {
+  } finally {
+    clearTimeout(timer);
+  }
+
   if (window.caches) {
     try {
       const cache = await caches.open(STATIC_CACHE);
-      const cached = await cache.match(url);
-      if (cached) return cached;
-    } catch (e) {}
+      const fallback = (await cache.match(cacheKey)) || (await cache.match(url));
+      if (fallback) return fallback;
+    } catch (_) {}
   }
   return null;
 }
 
-async function loadDailyBread(dateFolder) {
+async function loadDailyBread(dateFolder, opts = {}) {
   const basePath = getBasePath();
-  let url = `${basePath}data/${dateFolder}/canonical_map.json`;
-  let res = await fetchStaticJson(url);
-
-  if ((!res || !res.ok) && navigator.onLine && window.location.hostname !== 'mt-sin.ai') {
-    url = `https://mt-sin.ai/365DBR/data/${dateFolder}/canonical_map.json`;
-    res = await fetchStaticJson(url);
-  }
+  const url = `${basePath}data/${dateFolder}/canonical_map.json`;
+  const res = await fetchStaticJson(url, opts);
 
   if (!res || !res.ok) throw new Error(`Manifest for folder ${dateFolder} not found.`);
   const canonicalMap = await res.json();
@@ -1143,6 +1190,7 @@ function App() {
   const [sortedVids, setSortedVids] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryTick, setRetryTick] = useState(0);
   const [isBrowseOpen, setIsBrowseOpen] = useState(false);
 
   // Navigation Dialog State
@@ -1230,12 +1278,36 @@ function App() {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    const refreshWordStudy = async () => {
+      if (navigator.onLine === false) {
+        if (!cancelled) setQueryApiBase(null);
+        return;
+      }
       const base = await probeQueryApi(resolveQueryApiBase());
       if (!cancelled) setQueryApiBase(base);
-    })();
-    return () => { cancelled = true; };
+    };
+    const handleOffline = () => {
+      if (!cancelled) {
+        setQueryApiBase(null);
+        closeStrongs();
+      }
+    };
+    refreshWordStudy();
+    window.addEventListener('online', refreshWordStudy);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('online', refreshWordStudy);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!error) return;
+    const onReconnect = () => setRetryTick((t) => t + 1);
+    window.addEventListener('online', onReconnect);
+    return () => window.removeEventListener('online', onReconnect);
+  }, [error]);
 
   useEffect(() => {
     if (playbackStatus === 'playing') {
@@ -1441,15 +1513,15 @@ function App() {
             setLoading(false);
         }
     };
-    initIndex();
-  }, []);
+    if (!index) initIndex();
+  }, [retryTick]);
 
   // Auto-open Dialog if no book is selected
   useEffect(() => {
-      if (!loading && !selectedBook) {
+      if (!loading && !selectedBook && !error) {
           openBrowseDialog();
       }
-  }, [loading, selectedBook]);
+  }, [loading, selectedBook, error]);
 
   const openBrowseDialog = (step = 'testament', testament = null, book = null, chapter = null) => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -1669,6 +1741,55 @@ function App() {
   // 2. Load Content when Selection Changes
   useEffect(() => {
     if (!selectedBook || !selectedChapter || !index) return;
+    let cancelled = false;
+
+    const applyDayData = (dayDataList) => {
+      const mergedMap = {};
+      const keys = new Set();
+
+      dayDataList.forEach(d => {
+        if (d && d.verseMap) {
+          Object.entries(d.verseMap).forEach(([vid, incoming]) => {
+            mergedMap[vid] = incoming;
+          });
+          (d.availableTranslations || []).forEach(k => keys.add(k));
+        }
+      });
+
+      const prefix = `${selectedBook}.${selectedChapter}.`;
+      const filteredVids = Object.keys(mergedMap).filter(vid => vid.startsWith(prefix));
+      if (filteredVids.length === 0) return false;
+
+      filteredVids.sort((a, b) => {
+        const vA = parseInt(a.split('.')[2]);
+        const vB = parseInt(b.split('.')[2]);
+        return vA - vB;
+      });
+
+      const finalMap = {};
+      filteredVids.forEach(vid => { finalMap[vid] = mergedMap[vid]; });
+
+      setVerseMap(finalMap);
+      setSortedVids(filteredVids);
+      setAvailableTranslations(Array.from(keys));
+
+      if (keys.size > 0) {
+        let newFocal = focalTranslation;
+        let newCompare = compareTranslation;
+
+        if (!newFocal || !keys.has(newFocal)) {
+          newFocal = keys.has('lsb') ? 'lsb' : (keys.has('lsv') ? 'lsv' : Array.from(keys)[0]);
+          setFocalTranslation(newFocal);
+        }
+
+        if (!newCompare || !keys.has(newCompare)) {
+          const availableAlts = Array.from(keys).filter(k => k !== newFocal);
+          newCompare = keys.has('kjv') ? 'kjv' : (availableAlts.length > 0 ? availableAlts[0] : newFocal);
+          setCompareTranslation(newCompare);
+        }
+      }
+      return true;
+    };
 
     const loadContent = async () => {
         setLoading(true);
@@ -1688,73 +1809,77 @@ function App() {
             const dayList = Array.from(daysToLoad);
             if (!dayList.length) throw new Error("No data found for this chapter.");
 
-            // Load all relevant days
-            const dayDataList = await Promise.all(dayList.map(d => loadDailyBread(d)));
+            // Phase 1: Instant local cache lookup so offline / dead-air classrooms never wait on uncached neighbor days
+            const cachedSettled = await Promise.allSettled(
+                dayList.map(d => loadDailyBread(d, { cacheOnly: true }))
+            );
+            if (cancelled) return;
 
-            // Merge maps
-            const mergedMap = {};
-            const keys = new Set();
-
-            dayDataList.forEach(d => {
-                if (d.verseMap) {
-                    Object.entries(d.verseMap).forEach(([vid, incoming]) => {
-                        mergedMap[vid] = incoming;
-                    });
-                    d.availableTranslations.forEach(k => keys.add(k));
+            const loadedByDay = new Map();
+            dayList.forEach((d, idx) => {
+                const res = cachedSettled[idx];
+                if (res.status === 'fulfilled' && res.value) {
+                    loadedByDay.set(d, res.value);
                 }
             });
 
-            // Filter for Selected Chapter (Strict Prefix Match: "GEN.1.")
-            // Note: Use dot to avoid "GEN.11" matching "GEN.1" prefix logic if naive.
-            // Filter for Selected Chapter (Strict Prefix Match: "GEN.1.")
-            // Note: Use dot to avoid "GEN.11" matching "GEN.1" prefix logic if naive.
-            const prefix = `${selectedBook}.${selectedChapter}.`;
-            const filteredVids = Object.keys(mergedMap).filter(vid => vid.startsWith(prefix));
-
-            if (filteredVids.length === 0) throw new Error("Chapter content missing from data.");
-
-            // Sort
-            filteredVids.sort((a,b) => {
-               const vA = parseInt(a.split('.')[2]);
-               const vB = parseInt(b.split('.')[2]);
-               return vA - vB;
-            });
-
-            const finalMap = {};
-            filteredVids.forEach(vid => finalMap[vid] = mergedMap[vid]);
-
-            setVerseMap(finalMap);
-            setSortedVids(filteredVids);
-            setAvailableTranslations(Array.from(keys));
-
-
-
-            // Initial Translation Set
-            if (keys.size > 0) {
-               let newFocal = focalTranslation;
-               let newCompare = compareTranslation;
-
-               if (!newFocal || !keys.has(newFocal)) {
-                   newFocal = keys.has('lsb') ? 'lsb' : (keys.has('lsv') ? 'lsv' : Array.from(keys)[0]);
-                   setFocalTranslation(newFocal);
-               }
-               
-               if (!newCompare || !keys.has(newCompare)) {
-                   const availableAlts = Array.from(keys).filter(k => k !== newFocal);
-                   newCompare = keys.has('kjv') ? 'kjv' : (availableAlts.length > 0 ? availableAlts[0] : newFocal);
-                   setCompareTranslation(newCompare);
-               }
+            const renderedFromCache = applyDayData(Array.from(loadedByDay.values()));
+            if (renderedFromCache) {
+                setLoading(false);
             }
 
+            // Phase 2: Load any missing days over the network via Promise.allSettled (never discard cached verses)
+            const missingDays = dayList.filter(d => !loadedByDay.has(d));
+            if (missingDays.length === 0) {
+                if (!renderedFromCache) {
+                    throw new Error("Chapter content missing from data.");
+                }
+                return;
+            }
+
+            if (navigator.onLine === false && renderedFromCache) {
+                return;
+            }
+
+            const netSettled = await Promise.allSettled(
+                missingDays.map(d => loadDailyBread(d, { timeoutMs: renderedFromCache ? 4000 : 7000 }))
+            );
+            if (cancelled) return;
+
+            let addedAny = false;
+            missingDays.forEach((d, idx) => {
+                const res = netSettled[idx];
+                if (res.status === 'fulfilled' && res.value) {
+                    loadedByDay.set(d, res.value);
+                    addedAny = true;
+                }
+            });
+
+            if (renderedFromCache) {
+                if (addedAny) {
+                    applyDayData(Array.from(loadedByDay.values()));
+                }
+                return;
+            }
+
+            const renderedAfterNet = applyDayData(Array.from(loadedByDay.values()));
+            if (!renderedAfterNet) {
+                const offlineMsg = navigator.onLine === false
+                    ? "You're offline and this chapter hasn't been cached on this device yet."
+                    : "Unable to load chapter (no connection and not yet cached on this device).";
+                throw new Error(offlineMsg);
+            }
             setLoading(false);
         } catch (e) {
+            if (cancelled) return;
             console.error(e);
             setError(e.message);
             setLoading(false);
         }
     };
     loadContent();
-  }, [selectedBook, selectedChapter, index]);
+    return () => { cancelled = true; };
+  }, [selectedBook, selectedChapter, index, retryTick]);
 
   // Dynamic Slots & Grouping
   const dynamicSlots = useMemo(() => {
@@ -2293,7 +2418,16 @@ function App() {
         ) : loading ? (
             <Loader />
         ) : error ? (
-            <div className="text-center text-red-500 py-10">{error}</div>
+            <div className="text-center py-10 space-y-4">
+                <div className="text-red-500">{error}</div>
+                <button
+                    type="button"
+                    onClick={() => setRetryTick((t) => t + 1)}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-200 rounded-md text-xs font-bold uppercase tracking-wider text-stone-600 hover:bg-stone-50 hover:text-stone-900 hover:border-stone-300 transition-all focus:outline-none focus:ring-2 focus:ring-stone-400 shadow-sm"
+                >
+                    Retry
+                </button>
+            </div>
         ) : (
             groupedVids.map(group => {
                 const [gb, gc, gv] = group[0].split('.');

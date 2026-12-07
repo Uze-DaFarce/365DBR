@@ -78,7 +78,7 @@
     return resolveExplicitLiveApi() || (isLocalPageHost() ? DEFAULT_QUERY_API : null);
   }
 
-  function fetchJson(url, timeoutMs) {
+  function fetchJson(url, timeoutMs, cacheMode) {
     timeoutMs = timeoutMs == null ? 8000 : timeoutMs;
     var ctrl =
       typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -92,7 +92,7 @@
     return fetch(url, {
       method: "GET",
       mode: "cors",
-      cache: "default",
+      cache: cacheMode || "default",
       signal: ctrl ? ctrl.signal : undefined,
     })
       .then(function (res) {
@@ -121,9 +121,12 @@
   }
 
   function probeStaticWs(timeoutMs) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return Promise.resolve(null);
+    }
     var root = resolveStaticWsBase();
     if (!root) return Promise.resolve(null);
-    return fetchJson(root + "manifest.json", timeoutMs == null ? 2500 : timeoutMs)
+    return fetchJson(root + "manifest.json", timeoutMs == null ? 1500 : timeoutMs, "no-store")
       .then(function (r) {
         if (r.res.ok && r.body && r.body.ok === true) {
           return STATIC_MARKER + root;

@@ -1,25 +1,40 @@
 import sys; sys.stdout.reconfigure(encoding="utf-8")
 import re
-import shutil
 import subprocess
 from datetime import datetime
 from pathlib import Path
 
 DBR = Path(__file__).resolve().parent
 STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
-NPX = shutil.which("npx")
-if not NPX:
-    raise RuntimeError("npx not found on PATH")
+LOCAL_ESBUILD = DBR / "node_modules" / ".bin" / ("esbuild.cmd" if sys.platform == "win32" else "esbuild")
+
+
+def resolve_esbuild_cmd() -> list[str]:
+    if LOCAL_ESBUILD.exists():
+        return [str(LOCAL_ESBUILD)]
+    raise RuntimeError(
+        f"Missing {LOCAL_ESBUILD}. Run 'npm ci' inside {DBR} once to install React and esbuild."
+    )
 
 
 def bundle(entry: str, outfile: str) -> int:
     cmd = [
-        NPX, "esbuild", str(DBR / entry),
+        *resolve_esbuild_cmd(),
+        str(DBR / entry),
         "--bundle", "--minify", "--format=iife",
         "--jsx=automatic",
         f"--outfile={DBR / outfile}",
     ]
-    res = subprocess.run(cmd, cwd=DBR, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    res = subprocess.run(
+        cmd,
+        cwd=DBR,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=30,
+    )
     if res.returncode != 0:
         raise RuntimeError(f"esbuild failed for {entry}:\n{res.stderr or res.stdout}")
     return (DBR / outfile).stat().st_size

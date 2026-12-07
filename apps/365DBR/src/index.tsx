@@ -239,39 +239,85 @@ const getBasePath = () => {
     return '';
 };
 const STATIC_CACHE = '365dbr-static';
-const fetchStaticJson = async (url) => {
+const canonicalCacheUrl = (url) => {
   try {
-    const res = await fetch(url, { cache: 'no-cache' });
+    const u = new URL(url, window.location.href);
+    return u.origin + u.pathname;
+  } catch (_) {
+    return url;
+  }
+};
+
+const fetchStaticJson = async (url, opts = {}) => {
+  const { cacheOnly = false, timeoutMs = 6000 } = opts;
+  const cacheKey = canonicalCacheUrl(url);
+  const isSameOrigin = (() => {
+    try { return new URL(cacheKey).origin === window.location.origin; } catch (_) { return false; }
+  })();
+
+  if (window.caches) {
+    try {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = (await cache.match(cacheKey)) || (await cache.match(url));
+      if (cached) {
+        if (!cacheOnly && navigator.onLine !== false) {
+          const bgCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const bgTimer = setTimeout(() => { try { bgCtrl && bgCtrl.abort(); } catch (_) {} }, 5000);
+          fetch(cacheKey, {
+            cache: 'no-cache',
+            headers: isSameOrigin ? { 'x-dbr-revalidate': '1' } : undefined,
+            signal: bgCtrl ? bgCtrl.signal : undefined,
+          })
+            .then(async (fresh) => {
+              if (fresh && fresh.ok) {
+                try { await cache.put(cacheKey, fresh.clone()); } catch (_) {}
+              }
+            })
+            .catch(() => {})
+            .finally(() => clearTimeout(bgTimer));
+        }
+        return cached;
+      }
+    } catch (_) {}
+  }
+
+  if (cacheOnly || navigator.onLine === false) return null;
+
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = setTimeout(() => { try { ctrl && ctrl.abort(); } catch (_) {} }, timeoutMs);
+  try {
+    const res = await fetch(cacheKey, {
+      cache: 'no-cache',
+      signal: ctrl ? ctrl.signal : undefined,
+    });
     if (res && res.ok) {
       if (window.caches) {
         try {
           const cache = await caches.open(STATIC_CACHE);
-          await cache.put(url, res.clone());
-        } catch (e) {}
+          await cache.put(cacheKey, res.clone());
+        } catch (_) {}
       }
       return res;
     }
-  } catch (e) {}
+  } catch (_) {
+  } finally {
+    clearTimeout(timer);
+  }
+
   if (window.caches) {
     try {
       const cache = await caches.open(STATIC_CACHE);
-      const cached = await cache.match(url);
-      if (cached) return cached;
-    } catch (e) {}
+      const fallback = (await cache.match(cacheKey)) || (await cache.match(url));
+      if (fallback) return fallback;
+    } catch (_) {}
   }
   return null;
 };
 
-const loadDailyBread = async (dateFolder) => {
+const loadDailyBread = async (dateFolder, opts = {}) => {
   const basePath = getBasePath();
-  let url = `${basePath}data/${dateFolder}/canonical_map.json`;
-  let res = await fetchStaticJson(url);
-
-  // Same-origin miss while online: try production. Skip when already on mt-sin.ai or offline.
-  if ((!res || !res.ok) && navigator.onLine && window.location.hostname !== 'mt-sin.ai') {
-    url = `https://mt-sin.ai/365DBR/data/${dateFolder}/canonical_map.json`;
-    res = await fetchStaticJson(url);
-  }
+  const url = `${basePath}data/${dateFolder}/canonical_map.json`;
+  const res = await fetchStaticJson(url, opts);
 
   if (!res || !res.ok) throw new Error(`Canonical data for ${dateFolder} not found.`);
   
@@ -1684,6 +1730,7 @@ const App = () => {
   const [readingTime, setReadingTime] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryTick, setRetryTick] = useState(0);
 
   const [currentDate, setCurrentDate] = useState(() => {
       const params = new URLSearchParams(window.location.search);
@@ -1744,12 +1791,36 @@ const App = () => {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    const refreshWordStudy = async () => {
+      if (navigator.onLine === false) {
+        if (!cancelled) setQueryApiBase(null);
+        return;
+      }
       const base = await probeQueryApi(resolveQueryApiBase());
       if (!cancelled) setQueryApiBase(base);
-    })();
-    return () => { cancelled = true; };
+    };
+    const handleOffline = () => {
+      if (!cancelled) {
+        setQueryApiBase(null);
+        closeStrongs();
+      }
+    };
+    refreshWordStudy();
+    window.addEventListener('online', refreshWordStudy);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('online', refreshWordStudy);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!error) return;
+    const onReconnect = () => setRetryTick((t) => t + 1);
+    window.addEventListener('online', onReconnect);
+    return () => window.removeEventListener('online', onReconnect);
+  }, [error]);
 
   // Close Strong's panel during audio playback (do not fight playVerse UX)
   useEffect(() => {
@@ -2197,6 +2268,24 @@ const App = () => {
         }
 
         setLoading(false);
+
+        if (!isStatic && !navigator.webdriver && navigator.onLine !== false) {
+          prefetchTimer = setTimeout(() => {
+            if (!isMounted || navigator.onLine === false) return;
+            const basePath = getBasePath();
+            const warmDays = new Set([
+              calculateDate(currentDate, -1),
+              calculateDate(currentDate, 1),
+              todayString,
+            ]);
+            warmDays.delete(currentDate);
+            warmDays.forEach((d) => {
+              fetchStaticJson(`${basePath}data/${d}/canonical_map.json`, { timeoutMs: 5000 }).catch(() => {});
+            });
+            fetchStaticJson(`${basePath}data/readings.json`, { timeoutMs: 5000 }).catch(() => {});
+            fetchStaticJson(`${basePath}data/chapter_days.json`, { timeoutMs: 5000 }).catch(() => {});
+          }, 2000);
+        }
       } catch (err) {
         console.error("Data loading error:", err);
         if (isMounted) {
@@ -2205,9 +2294,13 @@ const App = () => {
         }
       }
     };
+    let prefetchTimer = null;
     initDay();
-    return () => { isMounted = false; };
-  }, [currentDate]);
+    return () => {
+      isMounted = false;
+      if (prefetchTimer) clearTimeout(prefetchTimer);
+    };
+  }, [currentDate, retryTick]);
   
   const sanitizeForSpeech = (text) => {
     if (!text) return '';
@@ -2499,7 +2592,7 @@ const App = () => {
         {loading ? (
           <Loader />
         ) : error ? (
-          <ErrorDisplay error={error} date={currentDate} onRetry={() => window.location.reload()} />
+          <ErrorDisplay error={error} date={currentDate} onRetry={() => setRetryTick((t) => t + 1)} />
         ) : groupedVids.map(group => {
             const vid = group[0];
             const isPlaying = playbackStatus === 'playing';
