@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Re-apply canonical verse_order from bible_common.BIBLE_DATA."""
+
 from __future__ import annotations
 
 import sys

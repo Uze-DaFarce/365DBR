@@ -204,7 +204,15 @@ def main():
             gap_by_class[(kind, min(gap, 9))] += 1
             if len(examples[kind]) < 5:
                 examples[kind].append(
-                    (verse_id, source, text_type, letters, english, f"step {word_index}->token {word_order}", f"gap {gap}")
+                    (
+                        verse_id,
+                        source,
+                        text_type,
+                        letters,
+                        english,
+                        f"step {word_index}->token {word_order}",
+                        f"gap {gap}",
+                    )
                 )
         prev = (key, word_order, word_index)
 

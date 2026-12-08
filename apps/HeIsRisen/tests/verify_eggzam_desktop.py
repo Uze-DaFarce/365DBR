@@ -1,10 +1,11 @@
-from playwright.sync_api import sync_playwright
-import time
 import os
+
+from playwright.sync_api import sync_playwright
+
 
 def run_cuj(page):
     print("Navigating to local server...")
-    page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+    page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
     page.goto("http://localhost:8080/apps/HeIsRisen/index.html")
     page.wait_for_timeout(2000)
 
@@ -60,12 +61,12 @@ def run_cuj(page):
     page.screenshot(path="/home/jules/verification/screenshots/verification_eggzam_desktop.png")
     page.wait_for_timeout(1000)
 
+
 if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
-            record_video_dir="/home/jules/verification/videos",
-            viewport={'width': 1280, 'height': 720}
+            record_video_dir="/home/jules/verification/videos", viewport={"width": 1280, "height": 720}
         )
         page = context.new_page()
         try:

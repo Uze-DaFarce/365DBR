@@ -1,6 +1,8 @@
-from playwright.sync_api import sync_playwright
-import time
 import os
+import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_map_thumbnails():
     print("Testing map thumbnails visibility on Desktop and Mobile...")
@@ -60,5 +62,6 @@ def test_map_thumbnails():
         print("Saved mobile_map_scene.png")
         m_browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_map_thumbnails()

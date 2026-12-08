@@ -1,12 +1,16 @@
 import re
 
+
 def fix_stamp_pop(file):
-    with open(file, 'r') as f:
+    with open(file) as f:
         content = f.read()
 
     # Restore the blend mode for the video ONLY
     if "stampVideo.setBlendMode(Phaser.BlendModes.MULTIPLY)" not in content:
-        content = content.replace("stampVideo.disableInteractive();", "stampVideo.disableInteractive();\n              stampVideo.setBlendMode(Phaser.BlendModes.MULTIPLY);")
+        content = content.replace(
+            "stampVideo.disableInteractive();",
+            "stampVideo.disableInteractive();\n              stampVideo.setBlendMode(Phaser.BlendModes.MULTIPLY);",
+        )
 
     # Fix the visual jump regression in the 'complete' callback where the video is swapped for an image
     bad_scale_regex = r"stampImg\.setScale\(thumb\.scaleX\);"
@@ -20,8 +24,9 @@ def fix_stamp_pop(file):
     # let's just make sure all instances of `stampImg.setScale(thumb.scaleX)` are replaced.
     content = re.sub(bad_scale_regex, good_scale, content)
 
-    with open(file, 'w') as f:
+    with open(file, "w") as f:
         f.write(content)
 
-fix_stamp_pop('main.js')
-fix_stamp_pop('m/main.js')
+
+fix_stamp_pop("main.js")
+fix_stamp_pop("m/main.js")

@@ -1,5 +1,7 @@
 import os
+
 from playwright.sync_api import Page, sync_playwright
+
 
 def verify_feature(page: Page):
     print("Navigating to mobile index.html...")
@@ -9,7 +11,8 @@ def verify_feature(page: Page):
     print("Waiting for game to initialize...")
 
     # We will inject a custom scene to test MULTIPLY and SCREEN blend modes
-    page.wait_for_function("""
+    page.wait_for_function(
+        """
         () => {
             if (typeof window.game === 'undefined' || !window.game.scene) return false;
 
@@ -77,14 +80,17 @@ def verify_feature(page: Page):
 
             return window.videoTestPlaying === true;
         }
-    """, timeout=60000)
+    """,
+        timeout=60000,
+    )
 
     print("Test Scene playing video. Capturing screenshot...")
-    page.wait_for_timeout(3000) # Let it play out a few frames
+    page.wait_for_timeout(3000)  # Let it play out a few frames
 
     screenshot_path = os.path.abspath("/home/jules/verification/video_blend_modes.png")
     page.screenshot(path=screenshot_path)
     print(f"Screenshot saved to {screenshot_path}")
+
 
 if __name__ == "__main__":
     with sync_playwright() as p:
@@ -93,7 +99,7 @@ if __name__ == "__main__":
         video_dir = os.path.abspath("/home/jules/verification/video_blend_modes")
         context = browser.new_context(
             record_video_dir=video_dir,
-            viewport={'width': 844, 'height': 390} # Mobile landscape resolution
+            viewport={"width": 844, "height": 390},  # Mobile landscape resolution
         )
         page = context.new_page()
         try:

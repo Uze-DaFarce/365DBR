@@ -1,31 +1,31 @@
+import argparse
 import json
 import os
-import argparse
+import random
+import re
 import sys
 import time
-import urllib.request
 import urllib.error
 import urllib.parse
-import re
-import random
+import urllib.request
 
 from bible_common import (
-    BIBLE_DATA,
-    ALL_BOOKS,
-    validate_range_for_section,
-    validate_content_integrity,
+    API_BASE_URL,
+    NT_GREEK_ID,
+    OT_HEBREW_ID,
     count_actual_verses,
     count_expected_verses,
     translate_range_for_bible,
     validate_api_response,
-    OT_HEBREW_ID,
-    NT_GREEK_ID,
-    API_BASE_URL,
-    validate_safe_path
+    validate_content_integrity,
+    validate_range_for_section,
+    validate_safe_path,
 )
+
 
 def get_api_key():
     return os.environ.get("API_BIBLE_KEY")
+
 
 def verify_local_integrity(readings_path):
     print(f"🔍 Verifying local data integrity for {readings_path}...")
@@ -34,14 +34,14 @@ def verify_local_integrity(readings_path):
         print(f"❌ Error: {readings_path} not found.")
         return False
 
-    with open(readings_path, 'r', encoding='utf-8') as f:
+    with open(readings_path, encoding="utf-8") as f:
         readings = json.load(f)
 
     errors = 0
     seen_days = set()
 
     for day in readings:
-        day_id = day['day']
+        day_id = day["day"]
 
         # Validate Day ID Uniqueness
         if day_id in seen_days:
@@ -50,22 +50,22 @@ def verify_local_integrity(readings_path):
         seen_days.add(day_id)
 
         # Validate Day ID format
-        if not re.match(r'^(\d{4}|\d{4}-\d{4})$', day_id):
-             print(f"⚠️ {day_id}: Invalid Day ID format!")
-             errors += 1
+        if not re.match(r"^(\d{4}|\d{4}-\d{4})$", day_id):
+            print(f"⚠️ {day_id}: Invalid Day ID format!")
+            errors += 1
 
-        api_format = day['api_format']
+        api_format = day["api_format"]
 
         # Expected counts from JSON
         json_counts = {
-            'OT': day.get('ot_verse_count', 0),
-            'NT': day.get('nt_verse_count', 0),
-            'PSA': day.get('ps_verse_count', 0),
-            'PRO': day.get('pr_verse_count', 0)
+            "OT": day.get("ot_verse_count", 0),
+            "NT": day.get("nt_verse_count", 0),
+            "PSA": day.get("ps_verse_count", 0),
+            "PRO": day.get("pr_verse_count", 0),
         }
 
         # Ranges: OT, NT, PSA, PRO
-        ranges = api_format.split(',')
+        ranges = api_format.split(",")
         if len(ranges) != 4:
             print(f"❌ {day_id}: Malformed api_format (expected 4 ranges, got {len(ranges)})")
             errors += 1
@@ -75,7 +75,7 @@ def verify_local_integrity(readings_path):
         section_codes = ["OT", "NT", "PSA", "PRO"]
         for i, code in enumerate(section_codes):
             composite_range = ranges[i]
-            for sub_range in composite_range.split(';'):
+            for sub_range in composite_range.split(";"):
                 try:
                     validate_range_for_section(code, sub_range)
                 except ValueError as e:
@@ -88,16 +88,16 @@ def verify_local_integrity(readings_path):
         calc_ps = count_expected_verses(ranges[2])
         calc_pr = count_expected_verses(ranges[3])
 
-        if calc_ot != json_counts['OT']:
+        if calc_ot != json_counts["OT"]:
             print(f"⚠️ {day_id}: OT Count Mismatch! JSON says {json_counts['OT']}, Calc says {calc_ot}")
             errors += 1
-        if calc_nt != json_counts['NT']:
+        if calc_nt != json_counts["NT"]:
             print(f"⚠️ {day_id}: NT Count Mismatch! JSON says {json_counts['NT']}, Calc says {calc_nt}")
             errors += 1
-        if calc_ps != json_counts['PSA']:
+        if calc_ps != json_counts["PSA"]:
             print(f"⚠️ {day_id}: PSA Count Mismatch! JSON says {json_counts['PSA']}, Calc says {calc_ps}")
             errors += 1
-        if calc_pr != json_counts['PRO']:
+        if calc_pr != json_counts["PRO"]:
             print(f"⚠️ {day_id}: PRO Count Mismatch! JSON says {json_counts['PRO']}, Calc says {calc_pr}")
             errors += 1
 
@@ -108,6 +108,7 @@ def verify_local_integrity(readings_path):
         print(f"❌ Found {errors} integrity issues.")
         return False
 
+
 def verify_local_content(readings_path):
     print(f"🔍 Verifying local content integrity for {readings_path}...")
 
@@ -115,7 +116,7 @@ def verify_local_content(readings_path):
         print(f"❌ Error: {readings_path} not found.")
         return False
 
-    with open(readings_path, 'r', encoding='utf-8') as f:
+    with open(readings_path, encoding="utf-8") as f:
         readings = json.load(f)
 
     data_dir = os.path.dirname(readings_path) or "."
@@ -125,7 +126,7 @@ def verify_local_content(readings_path):
     days_skipped = 0
 
     for day in readings:
-        day_id = day['day']
+        day_id = day["day"]
         if not validate_safe_path(day_id):
             raise ValueError(f"❌ Path traversal detected in day_id: {day_id}")
 
@@ -137,19 +138,19 @@ def verify_local_content(readings_path):
             # We only error if the directory exists but manifest is missing,
             # OR if we want to enforce all days must exist (but that might be too strict if incremental).
             if os.path.exists(day_dir):
-                 raise ValueError(f"❌ {day_id}: Day directory exists but manifest is missing!")
+                raise ValueError(f"❌ {day_id}: Day directory exists but manifest is missing!")
             days_skipped += 1
             continue
 
         days_with_data += 1
 
         try:
-            with open(manifest_path, 'r', encoding='utf-8') as f:
+            with open(manifest_path, encoding="utf-8") as f:
                 manifest = json.load(f)
-        except json.JSONDecodeError:
-            raise ValueError(f"❌ {day_id}: Manifest is corrupt JSON!")
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"❌ {day_id}: Manifest is corrupt JSON!") from exc
 
-        files = manifest.get('files', [])
+        files = manifest.get("files", [])
         if not files:
             print(f"⚠️ {day_id}: Manifest lists no files.")
             continue
@@ -162,10 +163,10 @@ def verify_local_content(readings_path):
                 raise ValueError(f"❌ {day_id}: Missing file listed in manifest: {filename}")
 
             # Infer range from filename (e.g. "GEN.1.1-GEN.1.5.json")
-            range_str = filename.replace('.json', '')
+            range_str = filename.replace(".json", "")
 
             try:
-                with open(filepath, 'r', encoding='utf-8') as f:
+                with open(filepath, encoding="utf-8") as f:
                     data = json.load(f)
 
                 # Validate Structure
@@ -179,11 +180,11 @@ def verify_local_content(readings_path):
                 checked_files += 1
 
             except json.JSONDecodeError as e:
-                 raise ValueError(f"❌ {day_id}/{filename}: Corrupt JSON!") from e
+                raise ValueError(f"❌ {day_id}/{filename}: Corrupt JSON!") from e
             except ValueError as e:
-                 raise ValueError(f"❌ {day_id}/{filename}: Content Error: {e}") from e
+                raise ValueError(f"❌ {day_id}/{filename}: Content Error: {e}") from e
             except Exception as e:
-                 raise ValueError(f"❌ {day_id}/{filename}: Unexpected Error: {e}") from e
+                raise ValueError(f"❌ {day_id}/{filename}: Unexpected Error: {e}") from e
 
     print(
         f"   Days with local data: {days_with_data}; "
@@ -200,15 +201,16 @@ def verify_local_content(readings_path):
         print(f"❌ Found {errors} content integrity issues.")
         return False
 
+
 def verify_with_api(readings_path, day_limit=1, random_days=False):
     api_key = get_api_key()
     if not api_key:
         print("⚠️ No API_BIBLE_KEY found. Skipping API verification.")
-        return True # Not a failure, just skipped
+        return True  # Not a failure, just skipped
 
     print(f"🌐 Verifying {day_limit} day(s) against api.bible...")
 
-    with open(readings_path, 'r', encoding='utf-8') as f:
+    with open(readings_path, encoding="utf-8") as f:
         readings = json.load(f)
 
     if random_days:
@@ -218,19 +220,19 @@ def verify_with_api(readings_path, day_limit=1, random_days=False):
     errors_found = False
 
     for day in targets:
-        day_id = day['day']
+        day_id = day["day"]
         print(f"  Checking Day {day_id}...")
-        ranges = day['api_format'].split(',')
+        ranges = day["api_format"].split(",")
 
         sections = [
             ("OT", OT_HEBREW_ID, ranges[0]),
             ("NT", NT_GREEK_ID, ranges[1]),
             ("PSA", OT_HEBREW_ID, ranges[2]),
-            ("PRO", OT_HEBREW_ID, ranges[3])
+            ("PRO", OT_HEBREW_ID, ranges[3]),
         ]
 
         for label, bible_id, composite_rng in sections:
-            sub_ranges = composite_rng.split(';')
+            sub_ranges = composite_rng.split(";")
 
             for rng in sub_ranges:
                 # Need to translate range for Hebrew bible if needed (e.g. JOE -> JOL)
@@ -245,8 +247,8 @@ def verify_with_api(readings_path, day_limit=1, random_days=False):
                 try:
                     with urllib.request.urlopen(req) as res:
                         if res.status == 200:
-                            data = json.loads(res.read().decode('utf-8'))
-                            content = data['data']['content']
+                            data = json.loads(res.read().decode("utf-8"))
+                            content = data["data"]["content"]
 
                             # 1. Check content existence using shared validator (Structural check)
                             try:
@@ -280,6 +282,7 @@ def verify_with_api(readings_path, day_limit=1, random_days=False):
     if errors_found:
         return False
     return True
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -362,6 +365,7 @@ def main():
     else:
         print("=== RESULT: FAIL ===")
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

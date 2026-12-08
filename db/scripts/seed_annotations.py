@@ -61,9 +61,7 @@ def seed(conn, data: dict, *, dry_run: bool = False) -> dict:
     annos = data["annotations"]
     missing = validate_verses(conn, annos)
     if missing:
-        raise RuntimeError(
-            "missing verses (populate DB first): " + ", ".join(missing[:20])
-        )
+        raise RuntimeError("missing verses (populate DB first): " + ", ".join(missing[:20]))
 
     with conn.cursor() as cur:
         cur.execute(
@@ -99,10 +97,7 @@ def seed(conn, data: dict, *, dry_run: bool = False) -> dict:
             if row["so"] is None or row["eo"] is None:
                 raise RuntimeError(f"verse order missing for {start}..{end}")
             if row["so"] > row["eo"]:
-                raise RuntimeError(
-                    f"start after end by verse_order: {start} ({row['so']}) "
-                    f"> {end} ({row['eo']})"
-                )
+                raise RuntimeError(f"start after end by verse_order: {start} ({row['so']}) > {end} ({row['eo']})")
 
             meta = a.get("metadata") or {}
             cur.execute(
@@ -154,9 +149,7 @@ def _type_counts(conn, source_tag: str) -> dict[str, int]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Phase 5: seed curated speaker/theme annotations"
-    )
+    parser = argparse.ArgumentParser(description="Phase 5: seed curated speaker/theme annotations")
     parser.add_argument(
         "--seed",
         type=Path,
@@ -192,10 +185,7 @@ def main() -> int:
     if result.get("dry_run"):
         print("[seed_annotations] dry-run OK (no write)")
     else:
-        print(
-            f"[seed_annotations] OK deleted={result['deleted']} "
-            f"inserted={result['inserted']}"
-        )
+        print(f"[seed_annotations] OK deleted={result['deleted']} inserted={result['inserted']}")
     return 0
 
 

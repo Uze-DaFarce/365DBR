@@ -28,7 +28,6 @@ def main() -> None:
         report = ask_tier1(conn, word, claim=claim)
     finally:
         conn.close()
-    sys.stdout.reconfigure(encoding="utf-8")
     sys.stdout.write(format_tier1(report))
 
 

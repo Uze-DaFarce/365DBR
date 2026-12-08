@@ -1,6 +1,8 @@
-from playwright.sync_api import sync_playwright
-import time
 import os
+import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_play_again_fix():
     print("Testing PLAY AGAIN button on Desktop (Checking if it's hidden when not complete)...")
@@ -45,5 +47,6 @@ def test_play_again_fix():
         print("Saved desktop_play_again_fix.png")
         browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_play_again_fix()

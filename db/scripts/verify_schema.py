@@ -74,10 +74,13 @@ def main():
                 expected_name = bible_common.BOOK_NAMES[code]
                 expected_testament = "OT" if code in bible_common.OT_BOOKS else "NT"
 
-                cur.execute("""
+                cur.execute(
+                    """
                     SELECT name, testament, num_chapters, order_canonical
                     FROM books WHERE code = %s
-                """, (code,))
+                """,
+                    (code,),
+                )
                 row = cur.fetchone()
                 check(f"{code} exists", row is not None)
                 check(f"{code} name matches", row["name"] == expected_name)
@@ -97,9 +100,17 @@ def main():
             print("[verify] Translations seeded correctly (LSV primary).")
 
             # 4. Core tables exist
-            for table in ["verses", "original_tokens", "verse_translations", "annotations",
-                          "daily_readings", "daily_passages", "data_sources", "schema_migrations",
-                          "kjv_english_strong_tags"]:
+            for table in [
+                "verses",
+                "original_tokens",
+                "verse_translations",
+                "annotations",
+                "daily_readings",
+                "daily_passages",
+                "data_sources",
+                "schema_migrations",
+                "kjv_english_strong_tags",
+            ]:
                 cur.execute("SELECT to_regclass(%s) IS NOT NULL AS exists;", (table,))
                 exists = cur.fetchone()["exists"]
                 check(f"Table {table} exists", exists)
@@ -165,8 +176,8 @@ def main():
             print("\n" + "=" * 70)
             print("VERIFICATION SUMMARY")
             print(f"  Books in DB          : {final_books}")
-            print(f"  Expected             : 66")
-            print(f"  Translations         : LSV (primary), KJV")
+            print("  Expected             : 66")
+            print("  Translations         : LSV (primary), KJV")
             print("  Sample verses        : SNG.8.14, 2TH.3.18 (read-only)")
             print("  KJV English tags     : 2TH.3.18 checked")
             print("  All structural checks: PASSED")

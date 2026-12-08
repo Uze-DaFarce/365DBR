@@ -50,9 +50,7 @@ def _query_key(word: str) -> tuple[str, str]:
         return greek, "greek"
     if hebrew:
         return hebrew, "hebrew"
-    raise ValueError(
-        f"pass the Hebrew or Greek word, not a Strong's number: {raw!r}"
-    )
+    raise ValueError(f"pass the Hebrew or Greek word, not a Strong's number: {raw!r}")
 
 
 def _greek_letters_sql(expr: str) -> str:
@@ -132,10 +130,7 @@ def search_word(conn, word: str, *, limit: int = 40) -> dict[str, Any]:
     for row in rows:
         got = token_key(row["language"], row["lemma"], row["surface_text"])
         if got != key:
-            raise RuntimeError(
-                f"word-key SQL drifted at {row['verse_id']}: sql matched {key!r}, "
-                f"python key is {got!r}"
-            )
+            raise RuntimeError(f"word-key SQL drifted at {row['verse_id']}: sql matched {key!r}, python key is {got!r}")
         confirmed.append(row)
 
     total = len(confirmed)

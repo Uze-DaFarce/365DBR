@@ -1,33 +1,29 @@
 # RETIRED 2026-11-04. Do not run. This calls api.bible and overwrites day JSON.
 # See reference/retired-api-bible/README.md.
+import argparse
 import json
 import os
-import argparse
-import time
 import re
-import urllib.request
+import time
 import urllib.error
 import urllib.parse
+import urllib.request
 
 from bible_common import (
-    BIBLE_DATA,
     API_BASE_URL,
-    OT_HEBREW_ID,
-    NT_GREEK_ID,
-    PARALLEL_IDS,
     NAME_TO_CODE,
-    validate_range_for_section,
-    translate_range_for_bible,
+    NT_GREEK_ID,
+    OT_HEBREW_ID,
+    PARALLEL_IDS,
+    atomic_write_json,
     split_cross_book_range,
+    translate_range_for_bible,
     validate_api_response,
     validate_content_integrity,
-    KNOWN_OMISSIONS,
-    REVERSE_HEBREW_BOOK_MAP,
-    OT_HEBREW_BOOK_MAP,
-    atomic_write_json,
+    validate_range_for_section,
     validate_safe_path,
-    ALL_BOOKS
 )
+
 
 def get_api_key():
     key = os.environ.get("API_BIBLE_KEY")
@@ -36,12 +32,13 @@ def get_api_key():
         print("To set it in PowerShell:")
         print('$env:API_BIBLE_KEY = "your_api_key_here"')
         exit(1)
-    
+
     key = key.strip()
     # Debug print to verify key (masked)
     masked_key = key[:4] + "..." + key[-4:] if len(key) > 8 else "***"
     print(f"DEBUG: Using API Key: '{masked_key}' (Length: {len(key)})")
     return key
+
 
 def validate_args(args):
     """
@@ -54,17 +51,16 @@ def validate_args(args):
 
     # 2. Validate Day Format (MMDD or MMDD-MMDD)
     if args.day:
-        if not re.match(r'^(\d{4}|\d{4}-\d{4})$', args.day):
-             raise ValueError(f"[Input Error] Invalid day format: '{args.day}'. Expected MMDD or MMDD-MMDD.")
+        if not re.match(r"^(\d{4}|\d{4}-\d{4})$", args.day):
+            raise ValueError(f"[Input Error] Invalid day format: '{args.day}'. Expected MMDD or MMDD-MMDD.")
 
     # 3. Validate Month Format (MM or MM-MM)
     if args.month:
-        if not re.match(r'^(\d{2}|\d{2}-\d{2})$', args.month):
-             raise ValueError(f"[Input Error] Invalid month format: '{args.month}'. Expected MM or MM-MM.")
+        if not re.match(r"^(\d{2}|\d{2}-\d{2})$", args.month):
+            raise ValueError(f"[Input Error] Invalid month format: '{args.month}'. Expected MM or MM-MM.")
 
-PASSAGE_JSON_RE = re.compile(
-    r"^[1-3]?[A-Z]{2,3}\.\d+\.\d+(?:-[1-3]?[A-Z]{2,3}\.\d+\.\d+)?\.json$"
-)
+
+PASSAGE_JSON_RE = re.compile(r"^[1-3]?[A-Z]{2,3}\.\d+\.\d+(?:-[1-3]?[A-Z]{2,3}\.\d+\.\d+)?\.json$")
 
 
 def remove_orphan_passage_files(day_dir, keep_names):
@@ -85,6 +81,7 @@ def remove_orphan_passage_files(day_dir, keep_names):
         print(f"  [Cleanup] Removed {len(removed)} orphan passage file(s): {', '.join(sorted(removed))}")
     return removed
 
+
 def fetch_passage(api_key, bible_id, passage_range):
     """
     Fetches a passage from api.bible.
@@ -95,9 +92,9 @@ def fetch_passage(api_key, bible_id, passage_range):
 
     # Construct parallel string
     parallels_str = ",".join(PARALLEL_IDS)
-    
+
     url = f"{API_BASE_URL}/bibles/{safe_bible_id}/passages/{safe_passage_range}"
-    
+
     params = {
         "content-type": "json",
         "include-notes": "false",
@@ -106,25 +103,21 @@ def fetch_passage(api_key, bible_id, passage_range):
         "include-verse-numbers": "false",
         "include-verse-spans": "false",
         "parallels": parallels_str,
-        "use-org-id": "true"
+        "use-org-id": "true",
     }
-    
+
     query_string = urllib.parse.urlencode(params)
     full_url = f"{url}?{query_string}"
-    
-    headers = {
-        "api-key": api_key,
-        "accept": "application/json",
-        "User-Agent": "curl/8.5.0" 
-    }
-    
+
+    headers = {"api-key": api_key, "accept": "application/json", "User-Agent": "curl/8.5.0"}
+
     req = urllib.request.Request(full_url, headers=headers)
-    
+
     try:
         with urllib.request.urlopen(req) as response:
             if response.status != 200:
                 raise RuntimeError(f"API returned status {response.status} for {passage_range}")
-            data = json.loads(response.read().decode('utf-8'))
+            data = json.loads(response.read().decode("utf-8"))
             return data
     except urllib.error.HTTPError as e:
         # Re-raise with context
@@ -133,16 +126,17 @@ def fetch_passage(api_key, bible_id, passage_range):
         # Re-raise
         raise RuntimeError(f"Network/Parse Error: {str(e)} for {passage_range}") from e
 
+
 def process_day(day_entry, api_key, output_dir):
-    day_id = day_entry['day']
+    day_id = day_entry["day"]
 
     # Security Check: Validate day_id
     if not validate_safe_path(day_id):
         raise ValueError(f"[Security Error] Invalid day_id detected: '{day_id}'. Path traversal characters detected.")
 
-    api_format = day_entry['api_format'] # "EXO.7.1-EXO.8.32,MAT..."
-    label = day_entry['text_friendly']
-    
+    api_format = day_entry["api_format"]  # "EXO.7.1-EXO.8.32,MAT..."
+    label = day_entry["text_friendly"]
+
     # FUTURE PROOFING: Convert long book names to short codes in the label
     # e.g., "Psalms 19:7-14" -> "PSA 19:7-14"
     # Sort by length descending to avoid partial matches (e.g. replacing 'John' inside '1 John')
@@ -152,36 +146,32 @@ def process_day(day_entry, api_key, output_dir):
             label = label.replace(name, NAME_TO_CODE[name])
 
     print(f"Processing Day {day_id}...")
-    
+
     # Create directory: root/day_id/
     day_dir = os.path.join(output_dir, day_id)
     os.makedirs(day_dir, exist_ok=True)
-    
+
     # Split ranges
-    ranges = api_format.split(',')
+    ranges = api_format.split(",")
     if len(ranges) != 4:
         raise ValueError(f"[Data Integrity] Expected 4 ranges, found {len(ranges)} in {day_id}")
-    
+
     # Map ranges to Types and Bible IDs
     # Order in readings.json is OT, NT, PSA, PRO
-    section_defs = [
-        ("OT", OT_HEBREW_ID),
-        ("NT", NT_GREEK_ID),
-        ("PSA", OT_HEBREW_ID),
-        ("PRO", OT_HEBREW_ID)
-    ]
-    
+    section_defs = [("OT", OT_HEBREW_ID), ("NT", NT_GREEK_ID), ("PSA", OT_HEBREW_ID), ("PRO", OT_HEBREW_ID)]
+
     files_list = []
-    pending_writes = [] # (filepath, data) - Atomic Write Buffer
-    
+    pending_writes = []  # (filepath, data) - Atomic Write Buffer
+
     for i, composite_rng_str in enumerate(ranges):
-        if i >= len(section_defs): break
-        
+        if i >= len(section_defs):
+            break
+
         section_name, bible_id = section_defs[i]
 
         # Handle split ranges (e.g. JOB...;ECC...)
-        sub_ranges = composite_rng_str.split(';')
-        
+        sub_ranges = composite_rng_str.split(";")
+
         # We process sub_ranges using a queue/list to allow dynamic splitting
         processing_queue = list(sub_ranges)
 
@@ -190,22 +180,26 @@ def process_day(day_entry, api_key, output_dir):
 
             # Security Check: Validate rng_str
             if not validate_safe_path(rng_str):
-                raise ValueError(f"[Security Error] Invalid range string detected: '{rng_str}'. Path traversal characters detected.")
+                raise ValueError(
+                    f"[Security Error] Invalid range string detected: '{rng_str}'. Path traversal characters detected."
+                )
 
             # Proactive API Bug Mitigation: Force split ALL cross-book ranges.
             # api.bible has a bug where cross-book queries (e.g. JDG.20.35-RUT.1.22)
             # return garbage data from completely different books (like 1SA) instead of a 404.
             # Splitting guarantees clean requests for each book.
-            if '-' in rng_str:
-                start_book = rng_str.split('-')[0].split('.')[0]
-                end_book = rng_str.split('-')[1].split('.')[0]
+            if "-" in rng_str:
+                start_book = rng_str.split("-")[0].split(".")[0]
+                end_book = rng_str.split("-")[1].split(".")[0]
                 if start_book != end_book:
                     splits = split_cross_book_range(rng_str)
                     if len(splits) > 1:
-                        print(f"  [Proactive Split] Splitting cross-book range {rng_str} -> {splits} to prevent API corruption.")
+                        print(
+                            f"  [Proactive Split] Splitting cross-book range {rng_str} -> {splits} to prevent API corruption."
+                        )
                         for s in reversed(splits):
                             processing_queue.insert(0, s)
-                        continue # Re-process the split ranges
+                        continue  # Re-process the split ranges
 
             # Integrity Check: Validate range belongs to section
             # This catches cases where a split range (e.g. from a 404 recovery) might include prohibited books for the section.
@@ -219,7 +213,7 @@ def process_day(day_entry, api_key, output_dir):
 
             # Always fetch to allow updates/fixes
             print(f"  Fetching {section_name}: {api_rng_str} (file: {filename})...")
-            
+
             try:
                 data = fetch_passage(api_key, bible_id, api_rng_str)
 
@@ -244,16 +238,14 @@ def process_day(day_entry, api_key, output_dir):
         atomic_write_json(fpath, content, ensure_ascii=False)
 
     # Create Manifest
-    manifest = {
-        "label": label,
-        "files": files_list
-    }
+    manifest = {"label": label, "files": files_list}
     manifest_path = os.path.join(day_dir, "manifest.json")
     atomic_write_json(manifest_path, manifest, ensure_ascii=False)
 
     remove_orphan_passage_files(day_dir, files_list)
 
     print(f"  Day {day_id} complete.")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Fetch Bible readings from API.")
@@ -262,35 +254,35 @@ def main():
     parser.add_argument("--all", action="store_true", help="Process all days in readings.json")
     parser.add_argument("--readings", default="data/readings.json", help="Path to readings.json")
     parser.add_argument("--out", default="data", help="Output directory (root folder containing day folders)")
-    
+
     args = parser.parse_args()
 
     # 0. Validate Arguments
     validate_args(args)
-    
+
     # 1. Load Readings
     if not os.path.exists(args.readings):
         print(f"Error: {args.readings} not found.")
         return
 
-    with open(args.readings, 'r', encoding='utf-8') as f:
+    with open(args.readings, encoding="utf-8") as f:
         readings = json.load(f)
-        
+
     # 2. Get API Key
     api_key = get_api_key()
-    
+
     # 3. Filter Entries
     targets = []
     if args.day:
-        if '-' in args.day:
-            start, end = args.day.split('-')
+        if "-" in args.day:
+            start, end = args.day.split("-")
             # Lexicographical comparison works for MMDD strings
-            targets = [r for r in readings if r['day'] >= start and r['day'] <= end]
+            targets = [r for r in readings if r["day"] >= start and r["day"] <= end]
         else:
-            targets = [r for r in readings if r['day'] == args.day]
+            targets = [r for r in readings if r["day"] == args.day]
     elif args.month:
-        if '-' in args.month:
-            start_m, end_m = args.month.split('-')
+        if "-" in args.month:
+            start_m, end_m = args.month.split("-")
             # Handle month wrap-around if needed, but simpler linear check first
             # Assuming strictly increasing months in file? No, file is sorted by date usually.
             # Convert to ints for range check
@@ -307,9 +299,9 @@ def main():
                     # Wrap around: (m >= s) OR (m <= e)
                     return m >= s or m <= e
 
-            targets = [r for r in readings if is_in_month_range(r['day'], s_int, e_int)]
+            targets = [r for r in readings if is_in_month_range(r["day"], s_int, e_int)]
         else:
-            targets = [r for r in readings if r['day'].startswith(args.month)]
+            targets = [r for r in readings if r["day"].startswith(args.month)]
     elif args.all:
         targets = readings
     else:
@@ -319,14 +311,15 @@ def main():
     if not targets:
         print("No readings found matching criteria.")
         return
-        
+
     print(f"Found {len(targets)} days to process.")
-    
+
     # 4. Process
     for entry in targets:
         process_day(entry, api_key, args.out)
-        
+
     print("Done.")
+
 
 if __name__ == "__main__":
     main()

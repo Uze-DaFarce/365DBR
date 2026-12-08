@@ -1,11 +1,12 @@
 import os
 import sys
 import time
-import random
+
 from playwright.sync_api import sync_playwright
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import test_helpers as th
+
 
 def get_eggs_for_section(page, section_name):
     script = f"""
@@ -20,6 +21,7 @@ def get_eggs_for_section(page, section_name):
     """
     return page.evaluate(script)
 
+
 def run_level_finish_video(is_mobile=False):
     print(f"Testing {'Mobile' if is_mobile else 'Desktop'} context...")
 
@@ -31,31 +33,31 @@ def run_level_finish_video(is_mobile=False):
     try:
         with sync_playwright() as p:
             if is_mobile:
-                iphone = p.devices['iPhone 12']
+                iphone = p.devices["iPhone 12"]
                 browser = p.chromium.launch(headless=True)
-                landscape_viewport = {'width': iphone['viewport']['height'], 'height': iphone['viewport']['width']}
+                landscape_viewport = {"width": iphone["viewport"]["height"], "height": iphone["viewport"]["width"]}
                 context = browser.new_context(
                     viewport=landscape_viewport,
-                    user_agent=iphone['user_agent'],
-                    device_scale_factor=iphone['device_scale_factor'],
-                    is_mobile=iphone['is_mobile'],
-                    has_touch=iphone['has_touch']
+                    user_agent=iphone["user_agent"],
+                    device_scale_factor=iphone["device_scale_factor"],
+                    is_mobile=iphone["is_mobile"],
+                    has_touch=iphone["has_touch"],
                 )
             else:
                 browser = p.chromium.launch(headless=True)
-                context = browser.new_context(viewport={'width': 1280, 'height': 720})
+                context = browser.new_context(viewport={"width": 1280, "height": 720})
 
             page = context.new_page()
 
             th.init_global_bypasses(page)
 
             if is_mobile:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/m/")
             else:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/")
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
 
             th.wait_for_phaser_init(page)
 
@@ -70,7 +72,9 @@ def run_level_finish_video(is_mobile=False):
             random_section = th.get_random_map_section(page)
             print(f"Navigating to random SectionHunt: {random_section}")
 
-            page.evaluate(f"() => window.game.scene.getScenes(true)[0].scene.start('SectionHunt', {{ sectionName: '{random_section}' }})")
+            page.evaluate(
+                f"() => window.game.scene.getScenes(true)[0].scene.start('SectionHunt', {{ sectionName: '{random_section}' }})"
+            )
             th.wait_for_active_scene(page, "SectionHunt")
             th.assert_not_blank_screen(page, "Section Hunt failed to render")
 
@@ -84,8 +88,8 @@ def run_level_finish_video(is_mobile=False):
             print("Collecting Eggs...")
 
             for egg in eggs:
-                egg_x = egg['x']
-                egg_y = egg['y']
+                egg_x = egg["x"]
+                egg_y = egg["y"]
 
                 # Cheat the collection logic to speed up testing the end-of-level video
                 page.evaluate(f"""() => {{
@@ -128,19 +132,22 @@ def run_level_finish_video(is_mobile=False):
 
             # Wait specifically for the stamp video to start playing in MapScene
             try:
-                page.wait_for_function("""
+                page.wait_for_function(
+                    """
                     () => {
                         const scene = window.game.scene.getScene('MapScene');
                         if (!scene || !scene.stamps) return false;
                         return scene.stamps.some(s => s.video && s.video.type === 'Video' && s.video.isPlaying);
                     }
-                """, timeout=10000)
+                """,
+                    timeout=10000,
+                )
             except Exception as e:
                 print(f"WARN: Timeout waiting for video to play organically: {e}. Forcing navigation.")
                 page.evaluate("() => window.game.scene.getScenes(true)[0].scene.start('MapScene')")
                 time.sleep(2)
 
-            time.sleep(1.0) # Wait just a little into the playback
+            time.sleep(1.0)  # Wait just a little into the playback
 
             print("Capturing screenshot of the MapScene with the video playing...")
             context_type = "mobile" if is_mobile else "desktop"
@@ -158,7 +165,7 @@ def run_level_finish_video(is_mobile=False):
 
                 # Verify the screenshot we took of the video playing is actually something visually rendering
                 th.assert_not_blank_screen(page, "The level completion video resulted in a blank screen capture.")
-            except Exception as e:
+            except Exception:
                 page.screenshot(path=screenshot_path)
                 # Fallback check
                 th.assert_not_blank_screen(page, "The level completion video resulted in a blank screen capture.")
@@ -177,6 +184,7 @@ def run_level_finish_video(is_mobile=False):
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     print("--- Running Level Finish Video Test for Desktop Context ---")

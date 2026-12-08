@@ -15,9 +15,8 @@ from lsb_usx import extract_directory
 ROOT = Path(__file__).resolve().parent
 LSB_BIBLE_ID = "8011347e1aa60e8a-01"
 SKIP_NAMES = {"manifest.json", "readings.json", "omissions_cache.json", "canonical_map.json"}
-FILE_RANGE_RE = re.compile(
-    r"^([1-3]?[A-Z]+)\.(\d+)\.(\d+)-([1-3]?[A-Z]+)\.(\d+)\.(\d+)$"
-)
+FILE_RANGE_RE = re.compile(r"^([1-3]?[A-Z]+)\.(\d+)\.(\d+)-([1-3]?[A-Z]+)\.(\d+)\.(\d+)$")
+
 
 def _vid_key(vid: str):
     parts = str(vid).split(".")
@@ -33,12 +32,14 @@ def _vid_key(vid: str):
     except ValueError:
         return (book_i, 0, 0, vid)
 
+
 def _is_lsb_parallel(item) -> bool:
     if not isinstance(item, dict):
         return False
     if str(item.get("translationCode") or "").upper() == "LSB":
         return True
     return item.get("bibleId") == LSB_BIBLE_ID
+
 
 def english_verse_ids(data: dict) -> list[str]:
     """English BCV only. Original `content` verseIds are org numbering — do not mix them in."""
@@ -49,6 +50,7 @@ def english_verse_ids(data: dict) -> list[str]:
         if par.get("content"):
             ids |= extract_verse_ids(par.get("content"))
     return sorted(ids, key=_vid_key)
+
 
 def _filename_range(stem: str):
     match = FILE_RANGE_RE.match(stem)
@@ -63,6 +65,7 @@ def _filename_range(stem: str):
         int(match.group(6)),
     )
 
+
 def verse_ids_for_pack(path: Path, data: dict, usx_verses: dict) -> list[str]:
     ids = set(english_verse_ids(data))
     bounds = _filename_range(path.stem)
@@ -72,6 +75,7 @@ def verse_ids_for_pack(path: Path, data: dict, usx_verses: dict) -> list[str]:
             if is_verse_in_range(vid, s_book, s_chap, s_verse, e_book, e_chap, e_verse):
                 ids.add(vid)
     return sorted(ids, key=_vid_key)
+
 
 def _verse_allowed(vid: str, allowed: set[str]) -> bool:
     if vid in allowed:
@@ -129,14 +133,14 @@ def build_lsb_content(verse_ids: list[str], verses: dict, titles: dict) -> list:
     content = []
     seen: set[int] = set()
     for vid in verse_ids:
-        for block in (titles.get(vid) or []):
+        for block in titles.get(vid) or []:
             if id(block) in seen:
                 continue
             seen.add(id(block))
             pruned = _prune_node(block, allowed)
             if pruned is not None:
                 content.append(pruned)
-        for block in (verses.get(vid) or []):
+        for block in verses.get(vid) or []:
             if id(block) in seen:
                 continue
             seen.add(id(block))
@@ -144,6 +148,7 @@ def build_lsb_content(verse_ids: list[str], verses: dict, titles: dict) -> list:
             if pruned is not None:
                 content.append(pruned)
     return content
+
 
 def build_lsb_parallel(payload: dict, content: list) -> dict:
     data = payload.get("data") or {}
@@ -159,6 +164,7 @@ def build_lsb_parallel(payload: dict, content: list) -> dict:
         "content": content,
         "verseCount": len(extract_verse_ids(content)),
     }
+
 
 def inject_file(path: Path, verses: dict, titles: dict, force: bool) -> str:
     try:
@@ -196,6 +202,7 @@ def inject_file(path: Path, verses: dict, titles: dict, force: bool) -> str:
     atomic_write_json(str(path), payload, ensure_ascii=False)
     return f"inject {path}: {len(content)} blocks"
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inject local LSB USX text into data/MMDD JSON parallels.")
     parser.add_argument("usx_dir", nargs="?", default="LSB/release/USX_1", help="Directory of LSB .usx files")
@@ -223,6 +230,7 @@ def main() -> int:
     for path in files:
         print(inject_file(path, verses, titles, args.force))
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -11,6 +11,7 @@ Classifies:
 Truth/Accuracy audit — does not invent offsets. Run:
   python db/scripts/audit_empty_originals.py
 """
+
 from __future__ import annotations
 
 import os
@@ -146,9 +147,7 @@ def main() -> int:
                         {"verse_id": vid, "tokens_on": on_src, "aligns": sources}
                     )
                 else:
-                    classes["orphan_align_no_tokens_either"].append(
-                        {"verse_id": vid, "aligns": sources}
-                    )
+                    classes["orphan_align_no_tokens_either"].append({"verse_id": vid, "aligns": sources})
 
             print("\n=== CLASSIFICATION ===")
             for k, v in classes.items():
@@ -161,10 +160,7 @@ def main() -> int:
             print("\n=== tokens where source_verse_id ∈ empty-eng set ===")
             print(f"  rows: {len(tokens_by_source_eq_eng)}")
             for r in tokens_by_source_eq_eng[:20]:
-                print(
-                    f"  source_verse_id={r['source_verse_id']} "
-                    f"stored_under_verse_id={r['verse_id']} n={r['n']}"
-                )
+                print(f"  source_verse_id={r['source_verse_id']} stored_under_verse_id={r['verse_id']} n={r['n']}")
 
             # Sample texts for first few of each class
             print("\n=== SAMPLE TEXTS (first 5 empty overall) ===")

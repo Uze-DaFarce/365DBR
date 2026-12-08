@@ -35,7 +35,7 @@ sys.path.insert(0, str(BIBLE_COMMON_DIR))
 
 try:
     import bible_common
-except ImportError as e:
+except ImportError:
     print(f"[ERROR] Could not import bible_common from {BIBLE_COMMON_DIR}")
     print("Make sure you are running from the monorepo root context.")
     raise
@@ -43,6 +43,7 @@ except ImportError as e:
 # Load .env for convenience
 try:
     from dotenv import load_dotenv
+
     load_dotenv(ROOT / "db" / ".env")
 except ImportError:
     pass
@@ -57,7 +58,7 @@ def get_connection():
         port = os.getenv("POSTGRES_PORT", "5432")
         db = os.getenv("POSTGRES_DB", "mt_sinai_365dbr")
         dsn = f"postgresql://{user}:{pw}@{host}:{port}/{db}"
-    print(f"[seed_books] Connecting (hiding credentials)...")
+    print("[seed_books] Connecting (hiding credentials)...")
     return psycopg.connect(dsn, row_factory=dict_row)
 
 
@@ -79,7 +80,8 @@ def main():
                 # is_poetic for known poetic books (per common usage + schema intent)
                 is_poetic = code in ("PSA", "PRO", "JOB", "ECC", "SNG", "LAM")
 
-                cur.execute("""
+                cur.execute(
+                    """
                     INSERT INTO books (code, name, testament, order_canonical, num_chapters, is_poetic)
                     VALUES (%s, %s, %s, %s, %s, %s)
                     ON CONFLICT (code) DO UPDATE SET
@@ -89,7 +91,9 @@ def main():
                         num_chapters = EXCLUDED.num_chapters,
                         is_poetic = EXCLUDED.is_poetic
                     RETURNING (xmax = 0) AS inserted;
-                """, (code, name, testament, order, num_chapters, is_poetic))
+                """,
+                    (code, name, testament, order, num_chapters, is_poetic),
+                )
 
                 result = cur.fetchone()
                 if result and result.get("inserted"):
@@ -103,11 +107,11 @@ def main():
             cur.execute("SELECT COUNT(*) AS total FROM books;")
             total = cur.fetchone()["total"]
 
-            print(f"\n[seed_books] SUCCESS")
+            print("\n[seed_books] SUCCESS")
             print(f"  Inserted new : {inserted}")
             print(f"  Updated      : {updated}")
             print(f"  Total in DB  : {total}")
-            print(f"  Expected     : 66")
+            print("  Expected     : 66")
 
             if total != 66:
                 print("[FATAL] Book count mismatch after seeding!")
@@ -122,7 +126,9 @@ def main():
             """)
             print("\n[seed_books] Sample books:")
             for row in cur.fetchall():
-                print(f"  {row['code']:4} | {row['name']:20} | {row['testament']} | order={row['order_canonical']:2} | chapters={row['num_chapters']}")
+                print(
+                    f"  {row['code']:4} | {row['name']:20} | {row['testament']} | order={row['order_canonical']:2} | chapters={row['num_chapters']}"
+                )
 
     finally:
         conn.close()

@@ -94,12 +94,7 @@ def classify_link(
         fresh = letters_for(src.get("source"), src.get("surface") or "")
         column = src.get("letters") or ""
         column_ok = (not column) or column == fresh
-        if (
-            letters
-            and fresh == letters
-            and column_ok
-            and _language_ok(language, src.get("source"))
-        ):
+        if letters and fresh == letters and column_ok and _language_ok(language, src.get("source")):
             link = "exact_unique"
             number_match = _numbers_agree(stored_strong, src.get("dstrong"))
         elif not _language_ok(language, src.get("source")):

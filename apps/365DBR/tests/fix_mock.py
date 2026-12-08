@@ -1,6 +1,4 @@
-import re
-
-with open('/home/jules/verification/verify_breakpoints.py', 'r') as f:
+with open("/home/jules/verification/verify_breakpoints.py") as f:
     content = f.read()
 
 # We need the app to actually have some verses to render. The error is "Cannot read properties of undefined (reading 'map')"

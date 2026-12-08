@@ -1,11 +1,13 @@
 # RETIRED 2026-11-04. Do not run. This calls api.bible and can overwrite day JSON.
 # See reference/retired-api-bible/README.md.
-import os
 import json
-import urllib.request
+import os
 import urllib.error
 import urllib.parse
-from bible_common import KNOWN_OMISSIONS, PARALLEL_IDS, API_BASE_URL, atomic_write_json
+import urllib.request
+
+from bible_common import API_BASE_URL, KNOWN_OMISSIONS, PARALLEL_IDS, atomic_write_json
+
 
 def get_api_key():
     key = os.environ.get("API_BIBLE_KEY")
@@ -13,6 +15,7 @@ def get_api_key():
         print("Error: API_BIBLE_KEY environment variable not set.")
         return None
     return key.strip()
+
 
 def fetch_single_passage(api_key, bible_id, vid):
     safe_bible_id = urllib.parse.quote(bible_id)
@@ -26,17 +29,13 @@ def fetch_single_passage(api_key, bible_id, vid):
         "include-chapter-numbers": "false",
         "include-verse-numbers": "false",
         "include-verse-spans": "false",
-        "use-org-id": "false"
+        "use-org-id": "false",
     }
 
     query_string = urllib.parse.urlencode(params)
     full_url = f"{url}?{query_string}"
 
-    headers = {
-        "api-key": api_key,
-        "accept": "application/json",
-        "User-Agent": "curl/8.5.0"
-    }
+    headers = {"api-key": api_key, "accept": "application/json", "User-Agent": "curl/8.5.0"}
 
     req = urllib.request.Request(full_url, headers=headers)
 
@@ -44,12 +43,13 @@ def fetch_single_passage(api_key, bible_id, vid):
         with urllib.request.urlopen(req) as response:
             if response.status != 200:
                 raise RuntimeError(f"API returned status {response.status} for {vid}")
-            data = json.loads(response.read().decode('utf-8'))
+            data = json.loads(response.read().decode("utf-8"))
             return data
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"HTTP {e.code}: {e.reason} for {vid}") from e
     except Exception as e:
         raise RuntimeError(f"Network/Parse Error: {str(e)} for {vid}") from e
+
 
 def build_cache():
     api_key = get_api_key()
@@ -64,31 +64,23 @@ def build_cache():
     cache_path = "data/omissions_cache.json"
 
     # Load existing cache to prevent redundant API calls
-    cache = {
-        "KJV": {},
-        "LSV": {}
-    }
+    cache = {"KJV": {}, "LSV": {}}
     if os.path.exists(cache_path):
         try:
-            with open(cache_path, "r", encoding="utf-8") as f:
+            with open(cache_path, encoding="utf-8") as f:
                 loaded = json.load(f)
-                if "KJV" in loaded: cache["KJV"] = loaded["KJV"]
-                if "LSV" in loaded: cache["LSV"] = loaded["LSV"]
+                if "KJV" in loaded:
+                    cache["KJV"] = loaded["KJV"]
+                if "LSV" in loaded:
+                    cache["LSV"] = loaded["LSV"]
             print("Loaded existing cache from disk.")
         except Exception as e:
             print(f"Could not load existing cache: {e}")
 
-    bible_mappings = [
-        ("KJV", PARALLEL_IDS[0]),
-        ("LSV", PARALLEL_IDS[1])
-    ]
+    bible_mappings = [("KJV", PARALLEL_IDS[0]), ("LSV", PARALLEL_IDS[1])]
 
     # Map API-missing coordinates (e.g. Greek structure) to where they actually live in KJV/LSV
-    api_fetch_map = {
-        "ROM.14.24": "ROM.16.25",
-        "ROM.14.25": "ROM.16.26",
-        "ROM.14.26": "ROM.16.27"
-    }
+    api_fetch_map = {"ROM.14.24": "ROM.16.25", "ROM.14.25": "ROM.16.26", "ROM.14.26": "ROM.16.27"}
 
     for version, bible_id in bible_mappings:
         print(f"\nProcessing {version}...")
@@ -102,8 +94,8 @@ def build_cache():
             print(f"  [Fetch] Requesting {vid} (via {fetch_vid}) for {version}...")
             try:
                 data = fetch_single_passage(api_key, bible_id, fetch_vid)
-                passage = data.get('data', {})
-                fetched_content = passage.get('content', [])
+                passage = data.get("data", {})
+                fetched_content = passage.get("content", [])
 
                 if fetched_content:
                     cache[version][vid] = fetched_content
@@ -119,6 +111,7 @@ def build_cache():
                 continue
 
     print("\nFinished checking and building data/omissions_cache.json")
+
 
 if __name__ == "__main__":
     build_cache()

@@ -7,7 +7,7 @@ import numpy as np
 # can be used to update map_sections.json.
 
 # Load image
-img = cv2.imread('../assets/map/new-map.png')
+img = cv2.imread("../assets/map/new-map.png")
 output = img.copy()
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
@@ -16,8 +16,9 @@ gray = cv2.medianBlur(gray, 5)
 
 # Detect exactly the 11 large target circles with thick borders.
 # Tuned parameters specifically to isolate the 11 map nodes without noise.
-circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1, minDist=100,
-                           param1=50, param2=45, minRadius=40, maxRadius=60)
+circles = cv2.HoughCircles(
+    gray, cv2.HOUGH_GRADIENT, dp=1, minDist=100, param1=50, param2=45, minRadius=40, maxRadius=60
+)
 
 coords = []
 
@@ -35,11 +36,11 @@ if circles is not None:
         # draw the center of the circle
         cv2.circle(output, (i[0], i[1]), 2, (0, 0, 255), 3)
         # put text label
-        cv2.putText(output, str(idx), (i[0]-10, i[1]+10), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 3)
+        cv2.putText(output, str(idx), (i[0] - 10, i[1] + 10), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 3)
 
-    print("Found exactly {} circles.".format(len(coords)))
+    print(f"Found exactly {len(coords)} circles.")
     for c in coords:
-        print("x: {}, y: {}".format(c[0], c[1]))
-    cv2.imwrite('circles_detected.png', output)
+        print(f"x: {c[0]}, y: {c[1]}")
+    cv2.imwrite("circles_detected.png", output)
 else:
     print("No circles found.")

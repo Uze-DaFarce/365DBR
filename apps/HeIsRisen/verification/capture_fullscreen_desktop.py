@@ -1,8 +1,9 @@
 import os
-import sys
-import time
 import subprocess
+import time
+
 from playwright.sync_api import sync_playwright
+
 
 def capture_ui():
     print("Starting server for fullscreen capture...")
@@ -10,17 +11,14 @@ def capture_ui():
     app_dir = os.path.join(script_dir, "..")
 
     server_process = subprocess.Popen(
-        ["npx", "http-server", "-p", "8080", "-c-1"],
-        cwd=app_dir,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL
+        ["npx", "http-server", "-p", "8080", "-c-1"], cwd=app_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     )
     time.sleep(2)
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=['--start-fullscreen'])
-            context = browser.new_context(viewport={'width': 1920, 'height': 1080})
+            browser = p.chromium.launch(headless=True, args=["--start-fullscreen"])
+            context = browser.new_context(viewport={"width": 1920, "height": 1080})
             page = context.new_page()
 
             page.add_init_script("""
@@ -33,7 +31,7 @@ def capture_ui():
 
             print("Navigating to app...")
             page.goto("http://127.0.0.1:8080/")
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
 
             page.wait_for_function("() => window.game && window.game.scene && window.game.scene.scenes.length > 0")
             time.sleep(1)
@@ -54,6 +52,7 @@ def capture_ui():
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     capture_ui()

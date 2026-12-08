@@ -1,9 +1,11 @@
 import datetime
 import zoneinfo
 
+
 def get_mst_time():
-    mst = zoneinfo.ZoneInfo('America/Denver') # MST/MDT
+    mst = zoneinfo.ZoneInfo("America/Denver")  # MST/MDT
     return datetime.datetime.now(mst)
+
 
 def get_easter_date(year):
     # Computus for Easter date (Anonymous Gregorian algorithm)
@@ -23,6 +25,7 @@ def get_easter_date(year):
     day = ((h + l - 7 * m + 114) % 31) + 1
     return datetime.date(year, month, day)
 
+
 def days_until_easter():
     # ALWAYS evaluate based on TODAY (MST/MDT) to prevent passing an arbitrary date
     current_date = get_mst_time().date()
@@ -36,6 +39,7 @@ def days_until_easter():
         delta = easter_this_year - current_date
         return delta.days, easter_this_year
 
+
 def test_day_of_week():
     now_mst = get_mst_time()
     day_name = now_mst.strftime("%A")
@@ -45,6 +49,7 @@ def test_day_of_week():
     print(f"Day of the week: {day_name}")
     print(f"Next Easter is on: {next_easter.strftime('%B %d, %Y')}")
     print(f"Days until Easter: {days_left}")
+
 
 if __name__ == "__main__":
     test_day_of_week()

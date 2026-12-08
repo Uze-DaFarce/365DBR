@@ -1,7 +1,8 @@
 """Build pre-aligned Canonical Reference maps for the React frontend."""
+
 import json
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
 from bible_common import ALL_BOOKS
 
@@ -9,8 +10,10 @@ ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 ENGLISH_CODES = ("LSB", "KJV", "LSV")
 
+
 def filter_ast_for_vid(node, vid: str):
-    if not isinstance(node, dict): return node
+    if not isinstance(node, dict):
+        return node
     if node.get("type") == "text":
         node_vid = node.get("attrs", {}).get("verseId")
         if node_vid and node_vid != vid:
@@ -18,7 +21,8 @@ def filter_ast_for_vid(node, vid: str):
         return node
 
     def contains_target(n):
-        if not isinstance(n, dict): return False
+        if not isinstance(n, dict):
+            return False
         if n.get("type") == "text":
             return n.get("attrs", {}).get("verseId") == vid
         return any(contains_target(child) for child in n.get("items", []))
@@ -39,24 +43,28 @@ def filter_ast_for_vid(node, vid: str):
     new_node["items"] = new_items
     return new_node
 
+
 def extract_headings_and_verses(content_array: list) -> tuple:
     headings = defaultdict(list)
     verses = defaultdict(list)
     pending_headings = []
 
+    def find_vids(items: list, out: set[str]) -> None:
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            if item.get("type") == "text" and "verseId" in item.get("attrs", {}):
+                out.add(item["attrs"]["verseId"])
+            if "items" in item:
+                find_vids(item["items"], out)
+
     for node in content_array:
-        if not isinstance(node, dict): continue
-        
-        vids = set()
-        def find_vids(items):
-            for item in items:
-                if not isinstance(item, dict): continue
-                if item.get("type") == "text" and "verseId" in item.get("attrs", {}):
-                    vids.add(item["attrs"]["verseId"])
-                if "items" in item: find_vids(item["items"])
-        
-        find_vids(node.get("items", []))
-        
+        if not isinstance(node, dict):
+            continue
+
+        vids: set[str] = set()
+        find_vids(node.get("items", []), vids)
+
         if not vids:
             pending_headings.append(node)
         else:
@@ -64,19 +72,22 @@ def extract_headings_and_verses(content_array: list) -> tuple:
             if pending_headings:
                 headings[primary_vid].extend(pending_headings)
                 pending_headings = []
-                
+
             for v in vids:
                 filtered_node = filter_ast_for_vid(node, v)
                 if filtered_node and filtered_node not in verses[v]:
                     verses[v].append(filtered_node)
-                
+
     return headings, verses
+
 
 def get_semantic_mapping(content_array: list) -> dict:
     mapping = {}
+
     def find_orgs(items):
         for item in items:
-            if not isinstance(item, dict): continue
+            if not isinstance(item, dict):
+                continue
             if item.get("type") == "text":
                 attrs = item.get("attrs", {})
                 v_id = attrs.get("verseId")
@@ -87,6 +98,7 @@ def get_semantic_mapping(content_array: list) -> dict:
                             mapping[v_id] = org_ids
             if "items" in item:
                 find_orgs(item["items"])
+
     find_orgs(content_array)
     return mapping
 
@@ -170,7 +182,7 @@ def build_all_canonical_maps():
                     merge_first(global_semantic_matrix, get_semantic_mapping(par.get("content", [])))
 
     claimed_orgs = set()
-    for eng_vid, targets in global_semantic_matrix.items():
+    for eng_vid in global_semantic_matrix:
         claimed_orgs.update(org_targets(global_semantic_matrix, eng_vid))
 
     count = 0
@@ -243,6 +255,7 @@ def build_all_canonical_maps():
     )
     print(f"Generated canonical_map.json for {count} days.")
     print(f"Wrote {index_path.name} ({sum(len(chs) for chs in chapter_days.values())} chapters).")
+
 
 if __name__ == "__main__":
     build_all_canonical_maps()

@@ -1,9 +1,9 @@
-with open('/home/jules/verification/verify_breakpoints.py', 'r') as f:
+with open("/home/jules/verification/verify_breakpoints.py") as f:
     content = f.read()
 
 # Make the mock manifest valid for loadDailyBread
 # It expects `manifest.files` and `json.data` inside the individual files.
-mock_data = '''
+mock_data = """
         mock_manifest = {
             "files": ["GEN.1.1.json"],
             "days": {"0304": {"translations": ["lsv", "kjv"]}}
@@ -26,9 +26,10 @@ mock_data = '''
                 route.fulfill(status=200, json=mock_file)
             else:
                 route.continue_()
-'''
+"""
 
-content = content.replace('''        # Mock data to prevent loading hangs
+content = content.replace(
+    """        # Mock data to prevent loading hangs
         mock_data = {
             "0304": {
                 "verseMap": {"GEN.1.1": {"lsv": {"text": "In the beginning", "displayVid": "GEN.1.1"}}},
@@ -45,7 +46,9 @@ content = content.replace('''        # Mock data to prevent loading hangs
             elif "data" in url and "json" in url:
                 route.fulfill(status=200, json=mock_data["0304"])
             else:
-                route.continue_()''', mock_data)
+                route.continue_()""",
+    mock_data,
+)
 
-with open('/home/jules/verification/verify_breakpoints.py', 'w') as f:
+with open("/home/jules/verification/verify_breakpoints.py", "w") as f:
     f.write(content)

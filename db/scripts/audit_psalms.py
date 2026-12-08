@@ -67,9 +67,7 @@ def main() -> int:
             (vid,),
         )
         claimed = [x["english_verse_id"] for x in cur.fetchall()]
-        report["empties"].append(
-            {"verse_id": vid, "aligns": aligns, "org_claimed_by": claimed}
-        )
+        report["empties"].append({"verse_id": vid, "aligns": aligns, "org_claimed_by": claimed})
 
     # Titles not on *.1 (except acrostic letters / intentional mid-psalm headings)
     cur.execute(

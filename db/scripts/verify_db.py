@@ -39,6 +39,7 @@ from etl.parse_passage import parse_passage_payload  # noqa: E402
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(ROOT / "db" / ".env")
 except ImportError:
     pass
@@ -149,8 +150,7 @@ def section_2_book_counts(cur, r: Report):
         "Full canonical coverage (every BIBLE_DATA verse in DB)",
         len(missing_all) == 0,
         (
-            f"missing {len(missing_all)}: {missing_all[:12]}"
-            + ("..." if len(missing_all) > 12 else "")
+            f"missing {len(missing_all)}: {missing_all[:12]}" + ("..." if len(missing_all) > 12 else "")
             if missing_all
             else "OK"
         ),
@@ -170,18 +170,15 @@ def section_2_book_counts(cur, r: Report):
     )
 
     # Spot ROM TR shape
-    cur.execute(
-        "SELECT chapter, count(*) AS c FROM verses WHERE book_code = 'ROM' GROUP BY chapter ORDER BY chapter"
-    )
+    cur.execute("SELECT chapter, count(*) AS c FROM verses WHERE book_code = 'ROM' GROUP BY chapter ORDER BY chapter")
     rom = {row["chapter"]: row["c"] for row in cur.fetchall()}
     r.check("ROM ch14 has 23 verses", rom.get(14) == 23, f"got {rom.get(14)}")
     r.check("ROM ch16 has 27 verses", rom.get(16) == 27, f"got {rom.get(16)}")
 
-    cur.execute(
-        "SELECT chapter, count(*) AS c FROM verses WHERE book_code = 'ACT' GROUP BY chapter ORDER BY chapter"
-    )
+    cur.execute("SELECT chapter, count(*) AS c FROM verses WHERE book_code = 'ACT' GROUP BY chapter ORDER BY chapter")
     act = {row["chapter"]: row["c"] for row in cur.fetchall()}
     r.check("ACT ch8 has 40 verses (TR incl. 8:37)", act.get(8) == 40, f"got {act.get(8)}")
+
 
 def section_3_daily_plan(cur, r: Report):
     print("\n=== 3. Daily reading plan ===")

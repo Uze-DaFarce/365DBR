@@ -1,14 +1,14 @@
-from playwright.sync_api import sync_playwright
 import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_click():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        device = p.devices['iPhone 12']
-        device['viewport'] = {'width': 844, 'height': 390} # landscape
-        context = browser.new_context(
-            **device
-        )
+        device = p.devices["iPhone 12"]
+        device["viewport"] = {"width": 844, "height": 390}  # landscape
+        context = browser.new_context(**device)
         page = context.new_page()
         page.goto("http://localhost:8080/")
 
@@ -60,5 +60,6 @@ def test_click():
         print(f"Container data (current): {bounds}")
         browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_click()

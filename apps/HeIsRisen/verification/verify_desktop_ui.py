@@ -1,6 +1,8 @@
 import asyncio
-from playwright.async_api import async_playwright
 import os
+
+from playwright.async_api import async_playwright
+
 
 async def verify_desktop_map():
     print("Starting Desktop Map verification...")
@@ -11,15 +13,15 @@ async def verify_desktop_map():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         # Desktop viewport
-        context = await browser.new_context(viewport={'width': 1376, 'height': 768})
+        context = await browser.new_context(viewport={"width": 1376, "height": 768})
         page = await context.new_page()
 
         # Load game
         await page.goto(f"http://localhost:{server_port}/")
 
         # Wait for the game canvas to load
-        await page.wait_for_selector('canvas', state='attached')
-        await asyncio.sleep(2) # Allow Phaser to initialize
+        await page.wait_for_selector("canvas", state="attached")
+        await asyncio.sleep(2)  # Allow Phaser to initialize
 
         # Click the "PLAY NOW" text (which is actually a DOM element in this game)
         # However, looking at the code, it might just need a click anywhere on the canvas
@@ -28,7 +30,7 @@ async def verify_desktop_map():
 
         # Wait for map scene
         print("Waiting for MapScene...")
-        await asyncio.sleep(3) # allow transition
+        await asyncio.sleep(3)  # allow transition
 
         # Take a screenshot
         screenshot_path = os.path.join(os.path.dirname(__file__), "desktop_map_scene_test.png")
@@ -36,6 +38,7 @@ async def verify_desktop_map():
         print(f"Screenshot saved to: {screenshot_path}")
 
         await browser.close()
+
 
 if __name__ == "__main__":
     asyncio.run(verify_desktop_map())

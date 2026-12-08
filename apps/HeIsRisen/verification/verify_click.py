@@ -1,5 +1,7 @@
-from playwright.sync_api import sync_playwright
 import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_click():
     with sync_playwright() as p:
@@ -36,5 +38,6 @@ def test_click():
 
         browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_click()

@@ -33,10 +33,10 @@ sys.path.insert(0, str(ROOT / "apps" / "365DBR"))
 sys.path.insert(0, str(ROOT / "db"))
 
 from etl.parse_passage import parse_passage_payload  # noqa: E402
-import bible_common  # noqa: E402
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(ROOT / "db" / ".env")
 except ImportError:
     pass
@@ -67,10 +67,7 @@ def load_day_files(day: str, source: str):
     if source == "local":
         base = LOCAL_DATA / day
         manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
-        files = [
-            (fn, json.loads((base / fn).read_text(encoding="utf-8")))
-            for fn in manifest["files"]
-        ]
+        files = [(fn, json.loads((base / fn).read_text(encoding="utf-8"))) for fn in manifest["files"]]
         return source, manifest, files
     base_url = f"{PRODUCTION_BASE}/{day}"
     req = urllib.request.Request(f"{base_url}/manifest.json", headers={"User-Agent": "365DBR-ETL"})
@@ -272,8 +269,10 @@ def main():
 
     print("\n=== OVERALL:", "PASS" if ok else "FAIL", "===")
     if failed_days:
-        print(f"Failed days ({len(failed_days)}): {', '.join(failed_days[:30])}"
-              + ("..." if len(failed_days) > 30 else ""))
+        print(
+            f"Failed days ({len(failed_days)}): {', '.join(failed_days[:30])}"
+            + ("..." if len(failed_days) > 30 else "")
+        )
     sys.exit(0 if ok else 1)
 
 

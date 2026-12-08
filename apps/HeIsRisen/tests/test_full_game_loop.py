@@ -1,11 +1,13 @@
 import os
 import sys
 import time
+
 from playwright.sync_api import sync_playwright
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import test_helpers as th
 import test_collect_eggs as tce
+import test_helpers as th
+
 
 def run_full_game_loop(is_mobile=False):
     print(f"\\n=== Testing Full Game Loop ({'Mobile' if is_mobile else 'Desktop'}) ===")
@@ -18,31 +20,31 @@ def run_full_game_loop(is_mobile=False):
     try:
         with sync_playwright() as p:
             if is_mobile:
-                iphone = p.devices['iPhone 12']
+                iphone = p.devices["iPhone 12"]
                 browser = p.chromium.launch(headless=True)
-                landscape_viewport = {'width': iphone['viewport']['height'], 'height': iphone['viewport']['width']}
+                landscape_viewport = {"width": iphone["viewport"]["height"], "height": iphone["viewport"]["width"]}
                 context = browser.new_context(
                     viewport=landscape_viewport,
-                    user_agent=iphone['user_agent'],
-                    device_scale_factor=iphone['device_scale_factor'],
-                    is_mobile=iphone['is_mobile'],
-                    has_touch=iphone['has_touch']
+                    user_agent=iphone["user_agent"],
+                    device_scale_factor=iphone["device_scale_factor"],
+                    is_mobile=iphone["is_mobile"],
+                    has_touch=iphone["has_touch"],
                 )
             else:
                 browser = p.chromium.launch(headless=True)
-                context = browser.new_context(viewport={'width': 1280, 'height': 720})
+                context = browser.new_context(viewport={"width": 1280, "height": 720})
 
             page = context.new_page()
             th.init_global_bypasses(page)
 
             if is_mobile:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/m/")
             else:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/")
 
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
             th.wait_for_phaser_init(page)
 
             print("1. Starting Main Menu")
@@ -59,21 +61,23 @@ def run_full_game_loop(is_mobile=False):
             # Step 3: We need to collect an egg so we have something to sort in the EggZam room
             random_section = th.get_random_map_section(page)
             print(f"3. Navigating to SectionHunt: {random_section}")
-            page.evaluate(f"() => window.game.scene.getScenes(true)[0].scene.start('SectionHunt', {{ sectionName: '{random_section}' }})")
+            page.evaluate(
+                f"() => window.game.scene.getScenes(true)[0].scene.start('SectionHunt', {{ sectionName: '{random_section}' }})"
+            )
 
             th.wait_for_active_scene(page, "SectionHunt")
             eggs = tce.get_eggs_for_section(page, random_section)
 
             if len(eggs) == 0:
-                 print("WARN: No eggs to collect in this section.")
+                print("WARN: No eggs to collect in this section.")
             else:
-                 # Cheat a bit for the full game loop test to save time, we already tested realistic hunting
-                 print(f"Collecting 1 egg logically to enable sorting...")
-                 egg_to_collect = eggs[0]
-                 egg_x = egg_to_collect['x']
-                 egg_y = egg_to_collect['y']
+                # Cheat a bit for the full game loop test to save time, we already tested realistic hunting
+                print("Collecting 1 egg logically to enable sorting...")
+                egg_to_collect = eggs[0]
+                egg_x = egg_to_collect["x"]
+                egg_y = egg_to_collect["y"]
 
-                 page.evaluate(f"""() => {{
+                page.evaluate(f"""() => {{
                       const scene = window.game.scene.getScene('SectionHunt');
                       const eggId = scene.registry.get('eggData').find(e => e.x === {egg_x} && e.y === {egg_y})?.eggId;
                       let eggObject = null;
@@ -153,12 +157,14 @@ def run_full_game_loop(is_mobile=False):
                 }
             """)
 
-            if not state['hasEgg']:
-                 # Check if the registry actually updated
-                 found = page.evaluate("() => window.game.scene.scenes[0].registry.get('foundEggs')")
-                 if found == 0:
-                      print("WARN: Egg collection logic failed in headless environment. Forcing registry state to test sorting room...")
-                      page.evaluate("""
+            if not state["hasEgg"]:
+                # Check if the registry actually updated
+                found = page.evaluate("() => window.game.scene.scenes[0].registry.get('foundEggs')")
+                if found == 0:
+                    print(
+                        "WARN: Egg collection logic failed in headless environment. Forcing registry state to test sorting room..."
+                    )
+                    page.evaluate("""
                           () => {
                               const registry = window.game.scene.scenes[0].registry;
                               registry.set('foundEggs', 1);
@@ -169,10 +175,10 @@ def run_full_game_loop(is_mobile=False):
                               }
                           }
                       """)
-                      # Reload the room so it picks up the forced state
-                      page.evaluate("() => window.game.scene.getScenes(true)[0].scene.restart()")
-                      time.sleep(1)
-                      state = page.evaluate("""
+                    # Reload the room so it picks up the forced state
+                    page.evaluate("() => window.game.scene.getScenes(true)[0].scene.restart()")
+                    time.sleep(1)
+                    state = page.evaluate("""
                           () => {
                               const scene = window.game.scene.getScene('EggZamRoom');
                               return {
@@ -181,10 +187,10 @@ def run_full_game_loop(is_mobile=False):
                               };
                           }
                       """)
-                      if not state['hasEgg']:
-                           raise AssertionError("EggZam room did not load the collected egg even after forcing registry!")
+                    if not state["hasEgg"]:
+                        raise AssertionError("EggZam room did not load the collected egg even after forcing registry!")
 
-            category = state['category']
+            category = state["category"]
             print(f"Current Egg Category: {category}")
 
             # Click the correct bottle
@@ -214,14 +220,14 @@ def run_full_game_loop(is_mobile=False):
                 }}
             """)
 
-            time.sleep(2) # Wait for animation/feedback
+            time.sleep(2)  # Wait for animation/feedback
 
             # Verify success state updated in registry
             score = page.evaluate("() => window.game.scene.scenes[0].registry.get('correctCategorizations')")
 
             print(f"Score after sorting: {score}")
             if score == 0 or score is None:
-                 raise AssertionError("Sorting the egg did not increment the correctCategorizations registry score!")
+                raise AssertionError("Sorting the egg did not increment the correctCategorizations registry score!")
 
             # Take user requested screenshot
             print("Taking user verification screenshot of Sorting Feedback...")
@@ -231,6 +237,7 @@ def run_full_game_loop(is_mobile=False):
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     run_full_game_loop(is_mobile=False)

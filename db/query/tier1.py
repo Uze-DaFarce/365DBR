@@ -175,9 +175,7 @@ def _stored_labels(conn, verse_ids: list[str]) -> dict[str, dict[str, list[dict[
             (verse_ids,),
         )
         rows = cur.fetchall()
-    out: dict[str, dict[str, list[dict[str, str]]]] = {
-        verse_id: {"speaker": [], "genre": []} for verse_id in verse_ids
-    }
+    out: dict[str, dict[str, list[dict[str, str]]]] = {verse_id: {"speaker": [], "genre": []} for verse_id in verse_ids}
     for row in rows:
         value = (row["value"] or "").strip()
         if not value:
@@ -185,9 +183,7 @@ def _stored_labels(conn, verse_ids: list[str]) -> dict[str, dict[str, list[dict[
         kind = row["annotation_type"]
         if kind not in ("speaker", "genre"):
             continue
-        out[row["verse_id"]][kind].append(
-            {"value": value, "source": row["source"] or ""}
-        )
+        out[row["verse_id"]][kind].append({"value": value, "source": row["source"] or ""})
     return out
 
 

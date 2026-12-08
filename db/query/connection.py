@@ -1,4 +1,4 @@
-﻿"""Shared Postgres connection for 365DBR db/ tools."""
+"""Shared Postgres connection for 365DBR db/ tools."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import psycopg
 from psycopg.rows import dict_row
@@ -39,7 +40,7 @@ def _file_env() -> dict[str, str]:
     return env
 
 
-def get_connection():
+def get_connection() -> psycopg.Connection[dict[str, Any]]:
     """Return a psycopg connection (dict rows) using exact keyword parameters.
 
     db/.env is the live role password. The container env can still hold the

@@ -1,7 +1,6 @@
-with open('index.html', 'r') as f:
+with open("index.html") as f:
     content = f.read()
 
-import re
 
 search_ref = "  const isNavigatingRef = useRef(false);"
 replace_ref = "  const isNavigatingRef = useRef(false);\n  const navigationTimeoutRef = useRef(null);"
@@ -21,7 +20,7 @@ replace_nav = """        // Suspend IntersectionObserver during programmatic smo
 if search_nav in content:
     content = content.replace(search_nav, replace_nav)
 
-with open('index.html', 'w') as f:
+with open("index.html", "w") as f:
     f.write(content)
 
 print("Replaced successfully in index.html")

@@ -1,11 +1,12 @@
 import re
 import sys
 
+
 def verify_headers():
     htaccess_path = ".htaccess"
 
     try:
-        with open(htaccess_path, "r") as f:
+        with open(htaccess_path) as f:
             content = f.read()
     except FileNotFoundError:
         print(f"Error: {htaccess_path} not found.")
@@ -13,11 +14,14 @@ def verify_headers():
 
     required_headers = [
         (r'Header set Cross-Origin-Opener-Policy "same-origin"', "Cross-Origin-Opener-Policy: same-origin"),
-        (r'Header set Content-Security-Policy', "Content-Security-Policy"),
+        (r"Header set Content-Security-Policy", "Content-Security-Policy"),
         (r'Header set X-Frame-Options "DENY"', "X-Frame-Options: DENY"),
-        (r'Header set Referrer-Policy "strict-origin-when-cross-origin"', "Referrer-Policy: strict-origin-when-cross-origin"),
-        (r'Header set Strict-Transport-Security', "Strict-Transport-Security"),
-        (r'Header set Permissions-Policy', "Permissions-Policy"),
+        (
+            r'Header set Referrer-Policy "strict-origin-when-cross-origin"',
+            "Referrer-Policy: strict-origin-when-cross-origin",
+        ),
+        (r"Header set Strict-Transport-Security", "Strict-Transport-Security"),
+        (r"Header set Permissions-Policy", "Permissions-Policy"),
         (r'Header set X-Content-Type-Options "nosniff"', "X-Content-Type-Options: nosniff"),
         (r'Header set X-XSS-Protection "1; mode=block"', "X-XSS-Protection: 1; mode=block"),
     ]
@@ -35,6 +39,7 @@ def verify_headers():
         sys.exit(1)
     else:
         print("✅ All required security headers found in .htaccess.")
+
 
 if __name__ == "__main__":
     verify_headers()

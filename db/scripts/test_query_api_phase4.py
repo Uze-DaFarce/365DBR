@@ -78,10 +78,7 @@ def main() -> int:
         )
         check(
             "GEN.1.1 has Strong's tokens",
-            any(
-                t.get("strong")
-                for t in (verse.get("original") or {}).get("tokens") or []
-            ),
+            any(t.get("strong") for t in (verse.get("original") or {}).get("tokens") or []),
         )
 
         code, strong = get_json(f"{base}/strong/H430?limit=3")
@@ -113,9 +110,7 @@ def main() -> int:
             code, dual = get_json(f"{base}/dual-read/0101?source=local")
             check(
                 "GET /dual-read/0101",
-                code == 200
-                and dual.get("ok") is True
-                and dual.get("mismatch_count") == 0,
+                code == 200 and dual.get("ok") is True and dual.get("mismatch_count") == 0,
                 f"code={code} mismatches={dual.get('mismatch_count')} checked={dual.get('checked')}",
             )
             # 0228 historically surfaces Psalm numbering / spillover issues —

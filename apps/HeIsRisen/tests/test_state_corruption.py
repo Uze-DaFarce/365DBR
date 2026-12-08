@@ -1,10 +1,12 @@
 import os
 import sys
 import time
+
 from playwright.sync_api import sync_playwright
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import test_helpers as th
+
 
 def run_state_corruption_test(is_mobile=False):
     context_type = "mobile" if is_mobile else "desktop"
@@ -18,19 +20,19 @@ def run_state_corruption_test(is_mobile=False):
     try:
         with sync_playwright() as p:
             if is_mobile:
-                iphone = p.devices['iPhone 12']
+                iphone = p.devices["iPhone 12"]
                 browser = p.chromium.launch(headless=True)
-                landscape_viewport = {'width': iphone['viewport']['height'], 'height': iphone['viewport']['width']}
+                landscape_viewport = {"width": iphone["viewport"]["height"], "height": iphone["viewport"]["width"]}
                 context = browser.new_context(
                     viewport=landscape_viewport,
-                    user_agent=iphone['user_agent'],
-                    device_scale_factor=iphone['device_scale_factor'],
-                    is_mobile=iphone['is_mobile'],
-                    has_touch=iphone['has_touch']
+                    user_agent=iphone["user_agent"],
+                    device_scale_factor=iphone["device_scale_factor"],
+                    is_mobile=iphone["is_mobile"],
+                    has_touch=iphone["has_touch"],
                 )
             else:
                 browser = p.chromium.launch(headless=True)
-                context = browser.new_context(viewport={'width': 1280, 'height': 720})
+                context = browser.new_context(viewport={"width": 1280, "height": 720})
 
             page = context.new_page()
             th.init_global_bypasses(page)
@@ -39,7 +41,7 @@ def run_state_corruption_test(is_mobile=False):
             url = "http://127.0.0.1:8080/m/" if is_mobile else "http://127.0.0.1:8080/"
 
             # Go to a blank page on the same origin first to set local storage
-            page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+            page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
             page.goto("http://127.0.0.1:8080/index.html")
 
             page.evaluate("""
@@ -67,18 +69,18 @@ def run_state_corruption_test(is_mobile=False):
                 }
             """)
 
-            page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+            page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
             page.goto(url)
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
 
             th.wait_for_phaser_init(page)
 
             # Start Game to activate Audio Context
             time.sleep(1)
             page.keyboard.press("Space")
-            time.sleep(3) # Wait for start screen tween
+            time.sleep(3)  # Wait for start screen tween
             page.keyboard.press("Space")
-            time.sleep(2) # Wait for MapScene
+            time.sleep(2)  # Wait for MapScene
 
             th.wait_for_active_scene(page, "MapScene")
 
@@ -106,17 +108,23 @@ def run_state_corruption_test(is_mobile=False):
             # Expect ambient to fallback to 0.5 because backup is invalid
             # Expect sfx to fallback to 0.5 because backup is missing
             if music_vol != 0.8 or ambient_vol != 0.5 or sfx_vol != 0.5:
-                 raise AssertionError(f"Volumes should fallback properly, but got Music:{music_vol}, Ambient:{ambient_vol}, SFX:{sfx_vol}")
+                raise AssertionError(
+                    f"Volumes should fallback properly, but got Music:{music_vol}, Ambient:{ambient_vol}, SFX:{sfx_vol}"
+                )
 
             current_score = page.evaluate("() => window.game.scene.scenes[0].registry.get('currentScore')")
             print(f"Current Score after corrupted load: {current_score}")
             if current_score != 0 or type(current_score) != int:
-                raise AssertionError(f"Current score failed to fallback to 0 or is invalid. Got {current_score} ({type(current_score)})")
+                raise AssertionError(
+                    f"Current score failed to fallback to 0 or is invalid. Got {current_score} ({type(current_score)})"
+                )
 
             correct_cat = page.evaluate("() => window.game.scene.scenes[0].registry.get('correctCategorizations')")
             print(f"Correct Categorizations after corrupted load: {correct_cat}")
             if correct_cat != 0 or type(correct_cat) != int:
-                raise AssertionError(f"Correct Categorizations failed to fallback to 0 or is invalid. Got {correct_cat} ({type(correct_cat)})")
+                raise AssertionError(
+                    f"Correct Categorizations failed to fallback to 0 or is invalid. Got {correct_cat} ({type(correct_cat)})"
+                )
 
             found_eggs = page.evaluate("() => window.game.scene.scenes[0].registry.get('foundEggs')")
             if not isinstance(found_eggs, list):
@@ -134,11 +142,13 @@ def run_state_corruption_test(is_mobile=False):
             if not isinstance(sections, list):
                 raise AssertionError(f"sections is not a list. Got {type(sections)}")
 
-            print("SUCCESS: State corruption was safely rejected and game defaulted to stable values (or valid backups).")
+            print(
+                "SUCCESS: State corruption was safely rejected and game defaulted to stable values (or valid backups)."
+            )
 
             # Inject a visual dialog to show the user what was tested and how it was resolved
-            page.evaluate(f"""
-                () => {{
+            page.evaluate("""
+                () => {
                     const dialog = document.createElement('div');
                     dialog.style.position = 'absolute';
                     dialog.style.top = '10%';
@@ -183,7 +193,7 @@ def run_state_corruption_test(is_mobile=False):
                             </tr>
                             <tr style="border-bottom: 1px solid #444;">
                                 <td style="padding: 5px; color: #ff9999;">ambientVolume</td>
-                                <td style="padding: 5px; color: #ff9999;">'{{}}'</td>
+                                <td style="padding: 5px; color: #ff9999;">'{}'</td>
                                 <td style="padding: 5px; color: #99ff99;">0.5 (Invalid Backup -> Default)</td>
                             </tr>
                             <tr>
@@ -197,7 +207,7 @@ def run_state_corruption_test(is_mobile=False):
 
                     const targetContainer = document.fullscreenElement || document.webkitFullscreenElement || document.body;
                     targetContainer.appendChild(dialog);
-                }}
+                }
             """)
 
             # Wait for injected dialog to render
@@ -212,6 +222,7 @@ def run_state_corruption_test(is_mobile=False):
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     run_state_corruption_test(is_mobile=False)

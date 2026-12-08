@@ -1,10 +1,10 @@
-import os
 import sys
 
 # Add pytest pipx env to PYTHONPATH so we can import playwright
-sys.path.append('/home/jules/.local/share/pipx/venvs/pytest/lib/python3.12/site-packages')
+sys.path.append("/home/jules/.local/share/pipx/venvs/pytest/lib/python3.12/site-packages")
 
 from playwright.sync_api import sync_playwright
+
 
 def run_test():
     with sync_playwright() as p:
@@ -15,12 +15,13 @@ def run_test():
         # Start a local HTTP server in the background to serve the files
         import subprocess
         import time
+
         server_process = subprocess.Popen(["python3", "-m", "http.server", "8080"])
-        time.sleep(2) # wait for server to start
+        time.sleep(2)  # wait for server to start
 
         try:
             # Navigate to the local server
-            page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+            page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
             page.goto("http://localhost:8080/apps/HeIsRisen/index.html")
             page.wait_for_load_state("networkidle")
 
@@ -56,7 +57,7 @@ def run_test():
                 }
             }""")
 
-            page.wait_for_timeout(4000) # Wait for animation/video
+            page.wait_for_timeout(4000)  # Wait for animation/video
 
             # Close popup safely
             print("Closing popup...")
@@ -111,6 +112,7 @@ def run_test():
         finally:
             server_process.terminate()
             browser.close()
+
 
 if __name__ == "__main__":
     run_test()

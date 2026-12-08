@@ -13,10 +13,7 @@ from __future__ import annotations
 from .word import _query_key, token_key
 
 _PAIR = frozenset({"freedom of religion", "freedom from christianity"})
-_MSG = (
-    '"freedom of religion" and "freedom from Christianity" share words. '
-    "They are not the same claim."
-)
+_MSG = '"freedom of religion" and "freedom from Christianity" share words. They are not the same claim.'
 
 
 class BleedRefusal(Exception):
@@ -84,12 +81,8 @@ def gate(
         if verse_id is None:
             return
         if not word_is_written(conn, verse_id, word):
-            raise BleedRefusal(
-                f"{word} is not written at {verse_id}. The hit does not count."
-            )
+            raise BleedRefusal(f"{word} is not written at {verse_id}. The hit does not count.")
         return
     for hit_id in passages or []:
         if not word_is_written(conn, hit_id, word):
-            raise BleedRefusal(
-                f"{word} is not written at {hit_id}. The hit does not count."
-            )
+            raise BleedRefusal(f"{word} is not written at {hit_id}. The hit does not count.")

@@ -1,4 +1,4 @@
-﻿# Scriptural Intelligence (S.I.) — Architecture & Tier 1 Specification
+# Scriptural Intelligence (S.I.) — Architecture & Tier 1 Specification
 **Codename:** "Deep Thought"
 **Last Updated:** 2026-11-25
 **Priority:** Truth/Accuracy > Safety/Security > Performance ($0 Budget Constraint)

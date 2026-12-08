@@ -1,16 +1,17 @@
-import sys
 import os
-import pytest
+import sys
 
 # Ensure bible_common can be imported from the parent directory
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from bible_common import is_verse_in_range, parse_reference
+
 
 def test_parse_reference():
     assert parse_reference("GEN.1.1") == ("GEN", 1, 1)
     assert parse_reference("MAT.28.20") == ("MAT", 28, 20)
     assert parse_reference("PSA.119.176") == ("PSA", 119, 176)
+
 
 def test_is_verse_in_range_same_chapter():
     # Range: GEN.1.1 - GEN.1.10
@@ -26,6 +27,7 @@ def test_is_verse_in_range_same_chapter():
     assert is_verse_in_range("GEN.1.11", *start, *end) is False
     assert is_verse_in_range("GEN.2.1", *start, *end) is False
     assert is_verse_in_range("EXO.1.1", *start, *end) is False
+
 
 def test_is_verse_in_range_multi_chapter():
     # Range: GEN.1.20 - GEN.2.5
@@ -43,6 +45,7 @@ def test_is_verse_in_range_multi_chapter():
     assert is_verse_in_range("GEN.2.6", *start, *end) is False
     assert is_verse_in_range("GEN.3.1", *start, *end) is False
 
+
 def test_is_verse_in_range_cross_book():
     # Range: MAL.4.1 - MAT.1.5
     # MAL is the last book of OT, MAT is the first book of NT.
@@ -57,7 +60,7 @@ def test_is_verse_in_range_cross_book():
 
     # Outside
     assert is_verse_in_range("MAL.3.18", *start, *end) is False
-    assert is_verse_in_range("MAL.4.0", *start, *end) is False # Boundary
+    assert is_verse_in_range("MAL.4.0", *start, *end) is False  # Boundary
     assert is_verse_in_range("MAT.1.6", *start, *end) is False
     assert is_verse_in_range("MAT.2.1", *start, *end) is False
     assert is_verse_in_range("GEN.1.1", *start, *end) is False
@@ -68,6 +71,7 @@ def test_is_verse_in_range_cross_book():
     # GEN.1.5 should be False
     assert is_verse_in_range("GEN.1.5", "EXO", 1, 1, "LEV", 1, 10) is False
 
+
 def test_is_verse_in_range_middle_book():
     # Range: GEN.1.1 - LEV.1.1
     # EXO is in between
@@ -77,12 +81,14 @@ def test_is_verse_in_range_middle_book():
     assert is_verse_in_range("EXO.1.1", *start, *end) is True
     assert is_verse_in_range("EXO.40.38", *start, *end) is True
 
+
 def test_is_verse_in_range_unknown_book():
     # Range: GEN.1.1 - GEN.1.10
     start = ("GEN", 1, 1)
     end = ("GEN", 1, 10)
 
     assert is_verse_in_range("XYZ.1.1", *start, *end) is False
+
 
 def test_is_verse_in_range_same_book_multi_chapter_long():
     # Range: PSA.1.1 - PSA.150.6

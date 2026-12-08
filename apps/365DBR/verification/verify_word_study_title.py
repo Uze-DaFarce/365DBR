@@ -7,7 +7,9 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900})
-        page.goto("http://localhost:5500/bible.html?book=PSA&chapter=3&verse=1", wait_until="domcontentloaded", timeout=60000)
+        page.goto(
+            "http://localhost:5500/bible.html?book=PSA&chapter=3&verse=1", wait_until="domcontentloaded", timeout=60000
+        )
         page.wait_for_selector(".verse-block", timeout=60000)
         page.wait_for_timeout(1500)
 

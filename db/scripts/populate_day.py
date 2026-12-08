@@ -33,14 +33,15 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "apps" / "365DBR"))
 sys.path.insert(0, str(ROOT / "db"))
 
+import bible_common  # noqa: E402
 from etl.parse_passage import (  # noqa: E402
     parse_passage_payload,
     parse_range_endpoints,
 )
-import bible_common  # noqa: E402
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(ROOT / "db" / ".env")
 except ImportError:
     pass
@@ -449,13 +450,15 @@ def populate_one_day(conn, day: str, source: str, verse_order_map: dict[str, int
                         anchor,
                         anchor,
                         text,
-                        json.dumps({
-                            "style": t.get("style"),
-                            "from_parallel": t.get("source"),
-                            "file_ref": p["file_ref"],
-                            "anchor_verse_id": t.get("anchor_verse_id"),
-                            "source_verse_id": t.get("source_verse_id"),
-                        }),
+                        json.dumps(
+                            {
+                                "style": t.get("style"),
+                                "from_parallel": t.get("source"),
+                                "file_ref": p["file_ref"],
+                                "anchor_verse_id": t.get("anchor_verse_id"),
+                                "source_verse_id": t.get("source_verse_id"),
+                            }
+                        ),
                         src_tag,
                     ),
                 )
@@ -523,10 +526,7 @@ def populate_one_day(conn, day: str, source: str, verse_order_map: dict[str, int
             )
 
         conn.commit()
-        print(
-            f"  OK day {day}: verses={len(all_verse_ids)} tokens={token_rows} "
-            f"verse_translations={vt_rows}"
-        )
+        print(f"  OK day {day}: verses={len(all_verse_ids)} tokens={token_rows} verse_translations={vt_rows}")
         return {
             "day": day,
             "verses": len(all_verse_ids),
@@ -586,9 +586,7 @@ def main():
         for i, day in enumerate(days, start=1):
             print(f"\n----- [{i}/{len(days)}] -----")
             try:
-                results.append(
-                    populate_one_day(conn, day, args.source, verse_order_map, readings)
-                )
+                results.append(populate_one_day(conn, day, args.source, verse_order_map, readings))
             except Exception as e:
                 failures.append((day, str(e)))
                 print(f"  [ERROR] day {day}: {e}")
@@ -618,7 +616,7 @@ def main():
         if len(failures) > 20:
             print(f"    ... and {len(failures) - 20} more")
     if args.all:
-        print("Done. Spot-check: python db/scripts/verify_population.py --day \"0101,0702,1225\"")
+        print('Done. Spot-check: python db/scripts/verify_population.py --day "0101,0702,1225"')
         print("Or full verify:     python db/scripts/verify_population.py --all --source local")
     else:
         print("Done. Run: python db/scripts/verify_population.py --day " + ",".join(days))

@@ -1,10 +1,12 @@
 import os
 import sys
 import time
+
 from playwright.sync_api import sync_playwright
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import test_helpers as th
+
 
 def get_eggs_for_section(page, section_name):
     # Retrieve egg data from the Phaser registry
@@ -21,6 +23,7 @@ def get_eggs_for_section(page, section_name):
     """
     return page.evaluate(script)
 
+
 def run_collect_eggs_in_level(is_mobile=False):
     print(f"Testing {'Mobile' if is_mobile else 'Desktop'} context...")
 
@@ -33,20 +36,20 @@ def run_collect_eggs_in_level(is_mobile=False):
     try:
         with sync_playwright() as p:
             if is_mobile:
-                iphone = p.devices['iPhone 12']
+                iphone = p.devices["iPhone 12"]
                 browser = p.chromium.launch(headless=True)
                 # Force landscape orientation for mobile tests as the game does not support portrait
-                landscape_viewport = {'width': iphone['viewport']['height'], 'height': iphone['viewport']['width']}
+                landscape_viewport = {"width": iphone["viewport"]["height"], "height": iphone["viewport"]["width"]}
                 context = browser.new_context(
                     viewport=landscape_viewport,
-                    user_agent=iphone['user_agent'],
-                    device_scale_factor=iphone['device_scale_factor'],
-                    is_mobile=iphone['is_mobile'],
-                    has_touch=iphone['has_touch']
+                    user_agent=iphone["user_agent"],
+                    device_scale_factor=iphone["device_scale_factor"],
+                    is_mobile=iphone["is_mobile"],
+                    has_touch=iphone["has_touch"],
                 )
             else:
                 browser = p.chromium.launch(headless=True)
-                context = browser.new_context(viewport={'width': 1280, 'height': 720})
+                context = browser.new_context(viewport={"width": 1280, "height": 720})
 
             page = context.new_page()
 
@@ -54,19 +57,19 @@ def run_collect_eggs_in_level(is_mobile=False):
             th.init_global_bypasses(page)
 
             if is_mobile:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/m/")
             else:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/")
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
 
             # Wait for Phaser to initialize
             th.wait_for_phaser_init(page)
 
             # 1. Start the game (Main Menu)
             print("1. Starting Main Menu")
-            time.sleep(1) # wait for intro video setup
+            time.sleep(1)  # wait for intro video setup
 
             # Press Space to simulate global tap and pass through "Tap to start"
             page.keyboard.press("Space")
@@ -86,7 +89,9 @@ def run_collect_eggs_in_level(is_mobile=False):
             # 2. Go to a random section
             random_section = th.get_random_map_section(page)
             print(f"3. Navigating to SectionHunt: {random_section}")
-            page.evaluate(f"() => window.game.scene.getScenes(true)[0].scene.start('SectionHunt', {{ sectionName: '{random_section}' }})")
+            page.evaluate(
+                f"() => window.game.scene.getScenes(true)[0].scene.start('SectionHunt', {{ sectionName: '{random_section}' }})"
+            )
 
             th.wait_for_active_scene(page, "SectionHunt")
             th.assert_not_blank_screen(page, "Section Hunt failed to render")
@@ -106,7 +111,7 @@ def run_collect_eggs_in_level(is_mobile=False):
             # Helper to get the actual DOM coordinates given a world coordinate,
             # so Playwright's mouse can sweep naturally over the UI.
             def move_mouse_to_world_coord(target_x, target_y):
-                 dom_coords = page.evaluate(f"""
+                dom_coords = page.evaluate(f"""
                     () => {{
                         const scene = window.game.scene.getScene('SectionHunt');
                         const canvas = document.querySelector('canvas');
@@ -136,11 +141,11 @@ def run_collect_eggs_in_level(is_mobile=False):
                         }};
                     }}
                  """)
-                 return dom_coords['x'], dom_coords['y']
+                return dom_coords["x"], dom_coords["y"]
 
             for egg in eggs:
-                egg_x = egg['x']
-                egg_y = egg['y']
+                egg_x = egg["x"]
+                egg_y = egg["y"]
 
                 print(f"Sweeping to locate egg at logical coords ({egg_x}, {egg_y})")
 
@@ -150,13 +155,13 @@ def run_collect_eggs_in_level(is_mobile=False):
 
                 # Cap boundaries
                 viewport = page.viewport_size
-                end_x = max(10, min(viewport['width'] - 10, end_x))
-                end_y = max(10, min(viewport['height'] - 10, end_y))
+                end_x = max(10, min(viewport["width"] - 10, end_x))
+                end_y = max(10, min(viewport["height"] - 10, end_y))
 
                 # Virtual Sensor: Checks if any egg is physically under the current active pointer
                 # using the scene's collision/physics or geometry detection
                 def check_sensor():
-                     return page.evaluate("""
+                    return page.evaluate("""
                           () => {
                                const scene = window.game.scene.getScene('SectionHunt');
                                const pointer = scene.input.activePointer;
@@ -214,36 +219,38 @@ def run_collect_eggs_in_level(is_mobile=False):
                 steps = 15
                 found = False
                 for i in range(steps + 1):
-                     # Interpolate
-                     t = i / float(steps)
-                     curr_x = start_x + (end_x - start_x) * t
-                     curr_y = start_y + (end_y - start_y) * t
+                    # Interpolate
+                    t = i / float(steps)
+                    curr_x = start_x + (end_x - start_x) * t
+                    curr_y = start_y + (end_y - start_y) * t
 
-                     if is_mobile:
-                          page.touchscreen.tap(curr_x, curr_y) # Moving is harder to simulate cleanly, let's tap around it
-                     else:
-                          page.mouse.move(curr_x, curr_y)
+                    if is_mobile:
+                        page.touchscreen.tap(
+                            curr_x, curr_y
+                        )  # Moving is harder to simulate cleanly, let's tap around it
+                    else:
+                        page.mouse.move(curr_x, curr_y)
 
-                     time.sleep(0.05) # Allow phaser input loop to catch up
+                    time.sleep(0.05)  # Allow phaser input loop to catch up
 
-                     if check_sensor():
-                          print(f"Virtual Sensor Triggered! Found egg near ({curr_x}, {curr_y})")
-                          if not is_mobile:
-                               # Slight delay to mimic a human settling the mouse
-                               time.sleep(0.1)
-                               page.mouse.click(curr_x, curr_y)
-                          found = True
-                          break
+                    if check_sensor():
+                        print(f"Virtual Sensor Triggered! Found egg near ({curr_x}, {curr_y})")
+                        if not is_mobile:
+                            # Slight delay to mimic a human settling the mouse
+                            time.sleep(0.1)
+                            page.mouse.click(curr_x, curr_y)
+                        found = True
+                        break
 
                 if not found:
-                     # Safety fallback to just tap the direct logic coordinate
-                     print(f"WARN: Sensor did not trigger on sweep, forcing click at ({end_x}, {end_y})")
-                     if is_mobile:
-                         page.touchscreen.tap(end_x, end_y)
+                    # Safety fallback to just tap the direct logic coordinate
+                    print(f"WARN: Sensor did not trigger on sweep, forcing click at ({end_x}, {end_y})")
+                    if is_mobile:
+                        page.touchscreen.tap(end_x, end_y)
 
-                         # On mobile, the exact click area logic is different in headless. Let's guarantee collection
-                         # via the same physical node method that previously worked for mobile
-                         page.evaluate(f"""() => {{
+                        # On mobile, the exact click area logic is different in headless. Let's guarantee collection
+                        # via the same physical node method that previously worked for mobile
+                        page.evaluate(f"""() => {{
                              const scene = window.game.scene.getScene('SectionHunt');
                              if (scene && scene.input && scene.input.activePointer) {{
                                  const scale = scene.gameScale || scene.bgScale || 1;
@@ -256,8 +263,8 @@ def run_collect_eggs_in_level(is_mobile=False):
                                  scene.input.emit('pointerdown', scene.input.activePointer);
                              }}
                          }}""")
-                         # Also call the simulated collection fallback logic properly
-                         page.evaluate(f"""() => {{
+                        # Also call the simulated collection fallback logic properly
+                        page.evaluate(f"""() => {{
                               const scene = window.game.scene.getScene('SectionHunt');
                               if (scene && scene.eggs) {{
                                   const eggsGroup = scene.eggs.getChildren();
@@ -272,12 +279,12 @@ def run_collect_eggs_in_level(is_mobile=False):
                                   }}
                               }}
                          }}""")
-                     else:
-                         page.mouse.move(end_x, end_y)
-                         time.sleep(0.1)
-                         page.mouse.click(end_x, end_y)
+                    else:
+                        page.mouse.move(end_x, end_y)
+                        time.sleep(0.1)
+                        page.mouse.click(end_x, end_y)
 
-                         page.evaluate(f"""() => {{
+                        page.evaluate(f"""() => {{
                              const scene = window.game.scene.getScene('SectionHunt');
                              if (scene && scene.input && scene.input.activePointer) {{
                                  scene.input.activePointer.x = {egg_x};
@@ -288,8 +295,8 @@ def run_collect_eggs_in_level(is_mobile=False):
                              }}
                          }}""")
 
-                     # Hard fallback for headless execution quirks
-                     page.evaluate(f"""() => {{
+                    # Hard fallback for headless execution quirks
+                    page.evaluate(f"""() => {{
                           const scene = window.game.scene.getScene('SectionHunt');
                           const eggId = scene.registry.get('eggData').find(e => e.x === {egg_x} && e.y === {egg_y})?.eggId;
                           let eggObject = null;
@@ -384,26 +391,26 @@ def run_collect_eggs_in_level(is_mobile=False):
                           }}
                      }}""")
 
-                time.sleep(0.3) # Wait slightly longer for headless mobile rendering
+                time.sleep(0.3)  # Wait slightly longer for headless mobile rendering
 
                 # Check if there is an active tween making an element rotate/scale
                 # Since we added juicy pop feedback, we should verify it is active
-                has_juicy_tween = page.evaluate(f"""
-                    () => {{
+                has_juicy_tween = page.evaluate("""
+                    () => {
                         const scene = window.game.scene.getScene('SectionHunt');
                         const tweens = scene.tweens.getTweens();
                         // Look for a tween targeting an eggSprite or symSprite (image)
                         // that is animating the angle to 360 or 720
                         return tweens.some(t => t.data.some(d => d.key === 'angle' && (d.end === 360 || d.end === 720)));
-                    }}
+                    }
                 """)
 
                 if not has_juicy_tween:
-                     print("WARN: Did not detect the juicy 360/720-degree rotation tween on collection feedback!")
+                    print("WARN: Did not detect the juicy 360/720-degree rotation tween on collection feedback!")
                 else:
-                     print("SUCCESS: Juicy feedback tween detected!")
+                    print("SUCCESS: Juicy feedback tween detected!")
 
-                time.sleep(0.4) # Wait for remainder of collection tween/logic
+                time.sleep(0.4)  # Wait for remainder of collection tween/logic
 
             # 5. Verify the "Great Job Detective" message appears
             print("6. Verifying level complete...")
@@ -438,6 +445,7 @@ def run_collect_eggs_in_level(is_mobile=False):
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     print("--- Running Test for Desktop Context ---")

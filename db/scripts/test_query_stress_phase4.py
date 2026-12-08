@@ -263,9 +263,7 @@ def main() -> int:
                 checked_content += 1
                 has_en = bool(v.get("translations"))
                 has_orig = bool((v.get("original") or {}).get("tokens"))
-                src_ok = a["source_verse_id"] in (
-                    (v.get("original") or {}).get("source_verse_ids") or []
-                ) or any(
+                src_ok = a["source_verse_id"] in ((v.get("original") or {}).get("source_verse_ids") or []) or any(
                     t.get("source_verse_id") == a["source_verse_id"]
                     for t in (v.get("original") or {}).get("tokens") or []
                 )
@@ -298,7 +296,7 @@ def main() -> int:
                 check(
                     f"load_day {d}",
                     payload["verseCount"] > 10 and len(payload["passages"]) == 4,
-                    f"verses={payload['verseCount']} label={payload.get('label','')[:50]}",
+                    f"verses={payload['verseCount']} label={payload.get('label', '')[:50]}",
                 )
                 # Every display verse with LSV should have string text
                 bad = 0
@@ -325,9 +323,7 @@ def main() -> int:
                     dr_fail += 1
                     if len(fail_examples) < 8:
                         mm = (r.get("mismatches") or [])[:1]
-                        fail_examples.append(
-                            f"{d}: mm={r.get('mismatch_count')} {mm}"
-                        )
+                        fail_examples.append(f"{d}: mm={r.get('mismatch_count')} {mm}")
             except Exception as e:
                 dr_fail += 1
                 if len(fail_examples) < 8:
@@ -456,9 +452,7 @@ def main() -> int:
                 f"dual_claim={dual_claim}",
             )
             # Spot known boundary that was wiped before the clear fix
-            cur.execute(
-                "SELECT count(*) AS c FROM original_tokens WHERE verse_id = 'GEN.31.55'"
-            )
+            cur.execute("SELECT count(*) AS c FROM original_tokens WHERE verse_id = 'GEN.31.55'")
             gen_tok = cur.fetchone()["c"]
             check(
                 "GEN.31.55 has original tokens after adjacent-day populate",

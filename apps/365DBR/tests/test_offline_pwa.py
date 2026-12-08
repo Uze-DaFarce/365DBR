@@ -1,14 +1,14 @@
-import sys; sys.stdout.reconfigure(encoding="utf-8")
-from datetime import datetime
 import http.server
 import json
-from pathlib import Path
 import random
 import socketserver
 import threading
 import time
+from datetime import datetime
+from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
+
 from playwright.sync_api import Browser, Playwright, sync_playwright
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -26,7 +26,7 @@ class SubAppHandler(http.server.SimpleHTTPRequestHandler):
         if clean == "/365DBR":
             rel = ""
         elif clean.startswith("/365DBR/"):
-            rel = clean[len("/365DBR/"):]
+            rel = clean[len("/365DBR/") :]
         else:
             rel = "__unmapped__"
         target = (APP_DIR / rel).resolve()
@@ -62,9 +62,7 @@ def _pick_dynamic_vectors() -> tuple[str, int, list[dict[str, str]]]:
     seed = int(time.time_ns()) ^ sum(ord(c) for c in stamp)
     rng = random.Random(seed)
 
-    readings: list[dict[str, Any]] = json.loads(
-        (APP_DIR / "data" / "readings.json").read_text(encoding="utf-8")
-    )
+    readings: list[dict[str, Any]] = json.loads((APP_DIR / "data" / "readings.json").read_text(encoding="utf-8"))
     chapter_days: dict[str, dict[str, list[str]]] = json.loads(
         (APP_DIR / "data" / "chapter_days.json").read_text(encoding="utf-8")
     )
@@ -89,9 +87,7 @@ def _pick_dynamic_vectors() -> tuple[str, int, list[dict[str, str]]]:
             continue
         if any(abs(day_idx - u) < 5 for u in used_day_indices):
             continue
-        cmap: dict[str, Any] = json.loads(
-            (APP_DIR / "data" / day / "canonical_map.json").read_text(encoding="utf-8")
-        )
+        cmap: dict[str, Any] = json.loads((APP_DIR / "data" / day / "canonical_map.json").read_text(encoding="utf-8"))
         prefix = f"{book}.{ch}."
         vids = [v for v in cmap.keys() if v.startswith(prefix)]
         if len(vids) >= 4:

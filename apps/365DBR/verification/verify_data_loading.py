@@ -1,11 +1,12 @@
 import argparse
 import os
 import sys
+
 import requests
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright
 
 # Ensure bible_common can be imported from the parent directory
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 try:
     from bible_common import validate_safe_relative_path
 except ImportError:
@@ -18,11 +19,13 @@ except ImportError:
 DATA_DIR = "data"
 PRODUCTION_DATA_URL = "https://mt-sin.ai/365DBR/data"
 
+
 def setup_data_interception(page, source):
     """
     Intercepts network requests to the /data/ directory and serves them
     from the specified source (local or production).
     """
+
     def handle_route(route):
         request = route.request
         url = request.url
@@ -35,7 +38,7 @@ def setup_data_interception(page, source):
 
                 if not validate_safe_relative_path(rel_path):
                     print(f"  [Security] Aborting unsafe path: {rel_path}")
-                    route.abort('accessdenied')
+                    route.abort("accessdenied")
                     return
 
                 # --- Local Data Source ---
@@ -59,8 +62,10 @@ def setup_data_interception(page, source):
                 try:
                     print(f"  [Production] Fetching {rel_path}")
                     resp = requests.get(prod_url, timeout=10)
-                    resp.raise_for_status() # Raise an exception for bad status codes
-                    route.fulfill(status=resp.status_code, body=resp.content, content_type=resp.headers.get("Content-Type"))
+                    resp.raise_for_status()  # Raise an exception for bad status codes
+                    route.fulfill(
+                        status=resp.status_code, body=resp.content, content_type=resp.headers.get("Content-Type")
+                    )
                     return
                 except requests.exceptions.RequestException as e:
                     print(f"  [Production] Error fetching {prod_url}: {e}")
@@ -149,17 +154,17 @@ def run(source: str):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Run verification tests for the 365DBR app, loading data from a specified source.",
-        formatter_class=argparse.RawTextHelpFormatter
+        formatter_class=argparse.RawTextHelpFormatter,
     )
     parser.add_argument(
         "--source",
         type=str,
-        choices=['local', 'production'],
-        default='production',
+        choices=["local", "production"],
+        default="production",
         help="""Specify the data source for the tests:
   'production' (default): Fetches data from the live production URL.
-  'local': Uses data from the local 'data/' directory."""
+  'local': Uses data from the local 'data/' directory.""",
     )
     args = parser.parse_args()
-    
+
     run(source=args.source)

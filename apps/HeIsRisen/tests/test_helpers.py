@@ -1,50 +1,42 @@
-import os
-import subprocess
-import time
+import importlib.util
 import io
+import subprocess
 import sys
+import time
+
 
 def ensure_dependencies():
     missing = []
-    try:
-        from PIL import Image
-    except ImportError:
-        missing.append('pillow')
-    try:
-        import playwright
-    except ImportError:
-        missing.append('playwright')
-    try:
-        import pytest
-    except ImportError:
-        missing.append('pytest')
+    for pkg, mod in (("pillow", "PIL"), ("playwright", "playwright"), ("pytest", "pytest")):
+        if importlib.util.find_spec(mod) is None:
+            missing.append(pkg)
 
     if missing:
         print(f"Installing missing test dependencies: {', '.join(missing)}...")
         subprocess.check_call([sys.executable, "-m", "pip", "install"] + missing)
 
-        if 'playwright' in missing:
+        if "playwright" in missing:
             print("Installing Playwright browsers...")
             subprocess.check_call([sys.executable, "-m", "playwright", "install", "chromium"])
 
         # Need to reload modules if we just installed them
         import importlib
-        import site
+
         importlib.invalidate_caches()
+
 
 ensure_dependencies()
 from PIL import Image
 
+
 def start_server(app_dir):
     """Starts a local http-server in the specified directory."""
     server_process = subprocess.Popen(
-        ["npx", "http-server", "-p", "8080", "-c-1"],
-        cwd=app_dir,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL
+        ["npx", "http-server", "-p", "8080", "-c-1"], cwd=app_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     )
     time.sleep(2)  # wait for server to start
     return server_process
+
 
 def is_screen_blank(screenshot_bytes, tolerance_threshold=0.98):
     """
@@ -58,7 +50,7 @@ def is_screen_blank(screenshot_bytes, tolerance_threshold=0.98):
         # Get all colors and their counts
         colors = img.getcolors(img.size[0] * img.size[1])
         if not colors:
-             return False # Image has more than maxcolors
+            return False  # Image has more than maxcolors
 
         # Find the most frequent color
         most_frequent_count = max(count for count, color in colors)
@@ -68,7 +60,8 @@ def is_screen_blank(screenshot_bytes, tolerance_threshold=0.98):
         return ratio > tolerance_threshold
     except Exception as e:
         print(f"Error analyzing image: {e}")
-        return True # Default to failing if we can't read the image
+        return True  # Default to failing if we can't read the image
+
 
 def assert_not_blank_screen(page, error_msg="Screen is blank or solid colored"):
     """
@@ -85,11 +78,13 @@ def assert_not_blank_screen(page, error_msg="Screen is blank or solid colored"):
 
     print("Visual Check: Screen is not blank.")
 
+
 def get_random_map_section(page):
     """
     Retrieves a random available map section from the game registry.
     """
     import random
+
     sections_data = page.evaluate("""
         () => {
             const registry = window.game.scene.scenes[0].registry;
@@ -104,6 +99,7 @@ def get_random_map_section(page):
     print(f"Randomly selected map section: {selected}")
     return selected
 
+
 def init_global_bypasses(page):
     """
     Injects global scripts to bypass autoplay policies or user interaction requirements.
@@ -116,8 +112,10 @@ def init_global_bypasses(page):
         });
     """)
 
+
 def wait_for_phaser_init(page):
     page.wait_for_function("() => window.game && window.game.scene && window.game.scene.scenes.length > 0")
+
 
 def wait_for_active_scene(page, scene_name):
     page.wait_for_function(f"() => window.game.scene.getScene('{scene_name}').scene.isActive()")

@@ -1,12 +1,15 @@
 import os
+
 from playwright.sync_api import Page, sync_playwright
+
 
 def verify_feature(page: Page):
     print("Navigating to mobile index.html...")
     page.goto("http://localhost:8000/apps/HeIsRisen/m/index.html")
 
     print("Waiting for game to initialize...")
-    page.wait_for_function("""
+    page.wait_for_function(
+        """
         () => {
             if (typeof window.game === 'undefined' || !window.game.scene) return false;
 
@@ -53,7 +56,9 @@ def verify_feature(page: Page):
 
             return window.videoTestPlaying === true;
         }
-    """, timeout=60000)
+    """,
+        timeout=60000,
+    )
 
     print("Test Scene playing video. Capturing screenshot...")
     page.wait_for_timeout(3000)
@@ -62,14 +67,12 @@ def verify_feature(page: Page):
     page.screenshot(path=screenshot_path)
     print(f"Screenshot saved to {screenshot_path}")
 
+
 if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         video_dir = os.path.abspath("/home/jules/verification/video_direct_mobile_fixed")
-        context = browser.new_context(
-            record_video_dir=video_dir,
-            viewport={'width': 844, 'height': 390}
-        )
+        context = browser.new_context(record_video_dir=video_dir, viewport={"width": 844, "height": 390})
         page = context.new_page()
         try:
             verify_feature(page)

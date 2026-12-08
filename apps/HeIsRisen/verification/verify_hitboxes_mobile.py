@@ -1,5 +1,7 @@
-from playwright.sync_api import sync_playwright
 import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_hitboxes():
     with sync_playwright() as p:
@@ -40,5 +42,6 @@ def test_hitboxes():
 
         m_browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_hitboxes()

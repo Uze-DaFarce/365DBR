@@ -110,11 +110,7 @@ def export_verses(conn, out_dir: Path) -> dict:
             HAVING min(english) IS NOT DISTINCT FROM max(english)
             """
         )
-        agreed_english = {
-            row["original_token_id"]: row["english"]
-            for row in cur.fetchall()
-            if row["english"]
-        }
+        agreed_english = {row["original_token_id"]: row["english"] for row in cur.fetchall() if row["english"]}
 
     with conn.cursor() as cur:
         cur.execute(
@@ -155,9 +151,7 @@ def export_verses(conn, out_dir: Path) -> dict:
             """
         )
         gloss_by = {
-            row["extended_strong"]: row["gloss"]
-            for row in cur.fetchall()
-            if row["extended_strong"] and row["gloss"]
+            row["extended_strong"]: row["gloss"] for row in cur.fetchall() if row["extended_strong"] and row["gloss"]
         }
 
     with conn.cursor() as cur:
@@ -264,13 +258,7 @@ def export_verses(conn, out_dir: Path) -> dict:
                         row["lexicon_gloss"] = gloss
                         row["lexicon_gloss_label"] = "TBESG lexicon gloss"
                     token_rows.append(row)
-                src_ids = sorted(
-                    {
-                        t.get("source_verse_id")
-                        for t in tokens
-                        if t.get("source_verse_id")
-                    }
-                )
+                src_ids = sorted({t.get("source_verse_id") for t in tokens if t.get("source_verse_id")})
                 vo = v["verse_order"]
                 annos = [
                     {
@@ -459,9 +447,7 @@ def export_words(conn, out_dir: Path, *, hit_limit: int) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Export static Word study JSON for GoDaddy ($0 publish)"
-    )
+    parser = argparse.ArgumentParser(description="Export static Word study JSON for GoDaddy ($0 publish)")
     parser.add_argument(
         "--out",
         type=Path,

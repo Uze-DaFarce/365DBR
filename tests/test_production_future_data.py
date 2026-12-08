@@ -1,7 +1,9 @@
-import requests
 import datetime
-from zoneinfo import ZoneInfo
 import sys
+from zoneinfo import ZoneInfo
+
+import requests
+
 
 def test_production_data_future():
     """
@@ -35,7 +37,7 @@ def test_production_data_future():
             sys.exit(1)
 
         # 3. Verify it contains a list of files
-        files = manifest_data.get('files', [])
+        files = manifest_data.get("files", [])
         if not files:
             print(f"ERROR: Production manifest for {day_id} contains no files. Data is missing/corrupted.")
             sys.exit(1)
@@ -54,7 +56,7 @@ def test_production_data_future():
 
         try:
             file_data = file_response.json()
-            if 'data' not in file_data or 'content' not in file_data['data']:
+            if "data" not in file_data or "content" not in file_data["data"]:
                 print(f"ERROR: Production data file {first_file} lacks 'data.content' structure.")
                 sys.exit(1)
             print(f"SUCCESS: Production data file {first_file} is valid.")
@@ -65,6 +67,7 @@ def test_production_data_future():
     except requests.exceptions.RequestException as e:
         print(f"ERROR: Network failure when accessing production data: {e}")
         sys.exit(1)
+
 
 if __name__ == "__main__":
     test_production_data_future()

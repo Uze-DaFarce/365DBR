@@ -11,9 +11,8 @@ Does not write the database. Does not guess a Strong's number.
 from __future__ import annotations
 
 import re
-import sys
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -162,7 +161,9 @@ def link_audit(conn):
         for source, surface, stored, token_surface, language, token_verse, step_verse in cur.fetchall():
             checked += 1
             expect = step.letters_for(source, surface or "")
-            token_letters = step.heb_letters(token_surface or "") if language == "hebrew" else step.grk_letters(token_surface or "")
+            token_letters = (
+                step.heb_letters(token_surface or "") if language == "hebrew" else step.grk_letters(token_surface or "")
+            )
             if expect != stored or expect != token_letters or token_verse != step_verse:
                 mismatch += 1
         cur.execute(
@@ -228,7 +229,7 @@ def confirmed_omissions(oshb_cons, tokens, step_rows):
             continue
         _m, _e, _rl, _rr, samples = opcodes(left, right)
         unlinked = {letters for _i, _t, letters, linked in step_rows.get(verse_id, []) if not linked}
-        for kind, words in ((item[0], item[1]) for item in samples if item[0] == "missing_from_right"):
+        for _kind, words in ((item[0], item[1]) for item in samples if item[0] == "missing_from_right"):
             for word in words:
                 if word in unlinked:
                     confirmed += 1
@@ -250,12 +251,10 @@ def main():
     try:
         link_audit(conn)
         hebrew = {
-            vid: [step.heb_letters(surface) for surface in words]
-            for vid, words in fetch_tokens(conn, "hebrew").items()
+            vid: [step.heb_letters(surface) for surface in words] for vid, words in fetch_tokens(conn, "hebrew").items()
         }
         greek = {
-            vid: [step.grk_letters(surface) for surface in words]
-            for vid, words in fetch_tokens(conn, "greek").items()
+            vid: [step.grk_letters(surface) for surface in words] for vid, words in fetch_tokens(conn, "greek").items()
         }
         tahot_l = fetch_step(conn, "TAHOT", "L%")
         tahot_l_letters = {vid: [row[2] for row in rows] for vid, rows in tahot_l.items()}

@@ -16,6 +16,7 @@ merged onto the previous verse.
 KJV \\w tags go in kjv_english_strong_tags, edition eng-kjv2006. They are not
 written to original_tokens. LSV strong attributes are dropped and not stored.
 """
+
 import argparse
 import hashlib
 import os
@@ -30,7 +31,14 @@ from psycopg2.extras import execute_values
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 sys.path.insert(0, str(SCRIPT_DIR))
-import bible_common
+import bible_common  # noqa: E402
+
+
+def _fetchone(cur) -> tuple:
+    row = cur.fetchone()
+    if row is None:
+        raise RuntimeError("Expected database row, got None")
+    return row
 
 
 def load_dotenv_files():
@@ -95,6 +103,7 @@ def remap_versification(usfm, chapter, verse, spine_by_usfm):
         return (16, verse + 1)
     return (chapter, verse)
 
+
 KJV_DIR = SCRIPT_DIR / "RAW" / "KJV" / "eBible" / "usfm"
 LSV_DIR = SCRIPT_DIR / "RAW" / "LSV" / "eBible" / "usfm"
 KJV_ZIP = "eng-kjv2006_usfm.zip"
@@ -108,10 +117,7 @@ KJV_NOTE = (
     "verse words only. Strong's tags are in kjv_english_strong_tags "
     "(edition eng-kjv2006), not on this row"
 )
-LSV_NOTE = (
-    f"eBible {LSV_ZIP} sha256 {LSV_SHA} retrieved {RETRIEVED}; "
-    "strong attributes dropped"
-)
+LSV_NOTE = f"eBible {LSV_ZIP} sha256 {LSV_SHA} retrieved {RETRIEVED}; strong attributes dropped"
 KJV_LICENSE = (
     "Public domain outside the United Kingdom. "
     "UK printing or import of printed copies needs the Queen's Printers "
@@ -147,9 +153,7 @@ EXPECTED_JOIN_VERSES = (
     "HEB.6.17",
     "HEB.9.5",
 )
-ONE_TAG_RE = re.compile(
-    r"\\\+?w\s+(?P<word>[A-Za-z']+)\|strong=\"(?P<strong>[^\"]+)\"\\\+?w\*"
-)
+ONE_TAG_RE = re.compile(r"\\\+?w\s+(?P<word>[A-Za-z']+)\|strong=\"(?P<strong>[^\"]+)\"\\\+?w\*")
 STRONG_ATTR_RE = re.compile(r'strong="([^"]*)"')
 STRONG_OK_RE = re.compile(r"^[HG]\d{1,5}[A-Za-z]?$")
 TAG_2TH_3_18 = [
@@ -168,9 +172,7 @@ NOTE_RE = re.compile(r"\\(f|fe|x|ef|ex)\b.*?\\\1\*", re.DOTALL)
 W_RE = re.compile(r"\\\+?w\s+([^\\]*?)\\\+?w\*")
 MARKER_RE = re.compile(r"\\\+?[a-zA-Z0-9]+\*?")
 DASH_ONLY = re.compile(r"^[\-\u2013\u2014\u2015.\s]+$")
-SKIP_LINE = re.compile(
-    r"^\\(id|ide|h|toc\d?|mt\d?|mte\d?|ms\d?|mr|s\d?|sr|r|sp|rem|sts|cl|cp|i[a-z]+\d?)\b"
-)
+SKIP_LINE = re.compile(r"^\\(id|ide|h|toc\d?|mt\d?|mte\d?|ms\d?|mr|s\d?|sr|r|sp|rem|sts|cl|cp|i[a-z]+\d?)\b")
 WORD_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?")
 
 
@@ -191,7 +193,7 @@ def join_printed_compounds(raw: str) -> tuple:
         if m.start() < skip_until or i + 1 >= len(matches):
             continue
         nxt = matches[i + 1]
-        between = raw[m.end():nxt.start()]
+        between = raw[m.end() : nxt.start()]
         key = (
             m.group("word").lower(),
             nxt.group("word").lower(),
@@ -200,7 +202,7 @@ def join_printed_compounds(raw: str) -> tuple:
         )
         if between == "" or between.strip() != "" or key not in PROVEN_PAIRS:
             continue
-        pieces.append(raw[pos:m.start()])
+        pieces.append(raw[pos : m.start()])
         pieces.append(m.group("word") + nxt.group("word"))
         pos = nxt.end()
         skip_until = nxt.end()
@@ -252,6 +254,32 @@ def parse_dir(folder: Path, spine, collect_tags: bool = False):
     tag_rows = []
     join_count = 0
     joined_vids = []
+
+    def take(
+        part: str,
+        verse_no: int,
+        cur_book: str,
+        cur_ch: int,
+        cur_acc: dict[tuple[int, int], list[str]],
+        cur_tag_acc: dict[tuple[int, int], list[tuple[str, str | None]]],
+    ) -> None:
+        nonlocal join_count
+        body = NOTE_RE.sub("", part)
+        tags = extract_tags(body) if collect_tags else []
+        joined, njoin = join_printed_compounds(body)
+        if njoin:
+            join_count += njoin
+            joined_vids.append(f"{cur_book}.{cur_ch}.{verse_no}")
+        vt = clean_verse(joined)
+        if not vt or DASH_ONLY.match(vt):
+            if vt:
+                dropped.append(f"{cur_book}.{cur_ch}.{verse_no}")
+            return
+        rc, rv = remap_versification(cur_book, cur_ch, verse_no, spine)
+        cur_acc[(rc, rv)].append(vt)
+        if tags:
+            cur_tag_acc[(rc, rv)].extend(tags)
+
     for fp in sorted(folder.glob("*.usfm")):
         content = fp.read_text(encoding="utf-8", errors="replace")
         m_id = re.search(r"\\id\s+([A-Z0-9]{3})", content)
@@ -262,27 +290,9 @@ def parse_dir(folder: Path, spine, collect_tags: bool = False):
             book = "NAM"
         if book not in spine:
             continue
-        acc = defaultdict(list)
-        tag_acc = defaultdict(list)
+        acc: dict[tuple[int, int], list[str]] = defaultdict(list)
+        tag_acc: dict[tuple[int, int], list[tuple[str, str | None]]] = defaultdict(list)
         ch = v = 0
-
-        def take(part, verse_no):
-            nonlocal join_count
-            body = NOTE_RE.sub("", part)
-            tags = extract_tags(body) if collect_tags else []
-            joined, njoin = join_printed_compounds(body)
-            if njoin:
-                join_count += njoin
-                joined_vids.append(f"{book}.{ch}.{verse_no}")
-            vt = clean_verse(joined)
-            if not vt or DASH_ONLY.match(vt):
-                if vt:
-                    dropped.append(f"{book}.{ch}.{verse_no}")
-                return
-            rc, rv = remap_versification(book, ch, verse_no, spine)
-            acc[(rc, rv)].append(vt)
-            if tags:
-                tag_acc[(rc, rv)].extend(tags)
 
         for raw in content.splitlines():
             line = raw.strip()
@@ -301,11 +311,11 @@ def parse_dir(folder: Path, spine, collect_tags: bool = False):
                     m_v = re.match(r"^\\v\s+(\d+)(?:[-a-zA-Z0-9]*)\s*(.*)", part, re.DOTALL)
                     if m_v and ch > 0:
                         v = int(m_v.group(1))
-                        take(m_v.group(2), v)
+                        take(m_v.group(2), v, book, ch, acc, tag_acc)
                     elif ch > 0 and v > 0:
-                        take(part, v)
+                        take(part, v, book, ch, acc, tag_acc)
             elif ch > 0 and v > 0:
-                take(line, v)
+                take(line, v, book, ch, acc, tag_acc)
         for (c, vv), chunks in acc.items():
             txt = clean_whitespace(" ".join(chunks))
             if txt:
@@ -366,9 +376,7 @@ def main():
     if lsv_joins or lsv_joined or lsv_tags:
         sys.exit(f"LSV produced joins or tags: {lsv_joins} {lsv_joined[:8]}")
     if kjv_joins != 13 or sorted(kjv_joined) != sorted(EXPECTED_JOIN_VERSES):
-        sys.exit(
-            f"KJV joins {kjv_joins} at {kjv_joined}; expected one join in each of {list(EXPECTED_JOIN_VERSES)}"
-        )
+        sys.exit(f"KJV joins {kjv_joins} at {kjv_joined}; expected one join in each of {list(EXPECTED_JOIN_VERSES)}")
     if not kjv_tags:
         sys.exit("KJV tag extract returned no rows")
 
@@ -391,16 +399,12 @@ def main():
 
     conn = connect()
     cur = conn.cursor()
-    cur.execute(
-        "SELECT verse_id, translation_id, text FROM verse_translations WHERE translation_id IN (1, 2)"
-    )
+    cur.execute("SELECT verse_id, translation_id, text FROM verse_translations WHERE translation_id IN (1, 2)")
     db = {(vid, tid): text for vid, tid, text in cur.fetchall()}
     cur.execute("SELECT count(*), count(strong_number) FROM original_tokens")
-    token_count, strong_count = cur.fetchone()
-    cur.execute(
-        "SELECT text FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 5"
-    )
-    lsb_before = cur.fetchone()[0]
+    token_count, strong_count = _fetchone(cur)
+    cur.execute("SELECT text FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 5")
+    lsb_before = _fetchone(cur)[0]
 
     diffs = []
     kjv_rows = []
@@ -431,9 +435,18 @@ def main():
         (2, "2TH.3.18"): "The grace of our Lord Jesus Christ be with you all. Amen.",
         (1, "2TH.3.18"): "The grace of our Lord Jesus Christ [is] with you all! Amen.",
         (1, "SNG.8.14"): "Or to a young one of the harts on mountains of spices!",
-        (2, "SNG.8.14"): "¶ Make haste, my beloved, and be thou like to a roe or to a young hart upon the mountains of spices.",
-        (1, "REV.12.17"): "and the dragon was angry against the woman, and went away to make war with the rest of her seed, those keeping the commands of God, and having the testimony of Jesus.",
-        (1, "3JN.1.14"): "and I hope to see you soon, and we will speak mouth to mouth. Peace to you! The friends greet you. Be greeting the friends by name.",
+        (
+            2,
+            "SNG.8.14",
+        ): "¶ Make haste, my beloved, and be thou like to a roe or to a young hart upon the mountains of spices.",
+        (
+            1,
+            "REV.12.17",
+        ): "and the dragon was angry against the woman, and went away to make war with the rest of her seed, those keeping the commands of God, and having the testimony of Jesus.",
+        (
+            1,
+            "3JN.1.14",
+        ): "and I hope to see you soon, and we will speak mouth to mouth. Peace to you! The friends greet you. Be greeting the friends by name.",
     }
     corpus_by_id = {1: lsv, 2: kjv}
     for (tid, vid), expect_txt in spots.items():
@@ -512,7 +525,7 @@ def main():
             raise RuntimeError("KJV translation row was not updated")
 
         cur.execute("SELECT to_regclass('public.kjv_english_strong_tags')")
-        if cur.fetchone()[0] is None:
+        if _fetchone(cur)[0] is None:
             raise RuntimeError("Apply db/migrations/008_kjv_english_strong_tags.sql before --execute")
         cur.execute("DELETE FROM kjv_english_strong_tags")
         execute_values(
@@ -582,19 +595,19 @@ def main():
               AND (position('strong=' in text) > 0 OR position('\\w' in text) > 0)
             """
         )
-        if cur.fetchone()[0] != 0:
+        if _fetchone(cur)[0] != 0:
             raise RuntimeError("strong= or \\w remains in verse text")
         cur.execute(
             "SELECT count(*) FROM verse_translations WHERE translation_id = 1 AND source_note = %s",
             (LSV_NOTE,),
         )
-        if cur.fetchone()[0] != 31102:
+        if _fetchone(cur)[0] != 31102:
             raise RuntimeError("LSV source_note count")
         cur.execute(
             "SELECT count(*) FROM verse_translations WHERE translation_id = 2 AND source_note = %s",
             (KJV_NOTE,),
         )
-        if cur.fetchone()[0] != 31102:
+        if _fetchone(cur)[0] != 31102:
             raise RuntimeError("KJV source_note count")
         cur.execute(
             """
@@ -603,29 +616,27 @@ def main():
               AND (source_note ILIKE '%%api.bible%%' OR source_note ILIKE '%%bibleId=%%')
             """
         )
-        if cur.fetchone()[0] != 0:
+        if _fetchone(cur)[0] != 0:
             raise RuntimeError("KJV api.bible source_note remains")
         cur.execute(
             "SELECT text, source_note FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 2"
         )
-        kjv_218, note_218 = cur.fetchone()
+        kjv_218, note_218 = _fetchone(cur)
         if kjv_218 != spots[(2, "2TH.3.18")] or note_218 != KJV_NOTE:
             raise RuntimeError("2TH.3.18 KJV")
-        cur.execute(
-            "SELECT text FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 1"
-        )
-        if cur.fetchone()[0] != spots[(1, "2TH.3.18")]:
+        cur.execute("SELECT text FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 1")
+        if _fetchone(cur)[0] != spots[(1, "2TH.3.18")]:
             raise RuntimeError("2TH.3.18 LSV")
         cur.execute(
             "SELECT text, source_note FROM verse_translations WHERE verse_id = 'ACT.5.39' AND translation_id = 2"
         )
-        act_text, act_note = cur.fetchone()
+        act_text, act_note = _fetchone(cur)
         if "cannot" not in act_text or "can not" in act_text or act_note != KJV_NOTE:
             raise RuntimeError(f"ACT.5.39 text or note: {act_text}")
         cur.execute(
             "SELECT text, source_note FROM verse_translations WHERE verse_id = '2TI.2.9' AND translation_id = 2"
         )
-        ti_text, ti_note = cur.fetchone()
+        ti_text, ti_note = _fetchone(cur)
         if "Wherein" not in ti_text or "evil doer" not in ti_text or "evildoer" in ti_text or ti_note != KJV_NOTE:
             raise RuntimeError(f"2TI.2.9 text or note: {ti_text}")
         cur.execute(
@@ -639,15 +650,13 @@ def main():
         if cur.fetchall() != TAG_2TH_3_18:
             raise RuntimeError("2TH.3.18 tag rows")
         cur.execute("SELECT count(*) FROM kjv_english_strong_tags")
-        if cur.fetchone()[0] != len(kjv_tags):
+        if _fetchone(cur)[0] != len(kjv_tags):
             raise RuntimeError("KJV tag row count")
-        cur.execute(
-            "SELECT text FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 5"
-        )
-        if cur.fetchone()[0] != lsb_before:
+        cur.execute("SELECT text FROM verse_translations WHERE verse_id = '2TH.3.18' AND translation_id = 5")
+        if _fetchone(cur)[0] != lsb_before:
             raise RuntimeError("LSB 2TH.3.18 changed")
         cur.execute("SELECT count(*), count(strong_number) FROM original_tokens")
-        if cur.fetchone() != (token_count, strong_count):
+        if _fetchone(cur) != (token_count, strong_count):
             raise RuntimeError("original_tokens count changed")
         cur.execute(
             """
@@ -655,7 +664,7 @@ def main():
             WHERE translation_id IN (5, 6, 7)
             """
         )
-        if cur.fetchone()[0] != 31102 * 3:
+        if _fetchone(cur)[0] != 31102 * 3:
             raise RuntimeError("LSB/WEB/YLT row count changed")
         conn.commit()
         print("Committed.")

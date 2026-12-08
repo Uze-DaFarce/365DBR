@@ -25,12 +25,14 @@ See db/README.md for full setup.
 import os
 import sys
 from pathlib import Path
+
 import psycopg
 from psycopg.rows import dict_row
 
 # Load .env if present (optional convenience)
 try:
     from dotenv import load_dotenv
+
     load_dotenv(Path(__file__).parent.parent / ".env")
 except ImportError:
     pass
@@ -90,16 +92,14 @@ def apply_file(conn, sql_path: Path):
     # The migration itself should have inserted into schema_migrations.
     # Double-check / ensure record exists.
     with conn.cursor() as cur:
-        cur.execute(
-            "INSERT INTO schema_migrations (version) VALUES (%s) ON CONFLICT DO NOTHING;",
-            (version,)
-        )
+        cur.execute("INSERT INTO schema_migrations (version) VALUES (%s) ON CONFLICT DO NOTHING;", (version,))
     conn.commit()
     print(f"[apply] SUCCESS: {sql_path.name}")
 
 
 def main():
     import argparse
+
     parser = argparse.ArgumentParser(description="Apply 365DBR database migrations (plain SQL).")
     parser.add_argument("--status", action="store_true", help="Show applied migrations and exit.")
     parser.add_argument("--list", action="store_true", help="List available migration files.")

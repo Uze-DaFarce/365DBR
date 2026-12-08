@@ -96,11 +96,7 @@ def cmd_strong(args) -> int:
     try:
         payload = search_strong(conn, args.num, limit=args.limit)
         if args.compact:
-            print(
-                f"Strong's {payload['query']}: "
-                f"{payload['total_verses']} verses "
-                f"(showing {payload['returned']})"
-            )
+            print(f"Strong's {payload['query']}: {payload['total_verses']} verses (showing {payload['returned']})")
             for h in payload["hits"]:
                 lsv = (h.get("lsv") or "")[:80]
                 print(f"  {h['verse_id']:12} {h.get('surface') or '':12}  {lsv}")
@@ -152,16 +148,10 @@ def cmd_dual_read(args) -> int:
             missing_en = report.get("plan_missing_english_count") or 0
             if missing_en:
                 sample = report.get("plan_missing_english_sample") or []
-                print(
-                    f"  [INFO] plan verses without English in DB: {missing_en} "
-                    f"(sample: {sample[:5]})"
-                )
+                print(f"  [INFO] plan verses without English in DB: {missing_en} (sample: {sample[:5]})")
             if report["mismatches"]:
                 for m in report["mismatches"][:10]:
-                    print(
-                        f"  mismatch {m['translation']} {m['verse_id']} "
-                        f"({m['reason']})"
-                    )
+                    print(f"  mismatch {m['translation']} {m['verse_id']} ({m['reason']})")
                     if m.get("json") is not None:
                         print(f"    json: {m['json']}")
                     if m.get("db") is not None:
@@ -190,8 +180,7 @@ def cmd_speaker(args) -> int:
             for h in payload["hits"]:
                 span = h.get("verse_span", "?")
                 print(
-                    f"  {h['start_verse_id']:12}–{h['end_verse_id']:12} "
-                    f"span={span}  {(h.get('lsv_start') or '')[:70]}"
+                    f"  {h['start_verse_id']:12}–{h['end_verse_id']:12} span={span}  {(h.get('lsv_start') or '')[:70]}"
                 )
         else:
             _print_json(payload)
@@ -212,10 +201,7 @@ def cmd_theme(args) -> int:
         if args.compact:
             print(f"Theme {name!r}: total={payload['total']} showing={payload['returned']}")
             for h in payload["hits"]:
-                print(
-                    f"  {h['value'][:40]:40}  "
-                    f"{h['start_verse_id']}–{h['end_verse_id']}"
-                )
+                print(f"  {h['value'][:40]:40}  {h['start_verse_id']}–{h['end_verse_id']}")
         else:
             _print_json(payload)
         return 0 if payload["total"] > 0 else 2
@@ -260,10 +246,7 @@ def cmd_si_demo(args) -> int:
         )
         if args.compact:
             f = payload["filters"]
-            print(
-                f"S.I. demo filters={f} total={payload['total']} "
-                f"showing={payload['returned']}"
-            )
+            print(f"S.I. demo filters={f} total={payload['total']} showing={payload['returned']}")
             for h in payload["hits"]:
                 print(f"  {h['verse_id']:12}  {(h.get('lsv') or '')[:80]}")
         else:
@@ -277,9 +260,7 @@ def cmd_si_demo(args) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Phase 4–5 optional DB query CLI (static JSON remains primary)"
-    )
+    parser = argparse.ArgumentParser(description="Phase 4–5 optional DB query CLI (static JSON remains primary)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_day = sub.add_parser("day", help="Load day from DB as verseMap-compatible JSON")

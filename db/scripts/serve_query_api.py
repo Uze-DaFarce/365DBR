@@ -173,9 +173,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             theme = (qs.get("theme") or [None])[0]
             strong = (qs.get("strong") or [None])[0]
             limit = int((qs.get("limit") or ["20"])[0])
-            self._handle_si_demo(
-                speaker=speaker, theme=theme, strong=strong, limit=limit
-            )
+            self._handle_si_demo(speaker=speaker, theme=theme, strong=strong, limit=limit)
             return
 
         self._err(404, f"unknown path: {path}")
@@ -249,9 +247,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                     "mismatch_count": report.get("mismatch_count"),
                     "mismatches": report.get("mismatches", [])[:5],
                     "plan_missing_english_count": report.get("plan_missing_english_count"),
-                    "plan_missing_english_sample": report.get(
-                        "plan_missing_english_sample", []
-                    )[:5],
+                    "plan_missing_english_sample": report.get("plan_missing_english_sample", [])[:5],
                     "notes": report.get("notes"),
                     "db_verse_count": report.get("db_verse_count"),
                     "json_lsv_count": report.get("json_lsv_count"),
@@ -314,9 +310,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             th = theme
             if th and "%" not in th:
                 th = f"%{th}%"
-            payload = si_demo_query(
-                conn, speaker=speaker, theme=th, strong=strong, limit=limit
-            )
+            payload = si_demo_query(conn, speaker=speaker, theme=th, strong=strong, limit=limit)
             self._send(200, {"ok": True, **payload})
         except ValueError as e:
             self._err(400, str(e))
@@ -329,9 +323,7 @@ def make_server(host: str, port: int) -> ThreadingHTTPServer:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Phase 4 local read-only DB query API (static JSON remains primary)"
-    )
+    parser = argparse.ArgumentParser(description="Phase 4 local read-only DB query API (static JSON remains primary)")
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default localhost)")
     parser.add_argument("--port", type=int, default=8765, help="Port (default 8765)")
     args = parser.parse_args()

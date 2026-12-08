@@ -1,5 +1,7 @@
 """One-off check: Psalm 17 heading visible once on daily reader + bible browser."""
+
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 PHRASE = "A Prayer of David"
@@ -24,7 +26,9 @@ def inspect(page, label):
         print(f"{label} phrase occurrences in first block: {inner.count(PHRASE)}")
         assert count == 1, f"{label}: expected exactly one visible heading match, found {count}"
         assert blocks.count() == 1, f"{label}: expected one verse block containing this heading, found {blocks.count()}"
-        assert inner.count(PHRASE) == 1, f"{label}: expected heading only once in the block, found {inner.count(PHRASE)}"
+        assert inner.count(PHRASE) == 1, (
+            f"{label}: expected heading only once in the block, found {inner.count(PHRASE)}"
+        )
 
 
 def main():
@@ -41,9 +45,7 @@ def main():
         page.wait_for_selector(".verse-block", timeout=60000)
         page.wait_for_timeout(1500)
         inspect(page, "index")
-        page.screenshot(
-            path=str(VERIF_DIR / "title_index_0123.png")
-        )
+        page.screenshot(path=str(VERIF_DIR / "title_index_0123.png"))
 
         page.goto(
             "http://127.0.0.1:5500/bible.html?book=PSA&chapter=17",
@@ -60,9 +62,7 @@ def main():
         page.wait_for_selector(".verse-block", timeout=60000)
         page.wait_for_timeout(1000)
         inspect(page, "bible")
-        page.screenshot(
-            path=str(VERIF_DIR / "title_bible_psa17.png")
-        )
+        page.screenshot(path=str(VERIF_DIR / "title_bible_psa17.png"))
 
         mobile = browser.new_page(viewport={"width": 390, "height": 844})
         mobile.goto(
@@ -75,9 +75,7 @@ def main():
         mobile.get_by_text(PHRASE, exact=False).first.scroll_into_view_if_needed()
         mobile.wait_for_timeout(400)
         print("mobile Heading labels:", mobile.locator("span", has_text="Heading").count())
-        mobile.screenshot(
-            path=str(VERIF_DIR / "title_index_0123_mobile.png")
-        )
+        mobile.screenshot(path=str(VERIF_DIR / "title_index_0123_mobile.png"))
         mobile.close()
         browser.close()
     print("DONE")

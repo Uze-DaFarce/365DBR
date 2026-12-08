@@ -1,14 +1,11 @@
 from playwright.sync_api import sync_playwright
 
+
 def verify_feature():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         # Mobile context
-        context_mobile = browser.new_context(
-            is_mobile=True,
-            has_touch=True,
-            viewport={'width': 844, 'height': 390}
-        )
+        context_mobile = browser.new_context(is_mobile=True, has_touch=True, viewport={"width": 844, "height": 390})
         page_mobile = context_mobile.new_page()
 
         print("Testing Mobile Audio Fix...")
@@ -38,7 +35,7 @@ def verify_feature():
         context_mobile.close()
 
         # Desktop context
-        context_desktop = browser.new_context(viewport={'width': 1280, 'height': 720})
+        context_desktop = browser.new_context(viewport={"width": 1280, "height": 720})
         page_desktop = context_desktop.new_page()
 
         print("Testing Desktop Audio Fix...")
@@ -70,6 +67,7 @@ def verify_feature():
         context_desktop.close()
 
         browser.close()
+
 
 if __name__ == "__main__":
     verify_feature()

@@ -1,10 +1,12 @@
 import os
 import sys
 import time
+
 from playwright.sync_api import sync_playwright
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import test_helpers as th
+
 
 def run_audio_system_test(is_mobile=False):
     print(f"\\n=== Testing Audio System ({'Mobile' if is_mobile else 'Desktop'}) ===")
@@ -17,39 +19,39 @@ def run_audio_system_test(is_mobile=False):
     try:
         with sync_playwright() as p:
             if is_mobile:
-                iphone = p.devices['iPhone 12']
+                iphone = p.devices["iPhone 12"]
                 browser = p.chromium.launch(headless=True)
-                landscape_viewport = {'width': iphone['viewport']['height'], 'height': iphone['viewport']['width']}
+                landscape_viewport = {"width": iphone["viewport"]["height"], "height": iphone["viewport"]["width"]}
                 context = browser.new_context(
                     viewport=landscape_viewport,
-                    user_agent=iphone['user_agent'],
-                    device_scale_factor=iphone['device_scale_factor'],
-                    is_mobile=iphone['is_mobile'],
-                    has_touch=iphone['has_touch']
+                    user_agent=iphone["user_agent"],
+                    device_scale_factor=iphone["device_scale_factor"],
+                    is_mobile=iphone["is_mobile"],
+                    has_touch=iphone["has_touch"],
                 )
             else:
                 browser = p.chromium.launch(headless=True)
-                context = browser.new_context(viewport={'width': 1280, 'height': 720})
+                context = browser.new_context(viewport={"width": 1280, "height": 720})
 
             page = context.new_page()
             th.init_global_bypasses(page)
 
             if is_mobile:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/m/")
             else:
-                page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+                page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
                 page.goto("http://127.0.0.1:8080/")
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
 
             th.wait_for_phaser_init(page)
 
             # Start Game to activate Audio Context
             time.sleep(1)
             page.keyboard.press("Space")
-            time.sleep(3) # Wait for start screen tween
+            time.sleep(3)  # Wait for start screen tween
             page.keyboard.press("Space")
-            time.sleep(2) # Wait for MapScene
+            time.sleep(2)  # Wait for MapScene
 
             th.wait_for_active_scene(page, "MapScene")
 
@@ -94,9 +96,9 @@ def run_audio_system_test(is_mobile=False):
             """)
 
             if not active_sound_info:
-                 print("WARN: No sounds are currently playing to test volume against.")
+                print("WARN: No sounds are currently playing to test volume against.")
             else:
-                 print(f"Active Sound found: {active_sound_info['key']} at volume {active_sound_info['volume']}")
+                print(f"Active Sound found: {active_sound_info['key']} at volume {active_sound_info['volume']}")
 
             # 3. Test SFX Integration specifically
             print("Testing SFX playback and volume...")
@@ -141,12 +143,14 @@ def run_audio_system_test(is_mobile=False):
 
             print(f"SFX Test Result: {sfx_test}")
             if "error" in sfx_test:
-                 print(f"WARN: Could not test SFX fully: {sfx_test['error']}")
+                print(f"WARN: Could not test SFX fully: {sfx_test['error']}")
             else:
-                 if abs(sfx_test["expectedVolume"] - sfx_test["actualVolume"]) > 0.01:
-                      raise AssertionError(f"SFX Volume mismatch! Expected {sfx_test['expectedVolume']}, got {sfx_test['actualVolume']}. The game logic is not setting the volume of the sound object correctly.")
-                 else:
-                      print("SUCCESS: SFX volume correctly applied to the Sound node based on registry assignment.")
+                if abs(sfx_test["expectedVolume"] - sfx_test["actualVolume"]) > 0.01:
+                    raise AssertionError(
+                        f"SFX Volume mismatch! Expected {sfx_test['expectedVolume']}, got {sfx_test['actualVolume']}. The game logic is not setting the volume of the sound object correctly."
+                    )
+                else:
+                    print("SUCCESS: SFX volume correctly applied to the Sound node based on registry assignment.")
 
             # 4. Test Smart Looping Video Audio
             print("Testing smart video audio loop mute logic...")
@@ -211,11 +215,11 @@ def run_audio_system_test(is_mobile=False):
 
             print(f"Smart Loop Test Result: {loop_test}")
             if "error" in loop_test:
-                 print(f"WARN: Could not test Smart Loop fully: {loop_test['error']}")
+                print(f"WARN: Could not test Smart Loop fully: {loop_test['error']}")
             elif not loop_test.get("success", False):
-                 raise AssertionError(f"Smart Video Audio Loop logic failed! Details: {loop_test['details']}")
+                raise AssertionError(f"Smart Video Audio Loop logic failed! Details: {loop_test['details']}")
             else:
-                 print("SUCCESS: Smart Video Audio Loop toggles correctly.")
+                print("SUCCESS: Smart Video Audio Loop toggles correctly.")
 
             # Safety check visual test
             th.assert_not_blank_screen(page, "Screen went blank during audio tests.")
@@ -231,6 +235,7 @@ def run_audio_system_test(is_mobile=False):
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     run_audio_system_test(is_mobile=False)

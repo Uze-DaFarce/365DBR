@@ -22,10 +22,9 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import bible_common
 import psycopg2
 from psycopg2.extras import execute_values
-
-import bible_common
 
 SCRIPT = Path(__file__).resolve()
 APP = SCRIPT.parent
@@ -239,36 +238,38 @@ def parse_file(source: str, path: Path, known_verses: set | None):
             types[text_type if len(text_type) <= 12 else text_type[:12] + "…"] += 1
             if len(samples) < 2:
                 samples.append((ref, text_type, surface, english, dstrong, letters, candidate))
-            rows.append((
-                source,
-                path.name,
-                line_no,
-                ref,
-                book_code,
-                chapter,
-                verse_num,
-                verse_id_db,
-                heb_ref,
-                int(match.group("w")),
-                text_type,
-                surface,
-                transliteration,
-                english,
-                dstrong,
-                grammar,
-                meaning,
-                spelling,
-                dictionary,
-                editions,
-                spanish,
-                sub_meaning,
-                root_strong,
-                alt_strongs,
-                conjoin,
-                expanded,
-                letters or None,
-                candidate,
-            ))
+            rows.append(
+                (
+                    source,
+                    path.name,
+                    line_no,
+                    ref,
+                    book_code,
+                    chapter,
+                    verse_num,
+                    verse_id_db,
+                    heb_ref,
+                    int(match.group("w")),
+                    text_type,
+                    surface,
+                    transliteration,
+                    english,
+                    dstrong,
+                    grammar,
+                    meaning,
+                    spelling,
+                    dictionary,
+                    editions,
+                    spanish,
+                    sub_meaning,
+                    root_strong,
+                    alt_strongs,
+                    conjoin,
+                    expanded,
+                    letters or None,
+                    candidate,
+                )
+            )
     stats = {
         "rows": len(rows),
         "skips": skips,
@@ -390,13 +391,13 @@ def link_rows(conn):
         items = token_seq[token_verse]
         if len(items) != len(rows):
             return False
-        if any(row[1] != item[1] for row, item in zip(rows, items)):
+        if any(row[1] != item[1] for row, item in zip(rows, items, strict=True)):
             return False
         if any(not row[1] for row in rows):
             return False
         if any(item[0] in used_tokens for item in items):
             return False
-        for row, item in zip(rows, items):
+        for row, item in zip(rows, items, strict=True):
             updates.append((row[0], item[0]))
             row_letters[row[0]] = row[1]
             linked_ids.add(row[0])
@@ -411,7 +412,7 @@ def link_rows(conn):
         if own and {item[2] for item in own} == {language} and link_sequence(rows, verse_id):
             same_verses += 1
 
-    for (verse_id, source), rows in groups.items():
+    for (_verse_id, source), rows in groups.items():
         if rows[0][0] in linked_ids:
             continue
         language = "hebrew" if source == "TAHOT" else "greek"
@@ -423,9 +424,7 @@ def link_rows(conn):
     no_match = ambiguous = empty_letters = count_mismatch = 0
     for (verse_id, source), rows in groups.items():
         language = "hebrew" if source == "TAHOT" else "greek"
-        home_counts = Counter(
-            norm for _row_id, norm, heb_ref in rows if norm and not heb_ref
-        )
+        home_counts = Counter(norm for _row_id, norm, heb_ref in rows if norm and not heb_ref)
         token_counts = Counter(
             norm
             for _token_id, norm, token_language in token_seq.get(verse_id, [])
@@ -628,7 +627,9 @@ def main():
     if total < MIN_ROWS:
         sys.exit(f"Only {total} rows. Refusing to load.")
 
-    if args.scan:
+    if args.scan or conn is None:
+        if conn is not None:
+            conn.close()
         print("Scan only. No database write.")
         return
 

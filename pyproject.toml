@@ -1,0 +1,49 @@
+[project]
+name = "mtsinai-monorepo"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "apps/365DBR"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+extend-exclude = [
+  "**/temp",
+  "apps/365DBR/RAW",
+  "apps/365DBR/LSB",
+  "apps/365DBR/data",
+  "apps/365DBR/ws",
+  "apps/*/raw",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*.py" = ["E402"]
+"**/verification/*.py" = ["E402"]
+
+[tool.basedpyright]
+pythonVersion = "3.14"
+pythonPlatform = "Linux"
+typeCheckingMode = "standard"
+exclude = [
+  "**/node_modules",
+  "**/__pycache__",
+  "**/.cache",
+  "**/temp",
+  "apps/365DBR/RAW",
+  "apps/365DBR/LSB",
+  "apps/365DBR/data",
+  "apps/365DBR/ws",
+  "apps/*/raw",
+]
+executionEnvironments = [
+  { root = "apps/365DBR", extraPaths = ["apps/365DBR"] },
+  { root = "db", extraPaths = ["db", "db/query", "db/etl", "apps/365DBR"] },
+  { root = "apps/HeIsRisen", extraPaths = ["apps/HeIsRisen", "apps/HeIsRisen/tests"] },
+  { root = "apps/foundations", extraPaths = ["apps/foundations", "apps/foundations/tools"] },
+]

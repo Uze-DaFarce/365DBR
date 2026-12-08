@@ -1,13 +1,13 @@
-from playwright.sync_api import sync_playwright
 import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_click():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        device = p.devices['iPhone 12']
-        context = browser.new_context(
-            **device
-        )
+        device = p.devices["iPhone 12"]
+        context = browser.new_context(**device)
         page = context.new_page()
         page.goto("http://localhost:8080/m/")
 
@@ -49,7 +49,7 @@ def test_click():
         """)
 
         print(f"Tapping exact dynamic center of Mammoth Hot Springs: {pos}")
-        page.touchscreen.tap(pos['x'], pos['y'])
+        page.touchscreen.tap(pos["x"], pos["y"])
         time.sleep(1)
 
         res = page.evaluate("window.currentlyOverList")
@@ -58,5 +58,6 @@ def test_click():
 
         browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_click()

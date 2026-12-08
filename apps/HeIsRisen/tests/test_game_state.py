@@ -1,10 +1,12 @@
 import os
 import sys
 import time
+
 from playwright.sync_api import sync_playwright
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import test_helpers as th
+
 
 def run_game_state_validation_test(is_mobile=False):
     context_type = "mobile" if is_mobile else "desktop"
@@ -18,19 +20,19 @@ def run_game_state_validation_test(is_mobile=False):
     try:
         with sync_playwright() as p:
             if is_mobile:
-                iphone = p.devices['iPhone 12']
+                iphone = p.devices["iPhone 12"]
                 browser = p.chromium.launch(headless=True)
-                landscape_viewport = {'width': iphone['viewport']['height'], 'height': iphone['viewport']['width']}
+                landscape_viewport = {"width": iphone["viewport"]["height"], "height": iphone["viewport"]["width"]}
                 context = browser.new_context(
                     viewport=landscape_viewport,
-                    user_agent=iphone['user_agent'],
-                    device_scale_factor=iphone['device_scale_factor'],
-                    is_mobile=iphone['is_mobile'],
-                    has_touch=iphone['has_touch']
+                    user_agent=iphone["user_agent"],
+                    device_scale_factor=iphone["device_scale_factor"],
+                    is_mobile=iphone["is_mobile"],
+                    has_touch=iphone["has_touch"],
                 )
             else:
                 browser = p.chromium.launch(headless=True)
-                context = browser.new_context(viewport={'width': 1280, 'height': 720})
+                context = browser.new_context(viewport={"width": 1280, "height": 720})
 
             page = context.new_page()
             th.init_global_bypasses(page)
@@ -38,7 +40,7 @@ def run_game_state_validation_test(is_mobile=False):
             url = "http://127.0.0.1:8080/m/" if is_mobile else "http://127.0.0.1:8080/"
 
             # Go to a blank page on the same origin first to set local storage
-            page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+            page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
             page.goto("http://127.0.0.1:8080/index.html")
 
             page.evaluate("""
@@ -50,18 +52,18 @@ def run_game_state_validation_test(is_mobile=False):
                 }
             """)
 
-            page.on('console', lambda msg: print(f'BROWSER CONSOLE: {msg.text}'))
+            page.on("console", lambda msg: print(f"BROWSER CONSOLE: {msg.text}"))
             page.goto(url)
-            page.wait_for_load_state('networkidle')
+            page.wait_for_load_state("networkidle")
 
             th.wait_for_phaser_init(page)
 
             # Start Game to activate Audio Context
             time.sleep(1)
             page.keyboard.press("Space")
-            time.sleep(3) # Wait for start screen tween
+            time.sleep(3)  # Wait for start screen tween
             page.keyboard.press("Space")
-            time.sleep(2) # Wait for MapScene
+            time.sleep(2)  # Wait for MapScene
 
             th.wait_for_active_scene(page, "MapScene")
 
@@ -90,6 +92,7 @@ def run_game_state_validation_test(is_mobile=False):
             browser.close()
     finally:
         server_process.terminate()
+
 
 if __name__ == "__main__":
     run_game_state_validation_test(is_mobile=False)

@@ -1,7 +1,7 @@
 import os
-import sys
-import glob
+
 from playwright.sync_api import sync_playwright
+
 
 def run_test():
     with sync_playwright() as p:
@@ -9,7 +9,7 @@ def run_test():
 
         # DESKTOP
         print("Testing Desktop Version")
-        context_desktop = browser.new_context(viewport={'width': 1280, 'height': 720})
+        context_desktop = browser.new_context(viewport={"width": 1280, "height": 720})
         page_desktop = context_desktop.new_page()
         page_desktop.goto("http://127.0.0.1:8080/index.html")
 
@@ -60,7 +60,11 @@ def run_test():
 
         # MOBILE
         print("Testing Mobile Version")
-        context_mobile = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Mobile/15E148 Safari/604.1")
+        context_mobile = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True,
+            user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Mobile/15E148 Safari/604.1",
+        )
         page_mobile = context_mobile.new_page()
         page_mobile.goto("http://127.0.0.1:8080/m/index.html")
 
@@ -100,6 +104,7 @@ def run_test():
         context_mobile.close()
 
         browser.close()
+
 
 if __name__ == "__main__":
     run_test()

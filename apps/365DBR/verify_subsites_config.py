@@ -1,6 +1,7 @@
-import re
 import os
+import re
 import sys
+
 
 def check_permissions_policy_override(root_htaccess, subsite_htaccess, subsite_name):
     """
@@ -9,19 +10,19 @@ def check_permissions_policy_override(root_htaccess, subsite_htaccess, subsite_n
     the sub-site MUST have an override.
     """
     try:
-        with open(root_htaccess, 'r') as f:
+        with open(root_htaccess) as f:
             root_content = f.read()
 
         # If sub-site file doesn't exist, it's a critical failure for 365DBR
         if not os.path.exists(subsite_htaccess):
             if subsite_name == "365DBR":
-                 print(f"❌ CRITICAL: {subsite_name} is missing its .htaccess file! This is a production-critical app.")
-                 return False
+                print(f"❌ CRITICAL: {subsite_name} is missing its .htaccess file! This is a production-critical app.")
+                return False
             else:
-                 print(f"⚠️ Warning: {subsite_name} is missing its .htaccess file.")
-                 return True # Non-critical for now, but good to note
+                print(f"⚠️ Warning: {subsite_name} is missing its .htaccess file.")
+                return True  # Non-critical for now, but good to note
 
-        with open(subsite_htaccess, 'r') as f:
+        with open(subsite_htaccess) as f:
             sub_content = f.read()
 
         # Extract root policy
@@ -50,13 +51,10 @@ def check_permissions_policy_override(root_htaccess, subsite_htaccess, subsite_n
         print(f"Error checking {subsite_name}: {e}")
         return False
 
+
 def verify_all_subsites():
     root_htaccess = ".htaccess"
-    subsites = [
-        ("365DBR", "365DBR/.htaccess"),
-        ("HeIsRisen", "HeIsRisen/.htaccess"),
-        ("m", "m/.htaccess")
-    ]
+    subsites = [("365DBR", "365DBR/.htaccess"), ("HeIsRisen", "HeIsRisen/.htaccess"), ("m", "m/.htaccess")]
 
     all_passed = True
     print("🛡️ Sentinel: Verifying Sub-Site Protection against Root Policy Changes...\n")
@@ -72,6 +70,7 @@ def verify_all_subsites():
         print("\n❌ VERIFICATION FAILED: One or more sub-sites are at risk of breaking.")
         print("   Do NOT merge changes to root .htaccess until sub-sites are protected.")
         sys.exit(1)
+
 
 if __name__ == "__main__":
     verify_all_subsites()

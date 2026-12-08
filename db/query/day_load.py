@@ -39,9 +39,33 @@ from etl.parse_passage import (  # noqa: E402
 )
 
 NT_BOOKS = {
-    "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH",
-    "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS",
-    "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV",
+    "MAT",
+    "MRK",
+    "LUK",
+    "JHN",
+    "ACT",
+    "ROM",
+    "1CO",
+    "2CO",
+    "GAL",
+    "EPH",
+    "PHP",
+    "COL",
+    "1TH",
+    "2TH",
+    "1TI",
+    "2TI",
+    "TIT",
+    "PHM",
+    "HEB",
+    "JAS",
+    "1PE",
+    "2PE",
+    "1JN",
+    "2JN",
+    "3JN",
+    "JUD",
+    "REV",
 }
 
 
@@ -118,9 +142,7 @@ def load_day(conn, day: str) -> dict[str, Any]:
         )
         passages = cur.fetchall()
         if len(passages) != 4:
-            raise RuntimeError(
-                f"day {day}: expected 4 daily_passages, got {len(passages)}"
-            )
+            raise RuntimeError(f"day {day}: expected 4 daily_passages, got {len(passages)}")
 
         # Plan ranges are often org/source numbering (Hebrew fetch + use-org-id).
         # Resolve to English-primary display ids via verse_alignments when present.
@@ -228,9 +250,7 @@ def load_day(conn, day: str) -> dict[str, Any]:
     for vr in verse_rows:
         vid = vr["verse_id"]
         book = vr["book_code"] or _book_of(vid)
-        lang = language_for_book(book) if book else (
-            "greek" if _book_of(vid) in NT_BOOKS else "hebrew"
-        )
+        lang = language_for_book(book) if book else ("greek" if _book_of(vid) in NT_BOOKS else "hebrew")
         toks = tokens_by_vid.get(vid, [])
         entry: dict[str, Any] = {}
 
@@ -250,9 +270,7 @@ def load_day(conn, day: str) -> dict[str, Any]:
             }
             # Provenance when English id ≠ org/source id
             src_ids = {
-                t.get("source_verse_id")
-                for t in toks
-                if t.get("source_verse_id") and t.get("source_verse_id") != vid
+                t.get("source_verse_id") for t in toks if t.get("source_verse_id") and t.get("source_verse_id") != vid
             }
             if src_ids:
                 entry["original"]["source_verse_ids"] = sorted(src_ids)
@@ -377,11 +395,7 @@ def load_verse(conn, verse_id: str) -> dict[str, Any]:
 
     book = vrow["book_code"] or _book_of(verse_id)
     lang = language_for_book(book)
-    src_ids = sorted({
-        t.get("source_verse_id")
-        for t in tokens
-        if t.get("source_verse_id")
-    })
+    src_ids = sorted({t.get("source_verse_id") for t in tokens if t.get("source_verse_id")})
     return {
         "verse_id": verse_id,
         "book_code": book,

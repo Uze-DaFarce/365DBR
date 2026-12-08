@@ -1,11 +1,13 @@
 """Verify focal-only bookmark, per-translation copy, and Aa on Hebrew and Greek."""
+
 import json
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:8000/apps/365DBR"
 OUT = str(Path(__file__).resolve().parent)
-AA = "button[aria-label=\"Word study — original words and Strong's numbers\"]"
+AA = 'button[aria-label="Word study — original words and Strong\'s numbers"]'
 BM = "button[aria-label='Bookmark verse']"
 COPY = "button[aria-label='Copy verse']"
 SEED_BOOKMARKS = {
@@ -22,9 +24,7 @@ SEED_BOOKMARKS = {
 
 
 def seed(page):
-    page.add_init_script(
-        f"localStorage.setItem('bible_browser_bookmarks', {json.dumps(json.dumps(SEED_BOOKMARKS))});"
-    )
+    page.add_init_script(f"localStorage.setItem('bible_browser_bookmarks', {json.dumps(json.dumps(SEED_BOOKMARKS))});")
 
 
 def wait_verses(page, prefix, timeout=45000):

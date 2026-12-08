@@ -1,7 +1,9 @@
-from playwright.sync_api import sync_playwright
-import time
-import sys
 import os
+import sys
+import time
+
+from playwright.sync_api import sync_playwright
+
 
 def verify_stamp():
     print("Starting frontend verification for Level-Complete Stamp and Volumes...")
@@ -112,5 +114,6 @@ def verify_stamp():
         mobile_browser.close()
         print("Verification Successful! Both platforms rendered stamps.")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     verify_stamp()

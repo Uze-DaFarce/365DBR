@@ -1,5 +1,3 @@
-import sys
-sys.stdout.reconfigure(encoding="utf-8")
 #!/usr/bin/env python3
 """
 DEPRECATED — tools/build_series_index.py

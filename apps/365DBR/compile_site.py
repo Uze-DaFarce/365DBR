@@ -1,18 +1,15 @@
-import os
-import json
-import time
-import shutil
-import threading
-import http.server
-import socketserver
 import argparse
-import sys
+import http.server
+import json
+import os
 import re
+import socketserver
+import threading
+from datetime import UTC, datetime
+
 import requests
-import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from bible_common import validate_safe_relative_path
 from playwright.sync_api import sync_playwright
-from bible_common import validate_safe_path, validate_safe_relative_path
 
 DATA_DIR = "data"
 PRODUCTION_DATA_URL = "https://mt-sin.ai/365DBR/data"
@@ -31,11 +28,14 @@ def strip_static_scripts(html: str) -> str:
         raise ValueError("strip removed the reading")
     return stripped
 
+
 def start_server(server_ready_event, port_container):
     try:
+
         class QuietHandler(http.server.SimpleHTTPRequestHandler):
             def log_message(self, format, *args):
                 pass
+
         with socketserver.TCPServer(("", 0), QuietHandler) as httpd:
             port = httpd.server_address[1]
             port_container[0] = port
@@ -45,17 +45,18 @@ def start_server(server_ready_event, port_container):
         print(f"Server error: {e}")
         server_ready_event.set()
 
+
 def setup_data_interception(page, base_url):
     def handle_route(route):
         url = route.request.url
         split_token = "/data/"
-        
+
         if split_token in url:
             try:
                 rel_path = url.split(split_token)[1]
                 if not validate_safe_relative_path(rel_path):
                     print(f"  [Blocked] Unsafe path requested: {rel_path}")
-                    route.abort('accessdenied')
+                    route.abort("accessdenied")
                     return
 
                 local_path = os.path.join(DATA_DIR, rel_path.replace("/", os.sep))
@@ -80,7 +81,9 @@ def setup_data_interception(page, base_url):
                 print(f"Interceptor Error: {e}")
 
         route.continue_()
+
     page.route("**/data/**/*.json", handle_route)
+
 
 def compile_readings(browser, readings, base_url, limit=None):
     print("Compiling Daily Readings...")
@@ -90,11 +93,11 @@ def compile_readings(browser, readings, base_url, limit=None):
         total = limit
 
     page = browser.new_page()
-    
+
     # 🔴 DIAGNOSTIC LISTENERS 🔴
     page.on("console", lambda msg: print(f"  [React Console]: {msg.text}"))
     page.on("pageerror", lambda err: print(f"  [JS CRASH!]: {err}"))
-    
+
     setup_data_interception(page, base_url)
 
     for i, day in enumerate(readings):
@@ -105,13 +108,13 @@ def compile_readings(browser, readings, base_url, limit=None):
             page.on("pageerror", lambda err: print(f"  [JS CRASH!]: {err}"))
             setup_data_interception(page, base_url)
 
-        mmdd = day['day']
+        mmdd = day["day"]
         day_dir = os.path.join(DATA_DIR, mmdd)
         os.makedirs(day_dir, exist_ok=True)
         output_file = os.path.join(day_dir, "index.html")
 
         url = f"{base_url}/index.html?startDate={mmdd}&static=true"
-        print(f"\n[{i+1}/{total}] Processing {mmdd}...")
+        print(f"\n[{i + 1}/{total}] Processing {mmdd}...")
 
         try:
             response = page.goto(url, wait_until="networkidle", timeout=15000)
@@ -121,16 +124,19 @@ def compile_readings(browser, readings, base_url, limit=None):
             page.wait_for_selector(".verse-block", timeout=6000)
 
             canonical_url = f"{BASE_SITE_URL}/365DBR/data/{mmdd}/index.html"
-            page.evaluate(f"""(canonUrl) => {{
+            page.evaluate(
+                """(canonUrl) => {
                 document.querySelectorAll('a[href*="bible.html"]').forEach(link => link.remove());
                 let link = document.querySelector('link[rel="canonical"]');
-                if (!link) {{
+                if (!link) {
                     link = document.createElement('link');
                     link.setAttribute('rel', 'canonical');
                     document.head.appendChild(link);
-                }}
+                }
                 link.setAttribute('href', canonUrl);
-            }}""", canonical_url)
+            }""",
+                canonical_url,
+            )
 
             with open(output_file, "w", encoding="utf-8") as f:
                 f.write(strip_static_scripts(page.content()))
@@ -142,55 +148,77 @@ def compile_readings(browser, readings, base_url, limit=None):
     page.close()
     print("\nDaily Readings Compilation Complete.")
 
+
 def update_sitemap(all_readings, sitemap_path=SITEMAP_PATH):
     print(f"Updating {sitemap_path}...")
-    today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
     core_urls = [
         {"loc": f"{BASE_SITE_URL}/", "priority": "1.0", "changefreq": "daily"},
         {"loc": f"{BASE_SITE_URL}/HeIsRisen/index.html", "priority": "0.9", "changefreq": "monthly"},
         {"loc": f"{BASE_SITE_URL}/365DBR/What_We_Know.html", "priority": "0.8", "changefreq": "weekly"},
         {"loc": f"{BASE_SITE_URL}/m/index.html", "priority": "0.7", "changefreq": "weekly"},
     ]
-    xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
 
     for item in core_urls:
-        xml_lines.append(f"  <url>\n    <loc>{item['loc']}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{item['changefreq']}</changefreq>\n    <priority>{item['priority']}</priority>\n  </url>")
+        xml_lines.append(
+            f"  <url>\n    <loc>{item['loc']}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{item['changefreq']}</changefreq>\n    <priority>{item['priority']}</priority>\n  </url>"
+        )
 
     for r in all_readings:
-        xml_lines.append(f"  <url>\n    <loc>{BASE_SITE_URL}/365DBR/data/{r['day']}/index.html</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>")
-    
+        xml_lines.append(
+            f"  <url>\n    <loc>{BASE_SITE_URL}/365DBR/data/{r['day']}/index.html</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>"
+        )
+
     xml_lines.append("</urlset>")
-    with open(sitemap_path, "w", encoding="utf-8") as f: f.write("\n".join(xml_lines) + "\n")
+    with open(sitemap_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(xml_lines) + "\n")
+
 
 def validate_args(args):
-    if args.day and not re.match(r'^(\d{4}|\d{4}-\d{4})$', args.day): raise ValueError("Invalid day format.")
-    if args.month and not re.match(r'^(\d{2}|\d{2}-\d{2})$', args.month): raise ValueError("Invalid month format.")
+    if args.day and not re.match(r"^(\d{4}|\d{4}-\d{4})$", args.day):
+        raise ValueError("Invalid day format.")
+    if args.month and not re.match(r"^(\d{2}|\d{2}-\d{2})$", args.month):
+        raise ValueError("Invalid month format.")
+
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--day"); parser.add_argument("--month"); parser.add_argument("--all", action="store_true")
-    parser.add_argument("--limit", type=int); parser.add_argument("--sitemap-only", action="store_true")
+    parser.add_argument("--day")
+    parser.add_argument("--month")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--sitemap-only", action="store_true")
     args = parser.parse_args()
 
-    try: validate_args(args)
-    except ValueError as e: return print(e)
+    try:
+        validate_args(args)
+    except ValueError as e:
+        return print(e)
 
-    with open(os.path.join(DATA_DIR, "readings.json"), "r", encoding="utf-8") as f:
+    with open(os.path.join(DATA_DIR, "readings.json"), encoding="utf-8") as f:
         all_readings = json.load(f)
 
-    if args.sitemap_only: return update_sitemap(all_readings)
+    if args.sitemap_only:
+        return update_sitemap(all_readings)
 
     server_ready = threading.Event()
     port_container = [0]
     threading.Thread(target=start_server, args=(server_ready, port_container), daemon=True).start()
     server_ready.wait()
-    if port_container[0] == 0: return print("Failed to start server.")
+    if port_container[0] == 0:
+        return print("Failed to start server.")
 
     base_url = f"http://localhost:{port_container[0]}"
     targets = all_readings
     if args.day:
-        if '-' in args.day: targets = [r for r in all_readings if args.day.split('-')[0] <= r['day'] <= args.day.split('-')[1]]
-        else: targets = [r for r in all_readings if r['day'] == args.day]
+        if "-" in args.day:
+            targets = [r for r in all_readings if args.day.split("-")[0] <= r["day"] <= args.day.split("-")[1]]
+        else:
+            targets = [r for r in all_readings if r["day"] == args.day]
 
     with sync_playwright() as p:
         # 🔴 RUNNING HEADFUL SO YOU CAN SEE THE ERROR 🔴
@@ -199,6 +227,7 @@ def main():
         browser.close()
 
     update_sitemap(all_readings)
+
 
 if __name__ == "__main__":
     main()

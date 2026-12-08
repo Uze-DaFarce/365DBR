@@ -25,7 +25,6 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-
 # api.bible ids used by the pipeline
 BIBLE_ID_TO_TRANS_CODE = {
     "de4e12af7f28f599-01": "KJV",
@@ -39,15 +38,52 @@ BIBLE_ID_PREFIX_TO_TRANS = {
 }
 
 NT_BOOKS = {
-    "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH",
-    "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS",
-    "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV",
+    "MAT",
+    "MRK",
+    "LUK",
+    "JHN",
+    "ACT",
+    "ROM",
+    "1CO",
+    "2CO",
+    "GAL",
+    "EPH",
+    "PHP",
+    "COL",
+    "1TH",
+    "2TH",
+    "1TI",
+    "2TI",
+    "TIT",
+    "PHM",
+    "HEB",
+    "JAS",
+    "1PE",
+    "2PE",
+    "1JN",
+    "2JN",
+    "3JN",
+    "JUD",
+    "REV",
 }
 
 # USFM-like para styles treated as titles / superscriptions (not verse body)
-TITLE_PARA_STYLES = frozenset({
-    "d", "s", "s1", "s2", "s3", "ms", "ms1", "ms2", "mr", "r", "sp", "qa",
-})
+TITLE_PARA_STYLES = frozenset(
+    {
+        "d",
+        "s",
+        "s1",
+        "s2",
+        "s3",
+        "ms",
+        "ms1",
+        "ms2",
+        "mr",
+        "r",
+        "sp",
+        "qa",
+    }
+)
 
 
 def language_for_book(book_code: str) -> str:
@@ -126,14 +162,14 @@ def extract_titles(content: list | None) -> list[dict[str, Any]]:
             if vid:
                 anchor = vid
                 break
-        titles.append({
-            "text": text,
-            "style": style,
-            "annotation_type": (
-                "superscription" if style == "d" else "title"
-            ),
-            "anchor_verse_id": anchor,
-        })
+        titles.append(
+            {
+                "text": text,
+                "style": style,
+                "annotation_type": ("superscription" if style == "d" else "title"),
+                "anchor_verse_id": anchor,
+            }
+        )
     return titles
 
 
@@ -211,9 +247,7 @@ def extract_org_english_maps_from_parallels(
 
     for par in parallels:
         code = translation_code_for_bible_id(par.get("bibleId")) or "UNK"
-        primary, all_map = extract_org_english_maps_from_content(
-            par.get("content") or []
-        )
+        primary, all_map = extract_org_english_maps_from_content(par.get("content") or [])
         if primary:
             return primary, all_map, code
     return {}, {}, None
@@ -241,7 +275,7 @@ def collect_english_verse_text(content: list) -> dict[str, str]:
     return {
         vid: (
             "".join(chunks)
-            if any("\u0590" <= c <= "\u05FF" for c in "".join(chunks))
+            if any("\u0590" <= c <= "\u05ff" for c in "".join(chunks))
             else " ".join(s.strip() for s in chunks if s.strip())
         )
         for vid, chunks in parts.items()
@@ -319,13 +353,15 @@ def extract_hebrew_tokens(content: list) -> list[dict[str, Any]]:
                 surface = "".join(surface_parts).strip()
                 if verse_id and surface:
                     per_verse_orders[verse_id] += 1
-                    tokens.append({
-                        "verse_id": verse_id,
-                        "word_order": per_verse_orders[verse_id],
-                        "surface_text": surface,
-                        "strong_number": strong,
-                        "language": "hebrew",
-                    })
+                    tokens.append(
+                        {
+                            "verse_id": verse_id,
+                            "word_order": per_verse_orders[verse_id],
+                            "surface_text": surface,
+                            "strong_number": strong,
+                            "language": "hebrew",
+                        }
+                    )
             elif "items" in item:
                 walk(item["items"])
 
@@ -364,13 +400,15 @@ def extract_greek_tokens(content: list) -> list[dict[str, Any]]:
         full = "".join(verse_text[vid]).strip()
         words = full.split()
         for i, w in enumerate(words, start=1):
-            tokens.append({
-                "verse_id": vid,
-                "word_order": i,
-                "surface_text": w,
-                "strong_number": None,
-                "language": "greek",
-            })
+            tokens.append(
+                {
+                    "verse_id": vid,
+                    "word_order": i,
+                    "surface_text": w,
+                    "strong_number": None,
+                    "language": "greek",
+                }
+            )
     return tokens
 
 
@@ -426,12 +464,14 @@ def apply_english_primary_alignment(
             targets = [src]
         for eng in targets:
             per_verse_orders[eng] += 1
-            out.append({
-                **t,
-                "verse_id": eng,
-                "source_verse_id": src,
-                "word_order": per_verse_orders[eng],
-            })
+            out.append(
+                {
+                    **t,
+                    "verse_id": eng,
+                    "source_verse_id": src,
+                    "word_order": per_verse_orders[eng],
+                }
+            )
     return out, skipped
 
 
@@ -453,12 +493,8 @@ def parse_passage_payload(raw: dict, file_ref: str) -> dict[str, Any]:
     source_verse_ids = extract_verse_ids(content)
     tokens_raw = extract_original_tokens(content, language)
 
-    org_to_english, org_to_all, map_from = extract_org_english_maps_from_parallels(
-        data.get("parallels") or []
-    )
-    tokens, source_only_skipped = apply_english_primary_alignment(
-        tokens_raw, org_to_english, org_to_all
-    )
+    org_to_english, org_to_all, map_from = extract_org_english_maps_from_parallels(data.get("parallels") or [])
+    tokens, source_only_skipped = apply_english_primary_alignment(tokens_raw, org_to_english, org_to_all)
 
     # Alignments list for DB (every english claim of an org)
     alignments: list[dict[str, str]] = []
@@ -469,21 +505,25 @@ def parse_passage_payload(raw: dict, file_ref: str) -> dict[str, Any]:
             if key in seen_align:
                 continue
             seen_align.add(key)
-            alignments.append({
-                "english_verse_id": eng,
-                "source_verse_id": org,
-                "established_by": map_from or "",
-            })
+            alignments.append(
+                {
+                    "english_verse_id": eng,
+                    "source_verse_id": org,
+                    "established_by": map_from or "",
+                }
+            )
     for org, eng in sorted(org_to_english.items()):
         key = (eng, org)
         if key in seen_align:
             continue
         seen_align.add(key)
-        alignments.append({
-            "english_verse_id": eng,
-            "source_verse_id": org,
-            "established_by": map_from or "",
-        })
+        alignments.append(
+            {
+                "english_verse_id": eng,
+                "source_verse_id": org,
+                "established_by": map_from or "",
+            }
+        )
 
     # Original joined text per *display* (English-primary) verse
     if language == "hebrew":
@@ -501,9 +541,7 @@ def parse_passage_payload(raw: dict, file_ref: str) -> dict[str, Any]:
                 if vid:
                     eng = org_to_english.get(vid, vid)
                     verse_text[eng].append(str(item["text"]))
-        original_text = {
-            vid: "".join(chunks).strip() for vid, chunks in verse_text.items()
-        }
+        original_text = {vid: "".join(chunks).strip() for vid, chunks in verse_text.items()}
 
     translations: dict[str, dict[str, str]] = {}  # code -> {english_verse_id: text}
     titles: list[dict[str, Any]] = []
@@ -525,19 +563,17 @@ def parse_passage_payload(raw: dict, file_ref: str) -> dict[str, Any]:
         for t in source_only_skipped:
             by_src[t["source_verse_id"]].append(t.get("surface_text") or "")
         for src, parts in by_src.items():
-            surface = (
-                "".join(parts).strip()
-                if language == "hebrew"
-                else " ".join(p for p in parts if p).strip()
-            )
+            surface = "".join(parts).strip() if language == "hebrew" else " ".join(p for p in parts if p).strip()
             if surface:
-                titles.append({
-                    "text": surface,
-                    "style": "org-unmapped",
-                    "annotation_type": "superscription",
-                    "source": f"original:{src}",
-                    "source_verse_id": src,
-                })
+                titles.append(
+                    {
+                        "text": surface,
+                        "style": "org-unmapped",
+                        "annotation_type": "superscription",
+                        "source": f"original:{src}",
+                        "source_verse_id": src,
+                    }
+                )
 
     # Display verse ids = English translation keys ∪ remapped token verses
     display_verse_ids: set[str] = set()

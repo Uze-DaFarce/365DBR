@@ -18,17 +18,13 @@ Outputs & Maintains:
 
 import argparse
 import html
-import io
 import json
 import re
-import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote as url_quote
 
-if isinstance(sys.stdout, io.TextIOWrapper):
-    sys.stdout.reconfigure(encoding="utf-8")
 # ==============================================================================
 # 1. PATH & URL CONFIGURATION
 # ==============================================================================
@@ -1578,7 +1574,7 @@ def _render_god_refs_html(refs_md: str) -> tuple:
     return f"({html_links})", ot_refs, nt_refs
 
 def parse_god_manuscript_to_json(raw_md: str) -> dict:
-    lines = [l.strip() for l in raw_md.replace("\r\n", "\n").split("\n")]
+    lines = [line.strip() for line in raw_md.replace("\r\n", "\n").split("\n")]
     doc_data = {
         "schema_version": "1.2.0",
         "app": {
@@ -1642,6 +1638,7 @@ def parse_god_manuscript_to_json(raw_md: str) -> dict:
             day_title = f"Day {day_num}: {m_day.group(2).strip()}"
             if current_part is None:
                 ensure_part("About God")
+                assert current_part is not None
             current_day = {
                 "day_number": day_num,
                 "id": f"day-{day_num}",
@@ -1680,6 +1677,7 @@ def parse_god_manuscript_to_json(raw_md: str) -> dict:
         # Inside a Review block
         if current_review is not None:
             if line == "_____":
+                assert current_day is not None
                 input_counter += 1
                 d_num = current_day["day_number"]
                 q_idx = sum(1 for b in current_review["blocks"] if b["type"] == "review_input") + 1
@@ -1711,6 +1709,7 @@ def parse_god_manuscript_to_json(raw_md: str) -> dict:
                 day_num = ((pt_counter - 1) // 5) + 1
                 if current_part is None:
                     ensure_part("About God")
+                assert current_part is not None
                 current_day = {
                     "day_number": day_num,
                     "id": f"day-{day_num}",
@@ -2130,6 +2129,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
         # Lab H2: ## Chapter N ... Lab (`fl_gov_...`)
         m_lab = re.match(r"^##\s+(.+?Lab)\s*(?:\(`(fl_gov_[a-zA-Z0-9_]+)`\))?\s*$", s)
         if m_lab and current_chapter is not None:
+            assert current_part is not None
             mode = "lab"
             lab_title_raw = m_lab.group(1).strip()
             lab_id = m_lab.group(2).strip() if m_lab.group(2) else f"fl_gov_ch{current_chapter['chapter_number']}"
@@ -2151,6 +2151,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
         # Chapter H2: ## Chapter N: ...
         m_ch = re.match(r"^##\s+Chapter\s+(\d+)\s*:\s*(.+)$", s, re.IGNORECASE)
         if m_ch:
+            assert current_part is not None
             mode = "body"
             ch_num = int(m_ch.group(1))
             ch_title = f"Chapter {ch_num}: {m_ch.group(2).strip()}"
@@ -2723,6 +2724,7 @@ def parse_love_manuscript_to_json(raw_md: str) -> dict:
 
         m_ch = re.match(r"^##\s+Chapter\s+(\d+)\s*:\s*(.+)$", s, re.IGNORECASE)
         if m_ch:
+            assert current_part is not None
             mode = "body"
             ch_num = int(m_ch.group(1))
             ch_title = f"Chapter {ch_num}: {m_ch.group(2).strip()}"
@@ -3295,6 +3297,7 @@ def parse_church_manuscript_to_json(raw_md: str) -> dict:
 
         m_ch = re.match(r"^##\s+Chapter\s+(\d+)\s*:\s*(.+)$", s, re.IGNORECASE)
         if m_ch:
+            assert current_part is not None
             mode = "body"
             ch_num = int(m_ch.group(1))
             ch_title = f"Chapter {ch_num}: {m_ch.group(2).strip()}"
@@ -3681,7 +3684,7 @@ def sync_book5_church_html(dry_run: bool = False, book_statuses: dict | None = N
 # 7E. BOOK 6 COMPILER (WHAT DOES THE BIBLE SAY ABOUT TIME?)
 # ==============================================================================
 def parse_time_manuscript_to_json(raw_md: str) -> dict:
-    from datetime import timezone as _tz
+    from datetime import UTC as _tz
     cleaned = raw_md.lstrip("\ufeff").replace("\r\n", "\n").replace("\u00a0", " ")
     lines = cleaned.split("\n")
 
@@ -3738,7 +3741,7 @@ def parse_time_manuscript_to_json(raw_md: str) -> dict:
             "title": "Scripture & Attribution Notes",
             "blocks": []
         },
-        "generated_at": datetime.now(_tz.utc).isoformat().replace("+00:00", "Z")
+        "generated_at": datetime.now(_tz).isoformat().replace("+00:00", "Z")
     }
 
     mode = "frontmatter"
@@ -3865,6 +3868,7 @@ def parse_time_manuscript_to_json(raw_md: str) -> dict:
 
         m_ch = re.match(r"^##\s+Chapter\s+(\d+)\s*:\s*(.+)$", s, re.IGNORECASE)
         if m_ch:
+            assert current_part is not None
             mode = "body"
             ch_num = int(m_ch.group(1))
             ch_title = f"Chapter {ch_num}: {m_ch.group(2).strip()}"

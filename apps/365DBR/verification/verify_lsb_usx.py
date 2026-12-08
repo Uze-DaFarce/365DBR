@@ -50,10 +50,7 @@ def verify(directory: Path) -> list[str]:
         chapters = {int(vid.split(".")[1]) for vid in book_ids}
         expected_chapters = set(range(1, len(BIBLE_DATA[book]) + 1))
         if chapters != expected_chapters:
-            print(
-                f"versification chapters: {book} LSB={sorted(chapters)}, "
-                f"API-canonical={sorted(expected_chapters)}"
-            )
+            print(f"versification chapters: {book} LSB={sorted(chapters)}, API-canonical={sorted(expected_chapters)}")
         for chapter in sorted(chapters):
             chapter_verses = sorted(int(vid.split(".")[2]) for vid in book_ids if int(vid.split(".")[1]) == chapter)
             if chapter_verses and chapter_verses != list(range(1, max(chapter_verses) + 1)):

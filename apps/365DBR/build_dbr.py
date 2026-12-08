@@ -1,4 +1,3 @@
-import sys; sys.stdout.reconfigure(encoding="utf-8")
 import re
 import subprocess
 from datetime import datetime
@@ -6,22 +5,22 @@ from pathlib import Path
 
 DBR = Path(__file__).resolve().parent
 STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
-LOCAL_ESBUILD = DBR / "node_modules" / ".bin" / ("esbuild.cmd" if sys.platform == "win32" else "esbuild")
+LOCAL_ESBUILD = DBR / "node_modules" / ".bin" / "esbuild"
 
 
 def resolve_esbuild_cmd() -> list[str]:
     if LOCAL_ESBUILD.exists():
         return [str(LOCAL_ESBUILD)]
-    raise RuntimeError(
-        f"Missing {LOCAL_ESBUILD}. Run 'npm ci' inside {DBR} once to install React and esbuild."
-    )
+    raise RuntimeError(f"Missing {LOCAL_ESBUILD}. Run 'npm ci' inside {DBR} once to install React and esbuild.")
 
 
 def bundle(entry: str, outfile: str) -> int:
     cmd = [
         *resolve_esbuild_cmd(),
         str(DBR / entry),
-        "--bundle", "--minify", "--format=iife",
+        "--bundle",
+        "--minify",
+        "--format=iife",
         "--jsx=automatic",
         f"--outfile={DBR / outfile}",
     ]
@@ -69,8 +68,8 @@ def update_sw():
 
 
 def main():
-    sz_idx = bundle("src/index.tsx", "index.bundle.js")
-    sz_bib = bundle("src/bible.tsx", "bible.bundle.js")
+    sz_idx = bundle("src/index.jsx", "index.bundle.js")
+    sz_bib = bundle("src/bible.jsx", "bible.bundle.js")
     update_html("index.html", "index.bundle.js")
     update_html("bible.html", "bible.bundle.js")
     sw_ver = update_sw()

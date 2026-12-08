@@ -19,14 +19,20 @@ import sys
 from collections import defaultdict
 from difflib import SequenceMatcher
 
-from psycopg2.extras import execute_values
-
 import load_stepbible_tokens as step
 import oshb_wlc
+from psycopg2.extras import execute_values
 
 EXPECTED_VERSES = 4236
 EXPECTED_WORDS = 5260
 SOURCE = "oshb-wlc-4.20"
+
+
+def _fetchone(cur) -> tuple:
+    row = cur.fetchone()
+    if row is None:
+        raise RuntimeError("Expected database row, got None")
+    return row
 
 
 def shift_verse(verse_id, delta):
@@ -43,13 +49,13 @@ def main():
     conn = step.connect()
     cur = conn.cursor()
     cur.execute("SELECT max(word_order) FROM original_tokens")
-    max_order = cur.fetchone()[0] or 0
+    max_order = _fetchone(cur)[0] or 0
     if max_order >= 1_000_000:
         sys.exit(f"word_order {max_order} is already in the renumber range")
     cur.execute("SELECT count(*) FROM original_tokens WHERE language = 'greek'")
-    greek_before = cur.fetchone()[0]
+    greek_before = _fetchone(cur)[0]
     cur.execute("SELECT count(*) FROM original_tokens WHERE language = 'hebrew'")
-    hebrew_before = cur.fetchone()[0]
+    hebrew_before = _fetchone(cur)[0]
 
     cur.execute(
         """
@@ -215,7 +221,7 @@ def main():
         """,
         (verse_ids,),
     )
-    other_language = cur.fetchone()[0]
+    other_language = _fetchone(cur)[0]
     if other_language:
         conn.close()
         sys.exit(f"{other_language} non-Hebrew tokens sit in a suffix verse")
@@ -263,7 +269,7 @@ def main():
         """,
         (SOURCE,),
     )
-    inserted, null_strong, null_lemma, insert_verses = cur.fetchone()
+    inserted, null_strong, null_lemma, insert_verses = _fetchone(cur)
     cur.execute("SELECT surface_text FROM original_tokens WHERE verse_id = 'SNG.8.14' ORDER BY word_order")
     song = [step.heb_letters(row[0] or "") for row in cur.fetchall()]
     song_expect = [item[3] for item in oshb["SNG.8.14"]]
@@ -277,7 +283,7 @@ def main():
     )
     chronicles_after = cur.fetchall()
     cur.execute("SELECT count(*) FROM original_tokens WHERE language = 'greek'")
-    greek_after = cur.fetchone()[0]
+    greek_after = _fetchone(cur)[0]
     cur.execute(
         """
         SELECT count(*) FROM original_tokens
@@ -285,7 +291,7 @@ def main():
         """,
         (SOURCE, list(offset_verses)),
     )
-    offset_inserts = cur.fetchone()[0]
+    offset_inserts = _fetchone(cur)[0]
 
     failed = []
     if (inserted, null_strong, null_lemma, insert_verses) != (
@@ -295,8 +301,7 @@ def main():
         EXPECTED_VERSES,
     ):
         failed.append(
-            f"insert check {inserted} null_strong {null_strong} "
-            f"null_lemma {null_lemma} verses {insert_verses}"
+            f"insert check {inserted} null_strong {null_strong} null_lemma {null_lemma} verses {insert_verses}"
         )
     if song != song_expect:
         failed.append(f"Song 8:14 consonants {song} != OSHB {song_expect}")

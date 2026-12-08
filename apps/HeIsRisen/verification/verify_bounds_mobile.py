@@ -1,11 +1,13 @@
-from playwright.sync_api import sync_playwright
 import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_click():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         # Enable hasTouch
-        context = browser.new_context(has_touch=True, is_mobile=True, viewport={'width': 640, 'height': 360})
+        context = browser.new_context(has_touch=True, is_mobile=True, viewport={"width": 640, "height": 360})
         page = context.new_page()
         page.goto("http://localhost:8080/m/")
 
@@ -39,7 +41,7 @@ def test_click():
         """)
         for r in res:
             print(f"Tapping {r['name']} at X:{r['hitAreaCenter']['x']}, Y:{r['hitAreaCenter']['y']}")
-            page.touchscreen.tap(r['hitAreaCenter']['x'], r['hitAreaCenter']['y'])
+            page.touchscreen.tap(r["hitAreaCenter"]["x"], r["hitAreaCenter"]["y"])
             time.sleep(0.5)
             active = page.evaluate("window.game.scene.scenes.find(s => s.scene.isActive()).scene.key")
             if active == "SectionHunt":
@@ -51,5 +53,6 @@ def test_click():
 
         browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_click()

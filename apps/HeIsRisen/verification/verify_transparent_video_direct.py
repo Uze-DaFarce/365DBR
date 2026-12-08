@@ -1,5 +1,7 @@
 import os
+
 from playwright.sync_api import Page, sync_playwright
+
 
 def verify_feature(page: Page):
     print("Navigating to index.html...")
@@ -10,7 +12,8 @@ def verify_feature(page: Page):
 
     # We will inject a custom scene to just play the video over a colorful background
     # Wait for the game instance to be ready, bypassing whatever scene is running
-    page.wait_for_function("""
+    page.wait_for_function(
+        """
         () => {
             if (typeof window.game === 'undefined' || !window.game.scene) return false;
 
@@ -61,14 +64,17 @@ def verify_feature(page: Page):
 
             return window.videoTestPlaying === true;
         }
-    """, timeout=60000)
+    """,
+        timeout=60000,
+    )
 
     print("Test Scene playing video. Capturing screenshot...")
-    page.wait_for_timeout(3000) # Let it play out a few frames
+    page.wait_for_timeout(3000)  # Let it play out a few frames
 
     screenshot_path = os.path.abspath("/home/jules/verification/video_transparency_test.png")
     page.screenshot(path=screenshot_path)
     print(f"Screenshot saved to {screenshot_path}")
+
 
 if __name__ == "__main__":
     with sync_playwright() as p:

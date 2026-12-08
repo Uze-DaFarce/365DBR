@@ -1,0 +1,18 @@
+{
+  "line_ending": "enforce_lf",
+  "ensure_final_newline_on_save": true,
+  "languages": {
+    "Python": {
+      "language_servers": ["basedpyright", "ruff", "!ty", "!pylsp", "!pyright"]
+    }
+  },
+  "lsp": {
+    "basedpyright": {
+      "settings": {
+        "python": {
+          "pythonPath": "/home/uze/.local/bin/python3.14"
+        }
+      }
+    }
+  }
+}

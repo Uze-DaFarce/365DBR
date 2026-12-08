@@ -1,6 +1,8 @@
-from playwright.sync_api import sync_playwright
-import time
 import os
+import time
+
+from playwright.sync_api import sync_playwright
+
 
 def test_play_again():
     print("Testing PLAY AGAIN button on Desktop and Mobile...")
@@ -88,5 +90,6 @@ def test_play_again():
         print("Saved mobile_play_again.png")
         m_browser.close()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     test_play_again()

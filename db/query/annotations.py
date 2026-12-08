@@ -198,9 +198,7 @@ def find_by_speaker(
     limit: int = 50,
 ) -> dict[str, Any]:
     """Convenience: speaker annotations matching value (ILIKE)."""
-    payload = find_by_annotation(
-        conn, annotation_type="speaker", value=speaker, limit=limit
-    )
+    payload = find_by_annotation(conn, annotation_type="speaker", value=speaker, limit=limit)
     payload["speaker"] = speaker
     return payload
 
@@ -212,9 +210,7 @@ def find_by_theme(
     limit: int = 50,
 ) -> dict[str, Any]:
     """Convenience: theme annotations matching value (ILIKE)."""
-    payload = find_by_annotation(
-        conn, annotation_type="theme", value=theme, limit=limit
-    )
+    payload = find_by_annotation(conn, annotation_type="theme", value=theme, limit=limit)
     payload["theme"] = theme
     return payload
 
