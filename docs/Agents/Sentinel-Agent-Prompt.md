@@ -72,7 +72,7 @@ These principles should be applied especially to:
 
 See related documentation:
 - `docs/365DBR/Data-Sources.md` (production data rule)
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md` (truth filtering, 7 Checks, axioms)
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md` (truth filtering, 7 Checks, axioms)
 - `docs/365DBR_AGENTS.md` (code stability and verification)
 - `.jules/sentinel.md` (historical critical learnings)
 

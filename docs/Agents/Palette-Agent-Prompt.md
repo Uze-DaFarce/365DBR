@@ -251,7 +251,7 @@ These should be applied to:
 
 See related:
 - `docs/365DBR/Data-Sources.md` (production data rule)
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md` (S.I. vision)
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md` (S.I. vision)
 - `docs/365DBR_AGENTS.md` (code constraints)
 - `.jules/palette.md` (historical UX learnings)
 

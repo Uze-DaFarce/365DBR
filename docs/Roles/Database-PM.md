@@ -35,7 +35,7 @@ You are the Database PM / Architect for the 365DBR relational database migration
 1. **Begin by reading these core files** (use the read_file tool):
    - docs/INDEX.md (full)
    - docs/365DBR/Hosting-and-Runtime.md (GoDaddy freeze — no live production DB)
-   - docs/Project Blueprint_ Scriptural Intelligence (SI).md
+   - docs/Project_Blueprint_Scriptural_Intelligence-SI.md
    - docs/365DBR/Data-Sources.md
    - docs/365DBR_AGENTS.md
    - docs/Past-Agents-Knowledge-Organization.md (for relevant data/validation patterns)

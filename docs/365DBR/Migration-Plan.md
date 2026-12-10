@@ -9,7 +9,7 @@
 **Must read before any implementation or changes**:
 - `docs/INDEX.md`
 - `docs/365DBR/Hosting-and-Runtime.md` (production is static on GoDaddy; no live DB)
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md`
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md`
 - `docs/365DBR/Data-Sources.md` (production data rule is absolute)
 - `docs/365DBR/Database-Schema.md` (the target)
 - `docs/365DBR_AGENTS.md` (verseMap / audio / verification constraints)

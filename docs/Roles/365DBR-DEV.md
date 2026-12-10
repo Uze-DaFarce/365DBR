@@ -58,7 +58,7 @@ This role file now contains the current handoff so new sessions can start simply
 
 **YOU MUST BEGIN BY READING THESE (use read_file tool, in order)**:
 1. `docs/INDEX.md` (full — especially Database Strategy, Current Phase, TODO tracker, Next Steps)
-2. `docs/Project Blueprint_ Scriptural Intelligence (SI).md`
+2. `docs/Project_Blueprint_Scriptural_Intelligence-SI.md`
 3. `docs/365DBR/Data-Sources.md` (CRITICAL: only https://mt-sin.ai/365DBR/data/ MMDD/ is authoritative; repo data/ is placeholder only)
 4. `docs/365DBR_AGENTS.md`
 5. `docs/365DBR/Database-Schema.md` (target v0.1 DDL, ERD, decisions, principles, OT/NT Greek vs Hebrew section)

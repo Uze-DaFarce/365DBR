@@ -19,7 +19,7 @@
   - `Hosting-and-Runtime.md` — Canonical: GoDaddy = static files; no live DB on shared hosting.
   - `365DBR_AGENTS.md` — Code constraints (moved from mtsinai).
 - `docs/Agents/` — Historical Jules agent prompts (Bolt, Palette, Sentinel) with still-relevant principles extracted.
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md` — Core S.I. vision ("Deep Thought").
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md` — Core S.I. vision ("Deep Thought").
 - `docs/Past-Agents-Knowledge-Organization.md` — Plan for .jules journals.
 - Other: Cross-cutting (e.g., SUB_SITES.md summarized if needed), app summaries for awareness.
 
@@ -77,7 +77,7 @@ To provide a logical, truthful alternative to secular AI by filtering all realit
   - Example: Practical queries like "How many quarts of which oil and what filter for a 2014 Acura MDX oil change?" can use verified external data post-Biblical filter.
 - Anchored in Biblical authority while being practically useful.
 
-See full blueprint: [Project Blueprint_ Scriptural Intelligence (SI).md](./Project%20Blueprint_%20Scriptural%20Intelligence%20(SI).md)
+See full blueprint: [Project_Blueprint_Scriptural_Intelligence-SI.md](./Project_Blueprint_Scriptural_Intelligence-SI.md)
 
 ### Locked contract (2026-11-16)
 
@@ -173,7 +173,7 @@ See also:
 Current central files:
 - `docs/INDEX.md` (this file)
 - `docs/365DBR_AGENTS.md`
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md`
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md`
 
 ---
 
@@ -210,7 +210,7 @@ See also:
   - `Hosting-and-Runtime.md` — Canonical production freeze (GoDaddy = static; local Postgres = workshop).
   - `365DBR_AGENTS.md` — Critical code constraints for 365DBR.
 - `docs/Agents/` — Historical agent prompts and knowledge.
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md` — Core S.I. vision ("Deep Thought").
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md` — Core S.I. vision ("Deep Thought").
 - `docs/Past-Agents-Knowledge-Organization.md` — Plan for organizing .jules journals.
 - Root-level shared files and app-specific subfolders as needed.
 
@@ -264,7 +264,7 @@ See also:
 - Local/secure execution.
 - Support for multiple projects (365DBR, dbdkids, etc.).
 
-See full details in [Project Blueprint_ Scriptural Intelligence (SI).md](./Project%20Blueprint_%20Scriptural%20Intelligence%20(SI).md)
+See full details in [Project_Blueprint_Scriptural_Intelligence-SI.md](./Project_Blueprint_Scriptural_Intelligence-SI.md)
 
 ---
 

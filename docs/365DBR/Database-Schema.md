@@ -4,7 +4,7 @@
 
 **Core References** (re-read at start of any work):
 - `docs/INDEX.md` (Database Strategy section and Current Phase)
-- `docs/Project Blueprint_ Scriptural Intelligence (SI).md` (Tiers, "Deep Thought")
+- `docs/Project_Blueprint_Scriptural_Intelligence-SI.md` (Tiers, "Deep Thought")
 - `docs/365DBR/Data-Sources.md` (PRODUCTION DATA ONLY: https://mt-sin.ai/365DBR/data/ MMDD/)
 - `docs/365DBR_AGENTS.md`
 - `docs/Past-Agents-Knowledge-Organization.md` (data validation patterns)

@@ -8,3 +8,4 @@
 - **Reusable Temp Files:** Reuse `temp/task.py` and `temp/out.txt` (UTF-8) for helper scripts/dumps; never invent new temp filenames.
 - **User-Facing Labels:** Use "Scripture Reader" or "Verse View" in UI copy—never internal dev terms like "Drawer."
 - **Shell & Docs:** Linux `bash` (`&&` works normally); quote string flags (e.g., `--day "0131"`). Read `docs/INDEX.md` only when needed.
+- **Scriptural Intelligence (`apps/si/`):** Dedicated S.I. engine/library—strictly separate from `apps/365DBR/`. Before any S.I. work, read `apps/si/AGENTS.md` and `docs/SI/SI-Architecture-and-Tier1-Spec.md`.

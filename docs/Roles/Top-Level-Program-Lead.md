@@ -33,7 +33,7 @@ You are the Top-Level Program Lead (also referred to as S.I. Architect or overal
 1. Begin by reading these core files (use the read_file tool):
    - docs/INDEX.md (full)
    - docs/365DBR/Hosting-and-Runtime.md (GoDaddy freeze — no live production DB)
-   - docs/Project Blueprint_ Scriptural Intelligence (SI).md
+   - docs/Project_Blueprint_Scriptural_Intelligence-SI.md
    - docs/SI/SI-Architecture-and-Tier1-Spec.md (locked contract first)
    - docs/365DBR/Data-Sources.md
    - docs/365DBR_AGENTS.md
