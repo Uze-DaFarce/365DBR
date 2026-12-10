@@ -1,12 +1,123 @@
 # START HERE — 2026-11-29
 
-Read this section only. The paragraphs below it are history. Their counts are stale. Do not rebuild `db/review/speaker-names.tsv`. The name generator is not on disk. `temp/task.py` is a read-only scanner and does not write the review file. Rebuilding the file would erase `reply`, `heading`, `named`, and `not-quotation`.
+Read this section only. The paragraphs below it are history. Their counts are stale. Do not rebuild `db/review/speaker-names.tsv`. The name generator is not on disk. `temp/task.py` is scratch and does not rebuild the review file. Rebuilding the file would erase `reply`, `heading`, `named`, and `not-quotation`.
 
 The review file is not loaded. Do not load it. Do not start the vault or 365DBR. Demo speaker rows in the vault stay as they are and are not this corpus.
 
 ## Counts
 
-4,155 explicit. 6,966 carried. 11 reply. 13 heading. 240 named. 116 not-quotation. 5 not-spoken. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back. The carried-class edits of 2026-11-29 are in the file, including the Leviticus 23, Numbers 14, and Judges 4 slice, both Uios slices, the Aner slice, the Anthropos slice, the Mathetes slice, the Ammi slice, and the Pater slice below. Do not put the old names back. Do not put Uios back. Do not put Aner back. Do not put Anthropos back. Do not put Mathetes back. Do not put Ammi back. Do not put Pater back.
+4,577 explicit. 5,251 carried. 11 reply. 24 heading. 547 named. 1,090 not-quotation. 6 not-spoken. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back. The carried-class edits of 2026-11-29 are in the file, including the Leviticus 23, Numbers 14, and Judges 4 slice, both Uios slices, the Aner slice, the Anthropos slice, the Mathetes slice, the Ammi slice, and the Pater slice below. Do not put the old names back. Do not put Uios back. Do not put Aner back. Do not put Anthropos back. Do not put Mathetes back. Do not put Ammi back. Do not put Pater back.
+
+Called/Cried pass, 2026-12-09. 527 of 550 carried called/cried rows are resolved (496 not-quotation with empty speaker, 20 named, 11 explicit). 23 stay carried and are queued in `temp/review_queue.tsv` for Rowley's English check. Do not put the old carried names back on these rows.
+
+Oracle pass, 2026-12-09. 370 carried oracle rows are now explicit. The name is the subject written after the oracle word. 360 are YHWH, including "the King, YHWH of hosts is his name" and "the Lord, YHWH of hosts." Ten rows name another subject written on the word: Balaam (Numbers 24:3 and 24:15), the man whose eye is open (the second oracle in those verses), he who hears the words of God (Numbers 24:4), he who hears the words of God and knows the knowledge of the Most High (Numbers 24:16), David (2 Samuel 23:1), the man raised on high (the second oracle in that verse), the man (Proverbs 30:1; the verse opens with the words of Agur the son of Jakeh, and Agur is not written after this word), and transgression (Psalm 36:1). Jeremiah 23:31 word 9 is basis `not-quotation`. No speaker is stored. The prophets utter an oracle, and no name follows that word. Jeremiah 9:25 word 4 is explicit YHWH. The TSV following cell is blank. English 9:25 is Hebrew 9:24, and that verse writes the declaration of YHWH. The name is taken from those written words. Do not put the old carried names back on these oracle rows. The English of the rows that are not YHWH is in `temp/out.txt` for Rowley's check.
+
+Saying pass, 2026-12-09. 261 carried saying rows are now named. Each had one resolved speaker earlier in the same verse, and the saying word continues that speaker. 13 are not-quotation. No speaker is stored. 55 stay carried. A second speaker is written, the quote is nested, or someone is told what to say. The English of the 55 and the 13 is for Rowley's check. Do not put the old carried names back on the named rows.
+
+Psalms pass, 2026-12-09. 196 carried rows in Psalms are resolved. 164 are not-quotation. No speaker is stored. The verb does not introduce a quotation, or no person is named. 11 are heading, speaker David. The psalm opens of David, and the word is his I. 14 are explicit. The subject is written on the word: many (Psalm 4:6), the fool (Psalm 14:1 and Psalm 53:1), those who delight in my righteousness (Psalm 35:27), those who love your salvation (Psalm 40:16 and Psalm 70:4), my enemies (Psalm 41:5 and Psalm 71:10), the Lord (Psalm 68:22), Israel (Psalm 118:2, Psalm 124:1, and Psalm 129:1), the house of Aaron (Psalm 118:3), and those who fear YHWH (Psalm 118:4). 6 are named: God (Psalm 50:7, from Psalm 50:6; Psalm 90:3, from Psalm 90:2, and the written word is El), my enemies (Psalm 71:11, from Psalm 71:10), YHWH (Psalm 89:19, both words, from Psalm 89:18), and the sons of Edom (Psalm 137:7). 1 is not-spoken. Psalm 35:3, say to my soul, I am your salvation. YHWH does not say it. 7 stay carried. Do not put the old carried names back. Do not put youth, land, fire, or sea back. Psalm 16:2 and Psalm 36:1 were not touched.
+
+The 7, for Rowley's English check:
+
+- Psalm 2:5, he will speak to them in his wrath. The stored name is all.
+- Psalm 18:1, and he said, I love you, YHWH, my strength. The stored name is God.
+- Psalm 27:8, My heart said, Seek my face. The stored name is land.
+- Psalm 75:4, I said to the boastful, Do not boast. The stored name is YHWH.
+- Psalm 82:6, I said, You are gods. The stored name is God.
+- Psalm 95:10, I said, They are a people who go astray in heart. The stored name is YHWH.
+- Psalm 105:11, saying, To you I will give the land of Canaan. The stored name is YHWH.
+
+Commanded pass, 2026-12-09. 231 carried commanded rows were read. 189 are now not-quotation. No speaker is stored. The verb does not introduce a quotation. It points back, or it commands someone to do a thing, and the words are not quoted on that verb. 18 are named. The verb introduces a quotation, and the person is named in this verse or the clause just before. 2 are explicit. Your father is written before the verb at Genesis 50:16 word 6. Jonadab the son of Rechab, our father is written before the verb at Jeremiah 35:6 word 10. 22 stay carried. The verb introduces a quotation, and the name is not in that verse or the clause just before. Joshua 1:16 word 7 is not-quotation. You commanded us points back. Do not put Joshua back on that verb. Do not put the old carried names back on the named rows or the explicit rows.
+
+The 22, for Rowley's English check:
+
+- Genesis 3:17 word 11, of which I commanded you, saying, You shall not eat of it. The stored name is YHWH.
+- Genesis 32:17 word 1, he commanded the first, saying, When Esau my brother meets you. The stored name is Jacob.
+- Genesis 32:19 word 1, he commanded the second and the third, saying, You shall say the same. The stored name is Esau.
+- Genesis 44:1 word 1, he commanded the steward of his house, saying, Fill the men's sacks. The stored name is Joseph.
+- Deuteronomy 1:16 word 1, I charged your judges at that time, saying, Hear. The stored name is day.
+- Deuteronomy 2:4 word 3, command the people, saying, You are about to pass through the border of your brothers. The stored name is YHWH.
+- Deuteronomy 3:18 word 1, I commanded you at that time, saying, YHWH your God has given you this land. The stored name is survivor.
+- Deuteronomy 3:21 word 3, I commanded Joshua at that time, saying, Your eyes have seen. The stored name is YHWH.
+- Deuteronomy 15:11 word 10, I command you, saying, You shall open your hand to your brother. The stored name is YHWH.
+- Deuteronomy 19:7 word 4, I command you, saying, You shall set apart three cities. The stored name is soul.
+- Deuteronomy 31:23 word 1, he commanded Joshua the son of Nun and said, Be strong and of good courage. The stored name is Moses.
+- Joshua 4:3 word 1, command them, saying, Take up stones from the midst of the Jordan. The stored name is priest.
+- Judges 21:20 word 1, they commanded the sons of Benjamin, saying, Go and lie in wait in the vineyards. The stored name is Israel.
+- 2 Samuel 7:7 word 14, whom I commanded to shepherd my people Israel, saying, Why have you not built me a house of cedar. The stored name is YHWH.
+- 1 Kings 13:9 word 3, for so it was commanded me by the word of YHWH, saying, You shall eat no bread. The stored name is God.
+- 1 Chronicles 17:6 word 13, whom I commanded to shepherd my people, saying, Why have you not built me a house. The stored name is YHWH.
+- Nehemiah 1:8 word 6, the word that you commanded Moses your servant, saying, If you trespass, I will scatter you. The stored name is Hanani.
+- Jeremiah 7:23 word 6, this thing I commanded them, saying, Obey my voice. The stored name is YHWH.
+- Jeremiah 27:4 word 1, command them to their masters, saying, Thus says YHWH of hosts. The stored name is YHWH.
+- Jeremiah 32:13 word 1, I charged Baruch in their sight, saying. The stored name is Hanamel.
+- Ezekiel 10:6 word 2, when he commanded the man clothed in linen, saying, Take fire from between the wheels. The stored name is Almighty.
+- Amos 2:12 word 7, you commanded the prophets, saying, Do not prophesy. The stored name is brother.
+
+Answered pass, 2026-12-09. 198 carried answered rows were read. 111 are now not-quotation. No speaker is stored. The verb does not introduce a quotation. It answers for or against as a witness, it answers not a word, or no words of a speech are written on it. 24 are explicit. The subject is written on the word: all the people (Exodus 19:8, Deuteronomy 27:15, and Nehemiah 8:6), his fellow (Judges 7:14), the five men who went to spy out the land (Judges 18:14), the messenger (1 Samuel 4:17), the men of the garrison (1 Samuel 14:12), one of the young men (1 Samuel 16:18), one of the servants of the king of Israel (2 Kings 3:11), one of his servants (2 Kings 7:13), all the congregation (Ezra 10:12), my beloved (Song of Solomon 2:10), the prudent ones (Matthew 25:9), the righteous (Matthew 25:37), one from the crowd (Mark 9:17), Jesus (Mark 10:51, Luke 6:3, and John 13:8), one of the lawyers (Luke 11:45), the other (Luke 23:40), the sick man (John 5:7), that one (John 9:36), the evil spirit (Acts 19:15), and one of the elders (Revelation 7:13). 2 are named. Israel at Deuteronomy 1:41, the you Moses addresses, from Deuteronomy 1:1. The messenger at Zechariah 4:6, from Zechariah 4:5. No row was a reply. None of these words is a David psalm I. 61 stay carried. The verb introduces a quotation, and the name is not written on that word. Do not put the old carried names back on the explicit rows or the named rows.
+
+The 61, for Rowley's English check:
+
+- Deuteronomy 21:7 word 1, they shall answer and say, Our hands have not shed this blood. The stored name is priest.
+- Deuteronomy 25:9 word 12, she shall answer and say, So shall it be done to the man. The stored name is folly.
+- Deuteronomy 26:5 word 1, you shall answer and say before YHWH, An Aramean was my father. The stored name is priest.
+- Joshua 9:24 word 1, they answered Joshua and said, Because it was told your servants. The stored name is tree.
+- 1 Samuel 9:8 word 3, he answered Saul and said, Here, a quarter of a shekel of silver is in my hand. The stored name is youth.
+- 1 Samuel 9:12 word 1, they answered them and said, He is. Look, he is ahead of you. The stored name is city.
+- 1 Samuel 21:11 word 12, they answer in the dances, saying, Saul has struck his thousands. The stored name is Achish.
+- 1 Samuel 29:5 word 5, they answer him in the dances, saying, Saul has struck his thousands. The stored name is Philistine.
+- 2 Kings 1:11 word 8, he answered and spoke to him, Man of God, thus said the king, Come down. The stored name is Elijah.
+- 1 Chronicles 12:17 word 4, he answered and said, If you have come in peace to me. The stored name is to come out.
+- Ezra 3:11 word 1, they answered in praise and thanks to YHWH, for he is good, for his mercy is forever. The stored name is priest.
+- Isaiah 14:10 word 2, they shall answer and say to you, You too have become as weak as we. The stored name is Lebanon.
+- Isaiah 21:9 word 8, he answered and said, Babylon is fallen, is fallen. The stored name is man.
+- Jeremiah 11:5 word 16, I answered and said, Amen, YHWH. The stored name is YHWH.
+- Jeremiah 44:15 word 1, they answered Jeremiah, saying. The stored name is Egypt.
+- Zechariah 3:4 word 1, he answered and said to those standing before him, Take the filthy garments from him. The stored name is Joshua.
+- Zechariah 4:4 word 1, I answered and said to the angel, What are these, my lord? The stored name is messenger.
+- Zechariah 4:11 word 1, I answered and said to him, What are these two olive trees? The stored name is army.
+- Zechariah 4:12 word 1, I answered a second time and said, What are the two olive clusters? The stored name is army.
+- Zechariah 6:4 word 1, I answered and said to the angel who spoke with me, What are these, my lord? The stored name is Shinar.
+- Matthew 13:11 word 3, he answered and said to them, To you it is given to know the mysteries. The stored name is Ochlos.
+- Matthew 13:37 word 3, he answered and said to them, He who sows the good seed. The stored name is Jesus.
+- Matthew 15:24 word 3, he answered and said, I was not sent except to the lost sheep. The stored name is Jesus.
+- Matthew 15:26 word 3, he answered and said, It is not good to take the children's bread. The stored name is Jesus.
+- Matthew 16:2 word 3, he answered and said to them, When it is evening, you say, Fair weather. The stored name is Jesus.
+- Matthew 19:4 word 3, he answered and said to them, Have you not read? The stored name is Jesus.
+- Matthew 20:13 word 3, he answered and said to one of them, Friend, I do you no wrong. The stored name is Lord.
+- Matthew 21:27 word 2, they answered Jesus and said, We do not know. The stored name is Presbuteros.
+- Matthew 25:12 word 3, he answered and said, Truly I say to you, I do not know you. The stored name is Numphios.
+- Matthew 25:44 word 2, they also will answer, saying, Lord, when did we see you hungry? The stored name is Aggelos.
+- Matthew 25:45 word 2, he will answer them, saying, Truly I say to you, inasmuch as you did it not. The stored name is Basileus.
+- Matthew 26:23 word 3, he answered and said, He who dipped his hand with me in the dish. The stored name is Jesus.
+- Matthew 26:66 word 6, they answered and said, He is worthy of death. The stored name is Pseudomartur.
+- Mark 6:37 word 3, he answered and said to them, You give them something to eat. The stored name is Topos.
+- Mark 7:28 word 3, she answered and says to him, Yes, Lord. The stored name is Jesus.
+- Mark 9:19 word 3, he answered him, O faithless generation, how long? The stored name is Ochlos.
+- Mark 10:3 word 3, he answered and said to them, What did Moses command you? The stored name is Skolex.
+- Mark 10:20 word 3, he answered and said to him, Teacher, all these I have kept from my youth. The stored name is God.
+- Mark 11:33 word 2, they answered and say to Jesus, We do not know. The stored name is Presbuteros.
+- Mark 14:20 word 3, he answered and said to them, One of the twelve. The stored name is Didaskalos.
+- Mark 15:2 word 14, he answered and said to him, You say. The stored name is Basileus.
+- Luke 3:11 word 1, he answered and says to them, He who has two coats, let him share. The stored name is God.
+- Luke 8:21 word 3, he answered and said to them, My mother and my brothers are these. The stored name is Logos.
+- Luke 9:19 word 3, they answered and said, John the Baptist, and others Elijah. The stored name is Ochlos.
+- Luke 11:7 word 3, he will answer and say, Do not trouble me. The door is shut. The stored name is Ioannes.
+- Luke 13:8 word 3, he answered and says to him, Lord, let it alone this year also. The stored name is Purgos.
+- Luke 13:25 word 25, he will answer and say to you, I do not know you, where you are from. The stored name is Oikodespotes.
+- Luke 14:5 word 2, he answered and said to them, Which of you shall have a donkey or an ox. The stored name is Jesus.
+- Luke 19:40 word 2, he answered and said to them, I say to you, if these are silent. The stored name is Lord.
+- Luke 20:3 word 1, he answered and said to them, I also will ask you one thing. The stored name is Laos.
+- Luke 20:24 word 9, they answered and said, Caesar's. The stored name is Archiereus.
+- Luke 23:3 word 15, he answered him, You say. The stored name is Basileus.
+- John 1:21 word 18, he answered, No. The stored name is Prophetes.
+- John 7:52 word 1, they answered and said to him, Are you also from Galilee? The stored name is Pharisaios.
+- John 8:39 word 1, they answered and said to him, Our father is Abraham. The stored name is the Jews who had believed him.
+- John 9:27 word 1, he answered them, I told you already, and you did not hear. The stored name is the man who was blind.
+- John 9:34 word 1, they answered and said to him, You were born entirely in sins. The stored name is the Jews.
+- Acts 8:37 word 12, he answered and said, I believe that the Son of God is Jesus. The stored name is Philippos.
+- Acts 22:8 word 3, I answered, Who are you, Lord? The stored name is Archiereus.
+- Acts 25:12 word 8, he answered, You have appealed to Caesar. To Caesar you shall go. The stored name is Phestos.
+- Acts 25:16 word 3, I answered that it is not the custom of the Romans to hand a man over. The stored name is Desmios.
 
 Rowley's English is a check of the name. It is not a ruling. If his English and the written words disagree, the written words win, and the disagreement is written here. Do not store a speaker in order to agree with him.
 
