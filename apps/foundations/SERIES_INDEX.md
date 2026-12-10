@@ -239,7 +239,7 @@
 - **Ch 3 Anchors:** 2 Peter 3:8; Psalm 90:4; 2 Peter 3:4; 2 Peter 3:9; Psalm 11:3; Genesis 1:29–31; Romans 5:12; 1 Corinthians 15:21–22; Genesis 7:19–20; Matthew 24:37–39
 - **Ch 4 Anchors:** Psalm 90:10; Psalm 39:4–5; James 4:14; Ecclesiastes 3:11; Psalm 90:12; Ecclesiastes 7:2; Matthew 25:13; 2 Corinthians 6:2; Job 7:9–10; Hebrews 9:27
 - **Ch 5 Anchors:** Matthew 2:7; Ecclesiastes 3:1; Galatians 6:10; Proverbs 10:5; Ephesians 5:15–17; Proverbs 6:10–11; Hebrews 2:1; Esther 4:14; Colossians 4:5–6; John 9:4
-- **Ch 6 Anchors:** Proverbs 27:1; James 4:13; James 4:15; Proverbs 16:9; Matthew 6:34; Exodus 16:19–20; Deuteronomy 33:25; Lamentations 3:22–23; Philippians 4:6–7; Hebrews 3:13
+- **Ch 6 Anchors:** Proverbs 27:1; James 4:13–16; Proverbs 16:9; Matthew 6:31–34; Exodus 16:19–20; Hebrews 4:16; 2 Corinthians 4:16; Lamentations 3:22–23; Philippians 4:6–7; Hebrews 3:13
 - **Ch 7 Anchors:** Genesis 2:15; John 5:17; Genesis 3:17–19; Proverbs 12:24; Proverbs 22:29; Proverbs 26:13–15; 1 Thessalonians 4:11–12; 1 Timothy 5:8; 2 Thessalonians 3:10; Colossians 3:22–24
 - **Ch 8 Anchors:** Genesis 2:2–3; Genesis 3:8; Psalm 46:10; Psalm 127:1–2; Exodus 23:12; Luke 6:6; Mark 2:27–28; 2 Corinthians 3:6; Colossians 2:16–17; Hebrews 4:9–10; Matthew 11:28–29
 - **Ch 9 Anchors:** 1 Timothy 6:17; Ecclesiastes 3:4; Deuteronomy 14:26; Nehemiah 8:10; Zechariah 8:5; John 2:10; 1 Timothy 4:7–8; 1 Corinthians 10:31; Proverbs 25:28; 1 Corinthians 6:12; Psalm 101:3; 2 Timothy 3:4

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fl-v-20261207_000714'; // seed_ns=1796627234862387583
+const CACHE_NAME = 'fl-v-20261208_191545'; // seed_ns=1796782545578934567
 const CORE_ASSETS = [
   '/foundations/index.html',
   '/foundations/what-does-the-bible-say-about-god.html',
@@ -6,12 +6,14 @@ const CORE_ASSETS = [
   '/foundations/what-does-the-bible-say-about-government.html',
   '/foundations/what-does-the-bible-say-about-love.html',
   '/foundations/what-does-the-bible-say-about-the-church.html',
+  '/foundations/what-does-the-bible-say-about-time.html',
   '/foundations/fl-core.css?v=7',
   '/foundations/fl-god.css',
   '/foundations/fl-education.css',
   '/foundations/fl-government.css',
   '/foundations/fl-love.css',
   '/foundations/fl-church.css',
+  '/foundations/fl-time.css',
   '/foundations/fl-core.js?v=6',
   '/foundations/fl-pwa.js',
   '/foundations/manifest.webmanifest',
