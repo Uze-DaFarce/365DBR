@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
+import { spaceNestedQuotes, needsThinQuoteGap, sanitizeForSpeech, selectUsableEnglishVoice } from './speech_and_text.js';
 
 // Optional DB Strong's — loaded via classic <script src="strongs_optional.js"> (not ES import;
 // esm.sh/run rewrites ./relative imports under script-0.tsx/… and breaks resolution).
@@ -196,11 +197,12 @@ function HighlightedText({ text, letters }) {
   return <>{parts}</>;
 }
 
-const RichTextNode = ({ node, markStrong, markLetters, inWord }) => {
+const RichTextNode = ({ node, markStrong, markLetters, inWord, isWeb }) => {
   if (!node) return null;
   if (node.type === 'text') {
-    if (inWord || !markLetters) return <>{node.text}</>;
-    return <HighlightedText text={node.text} letters={markLetters} />;
+    const text = isWeb ? spaceNestedQuotes(node.text) : node.text;
+    if (inWord || !markLetters) return <>{text}</>;
+    return <HighlightedText text={text} letters={markLetters} />;
   }
 
   const Tag = node.name === 'para' ? 'div' : 'span';
@@ -221,10 +223,14 @@ const RichTextNode = ({ node, markStrong, markLetters, inWord }) => {
   if (['s', 's1', 'd'].includes(style)) cls += ' font-bold mt-2 mb-1 block text-amber-900 text-sm md:text-lg tracking-wide uppercase';
   if (marked) cls += ' rounded-sm bg-amber-300 text-stone-900';
 
+  const items = node.items || [];
   return (
       <Tag className={cls.trim() || undefined}>
-          {node.items?.map((child, i) => (
-            <RichTextNode key={i} node={child} markStrong={markStrong} markLetters={markLetters} inWord={inWord || style === 'w'} />
+          {items.map((child, i) => (
+            <React.Fragment key={i}>
+              {isWeb && i > 0 && needsThinQuoteGap(items[i - 1], child) ? '\u2009' : null}
+              <RichTextNode node={child} markStrong={markStrong} markLetters={markLetters} inWord={inWord || style === 'w'} isWeb={isWeb} />
+            </React.Fragment>
           ))}
       </Tag>
   );
@@ -757,7 +763,7 @@ function StrongsPanel({ verseId, apiBase, onClose, onJumpVerse, onMarkWord, pref
                     <div className="overflow-y-auto p-3 md:p-4 space-y-3 text-stone-800">
                       {englishBody && (
                         <p className="text-sm md:text-base font-serif text-stone-800 leading-snug">
-                          {englishBody}
+                          {focalCode === 'WEB' ? spaceNestedQuotes(englishBody) : englishBody}
                         </p>
                       )}
                         {status === 'loading' && (
@@ -912,7 +918,7 @@ function StrongsPanel({ verseId, apiBase, onClose, onJumpVerse, onMarkWord, pref
                                                                             {h.surface ? ' · ' : ''}
                                                                             {formatVerseRef(h.verse_id)}
                                                                         </button>
-                                                                        {hitTexts[h.verse_id] && <span className="block text-stone-600 pl-0.5 line-clamp-2 font-serif">{hitTexts[h.verse_id]}</span>}
+                                                                        {hitTexts[h.verse_id] && <span className="block text-stone-600 pl-0.5 line-clamp-2 font-serif">{focalCode === 'WEB' ? spaceNestedQuotes(hitTexts[h.verse_id]) : hitTexts[h.verse_id]}</span>}
                                                                     </li>
                                                                 ))}
                                                             </ul>
@@ -1072,12 +1078,12 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
                 </div>
                 {headingNodes.length > 0 && (
                     <div className={headingClass} style={{ direction: dataSrc === 'HEB' && isHebrew ? 'rtl' : 'ltr' }}>
-                        {headingNodes.map((n, i) => <RichTextNode key={`h-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} />)}
+                        {headingNodes.map((n, i) => <RichTextNode key={`h-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} isWeb={dataSrc === 'WEB'} />)}
                     </div>
                 )}
                 <div className={`${textClass}`} style={{ direction: dataSrc === 'HEB' && isHebrew ? 'rtl' : 'ltr' }}>
                     <div className={colorClass}>
-                        {verseNodes.map((n, i) => <RichTextNode key={`v-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} />)}
+                        {verseNodes.map((n, i) => <RichTextNode key={`v-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} isWeb={dataSrc === 'WEB'} />)}
                     </div>
                 </div>
             </div>
@@ -1376,6 +1382,7 @@ const Header = React.memo(({
   playbackStatus,
   onStopPlayback,
   handleToggle,
+  hasUsableVoice,
   bookmarks
 }) => {
   const handleNavigateToBookmark = (vid) => {
@@ -1563,11 +1570,13 @@ const Header = React.memo(({
 
              </div>
 
-             {/* Listen Button - Now on bottom row for mobile, far right for desktop */}
-             <div className="flex items-center">
-                 {playbackStatus !== 'stopped' && <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1.5 text-stone-300 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg></button>}
-                 <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-3 min-[450px]:px-5 py-1 rounded-full font-black text-[12px] uppercase tracking-tighter transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 ${playbackStatus === 'playing' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600'}`}>{playbackStatus === 'playing' ? 'Pause' : playbackStatus === 'paused' ? 'Resume' : 'Listen'}</button>
-             </div>
+             {/* Listen Button - Hidden when only low-quality robotic voices (e.g. Linux eSpeak) exist */}
+             {hasUsableVoice && (
+               <div className="flex items-center">
+                   {playbackStatus !== 'stopped' && <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1.5 text-stone-300 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg></button>}
+                   <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-3 min-[450px]:px-5 py-1 rounded-full font-black text-[12px] uppercase tracking-tighter transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 ${playbackStatus === 'playing' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600'}`}>{playbackStatus === 'playing' ? 'Pause' : playbackStatus === 'paused' ? 'Resume' : 'Listen'}</button>
+               </div>
+             )}
           </div>
         </div>
         <ReadingProgress sectionIndex={activeSectionIndex} />
@@ -1575,7 +1584,7 @@ const Header = React.memo(({
   );
 });
 
-const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, navigateDate, navigateVerse, handleToggle }) => {
+const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, navigateDate, navigateVerse, handleToggle, hasUsableVoice }) => {
   return (
     <footer id="footer" className="fixed bottom-0 left-0 right-0 z-50 w-full bg-stone-100/95 backdrop-blur border-t border-stone-200 py-1 px-1 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] print:static print:shadow-none">
       <div className="max-w-7xl mx-auto text-[8px] md:text-[8px] text-stone-500 leading-tight text-center font-serif">
@@ -1589,7 +1598,7 @@ const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, n
           <LinkOrButton isStatic={isStatic} currentDate={currentDate} direction={1} onClick={() => navigateDate(1)} aria-label="Next Day (Shortcut: Right Arrow)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">→</kbd> Day</LinkOrButton>
           <button onClick={(e) => { e.currentTarget.blur(); navigateVerse(-1); }} type="button" aria-label="Previous Verse (Shortcut: Up Arrow)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">↑</kbd> Verse</button>
           <button onClick={(e) => { e.currentTarget.blur(); navigateVerse(1); }} type="button" aria-label="Next Verse (Shortcut: Down Arrow)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">↓</kbd> Verse</button>
-          <button onClick={handleToggle} type="button" aria-label="Toggle Playback (Shortcut: K)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">K</kbd> Play</button>
+          {hasUsableVoice && <button onClick={handleToggle} type="button" aria-label="Toggle Playback (Shortcut: K)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">K</kbd> Play</button>}
         </div>
 
         {IS_KIDS_MODE ? (
@@ -2043,6 +2052,19 @@ const App = () => {
   const [isFocalOpen, setIsFocalOpen] = useState(false);
 
   const synthRef = useRef(window.speechSynthesis);
+  const [usableVoice, setUsableVoice] = useState(() =>
+    typeof window !== 'undefined' && window.speechSynthesis
+      ? selectUsableEnglishVoice(window.speechSynthesis.getVoices())
+      : null
+  );
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return undefined;
+    const syncVoices = () => setUsableVoice(selectUsableEnglishVoice(synth.getVoices()));
+    syncVoices();
+    synth.addEventListener?.('voiceschanged', syncVoices);
+    return () => synth.removeEventListener?.('voiceschanged', syncVoices);
+  }, []);
   const isTransitioningRef = useRef(false);
   const playbackStatusRef = useRef('stopped'); // Track playback status in ref for callbacks
 
@@ -2220,7 +2242,7 @@ const App = () => {
         case 'ArrowRight': navigateDate(1); break;
         case 'ArrowUp': e.preventDefault(); navigateVerse(-1); break;
         case 'ArrowDown': e.preventDefault(); navigateVerse(1); break;
-        case 'k': case 'K': handleToggle(); break;
+        case 'k': case 'K': if (usableVoice) handleToggle(); break;
         case 'Escape':
           if (isCompareOpen || isFocalOpen) { setIsCompareOpen(false); setIsFocalOpen(false); }
           else if (playbackStatus !== 'stopped') { synthRef.current.cancel(); setPlaybackStatus('stopped'); }
@@ -2229,7 +2251,7 @@ const App = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentDate, playbackStatus, isCompareOpen, isFocalOpen, sortedVids, verseMap]);
+  }, [currentDate, playbackStatus, isCompareOpen, isFocalOpen, sortedVids, verseMap, usableVoice]);
 
   useEffect(() => {
     let isMounted = true;
@@ -2302,17 +2324,6 @@ const App = () => {
     };
   }, [currentDate, retryTick]);
   
-  const sanitizeForSpeech = (text) => {
-    if (!text) return '';
-    return text
-        .replace(/YHWH/g, 'Yaw-weigh')
-        .replace(/WHO/g, 'Who')
-        .replace(/\bJob\b/g, 'Jobe')
-        .replace(/[\[\]]/g, '')
-        .replace(/¶/g, '')
-        .replace(/['"“”‘’]/g, ''); 
-  };
-
   const playVerse = (vid, previousVid = null) => {
     if (!verseMap) return;
 
@@ -2365,9 +2376,13 @@ const App = () => {
     const currentIdx = getSectionIndex(leaderVid);
     const prevIdx = previousVid ? getSectionIndex(previousVid) : -1; 
     
-    // 3. Voice Selection
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) || voices[0];
+    // 3. Voice Selection (strict English natural voice; abort cleanly if none available)
+    const preferredVoice = selectUsableEnglishVoice(window.speechSynthesis.getVoices()) || usableVoice;
+    if (!preferredVoice) {
+        setPlaybackStatus('stopped');
+        setPlaybackVerseId(null);
+        return;
+    }
     
     // Sanitize the verse text
     const speechText = sanitizeForSpeech(rawText);
@@ -2450,6 +2465,7 @@ const App = () => {
     const currentActive = activeVerseIdRef.current;
     const currentPlayback = playbackVerseIdRef.current;
 
+    if (!usableVoice) return;
     if (playbackStatus === 'playing') { 
       synthRef.current.pause(); 
       setPlaybackStatus('paused');
@@ -2472,7 +2488,7 @@ const App = () => {
       setPlaybackVerseId(startVerse);
       playVerse(startVerse);
     }
-  }, [playbackStatus, sortedVids, verseMap]);
+  }, [playbackStatus, sortedVids, verseMap, usableVoice]);
 
   const navigateDate = useCallback((direction) => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -2585,6 +2601,7 @@ const App = () => {
         playbackStatus={playbackStatus}
         onStopPlayback={onStopPlayback}
         handleToggle={handleToggle}
+        hasUsableVoice={!!usableVoice}
         bookmarks={bookmarks}
       />
 
@@ -2664,6 +2681,7 @@ const App = () => {
         navigateDate={navigateDate}
         navigateVerse={navigateVerse}
         handleToggle={handleToggle}
+        hasUsableVoice={!!usableVoice}
       />
 
       <ScrollToTop />

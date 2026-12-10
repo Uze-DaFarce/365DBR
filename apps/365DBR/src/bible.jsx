@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
+import { spaceNestedQuotes, needsThinQuoteGap, sanitizeForSpeech, selectUsableEnglishVoice } from './speech_and_text.js';
 
 // Optional DB Strong's — classic <script> (not ES import; esm.sh/run breaks ./relative paths).
 const {
@@ -180,11 +181,12 @@ function HighlightedText({ text, letters }) {
     return <>{parts}</>;
 }
 
-const RichTextNode = ({ node, markStrong, markLetters, inWord }) => {
+const RichTextNode = ({ node, markStrong, markLetters, inWord, isWeb }) => {
     if (!node) return null;
     if (node.type === 'text') {
-        if (inWord || !markLetters) return <>{node.text}</>;
-        return <HighlightedText text={node.text} letters={markLetters} />;
+        const text = isWeb ? spaceNestedQuotes(node.text) : node.text;
+        if (inWord || !markLetters) return <>{text}</>;
+        return <HighlightedText text={text} letters={markLetters} />;
     }
 
     const Tag = node.name === 'para' ? 'div' : 'span';
@@ -205,10 +207,14 @@ const RichTextNode = ({ node, markStrong, markLetters, inWord }) => {
     if (['s', 's1', 'd'].includes(style)) cls += ' font-bold mt-2 mb-1 block text-amber-900 text-sm md:text-lg tracking-wide uppercase';
     if (marked) cls += ' rounded-sm bg-amber-300 text-stone-900';
 
+    const items = node.items || [];
     return (
         <Tag className={cls.trim() || undefined}>
-            {node.items?.map((child, i) => (
-                <RichTextNode key={i} node={child} markStrong={markStrong} markLetters={markLetters} inWord={inWord || style === 'w'} />
+            {items.map((child, i) => (
+                <React.Fragment key={i}>
+                    {isWeb && i > 0 && needsThinQuoteGap(items[i - 1], child) ? '\u2009' : null}
+                    <RichTextNode node={child} markStrong={markStrong} markLetters={markLetters} inWord={inWord || style === 'w'} isWeb={isWeb} />
+                </React.Fragment>
             ))}
         </Tag>
     );
@@ -524,7 +530,7 @@ function StrongsPanel({ verseId, apiBase, onClose, onJumpVerse, onMarkWord, pref
                         <button type="button" onClick={onClose} className="shrink-0 px-2.5 py-1 text-[11px] font-semibold text-stone-600 hover:text-stone-900 border border-stone-200 rounded-md bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" aria-label="Done">Done</button>
                     </div>
                     <div className="overflow-y-auto p-3 md:p-4 space-y-3 text-stone-800">
-                        {englishBody && <p className="text-sm md:text-base font-serif text-stone-800 leading-snug">{englishBody}</p>}
+                        {englishBody && <p className="text-sm md:text-base font-serif text-stone-800 leading-snug">{focalCode === 'WEB' ? spaceNestedQuotes(englishBody) : englishBody}</p>}
                         {status === 'loading' && <p className="text-sm text-stone-500 font-serif italic">Loading…</p>}
                         {status === 'error' && <p className="text-sm text-red-600">Word study is unavailable right now.</p>}
                         {status === 'ready' && (
@@ -657,7 +663,7 @@ function StrongsPanel({ verseId, apiBase, onClose, onJumpVerse, onMarkWord, pref
                                                                             {h.surface ? ' · ' : ''}
                                                                             {formatVerseRef(h.verse_id)}
                                                                         </button>
-                                                                        {hitTexts[h.verse_id] && <span className="block text-stone-600 pl-0.5 line-clamp-2 font-serif">{hitTexts[h.verse_id]}</span>}
+                                                                        {hitTexts[h.verse_id] && <span className="block text-stone-600 pl-0.5 line-clamp-2 font-serif">{focalCode === 'WEB' ? spaceNestedQuotes(hitTexts[h.verse_id]) : hitTexts[h.verse_id]}</span>}
                                                                     </li>
                                                                 ))}
                                                             </ul>
@@ -814,12 +820,12 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
                 </div>
                 {headingNodes.length > 0 && (
                     <div className={headingClass} style={{ direction: dataSrc === 'HEB' && isHebrew ? 'rtl' : 'ltr' }}>
-                        {headingNodes.map((n, i) => <RichTextNode key={`h-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} />)}
+                        {headingNodes.map((n, i) => <RichTextNode key={`h-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} isWeb={dataSrc === 'WEB'} />)}
                     </div>
                 )}
                 <div className={`${textClass}`} style={{ direction: dataSrc === 'HEB' && isHebrew ? 'rtl' : 'ltr' }}>
                     <div className={colorClass}>
-                        {verseNodes.map((n, i) => <RichTextNode key={`v-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} />)}
+                        {verseNodes.map((n, i) => <RichTextNode key={`v-${i}`} node={n} markStrong={slotName === 'top' ? markStrong : null} markLetters={slotName === 'top' ? markLetters : null} isWeb={dataSrc === 'WEB'} />)}
                     </div>
                 </div>
             </div>
@@ -1238,6 +1244,19 @@ function App() {
   const playbackStatusRef = useRef(playbackStatus);
   useEffect(() => { playbackStatusRef.current = playbackStatus; }, [playbackStatus]);
   const synthRef = useRef(window.speechSynthesis);
+  const [usableVoice, setUsableVoice] = useState(() =>
+    typeof window !== 'undefined' && window.speechSynthesis
+      ? selectUsableEnglishVoice(window.speechSynthesis.getVoices())
+      : null
+  );
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return undefined;
+    const syncVoices = () => setUsableVoice(selectUsableEnglishVoice(synth.getVoices()));
+    syncVoices();
+    synth.addEventListener?.('voiceschanged', syncVoices);
+    return () => synth.removeEventListener?.('voiceschanged', syncVoices);
+  }, []);
 
   // Persistence: Scroll Target
   const [targetScrollVerse, setTargetScrollVerse] = useState(null);
@@ -2012,13 +2031,8 @@ function App() {
         return;
     }
 
-    // 4. Sanitize Text (SYNTAX FIXED)
-    const speechText = rawText
-        .replace(/YHWH/g, 'Yaw-weigh')
-        .replace(/WHO/g, 'Who')
-        .replace(/[\[\]]/g, '')
-        .replace(/\bJob\b/g, 'Jobe')
-        .replace(/¶/g, '');
+    // 4. Sanitize Text for Speech
+    const speechText = sanitizeForSpeech(rawText);
 
     // 5. Scroll to active verse
     const el = document.getElementById(`verse-${leaderVid}`);
@@ -2028,9 +2042,13 @@ function App() {
         window.scrollTo({ top: absoluteTop - 60, behavior: 'smooth' });
     }
 
-    // 6. Voice Selection
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) || voices[0];
+    // 6. Voice Selection (strict English natural voice; abort cleanly if none available)
+    const preferredVoice = selectUsableEnglishVoice(window.speechSynthesis.getVoices()) || usableVoice;
+    if (!preferredVoice) {
+        setPlaybackStatus('stopped');
+        setPlaybackVerseId(null);
+        return;
+    }
     
     const mainUtterance = new SpeechSynthesisUtterance(speechText);
     mainUtterance.voice = preferredVoice;
@@ -2058,7 +2076,7 @@ function App() {
         // e.g., "Genesis chapter 1 verse 1"
         const introText = `${bookName} chapter ${ch} verse ${verse}`;
       
-        const intro = new SpeechSynthesisUtterance(introText);
+        const intro = new SpeechSynthesisUtterance(sanitizeForSpeech(introText));
         intro.voice = preferredVoice; 
         intro.rate = 0.9;
         intro.onend = () => {
@@ -2164,6 +2182,7 @@ function App() {
 
   const handleToggle = () => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      if (!usableVoice) return;
       if (playbackStatus === 'playing') {
           window.speechSynthesis.pause();
           setPlaybackStatus('paused');
@@ -2204,12 +2223,12 @@ function App() {
         case 'ArrowRight': navigateChapter(1); break;
         case 'ArrowUp': e.preventDefault(); navigateVerse(-1); break;
         case 'ArrowDown': e.preventDefault(); navigateVerse(1); break;
-        case 'k': case 'K': handleToggle(); break;
+        case 'k': case 'K': if (usableVoice) handleToggle(); break;
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [sortedVids, playbackStatus, navigateChapter, navigateVerse]);
+  }, [sortedVids, playbackStatus, navigateChapter, navigateVerse, usableVoice]);
 
   return (
     <div className="min-h-screen bg-[#fdfcfb] text-stone-900 pb-20">
@@ -2383,14 +2402,14 @@ function App() {
                      )}
                  </div>
 
-                 {/* Listen Button (Both Mobile Row 2 and Desktop Far Right) */}
-                 <div className="flex items-center">
-                     {verseMap && (
+                 {/* Listen Button - Hidden when only low-quality robotic voices (e.g. Linux eSpeak) exist */}
+                 {usableVoice && verseMap && (
+                     <div className="flex items-center">
                          <button onClick={handleToggle} aria-keyshortcuts="k" className={`px-3 min-[450px]:px-5 py-1 rounded-full font-black text-[12px] uppercase tracking-tighter transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 ${playbackStatus==='playing'?'bg-amber-600 text-white':'bg-stone-200 text-stone-600'} hover:opacity-90 transition-opacity`}>
                             {playbackStatus==='playing'?'Pause':(playbackStatus==='paused'?'Resume':'Listen')}
                          </button>
-                     )}
-                 </div>
+                     </div>
+                 )}
             </div>
         </div>
       </header>
