@@ -6,7 +6,9 @@ The review file is not loaded. Do not load it. Do not start the vault or 365DBR.
 
 ## Counts
 
-4,577 explicit. 5,251 carried. 11 reply. 24 heading. 547 named. 1,090 not-quotation. 6 not-spoken. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back. The carried-class edits of 2026-11-29 are in the file, including the Leviticus 23, Numbers 14, and Judges 4 slice, both Uios slices, the Aner slice, the Anthropos slice, the Mathetes slice, the Ammi slice, and the Pater slice below. Do not put the old names back. Do not put Uios back. Do not put Aner back. Do not put Anthropos back. Do not put Mathetes back. Do not put Ammi back. Do not put Pater back.
+4,577 explicit. 5,083 carried. 11 reply. 26 heading. 704 named. 1,099 not-quotation. 6 not-spoken. 0 unresolved. 11,506 rows. Rowley checked the hard verses on 2026-11-26. Those corrections are in the file. Do not put them back. The carried-class edits of 2026-11-29 are in the file, including the Leviticus 23, Numbers 14, and Judges 4 slice, both Uios slices, the Aner slice, the Anthropos slice, the Mathetes slice, the Ammi slice, and the Pater slice below. Do not put the old names back. Do not put Uios back. Do not put Aner back. Do not put Anthropos back. Do not put Mathetes back. Do not put Ammi back. Do not put Pater back.
+
+Rowley English queue pass, 2026-12-10. Resolved 168 queued carried rows from the saying, Psalms, commanded, answered, and called/cried passes (13 saying not-quotation rows confirmed unchanged). Do not revert these manual English verifications.
 
 Called/Cried pass, 2026-12-09. 527 of 550 carried called/cried rows are resolved (496 not-quotation with empty speaker, 20 named, 11 explicit). 23 stay carried and are queued in `temp/review_queue.tsv` for Rowley's English check. Do not put the old carried names back on these rows.
 

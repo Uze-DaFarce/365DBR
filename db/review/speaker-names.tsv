@@ -55,7 +55,7 @@ GEN.3.13	8	said	woman	explicit	explicit woman (after the speech word) at GEN.3.1
 GEN.3.14	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.3.14	וַיֹּאמֶר֩	יְהֹוָ֨ה אֱלֹהִ֥ים אֶֽל הַנָּחָשׁ֮ כִּ֣י עָשִׂ֣יתָ זֹּאת֒ אָר֤וּר
 GEN.3.16	3	said	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	אָמַ֗ר	הַרְבָּ֤ה אַרְבֶּה֙ עִצְּבוֹנֵ֣ךְ וְהֵֽרֹנֵ֔ךְ בְּעֶ֖צֶב תֵּֽלְדִ֣י בָנִ֑ים וְאֶל
 GEN.3.17	2	said	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	אָמַ֗ר	כִּֽי שָׁמַעְתָּ֮ לְק֣וֹל אִשְׁתֶּךָ֒ וַתֹּ֙אכַל֙ מִן הָעֵ֔ץ אֲשֶׁ֤ר
-GEN.3.17	11	commanded	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	צִוִּיתִ֙יךָ֙	לֵאמֹ֔ר לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙
+GEN.3.17	11	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	צִוִּיתִ֙יךָ֙	לֵאמֹ֔ר לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙
 GEN.3.17	12	saying	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	לֵאמֹ֔ר	לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙ תֹּֽאכֲלֶ֔נָּה
 GEN.3.20	1	called	man	explicit	explicit man (after the speech word) at GEN.3.20	וַיִּקְרָ֧א	הָֽאָדָ֛ם שֵׁ֥ם אִשְׁתּ֖וֹ חַוָּ֑ה כִּ֛י הִ֥וא הָֽיְתָ֖ה אֵ֥ם
 GEN.3.22	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.3.22	וַיֹּ֣אמֶר	יְהוָ֣ה אֱלֹהִ֗ים הֵ֤ן הָֽאָדָם֙ הָיָה֙ כְּאַחַ֣ד מִמֶּ֔נּוּ לָדַ֖עַת
@@ -164,7 +164,7 @@ GEN.18.9	6	said	cattle	carried	carried cattle (after the speech word) at GEN.18.
 GEN.18.10	1	said	cattle	carried	carried cattle (after the speech word) at GEN.18.7	וַיֹּ֗אמֶר	שׁ֣וֹב אָשׁ֤וּב אֵלֶ֙יךָ֙ כָּעֵ֣ת חַיָּ֔ה וְהִנֵּה בֵ֖ן לְשָׂרָ֣ה
 GEN.18.12	4	saying	cattle	carried	carried cattle (after the speech word) at GEN.18.7	לֵאמֹ֑ר	אַחֲרֵ֤י בְלֹתִי֙ הָֽיְתָה לִּ֣/י עֶדְנָ֔ה וַֽאדֹנִ֖י זָקֵֽן
 GEN.18.13	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.18.13	וַיֹּ֥אמֶר	יְהוָ֖ה אֶל אַבְרָהָ֑ם לָ֣מָּה זֶּה֩ צָחֲקָ֨ה שָׂרָ֜ה לֵאמֹ֗ר
-GEN.18.13	9	saying	YHWH	carried	carried YHWH (after the speech word) at GEN.18.13	לֵאמֹ֗ר	הַאַ֥ף אֻמְנָ֛ם אֵלֵ֖ד וַאֲנִ֥י זָקַֽנְתִּי
+GEN.18.13	9	saying	Sarah	named	Rowley English check 2026-12-10: nested quote; Sarah speaking	לֵאמֹ֗ר	הַאַ֥ף אֻמְנָ֛ם אֵלֵ֖ד וַאֲנִ֥י זָקַֽנְתִּי
 GEN.18.15	3	saying	YHWH	carried	carried YHWH (after the speech word) at GEN.18.13	לֵאמֹ֛ר	לֹ֥א צָחַ֖קְתִּי כִּ֣י יָרֵ֑אָה וַיֹּ֥אמֶר לֹ֖א כִּ֥י צָחָֽקְתְּ
 GEN.18.15	8	said	YHWH	carried	carried YHWH (after the speech word) at GEN.18.13	וַיֹּ֥אמֶר	לֹ֖א כִּ֥י צָחָֽקְתְּ
 GEN.18.17	2	said	YHWH	explicit	explicit YHWH (before the verb) at GEN.18.17	אָמָ֑ר	הַֽמְכַסֶּ֤ה אֲנִי֙ מֵֽאַבְרָהָ֔ם אֲשֶׁ֖ר אֲנִ֥י עֹשֶֽׂה
@@ -242,7 +242,7 @@ GEN.21.16	9	said	bow	explicit	explicit bow (before the verb) at GEN.21.16	אָֽ
 GEN.21.17	6	called	God	explicit	explicit God (after the speech word) at GEN.21.17	וַיִּקְרָא֩	מַלְאַ֨ךְ אֱלֹהִ֤ים אֶל הָגָר֙ מִן הַשָּׁמַ֔יִם וַיֹּ֥אמֶר לָ֖/הּ
 GEN.21.17	13	said	God	carried	carried God (after the speech word) at GEN.21.17	וַיֹּ֥אמֶר	לָ֖/הּ מַה לָּ֣/ךְ הָגָ֑ר אַל תִּ֣ירְאִ֔י כִּֽי שָׁמַ֧ע
 GEN.21.22	4	said	Abimelech	explicit	explicit Abimelech (after the speech word) at GEN.21.22	וַיֹּ֣אמֶר	אֲבִימֶ֗לֶךְ וּפִיכֹל֙ שַׂר צְבָא֔וֹ אֶל אַבְרָהָ֖ם לֵאמֹ֑ר אֱלֹהִ֣ים
-GEN.21.22	11	saying	Abimelech	carried	carried Abimelech (after the speech word) at GEN.21.22	לֵאמֹ֑ר	אֱלֹהִ֣ים עִמְּךָ֔ בְּכֹ֥ל אֲשֶׁר אַתָּ֖ה עֹשֶֽׂה
+GEN.21.22	11	saying	Abimelech and Phicol	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹ֑ר	אֱלֹהִ֣ים עִמְּךָ֔ בְּכֹ֥ל אֲשֶׁר אַתָּ֖ה עֹשֶֽׂה
 GEN.21.24	1	said	Abraham	explicit	explicit Abraham (after the speech word) at GEN.21.24	וַיֹּ֙אמֶר֙	אַבְרָהָ֔ם אָנֹכִ֖י אִשָּׁבֵֽעַ
 GEN.21.26	1	said	Abimelech	explicit	explicit Abimelech (after the speech word) at GEN.21.26	וַיֹּ֣אמֶר	אֲבִימֶ֔לֶךְ לֹ֣א יָדַ֔עְתִּי מִ֥י עָשָׂ֖ה אֶת הַדָּבָ֣ר הַזֶּ֑ה
 GEN.21.29	1	said	Abimelech	explicit	explicit Abimelech (after the speech word) at GEN.21.29	וַיֹּ֥אמֶר	אֲבִימֶ֖לֶךְ אֶל אַבְרָהָ֑ם מָ֣ה הֵ֗נָּה שֶׁ֤בַע כְּבָשֹׂת֙ הָאֵ֔לֶּה
@@ -378,7 +378,7 @@ GEN.27.5	3	spoke	Isaac	carried	carried Isaac (after the speech word) at GEN.27.1
 GEN.27.6	2	said	Rebekah	explicit	explicit Rebekah (before the verb) at GEN.27.6	אָֽמְרָ֔ה	אֶל יַעֲקֹ֥ב בְּנָ֖הּ לֵאמֹ֑ר הִנֵּ֤ה שָׁמַ֙עְתִּי֙ אֶת אָבִ֔יךָ
 GEN.27.6	6	saying	Rebekah	named	named Rebekah in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	הִנֵּ֤ה שָׁמַ֙עְתִּי֙ אֶת אָבִ֔יךָ מְדַבֵּ֛ר אֶל עֵשָׂ֥ו אָחִ֖יךָ
 GEN.27.6	11	spoke	Esau	carried	carried Esau (after the speech word) at GEN.27.5	מְדַבֵּ֛ר	אֶל עֵשָׂ֥ו אָחִ֖יךָ לֵאמֹֽר
-GEN.27.6	15	saying	Esau	carried	carried Esau (after the speech word) at GEN.27.5	לֵאמֹֽר	
+GEN.27.6	15	saying	Isaac	named	Rowley English check 2026-12-10: Rebekah quoting Isaac	לֵאמֹֽר	
 GEN.27.8	7	commanded		not-quotation	not a quotation; according to what I command you. The words are in the next verse. No words are written on this verb	מְצַוָּ֥ה	אֹתָֽךְ
 GEN.27.11	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.27.11	וַיֹּ֣אמֶר	יַעֲקֹ֔ב אֶל רִבְקָ֖ה אִמּ֑וֹ הֵ֣ן עֵשָׂ֤ו אָחִי֙ אִ֣ישׁ
 GEN.27.13	1	said	Rebekah	carried	carried Rebekah (before the verb) at GEN.27.6	וַתֹּ֤אמֶר	ל/וֹ֙ אִמּ֔וֹ עָלַ֥י קִלְלָתְךָ֖ בְּנִ֑י אַ֛ךְ שְׁמַ֥ע בְּקֹלִ֖י
@@ -525,11 +525,11 @@ GEN.32.9	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.32.
 GEN.32.9	10	said	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	הָאֹמֵ֣ר	אֵלַ֗י שׁ֧וּב לְאַרְצְךָ֛ וּלְמוֹלַדְתְּךָ֖ וְאֵיטִ֥יבָה עִמָּֽךְ
 GEN.32.12	2	said	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	אָמַ֔רְתָּ	הֵיטֵ֥ב אֵיטִ֖יב עִמָּ֑ךְ וְשַׂמְתִּ֤י אֶֽת זַרְעֲךָ֙ כְּח֣וֹל הַיָּ֔ם
 GEN.32.16	7	said	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	וַ֤יֹּאמֶר	אֶל עֲבָדָיו֙ עִבְר֣וּ לְפָנַ֔י וְרֶ֣וַח תָּשִׂ֔ימוּ בֵּ֥ין עֵ֖דֶר
-GEN.32.17	1	commanded	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	וַיְצַ֥ו	אֶת הָרִאשׁ֖וֹן לֵאמֹ֑ר כִּ֣י יִֽפְגָּשְׁךָ֞ עֵשָׂ֣ו אָחִ֗י וִשְׁאֵֽלְךָ֙
+GEN.32.17	1	commanded	Jacob	named	Rowley English check 2026-12-10: Jacob commanding first servant	וַיְצַ֥ו	אֶת הָרִאשׁ֖וֹן לֵאמֹ֑ר כִּ֣י יִֽפְגָּשְׁךָ֞ עֵשָׂ֣ו אָחִ֗י וִשְׁאֵֽלְךָ֙
 GEN.32.17	4	saying	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	לֵאמֹ֑ר	כִּ֣י יִֽפְגָּשְׁךָ֞ עֵשָׂ֣ו אָחִ֗י וִשְׁאֵֽלְךָ֙ לֵאמֹ֔ר לְמִי אַ֙תָּה֙
 GEN.32.17	10	saying	Esau	carried	carried Esau (after the speech word) at GEN.32.17	לֵאמֹ֔ר	לְמִי אַ֙תָּה֙ וְאָ֣נָה תֵלֵ֔ךְ וּלְמִ֖י אֵ֥לֶּה לְפָנֶֽיךָ
 GEN.32.18	1	said	Esau	carried	carried Esau (after the speech word) at GEN.32.17	וְאָֽמַרְתָּ֙	לְעַבְדְּךָ֣ לְיַעֲקֹ֔ב מִנְחָ֥ה הִוא֙ שְׁלוּחָ֔ה לַֽאדֹנִ֖י לְעֵשָׂ֑ו וְהִנֵּ֥ה
-GEN.32.19	1	commanded	Esau	carried	carried Esau (after the speech word) at GEN.32.17	וַיְצַ֞ו	גַּ֣ם אֶת הַשֵּׁנִ֗י גַּ֚ם אֶת הַשְּׁלִישִׁ֔י גַּ֚ם אֶת
+GEN.32.19	1	commanded	Jacob	named	Rowley English check 2026-12-10: Jacob commanding second and third	וַיְצַ֞ו	גַּ֣ם אֶת הַשֵּׁנִ֗י גַּ֚ם אֶת הַשְּׁלִישִׁ֔י גַּ֚ם אֶת
 GEN.32.19	14	saying	Esau	carried	carried Esau (after the speech word) at GEN.32.17	לֵאמֹ֑ר	כַּדָּבָ֤ר הַזֶּה֙ תְּדַבְּר֣וּן אֶל עֵשָׂ֔ו בְּמֹצַאֲכֶ֖ם אֹתֽוֹ
 GEN.32.19	17	spoke	messenger	carried	carried messenger (after the speech word) at GEN.32.6	תְּדַבְּר֣וּן	אֶל עֵשָׂ֔ו בְּמֹצַאֲכֶ֖ם אֹתֽוֹ
 GEN.32.20	1	said	messenger	carried	carried messenger (after the speech word) at GEN.32.6	וַאֲמַרְתֶּ֕ם	גַּ֗ם הִנֵּ֛ה עַבְדְּךָ֥ יַעֲקֹ֖ב אַחֲרֵ֑ינוּ כִּֽי אָמַ֞ר אֲכַפְּרָ֣ה
@@ -662,7 +662,7 @@ GEN.41.9	1	spoke	Pharaoh	carried	carried Pharaoh (after the speech word) at GEN.
 GEN.41.9	6	saying	Pharaoh	carried	carried Pharaoh (after the speech word) at GEN.41.8	לֵאמֹ֑ר	אֶת חֲטָאַ֕י אֲנִ֖י מַזְכִּ֥יר הַיּֽוֹם
 GEN.41.14	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַיִּקְרָ֣א	אֶת יוֹסֵ֔ף וַיְרִיצֻ֖הוּ מִן הַבּ֑וֹר וַיְגַלַּח֙ וַיְחַלֵּ֣ף שִׂמְלֹתָ֔יו
 GEN.41.15	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.41.15	וַיֹּ֤אמֶר	פַּרְעֹה֙ אֶל יוֹסֵ֔ף חֲל֣וֹם חָלַ֔מְתִּי וּפֹתֵ֖ר אֵ֣ין אֹת֑וֹ
-GEN.41.15	13	saying	Pharaoh	carried	carried Pharaoh (after the speech word) at GEN.41.15	לֵאמֹ֔ר	תִּשְׁמַ֥ע חֲל֖וֹם לִפְתֹּ֥ר אֹתֽוֹ
+GEN.41.15	13	saying		not-quotation	Rowley English check 2026-12-10: unnamed report; no person named	לֵאמֹ֔ר	תִּשְׁמַ֥ע חֲל֖וֹם לִפְתֹּ֥ר אֹתֽוֹ
 GEN.41.16	1	answered	Joseph	explicit	explicit Joseph (after the speech word) at GEN.41.16	וַיַּ֨עַן	יוֹסֵ֧ף אֶת פַּרְעֹ֛ה לֵאמֹ֖ר בִּלְעָדָ֑י אֱלֹהִ֕ים יַעֲנֶ֖ה אֶת
 GEN.41.16	5	saying	Joseph	named	named Joseph in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֖ר	בִּלְעָדָ֑י אֱלֹהִ֕ים יַעֲנֶ֖ה אֶת שְׁל֥וֹם פַּרְעֹֽה
 GEN.41.16	8	answered	God	explicit	explicit God (before the verb) at GEN.41.16	יַעֲנֶ֖ה	אֶת שְׁל֥וֹם פַּרְעֹֽה
@@ -673,7 +673,7 @@ GEN.41.28	4	spoke	Joseph	carried	carried Joseph (after the speech word) at GEN.4
 GEN.41.38	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.41.38	וַיֹּ֥אמֶר	פַּרְעֹ֖ה אֶל עֲבָדָ֑יו הֲנִמְצָ֣א כָזֶ֔ה אִ֕ישׁ אֲשֶׁ֛ר ר֥וּחַ
 GEN.41.39	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.41.39	וַיֹּ֤אמֶר	פַּרְעֹה֙ אֶל יוֹסֵ֔ף אַחֲרֵ֨י הוֹדִ֧יעַ אֱלֹהִ֛ים אוֹתְךָ֖ אֶת
 GEN.41.41	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.41.41	וַיֹּ֥אמֶר	פַּרְעֹ֖ה אֶל יוֹסֵ֑ף רְאֵה֙ נָתַ֣תִּי אֹֽתְךָ֔ עַ֖ל כָּל
-GEN.41.43	7	called	grape	carried	carried grape (after the speech word) at GEN.40.10	וַיִּקְרְא֥וּ	לְפָנָ֖יו אַבְרֵ֑ךְ וְנָת֣וֹן אֹת֔וֹ עַ֖ל כָּל אֶ֥רֶץ מִצְרָֽיִם
+GEN.41.43	7	called		not-quotation	Rowley English check 2026-12-10: unnamed criers; no person named	וַיִּקְרְא֥וּ	לְפָנָ֖יו אַבְרֵ֑ךְ וְנָת֣וֹן אֹת֔וֹ עַ֖ל כָּל אֶ֥רֶץ מִצְרָֽיִם
 GEN.41.44	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.41.44	וַיֹּ֧אמֶר	פַּרְעֹ֛ה אֶל יוֹסֵ֖ף אֲנִ֣י פַרְעֹ֑ה וּבִלְעָדֶ֗יךָ לֹֽא יָרִ֨ים
 GEN.41.45	1	called	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.41.45	וַיִּקְרָ֨א	פַרְעֹ֣ה שֵׁם יוֹסֵף֮ צָֽפְנַ֣ת פַּעְנֵחַ֒ וַיִּתֶּן ל֣/וֹ אֶת
 GEN.41.51	1	called	Joseph	explicit	explicit Joseph (after the speech word) at GEN.41.51	וַיִּקְרָ֥א	יוֹסֵ֛ף אֶת שֵׁ֥ם הַבְּכ֖וֹר מְנַשֶּׁ֑ה כִּֽי נַשַּׁ֤נִי אֱלֹהִים֙
@@ -715,7 +715,7 @@ GEN.42.38	1	said	Reuben	carried	carried Reuben (after the speech word) at GEN.42
 GEN.43.2	10	said	harm	carried	carried harm (after the speech word) at GEN.42.38	וַיֹּ֤אמֶר	אֲלֵיהֶם֙ אֲבִיהֶ֔ם שֻׁ֖בוּ שִׁבְרוּ לָ֥/נוּ מְעַט אֹֽכֶל
 GEN.43.3	1	said	Judah	explicit	explicit Judah (after the speech word) at GEN.43.3	וַיֹּ֧אמֶר	אֵלָ֛יו יְהוּדָ֖ה לֵאמֹ֑ר הָעֵ֣ד הֵעִד֩ בָּ֨/נוּ הָאִ֤ישׁ לֵאמֹר֙
 GEN.43.3	4	saying	Judah	named	named Judah in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	הָעֵ֣ד הֵעִד֩ בָּ֨/נוּ הָאִ֤ישׁ לֵאמֹר֙ לֹֽא תִרְא֣וּ פָנַ֔י
-GEN.43.3	9	saying	Judah	carried	carried Judah (after the speech word) at GEN.43.3	לֵאמֹר֙	לֹֽא תִרְא֣וּ פָנַ֔י בִּלְתִּ֖י אֲחִיכֶ֥ם אִתְּכֶֽם
+GEN.43.3	9	saying	the man	named	Rowley English check 2026-12-10: Judah quoting the man	לֵאמֹר֙	לֹֽא תִרְא֣וּ פָנַ֔י בִּלְתִּ֖י אֲחִיכֶ֥ם אִתְּכֶֽם
 GEN.43.5	8	said	man	explicit	explicit man (before the verb) at GEN.43.5	אָמַ֤ר	אֵלֵ֙ינוּ֙ לֹֽא תִרְא֣וּ פָנַ֔י בִּלְתִּ֖י אֲחִיכֶ֥ם אִתְּכֶֽם
 GEN.43.6	1	said	Israel	explicit	explicit Israel (after the speech word) at GEN.43.6	וַיֹּ֙אמֶר֙	יִשְׂרָאֵ֔ל לָמָ֥ה הֲרֵעֹתֶ֖ם לִ֑/י לְהַגִּ֣יד לָאִ֔ישׁ הַע֥וֹד לָ/כֶ֖ם
 GEN.43.7	1	said	Joseph	carried	carried Joseph (after the speech word) at GEN.42.23	וַיֹּאמְר֡וּ	שָׁא֣וֹל שָֽׁאַל הָ֠אִישׁ לָ֣/נוּ וּלְמֽוֹלַדְתֵּ֜נוּ לֵאמֹ֗ר הַע֨וֹד אֲבִיכֶ֥ם
@@ -736,7 +736,7 @@ GEN.43.29	9	said	peace	carried	carried peace (after the speech word) at GEN.43.2
 GEN.43.29	14	said	food	carried	carried food (after the speech word) at GEN.43.25	אֲמַרְתֶּ֖ם	אֵלָ֑י וַיֹּאמַ֕ר אֱלֹהִ֥ים יָחְנְךָ֖ בְּנִֽי
 GEN.43.29	16	said	God	explicit	explicit God (after the speech word) at GEN.43.29	וַיֹּאמַ֕ר	אֱלֹהִ֥ים יָחְנְךָ֖ בְּנִֽי
 GEN.43.31	5	said	Joseph	carried	carried Joseph (after the speech word) at GEN.43.30	וַיֹּ֖אמֶר	שִׂ֥ימוּ לָֽחֶם
-GEN.44.1	1	commanded	Joseph	carried	carried Joseph (after the speech word) at GEN.43.30	וַיְצַ֞ו	אֶת אֲשֶׁ֣ר עַל בֵּיתוֹ֮ לֵאמֹר֒ מַלֵּ֞א אֶת אַמְתְּחֹ֤ת
+GEN.44.1	1	commanded	Joseph	named	Rowley English check 2026-12-10: Joseph commanding steward	וַיְצַ֞ו	אֶת אֲשֶׁ֣ר עַל בֵּיתוֹ֮ לֵאמֹר֒ מַלֵּ֞א אֶת אַמְתְּחֹ֤ת
 GEN.44.1	6	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.43.30	לֵאמֹר֒	מַלֵּ֞א אֶת אַמְתְּחֹ֤ת הָֽאֲנָשִׁים֙ אֹ֔כֶל כַּאֲשֶׁ֥ר יוּכְל֖וּן שְׂאֵ֑ת
 GEN.44.2	16	spoke	morning	explicit	explicit morning (after the speech word) at GEN.44.3	דִּבֵּֽר	
 GEN.44.4	8	said	Joseph	explicit	explicit Joseph (before the verb) at GEN.44.4	אָמַר֙	לַֽאֲשֶׁ֣ר עַל בֵּית֔וֹ ק֥וּם רְדֹ֖ף אַחֲרֵ֣י הָֽאֲנָשִׁ֑ים וְהִשַּׂגְתָּם֙
@@ -834,7 +834,7 @@ GEN.50.2	1	commanded	Joseph	explicit	explicit Joseph (after the speech word) at 
 GEN.50.4	4	spoke	Joseph	explicit	explicit Joseph (after the speech word) at GEN.50.4	וַיְדַבֵּ֣ר	יוֹסֵ֔ף אֶל בֵּ֥ית פַּרְעֹ֖ה לֵאמֹ֑ר אִם נָ֨א מָצָ֤אתִי
 GEN.50.4	9	saying	Joseph	named	named Joseph in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	אִם נָ֨א מָצָ֤אתִי חֵן֙ בְּעֵ֣ינֵיכֶ֔ם דַּבְּרוּ נָ֕א בְּאָזְנֵ֥י
 GEN.50.4	15	spoke	Egyptian	carried	carried Egyptian (after the speech word) at GEN.50.3	דַּבְּרוּ	נָ֕א בְּאָזְנֵ֥י פַרְעֹ֖ה לֵאמֹֽר
-GEN.50.4	19	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.50.4	לֵאמֹֽר	
+GEN.50.4	19	saying	Joseph	named	Rowley English check 2026-12-10: commanded speech; Joseph	לֵאמֹֽר	
 GEN.50.5	3	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.50.4	לֵאמֹ֗ר	הִנֵּ֣ה אָנֹכִי֮ מֵת֒ בְּקִבְרִ֗י אֲשֶׁ֨ר כָּרִ֤יתִי לִ/י֙ בְּאֶ֣רֶץ
 GEN.50.6	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.50.6	וַיֹּ֖אמֶר	פַּרְעֹ֑ה עֲלֵ֛ה וּקְבֹ֥ר אֶת אָבִ֖יךָ כַּאֲשֶׁ֥ר הִשְׁבִּיעֶֽךָ
 GEN.50.11	9	said	Pharaoh	carried	carried Pharaoh (after the speech word) at GEN.50.7	וַיֹּ֣אמְר֔וּ	אֵֽבֶל כָּבֵ֥ד זֶ֖ה לְמִצְרָ֑יִם עַל כֵּ֞ן קָרָ֤א שְׁמָהּ֙
@@ -1314,7 +1314,7 @@ EXO.36.5	1	said	man	carried	carried man (after the speech word) at EXO.35.22	ו�
 EXO.36.5	4	saying	Moses	carried	carried Moses (after the speech word) at EXO.36.2	לֵּאמֹ֔ר	מַרְבִּ֥ים הָעָ֖ם לְהָבִ֑יא מִדֵּ֤י הָֽעֲבֹדָה֙ לַמְּלָאכָ֔ה אֲשֶׁר צִוָּ֥ה
 EXO.36.5	12	commanded	YHWH	explicit	explicit YHWH (after the speech word) at EXO.36.5	צִוָּ֥ה	יְהוָ֖ה לַעֲשֹׂ֥ת אֹתָֽהּ
 EXO.36.6	1	commanded	Moses	explicit	explicit Moses (after the speech word) at EXO.36.6	וַיְצַ֣ו	מֹשֶׁ֗ה וַיַּעֲבִ֨ירוּ ק֥וֹל בַּֽמַּחֲנֶה֮ לֵאמֹר֒ אִ֣ישׁ וְאִשָּׁ֗ה אַל
-EXO.36.6	6	saying	Moses	carried	carried Moses (after the speech word) at EXO.36.6	לֵאמֹר֒	אִ֣ישׁ וְאִשָּׁ֗ה אַל יַעֲשׂוּ ע֛וֹד מְלָאכָ֖ה לִתְרוּמַ֣ת הַקֹּ֑דֶשׁ
+EXO.36.6	6	saying	Moses	named	Rowley English check 2026-12-10: proclamation commanded by Moses	לֵאמֹר֒	אִ֣ישׁ וְאִשָּׁ֗ה אַל יַעֲשׂוּ ע֛וֹד מְלָאכָ֖ה לִתְרוּמַ֣ת הַקֹּ֑דֶשׁ
 EXO.38.22	12	commanded	YHWH	explicit	explicit YHWH (after the speech word) at EXO.38.22	צִוָּ֥ה	יְהוָ֖ה אֶת מֹשֶֽׁה
 EXO.39.1	18	commanded	YHWH	explicit	explicit YHWH (after the speech word) at EXO.39.1	צִוָּ֥ה	יְהוָ֖ה אֶת מֹשֶֽׁה
 EXO.39.5	16	commanded	YHWH	explicit	explicit YHWH (after the speech word) at EXO.39.5	צִוָּ֥ה	יְהוָ֖ה אֶת מֹשֶֽׁה
@@ -1871,7 +1871,7 @@ NUM.25.16	5	saying	YHWH	named	named YHWH in this verse; saying continues that sp
 NUM.26.1	1	said	YHWH	explicit	explicit YHWH (after the speech word) at NUM.26.1	וַיֹּ֤אמֶר	יְהוָה֙ אֶל מֹשֶׁ֔ה וְאֶ֧ל אֶלְעָזָ֛ר בֶּן אַהֲרֹ֥ן הַכֹּהֵ֖ן
 NUM.26.1	10	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹֽר	
 NUM.26.3	1	spoke	Moses	explicit	explicit Moses (after the speech word) at NUM.26.3	וַיְדַבֵּ֨ר	מֹשֶׁ֜ה וְאֶלְעָזָ֧ר הַכֹּהֵ֛ן אֹתָ֖ם בְּעַֽרְבֹ֣ת מוֹאָ֑ב עַל יַרְדֵּ֥ן
-NUM.26.3	11	saying	Moses	carried	carried Moses (after the speech word) at NUM.26.3	לֵאמֹֽר	
+NUM.26.3	11	saying	Moses and Eleazar	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹֽר	
 NUM.26.4	6	commanded	YHWH	explicit	explicit YHWH (after the speech word) at NUM.26.4	צִוָּ֨ה	יְהוָ֤ה אֶת מֹשֶׁה֙ וּבְנֵ֣י יִשְׂרָאֵ֔ל הַיֹּצְאִ֖ים מֵאֶ֥רֶץ מִצְרָֽיִם
 NUM.26.9	9	called		not-quotation	not a quotation; this is a label, or the ones called are not speaking. No speaker is stored.	קרואי	הָעֵדָ֗ה אֲשֶׁ֨ר הִצּ֜וּ עַל מֹשֶׁ֤ה וְעַֽל אַהֲרֹן֙ בַּעֲדַת
 NUM.26.52	1	spoke	YHWH	explicit	explicit YHWH (after the speech word) at NUM.26.52	וַיְדַבֵּ֥ר	יְהוָ֖ה אֶל מֹשֶׁ֥ה לֵּאמֹֽר
@@ -1925,13 +1925,13 @@ NUM.32.10	7	saying	YHWH	carried	carried YHWH (after the speech word) at NUM.32.1
 NUM.32.16	3	said	flock	explicit	explicit flock (after the speech word) at NUM.32.16	וַ֣יֹּאמְר֔וּ	גִּדְרֹ֥ת צֹ֛אן נִבְנֶ֥ה לְמִקְנֵ֖נוּ פֹּ֑ה וְעָרִ֖ים לְטַפֵּֽנוּ
 NUM.32.20	1	said	Moses	explicit	explicit Moses (after the speech word) at NUM.32.20	וַיֹּ֤אמֶר	אֲלֵיהֶם֙ מֹשֶׁ֔ה אִֽם תַּעֲשׂ֖וּן אֶת הַדָּבָ֣ר הַזֶּ֑ה אִם
 NUM.32.25	1	said	Gad	explicit	explicit Gad (after the speech word) at NUM.32.25	וַיֹּ֤אמֶר	בְּנֵי גָד֙ וּבְנֵ֣י רְאוּבֵ֔ן אֶל מֹשֶׁ֖ה לֵאמֹ֑ר עֲבָדֶ֣יךָ
-NUM.32.25	8	saying	Gad	carried	carried Gad (after the speech word) at NUM.32.25	לֵאמֹ֑ר	עֲבָדֶ֣יךָ יַעֲשׂ֔וּ כַּאֲשֶׁ֥ר אֲדֹנִ֖י מְצַוֶּֽה
+NUM.32.25	8	saying	the sons of Gad and the sons of Reuben	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹ֑ר	עֲבָדֶ֣יךָ יַעֲשׂ֔וּ כַּאֲשֶׁ֥ר אֲדֹנִ֖י מְצַוֶּֽה
 NUM.32.25	13	commanded		not-quotation	not a quotation; as my lord commands. No words are written	מְצַוֶּֽה	
 NUM.32.27	11	spoke	Gad	carried	carried Gad (after the speech word) at NUM.32.25	דֹּבֵֽר	
 NUM.32.28	1	commanded	Moses	explicit	explicit Moses (after the speech word) at NUM.32.28	וַיְצַ֤ו	לָ/הֶם֙ מֹשֶׁ֔ה אֵ֚ת אֶלְעָזָ֣ר הַכֹּהֵ֔ן וְאֵ֖ת יְהוֹשֻׁ֣עַ בִּן
 NUM.32.29	1	said	Moses	explicit	explicit Moses (after the speech word) at NUM.32.29	וַיֹּ֨אמֶר	מֹשֶׁ֜ה אֲלֵהֶ֗ם אִם יַעַבְר֣וּ בְנֵי גָ֣ד וּבְנֵי רְאוּבֵ֣ן
 NUM.32.31	1	answered	Gad	explicit	explicit Gad (after the speech word) at NUM.32.31	וַיַּֽעֲנ֧וּ	בְנֵי גָ֛ד וּבְנֵ֥י רְאוּבֵ֖ן לֵאמֹ֑ר אֵת֩ אֲשֶׁ֨ר דִּבֶּ֧ר
-NUM.32.31	6	saying	Moses	carried	carried Moses (after the speech word) at NUM.32.29	לֵאמֹ֑ר	אֵת֩ אֲשֶׁ֨ר דִּבֶּ֧ר יְהוָ֛ה אֶל עֲבָדֶ֖יךָ כֵּ֥ן נַעֲשֶֽׂה
+NUM.32.31	6	saying	the sons of Gad and the sons of Reuben	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹ֑ר	אֵת֩ אֲשֶׁ֨ר דִּבֶּ֧ר יְהוָ֛ה אֶל עֲבָדֶ֖יךָ כֵּ֥ן נַעֲשֶֽׂה
 NUM.32.31	9	spoke	YHWH	explicit	explicit YHWH (after the speech word) at NUM.32.31	דִּבֶּ֧ר	יְהוָ֛ה אֶל עֲבָדֶ֖יךָ כֵּ֥ן נַעֲשֶֽׂה
 NUM.32.38	10	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרְא֣וּ	בְשֵׁמֹ֔ת אֶת שְׁמ֥וֹת הֶעָרִ֖ים אֲשֶׁ֥ר בָּנֽוּ
 NUM.32.41	8	called	Nobah	explicit	explicit Nobah (after the speech word) at NUM.32.42	וַיִּקְרָ֥א	אֶתְהֶ֖ן חַוֺּ֥ת יָאִֽיר
@@ -1981,7 +1981,7 @@ DEU.1.11	12	spoke	day	carried	carried day (after the speech word) at DEU.1.10	ד
 DEU.1.14	1	answered	Israel	named	named Israel, the you Moses addresses from DEU.1.1; the verb is you answered	וַֽתַּעֲנ֖וּ	אֹתִ֑י וַתֹּ֣אמְר֔וּ טֽוֹב הַדָּבָ֥ר אֲשֶׁר דִּבַּ֖רְתָּ לַעֲשֽׂוֹת
 DEU.1.14	3	said	Israel	named	named Israel, the you Moses addresses from DEU.1.1; the verb is you said	וַתֹּ֣אמְר֔וּ	טֽוֹב הַדָּבָ֥ר אֲשֶׁר דִּבַּ֖רְתָּ לַעֲשֽׂוֹת
 DEU.1.14	7	spoke	day	carried	carried day (after the speech word) at DEU.1.10	דִּבַּ֖רְתָּ	לַעֲשֽׂוֹת
-DEU.1.16	1	commanded	day	carried	carried day (after the speech word) at DEU.1.10	וָאֲצַוֶּה֙	אֶת שֹׁ֣פְטֵיכֶ֔ם בָּעֵ֥ת הַהִ֖וא לֵאמֹ֑ר שָׁמֹ֤עַ בֵּין אֲחֵיכֶם֙
+DEU.1.16	1	commanded	Moses	named	Rowley English check 2026-12-10: Moses recounting his charge	וָאֲצַוֶּה֙	אֶת שֹׁ֣פְטֵיכֶ֔ם בָּעֵ֥ת הַהִ֖וא לֵאמֹ֑ר שָׁמֹ֤עַ בֵּין אֲחֵיכֶם֙
 DEU.1.16	6	saying	day	carried	carried day (after the speech word) at DEU.1.10	לֵאמֹ֑ר	שָׁמֹ֤עַ בֵּין אֲחֵיכֶם֙ וּשְׁפַטְתֶּ֣ם צֶ֔דֶק בֵּֽין אִ֥ישׁ וּבֵין
 DEU.1.18	1	commanded		not-quotation	not a quotation; I commanded you at that time all the words which you shall do. The words are not quoted on this verb	וָאֲצַוֶּ֥ה	אֶתְכֶ֖ם בָּעֵ֣ת הַהִ֑וא אֵ֥ת כָּל הַדְּבָרִ֖ים אֲשֶׁ֥ר תַּעֲשֽׂוּן
 DEU.1.19	16	commanded	YHWH	explicit	explicit YHWH (after the speech word) at DEU.1.19	צִוָּ֛ה	יְהוָ֥ה אֱלֹהֵ֖ינוּ אֹתָ֑נוּ וַנָּבֹ֕א עַ֖ד קָדֵ֥שׁ בַּרְנֵֽעַ
@@ -2004,7 +2004,7 @@ DEU.1.43	1	spoke	YHWH	carried	carried YHWH (after the speech word) at DEU.1.42	�
 DEU.2.1	8	spoke	YHWH	explicit	explicit YHWH (after the speech word) at DEU.2.1	דִּבֶּ֥ר	יְהוָ֖ה אֵלָ֑י וַנָּ֥סָב אֶת הַר שֵׂעִ֖יר יָמִ֥ים רַבִּֽים
 DEU.2.2	1	said	YHWH	explicit	explicit YHWH (after the speech word) at DEU.2.2	וַיֹּ֥אמֶר	יְהוָ֖ה אֵלַ֥י לֵאמֹֽר
 DEU.2.2	4	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹֽר	
-DEU.2.4	3	commanded	YHWH	carried	carried YHWH (after the speech word) at DEU.2.2	צַ֣ו	לֵאמֹר֒ אַתֶּ֣ם עֹֽבְרִ֗ים בִּגְבוּל֙ אֲחֵיכֶ֣ם בְּנֵי עֵשָׂ֔ו הַיֹּשְׁבִ֖ים
+DEU.2.4	3	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH commanding Moses	צַ֣ו	לֵאמֹר֒ אַתֶּ֣ם עֹֽבְרִ֗ים בִּגְבוּל֙ אֲחֵיכֶ֣ם בְּנֵי עֵשָׂ֔ו הַיֹּשְׁבִ֖ים
 DEU.2.4	4	saying	YHWH	carried	carried YHWH (after the speech word) at DEU.2.2	לֵאמֹר֒	אַתֶּ֣ם עֹֽבְרִ֗ים בִּגְבוּל֙ אֲחֵיכֶ֣ם בְּנֵי עֵשָׂ֔ו הַיֹּשְׁבִ֖ים בְּשֵׂעִ֑יר
 DEU.2.9	1	said	YHWH	explicit	explicit YHWH (after the speech word) at DEU.2.9	וַיֹּ֨אמֶר	יְהוָ֜ה אֵלַ֗י אֶל תָּ֙צַר֙ אֶת מוֹאָ֔ב וְאַל תִּתְגָּ֥ר
 DEU.2.11	7	called	Emim	explicit	explicit Emim (after the speech word) at DEU.2.11	יִקְרְא֥וּ	לָ/הֶ֖ם אֵמִֽים
@@ -2019,9 +2019,9 @@ DEU.3.9	2	called	Sidonian	explicit	explicit Sidonian (before the verb) at DEU.3.
 DEU.3.9	6	called	Senir	explicit	explicit Senir (after the speech word) at DEU.3.9	יִקְרְאוּ	ל֖/וֹ שְׂנִֽיר
 DEU.3.13	17	called	Rapha	explicit	explicit Rapha (after the speech word) at DEU.3.13	יִקָּרֵ֖א	אֶ֥רֶץ רְפָאִֽים
 DEU.3.14	13	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָא֩	אֹתָ֨ם עַל שְׁמ֤וֹ אֶת הַבָּשָׁן֙ חַוֺּ֣ת יָאִ֔יר עַ֖ד
-DEU.3.18	1	commanded	survivor	carried	carried survivor (after the speech word) at DEU.3.3	וָאֲצַ֣ו	אֶתְכֶ֔ם בָּעֵ֥ת הַהִ֖וא לֵאמֹ֑ר יְהוָ֣ה אֱלֹהֵיכֶ֗ם נָתַ֨ן לָ/כֶ֜ם
+DEU.3.18	1	commanded	Moses	named	Rowley English check 2026-12-10: Moses recounting his charge	וָאֲצַ֣ו	אֶתְכֶ֔ם בָּעֵ֥ת הַהִ֖וא לֵאמֹ֑ר יְהוָ֣ה אֱלֹהֵיכֶ֗ם נָתַ֨ן לָ/כֶ֜ם
 DEU.3.18	5	saying	survivor	carried	carried survivor (after the speech word) at DEU.3.3	לֵאמֹ֑ר	יְהוָ֣ה אֱלֹהֵיכֶ֗ם נָתַ֨ן לָ/כֶ֜ם אֶת הָאָ֤רֶץ הַזֹּאת֙ לְרִשְׁתָּ֔הּ
-DEU.3.21	3	commanded	YHWH	carried	carried YHWH (after the speech word) at DEU.3.20	צִוֵּ֔יתִי	בָּעֵ֥ת הַהִ֖וא לֵאמֹ֑ר עֵינֶ֣יךָ הָרֹאֹ֗ת אֵת֩ כָּל אֲשֶׁ֨ר
+DEU.3.21	3	commanded	Moses	named	Rowley English check 2026-12-10: Moses recounting his charge to Joshua	צִוֵּ֔יתִי	בָּעֵ֥ת הַהִ֖וא לֵאמֹ֑ר עֵינֶ֣יךָ הָרֹאֹ֗ת אֵת֩ כָּל אֲשֶׁ֨ר
 DEU.3.21	6	saying	YHWH	carried	carried YHWH (after the speech word) at DEU.3.20	לֵאמֹ֑ר	עֵינֶ֣יךָ הָרֹאֹ֗ת אֵת֩ כָּל אֲשֶׁ֨ר עָשָׂ֜ה יְהוָ֤ה אֱלֹהֵיכֶם֙
 DEU.3.23	6	saying	survivor	carried	carried survivor (after the speech word) at DEU.3.3	לֵאמֹֽר	
 DEU.3.26	8	said	YHWH	explicit	explicit YHWH (after the speech word) at DEU.3.26	וַיֹּ֨אמֶר	יְהוָ֤ה אֵלַי֙ רַב לָ֔/ךְ אַל תּ֗וֹסֶף דַּבֵּ֥ר אֵלַ֛י
@@ -2130,7 +2130,7 @@ DEU.15.5	16	commanded		not-quotation	not a quotation; if you carefully listen to
 DEU.15.6	6	spoke	YHWH	carried	carried YHWH (after the speech word) at DEU.15.4	דִּבֶּר	לָ֑/ךְ וְהַֽעֲבַטְתָּ֞ גּוֹיִ֣ם רַבִּ֗ים וְאַתָּה֙ לֹ֣א תַעֲבֹ֔ט וּמָֽשַׁלְתָּ֙
 DEU.15.9	9	saying	word	carried	carried word (after the speech word) at DEU.15.9	לֵאמֹ֗ר	קָֽרְבָ֣ה שְׁנַֽת הַשֶּׁבַע֮ שְׁנַ֣ת הַשְּׁמִטָּה֒ וְרָעָ֣ה עֵֽינְךָ֗ בְּאָחִ֙יךָ֙
 DEU.15.9	22	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וְקָרָ֤א	עָלֶ֙יךָ֙ אֶל יְהוָ֔ה וְהָיָ֥ה בְ/ךָ֖ חֵֽטְא
-DEU.15.11	10	commanded	YHWH	carried	carried YHWH (after the speech word) at DEU.15.10	מְצַוְּךָ֙	לֵאמֹ֔ר פָּ֠תֹחַ תִּפְתַּ֨ח אֶת יָדְךָ֜ לְאָחִ֧יךָ לַעֲנִיֶּ֛ךָ וּלְאֶבְיֹנְךָ֖
+DEU.15.11	10	commanded	Moses	named	Rowley English check 2026-12-10: Moses speaking	מְצַוְּךָ֙	לֵאמֹ֔ר פָּ֠תֹחַ תִּפְתַּ֨ח אֶת יָדְךָ֜ לְאָחִ֧יךָ לַעֲנִיֶּ֛ךָ וּלְאֶבְיֹנְךָ֖
 DEU.15.11	11	saying	YHWH	carried	carried YHWH (after the speech word) at DEU.15.10	לֵאמֹ֔ר	פָּ֠תֹחַ תִּפְתַּ֨ח אֶת יָדְךָ֜ לְאָחִ֧יךָ לַעֲנִיֶּ֛ךָ וּלְאֶבְיֹנְךָ֖ בְּאַרְצֶֽךָ
 DEU.15.15	13	commanded		not-quotation	not a quotation; therefore I command you this thing today. The thing is the release already given. No new quotation opens on this verb	מְצַוְּךָ֛	אֶת הַדָּבָ֥ר הַזֶּ֖ה הַיּֽוֹם
 DEU.15.16	3	said	day	carried	carried day (before the verb) at DEU.15.15	יֹאמַ֣ר	אֵלֶ֔יךָ לֹ֥א אֵצֵ֖א מֵעִמָּ֑ךְ כִּ֤י אֲהֵֽבְךָ֙ וְאֶת בֵּיתֶ֔ךָ
@@ -2155,7 +2155,7 @@ DEU.18.21	10	spoke	YHWH	explicit	explicit YHWH (after the speech word) at DEU.18
 DEU.18.22	2	spoke	prophet	explicit	explicit prophet (after the speech word) at DEU.18.22	יְדַבֵּ֨ר	הַנָּבִ֜יא בְּשֵׁ֣ם יְהוָ֗ה וְלֹֽא יִהְיֶ֤ה הַדָּבָר֙ וְלֹ֣א יָב֔וֹא
 DEU.18.22	15	spoke	YHWH	explicit	explicit YHWH (after the speech word) at DEU.18.22	דִבְּר֖וֹ	יְהוָ֑ה בְּזָדוֹן֙ דִּבְּר֣וֹ הַנָּבִ֔יא לֹ֥א תָג֖וּר מִמֶּֽנּוּ
 DEU.18.22	18	spoke	prophet	explicit	explicit prophet (after the speech word) at DEU.18.22	דִּבְּר֣וֹ	הַנָּבִ֔יא לֹ֥א תָג֖וּר מִמֶּֽנּוּ
-DEU.19.7	4	commanded	soul	carried	carried soul (after the speech word) at DEU.19.6	מְצַוְּךָ֖	לֵאמֹ֑ר שָׁלֹ֥שׁ עָרִ֖ים תַּבְדִּ֥יל לָֽ/ךְ
+DEU.19.7	4	commanded	Moses	named	Rowley English check 2026-12-10: Moses speaking	מְצַוְּךָ֖	לֵאמֹ֑ר שָׁלֹ֥שׁ עָרִ֖ים תַּבְדִּ֥יל לָֽ/ךְ
 DEU.19.7	5	saying	soul	carried	carried soul (after the speech word) at DEU.19.6	לֵאמֹ֑ר	שָׁלֹ֥שׁ עָרִ֖ים תַּבְדִּ֥יל לָֽ/ךְ
 DEU.19.8	16	spoke	YHWH	carried	carried YHWH (after the speech word) at DEU.19.8	דִּבֶּ֖ר	לָתֵ֥ת לַאֲבֹתֶֽיךָ
 DEU.19.9	10	commanded		not-quotation	not a quotation; if you keep all this commandment to do it, which I command you today. The words are not quoted on this verb	מְצַוְּךָ֮	הַיּוֹם֒ לְאַהֲבָ֞ה אֶת יְהוָ֧ה אֱלֹהֶ֛יךָ וְלָלֶ֥כֶת בִּדְרָכָ֖יו כָּל
@@ -2171,7 +2171,7 @@ DEU.20.9	4	spoke	heart	carried	carried heart (before the verb) at DEU.20.8	לְ�
 DEU.20.10	7	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וְקָרָ֥אתָ	אֵלֶ֖יהָ לְשָׁלֽוֹם
 DEU.20.11	4	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	תַּֽעַנְךָ֔	וּפָתְחָ֖ה לָ֑/ךְ וְהָיָ֞ה כָּל הָעָ֣ם הַנִּמְצָא בָ֗/הּ יִהְי֥וּ
 DEU.20.17	11	commanded	YHWH	explicit	explicit YHWH (after the speech word) at DEU.20.17	צִוְּךָ֖	יְהוָ֥ה אֱלֹהֶֽיךָ
-DEU.21.7	1	answered	priest	carried	carried priest (after the speech word) at DEU.21.5	וְעָנ֖וּ	וְאָמְר֑וּ יָדֵ֗ינוּ לֹ֤א שפכה אֶת הַדָּ֣ם הַזֶּ֔ה וְעֵינֵ֖ינוּ
+DEU.21.7	1	answered	the elders of that city	named	Rowley English check 2026-12-10: elders nearest slain man	וְעָנ֖וּ	וְאָמְר֑וּ יָדֵ֗ינוּ לֹ֤א שפכה אֶת הַדָּ֣ם הַזֶּ֔ה וְעֵינֵ֖ינוּ
 DEU.21.7	2	said	priest	carried	carried priest (after the speech word) at DEU.21.5	וְאָמְר֑וּ	יָדֵ֗ינוּ לֹ֤א שפכה אֶת הַדָּ֣ם הַזֶּ֔ה וְעֵינֵ֖ינוּ לֹ֥א
 DEU.21.20	1	said	son	carried	carried son (after the speech word) at DEU.21.15	וְאָמְר֞וּ	אֶל זִקְנֵ֣י עִיר֗וֹ בְּנֵ֤נוּ זֶה֙ סוֹרֵ֣ר וּמֹרֶ֔ה אֵינֶ֥נּוּ
 DEU.22.14	9	said	man	carried	carried man (after the speech word) at DEU.22.13	וְאָמַ֗ר	אֶת הָאִשָּׁ֤ה הַזֹּאת֙ לָקַ֔חְתִּי וָאֶקְרַ֣ב אֵלֶ֔יהָ וְלֹא מָצָ֥אתִי
@@ -2186,11 +2186,11 @@ DEU.25.7	13	said	folly	carried	carried folly (after the speech word) at DEU.22.2
 DEU.25.8	1	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וְקָֽרְאוּ	ל֥/וֹ זִקְנֵי עִיר֖וֹ וְדִבְּר֣וּ אֵלָ֑יו וְעָמַ֣ד וְאָמַ֔ר לֹ֥א
 DEU.25.8	5	spoke	brother	carried	carried brother (after the speech word) at DEU.25.5	וְדִבְּר֣וּ	אֵלָ֑יו וְעָמַ֣ד וְאָמַ֔ר לֹ֥א חָפַ֖צְתִּי לְקַחְתָּֽהּ
 DEU.25.8	8	said	man	carried	carried man (after the speech word) at DEU.25.7	וְאָמַ֔ר	לֹ֥א חָפַ֖צְתִּי לְקַחְתָּֽהּ
-DEU.25.9	12	answered	folly	carried	carried folly (after the speech word) at DEU.22.21	וְעָֽנְתָה֙	וְאָ֣מְרָ֔ה כָּ֚כָה יֵעָשֶׂ֣ה לָאִ֔ישׁ אֲשֶׁ֥ר לֹא יִבְנֶ֖ה אֶת
+DEU.25.9	12	answered	his brother's wife	named	Rowley English check 2026-12-10: brother's wife	וְעָֽנְתָה֙	וְאָ֣מְרָ֔ה כָּ֚כָה יֵעָשֶׂ֣ה לָאִ֔ישׁ אֲשֶׁ֥ר לֹא יִבְנֶ֖ה אֶת
 DEU.25.9	13	said	folly	carried	carried folly (after the speech word) at DEU.22.21	וְאָ֣מְרָ֔ה	כָּ֚כָה יֵעָשֶׂ֣ה לָאִ֔ישׁ אֲשֶׁ֥ר לֹא יִבְנֶ֖ה אֶת בֵּ֥ית
 DEU.25.10	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וְנִקְרָ֥א	שְׁמ֖וֹ בְּיִשְׂרָאֵ֑ל בֵּ֖ית חֲל֥וּץ הַנָּֽעַל
 DEU.26.3	8	said	YHWH	carried	carried YHWH (after the speech word) at DEU.26.2	וְאָמַרְתָּ֣	אֵלָ֗יו הִגַּ֤דְתִּי הַיּוֹם֙ לַיהוָ֣ה אֱלֹהֶ֔יךָ כִּי בָ֙אתִי֙ אֶל
-DEU.26.5	1	answered	priest	carried	carried priest (after the speech word) at DEU.26.4	וְעָנִ֨יתָ	וְאָמַרְתָּ֜ לִפְנֵ֣י יְהוָ֣ה אֱלֹהֶ֗יךָ אֲרַמִּי֙ אֹבֵ֣ד אָבִ֔י וַיֵּ֣רֶד
+DEU.26.5	1	answered	Israel	named	Rowley English check 2026-12-10: Israelite worshiper	וְעָנִ֨יתָ	וְאָמַרְתָּ֜ לִפְנֵ֣י יְהוָ֣ה אֱלֹהֶ֗יךָ אֲרַמִּי֙ אֹבֵ֣ד אָבִ֔י וַיֵּ֣רֶד
 DEU.26.5	2	said	priest	carried	carried priest (after the speech word) at DEU.26.4	וְאָמַרְתָּ֜	לִפְנֵ֣י יְהוָ֣ה אֱלֹהֶ֗יךָ אֲרַמִּי֙ אֹבֵ֣ד אָבִ֔י וַיֵּ֣רֶד מִצְרַ֔יְמָה
 DEU.26.13	1	said	YHWH	carried	carried YHWH (after the speech word) at DEU.26.11	וְאָמַרְתָּ֡	לִפְנֵי֩ יְהוָ֨ה אֱלֹהֶ֜יךָ בִּעַ֧רְתִּי הַקֹּ֣דֶשׁ מִן הַבַּ֗יִת וְגַ֨ם
 DEU.26.13	18	commanded		not-quotation	not a quotation; I have done according to all that you commanded me. It points back	צִוִּיתָ֑נִי	לֹֽא עָבַ֥רְתִּי מִמִּצְוֺתֶ֖יךָ וְלֹ֥א שָׁכָֽחְתִּי
@@ -2201,12 +2201,12 @@ DEU.26.18	2	said	day	explicit	explicit day (after the speech word) at DEU.26.18	
 DEU.26.18	9	spoke	day	carried	carried day (after the speech word) at DEU.26.18	דִּבֶּר	לָ֑/ךְ וְלִשְׁמֹ֖ר כָּל מִצְוֺתָֽיו
 DEU.26.19	17	spoke	day	carried	carried day (after the speech word) at DEU.26.18	דִּבֵּֽר	
 DEU.27.1	1	commanded	Moses	explicit	explicit Moses (after the speech word) at DEU.27.1	וַיְצַ֤ו	מֹשֶׁה֙ וְזִקְנֵ֣י יִשְׂרָאֵ֔ל אֶת הָעָ֖ם לֵאמֹ֑ר שָׁמֹר֙ אֶת
-DEU.27.1	7	saying	Moses	carried	carried Moses (after the speech word) at DEU.27.1	לֵאמֹ֑ר	שָׁמֹר֙ אֶת כָּל הַמִּצְוָ֔ה אֲשֶׁ֧ר אָנֹכִ֛י מְצַוֶּ֥ה אֶתְכֶ֖ם
+DEU.27.1	7	saying	Moses and the elders of Israel	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹ֑ר	שָׁמֹר֙ אֶת כָּל הַמִּצְוָ֔ה אֲשֶׁ֧ר אָנֹכִ֛י מְצַוֶּ֥ה אֶתְכֶ֖ם
 DEU.27.1	14	commanded		not-quotation	not a quotation; keep all the commandment which I command you today. The words are not quoted on this verb	מְצַוֶּ֥ה	אֶתְכֶ֖ם הַיּֽוֹם
 DEU.27.3	24	spoke	YHWH	explicit	explicit YHWH (after the speech word) at DEU.27.3	דִּבֶּ֛ר	יְהוָ֥ה אֱלֹהֵֽי אֲבֹתֶ֖יךָ לָֽ/ךְ
 DEU.27.4	11	commanded		not-quotation	not a quotation; as I command you today. You shall set up these stones on Mount Ebal. It points at the act. No quotation opens on this verb	מְצַוֶּ֥ה	אֶתְכֶ֛ם הַיּ֖וֹם בְּהַ֣ר עֵיבָ֑ל וְשַׂדְתָּ֥ אוֹתָ֖ם בַּשִּֽׂיד
 DEU.27.9	1	spoke	Moses	explicit	explicit Moses (after the speech word) at DEU.27.9	וַיְדַבֵּ֤ר	מֹשֶׁה֙ וְהַכֹּהֲנִ֣ים הַלְוִיִּ֔ם אֶ֥ל כָּל יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַסְכֵּ֤ת
-DEU.27.9	8	saying	Moses	carried	carried Moses (after the speech word) at DEU.27.9	לֵאמֹ֑ר	הַסְכֵּ֤ת וּשְׁמַע֙ יִשְׂרָאֵ֔ל הַיּ֤וֹם הַזֶּה֙ נִהְיֵ֣יתָֽ לְעָ֔ם לַיהוָ֖ה
+DEU.27.9	8	saying	Moses and the priests, the Levites	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹ֑ר	הַסְכֵּ֤ת וּשְׁמַע֙ יִשְׂרָאֵ֔ל הַיּ֤וֹם הַזֶּה֙ נִהְיֵ֣יתָֽ לְעָ֔ם לַיהוָ֖ה
 DEU.27.10	12	commanded		not-quotation	not a quotation; you shall listen to the voice of YHWH your God and do his commandments and his statutes which I command you today. It points back	מְצַוְּךָ֖	הַיּֽוֹם
 DEU.27.11	1	commanded	Moses	explicit	explicit Moses (after the speech word) at DEU.27.11	וַיְצַ֤ו	מֹשֶׁה֙ אֶת הָעָ֔ם בַּיּ֥וֹם הַה֖וּא לֵאמֹֽר
 DEU.27.11	7	saying	Moses	named	named Moses in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹֽר	
@@ -2265,7 +2265,7 @@ DEU.31.14	15	commanded		not-quotation	not a quotation; that I may command him. M
 DEU.31.16	1	said	YHWH	explicit	explicit YHWH (after the speech word) at DEU.31.16	וַיֹּ֤אמֶר	יְהוָה֙ אֶל מֹשֶׁ֔ה הִנְּךָ֥ שֹׁכֵ֖ב עִם אֲבֹתֶ֑יךָ וְקָם֩
 DEU.31.17	16	said	this people	named	named this people from DEU.31.16; he shall say on that day, My God is not in my midst. YHWH is speaking to Moses. This verb has no subject noun	וְאָמַר֙	בַּיּ֣וֹם הַה֔וּא הֲלֹ֗א עַ֣ל כִּֽי אֵ֤ין אֱלֹהַי֙ בְּקִרְבִּ֔י
 DEU.31.21	8	answered	song	explicit	explicit song (after the speech word) at DEU.31.21	וְ֠עָנְתָה	הַשִּׁירָ֨ה הַזֹּ֤את לְפָנָיו֙ לְעֵ֔ד כִּ֛י לֹ֥א תִשָּׁכַ֖ח מִפִּ֣י
-DEU.31.23	1	commanded	Moses	carried	carried Moses (after the speech word) at DEU.31.22	וַיְצַ֞ו	אֶת יְהוֹשֻׁ֣עַ בִּן נ֗וּן וַיֹּאמֶר֮ חֲזַ֣ק וֶֽאֱמָץ֒ כִּ֣י
+DEU.31.23	1	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH commissioning Joshua	וַיְצַ֞ו	אֶת יְהוֹשֻׁ֣עַ בִּן נ֗וּן וַיֹּאמֶר֮ חֲזַ֣ק וֶֽאֱמָץ֒ כִּ֣י
 DEU.31.23	6	said	Moses	carried	carried Moses (after the speech word) at DEU.31.22	וַיֹּאמֶר֮	חֲזַ֣ק וֶֽאֱמָץ֒ כִּ֣י אַתָּ֗ה תָּבִיא֙ אֶת בְּנֵ֣י יִשְׂרָאֵ֔ל
 DEU.31.25	1	commanded	Moses	explicit	explicit Moses (after the speech word) at DEU.31.25	וַיְצַ֤ו	מֹשֶׁה֙ אֶת הַלְוִיִּ֔ם נֹ֥שְׂאֵ֛י אֲר֥וֹן בְּרִית יְהוָ֖ה לֵאמֹֽר
 DEU.31.25	9	saying	Moses	named	named Moses in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹֽר	
@@ -2273,7 +2273,7 @@ DEU.31.28	8	spoke	Moses	carried	carried Moses (after the speech word) at DEU.31.
 DEU.31.29	12	commanded		not-quotation	not a quotation; you will do evil after my death, because you will turn aside from the way which I have commanded you. It points back	צִוִּ֖יתִי	אֶתְכֶ֑ם וְקָרָ֨את אֶתְכֶ֤ם הָֽרָעָה֙ בְּאַחֲרִ֣ית הַיָּמִ֔ים כִּֽי תַעֲשׂ֤וּ
 DEU.31.30	1	spoke	Moses	explicit	explicit Moses (after the speech word) at DEU.31.30	וַיְדַבֵּ֣ר	מֹשֶׁ֗ה בְּאָזְנֵי֙ כָּל קְהַ֣ל יִשְׂרָאֵ֔ל אֶת דִּבְרֵ֥י הַשִּׁירָ֖ה
 DEU.32.1	3	spoke	Moses	carried	carried Moses (after the speech word) at DEU.31.30	וַאֲדַבֵּ֑רָה	וְתִשְׁמַ֥ע הָאָ֖רֶץ אִמְרֵי פִֽי
-DEU.32.3	4	called	Moses	carried	carried Moses (after the speech word) at DEU.31.30	אֶקְרָ֑א	הָב֥וּ גֹ֖דֶל לֵאלֹהֵֽינוּ
+DEU.32.3	4	called	Moses	named	Rowley English check 2026-12-10: Song of Moses	אֶקְרָ֑א	הָב֥וּ גֹ֖דֶל לֵאלֹהֵֽינוּ
 DEU.32.7	12	said	word	carried	carried word (after the speech word) at DEU.30.1	וְיֹ֥אמְרוּ	לָֽ/ךְ
 DEU.32.20	1	said	YHWH	carried	carried YHWH (after the speech word) at DEU.32.19	וַיֹּ֗אמֶר	אַסְתִּ֤ירָה פָנַי֙ מֵהֶ֔ם אֶרְאֶ֖ה מָ֣ה אַחֲרִיתָ֑ם כִּ֣י ד֤וֹר
 DEU.32.26	1	said	YHWH	carried	carried YHWH (after the speech word) at DEU.32.19	אָמַ֖רְתִּי	אַפְאֵיהֶ֑ם אַשְׁבִּ֥יתָה מֵאֱנ֖וֹשׁ זִכְרָֽם
@@ -2343,7 +2343,7 @@ JOS.3.9	1	said	Joshua	explicit	explicit Joshua (after the speech word) at JOS.3.
 JOS.3.10	1	said	Joshua	explicit	explicit Joshua (after the speech word) at JOS.3.10	וַיֹּ֣אמֶר	יְהוֹשֻׁ֔עַ בְּזֹאת֙ תֵּֽדְע֔וּן כִּ֛י אֵ֥ל חַ֖י בְּקִרְבְּכֶ֑ם וְהוֹרֵ֣שׁ
 JOS.4.1	9	said	YHWH	explicit	explicit YHWH (after the speech word) at JOS.4.1	וַיֹּ֣אמֶר	יְהוָ֔ה אֶל יְהוֹשֻׁ֖עַ לֵאמֹֽר
 JOS.4.1	13	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹֽר	
-JOS.4.3	1	commanded	priest	carried	carried priest (after the speech word) at JOS.3.17	וְצַוּ֣וּ	אוֹתָם֮ לֵאמֹר֒ שְׂאֽוּ לָ/כֶ֨ם מִזֶּ֜ה מִתּ֣וֹךְ הַיַּרְדֵּ֗ן מִמַּצַּב֙
+JOS.4.3	1	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH commanding Joshua	וְצַוּ֣וּ	אוֹתָם֮ לֵאמֹר֒ שְׂאֽוּ לָ/כֶ֨ם מִזֶּ֜ה מִתּ֣וֹךְ הַיַּרְדֵּ֗ן מִמַּצַּב֙
 JOS.4.3	3	saying	YHWH	carried	carried YHWH (after the speech word) at JOS.4.1	לֵאמֹר֒	שְׂאֽוּ לָ/כֶ֨ם מִזֶּ֜ה מִתּ֣וֹךְ הַיַּרְדֵּ֗ן מִמַּצַּב֙ רַגְלֵ֣י הַכֹּהֲנִ֔ים
 JOS.4.4	1	called	Joshua	explicit	explicit Joshua (after the speech word) at JOS.4.4	וַיִּקְרָ֣א	יְהוֹשֻׁ֗עַ אֶל שְׁנֵ֤ים הֶֽעָשָׂר֙ אִ֔ישׁ אֲשֶׁ֥ר הֵכִ֖ין מִבְּנֵ֣י
 JOS.4.5	1	said	Joshua	explicit	explicit Joshua (after the speech word) at JOS.4.5	וַיֹּ֤אמֶר	לָ/הֶם֙ יְהוֹשֻׁ֔עַ עִ֠בְרוּ לִפְנֵ֨י אֲר֧וֹן יְהוָ֛ה אֱלֹֽהֵיכֶ֖ם אֶל
@@ -2424,8 +2424,8 @@ JOS.9.21	13	spoke	mist	explicit	explicit mist (after the speech word) at JOS.9.2
 JOS.9.22	1	called	Joshua	explicit	explicit Joshua (after the speech word) at JOS.9.22	וַיִּקְרָ֤א	לָ/הֶם֙ יְהוֹשֻׁ֔עַ וַיְדַבֵּ֥ר אֲלֵיהֶ֖ם לֵאמֹ֑ר לָמָּה֩ רִמִּיתֶ֨ם אֹתָ֜נוּ
 JOS.9.22	4	spoke	Joshua	carried	carried Joshua (after the speech word) at JOS.9.22	וַיְדַבֵּ֥ר	אֲלֵיהֶ֖ם לֵאמֹ֑ר לָמָּה֩ רִמִּיתֶ֨ם אֹתָ֜נוּ לֵאמֹ֗ר רְחוֹקִ֨ים אֲנַ֤חְנוּ
 JOS.9.22	6	saying	Joshua	named	named Joshua in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	לָמָּה֩ רִמִּיתֶ֨ם אֹתָ֜נוּ לֵאמֹ֗ר רְחוֹקִ֨ים אֲנַ֤חְנוּ מִכֶּם֙ מְאֹ֔ד
-JOS.9.22	10	saying	Joshua	carried	carried Joshua (after the speech word) at JOS.9.22	לֵאמֹ֗ר	רְחוֹקִ֨ים אֲנַ֤חְנוּ מִכֶּם֙ מְאֹ֔ד וְאַתֶּ֖ם בְּקִרְבֵּ֥נוּ יֹשְׁבִֽים
-JOS.9.24	1	answered	tree	carried	carried tree (after the speech word) at JOS.9.21	וַיַּעֲנ֨וּ	אֶת יְהוֹשֻׁ֜עַ וַיֹּאמְר֗וּ כִּי֩ הֻגֵּ֨ד הֻגַּ֤ד לַעֲבָדֶ֙יךָ֙ אֵת֩
+JOS.9.22	10	saying	the Hivites	named	Rowley English check 2026-12-10: Joshua quoting the Hivites (9:7)	לֵאמֹ֗ר	רְחוֹקִ֨ים אֲנַ֤חְנוּ מִכֶּם֙ מְאֹ֔ד וְאַתֶּ֖ם בְּקִרְבֵּ֥נוּ יֹשְׁבִֽים
+JOS.9.24	1	answered	the Hivites	named	Rowley English check 2026-12-10: the Hivites (9:7)	וַיַּעֲנ֨וּ	אֶת יְהוֹשֻׁ֜עַ וַיֹּאמְר֗וּ כִּי֩ הֻגֵּ֨ד הֻגַּ֤ד לַעֲבָדֶ֙יךָ֙ אֵת֩
 JOS.9.24	4	said	tree	carried	carried tree (after the speech word) at JOS.9.21	וַיֹּאמְר֗וּ	כִּי֩ הֻגֵּ֨ד הֻגַּ֤ד לַעֲבָדֶ֙יךָ֙ אֵת֩ אֲשֶׁ֨ר צִוָּ֜ה יְהוָ֤ה
 JOS.9.24	11	commanded	YHWH	explicit	explicit YHWH (after the speech word) at JOS.9.24	צִוָּ֜ה	יְהוָ֤ה אֱלֹהֶ֙יךָ֙ אֶת מֹשֶׁ֣ה עַבְדּ֔וֹ לָתֵ֤ת לָ/כֶם֙ אֶת
 JOS.10.3	22	saying	Jerusalem	carried	carried Jerusalem (after the speech word) at JOS.10.3	לֵאמֹֽר	
@@ -2582,7 +2582,7 @@ JDG.6.8	11	said	YHWH	explicit	explicit YHWH (after the speech word) at JDG.6.8	�
 JDG.6.10	1	said	YHWH	carried	carried YHWH (after the speech word) at JDG.6.8	וָאֹמְרָ֣ה	לָ/כֶ֗ם אֲנִי֙ יְהוָ֣ה אֱלֹהֵיכֶ֔ם לֹ֤א תִֽירְאוּ֙ אֶת אֱלֹהֵ֣י
 JDG.6.12	5	said	YHWH	explicit	explicit YHWH (after the speech word) at JDG.6.12	וַיֹּ֣אמֶר	אֵלָ֔יו יְהוָ֥ה עִמְּךָ֖ גִּבּ֥וֹר הֶחָֽיִל
 JDG.6.13	1	said	Gideon	explicit	explicit Gideon (after the speech word) at JDG.6.13	וַיֹּ֨אמֶר	אֵלָ֤יו גִּדְעוֹן֙ בִּ֣י אֲדֹנִ֔י וְיֵ֤שׁ יְהוָה֙ עִמָּ֔נוּ וְלָ֥מָּה
-JDG.6.13	20	saying	Gideon	carried	carried Gideon (after the speech word) at JDG.6.13	לֵאמֹ֗ר	הֲלֹ֤א מִמִּצְרַ֙יִם֙ הֶעֱלָ֣נוּ יְהוָ֔ה וְעַתָּה֙ נְטָשָׁ֣נוּ יְהוָ֔ה וַֽיִּתְּנֵ֖נוּ
+JDG.6.13	20	saying	our fathers	named	Rowley English check 2026-12-10: Gideon quoting the fathers	לֵאמֹ֗ר	הֲלֹ֤א מִמִּצְרַ֙יִם֙ הֶעֱלָ֣נוּ יְהוָ֔ה וְעַתָּה֙ נְטָשָׁ֣נוּ יְהוָ֔ה וַֽיִּתְּנֵ֖נוּ
 JDG.6.14	4	said	YHWH	carried	carried YHWH (after the speech word) at JDG.6.14	וַיֹּ֗אמֶר	לֵ֚ךְ בְּכֹחֲךָ֣ זֶ֔ה וְהוֹשַׁעְתָּ֥ אֶת יִשְׂרָאֵ֖ל מִכַּ֣ף מִדְיָ֑ן
 JDG.6.15	1	said	YHWH	carried	carried YHWH (after the speech word) at JDG.6.14	וַיֹּ֤אמֶר	אֵלָיו֙ בִּ֣י אֲדֹנָ֔י בַּמָּ֥ה אוֹשִׁ֖יעַ אֶת יִשְׂרָאֵ֑ל הִנֵּ֤ה
 JDG.6.16	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JDG.6.16	וַיֹּ֤אמֶר	אֵלָיו֙ יְהוָ֔ה כִּ֥י אֶהְיֶ֖ה עִמָּ֑ךְ וְהִכִּיתָ֥ אֶת מִדְיָ֖ן
@@ -2607,8 +2607,8 @@ JDG.6.37	25	spoke	dew	carried	carried dew (before the verb) at JDG.6.37	דִּב
 JDG.6.39	1	said	Gideon	explicit	explicit Gideon (after the speech word) at JDG.6.39	וַיֹּ֤אמֶר	גִּדְעוֹן֙ אֶל הָ֣אֱלֹהִ֔ים אַל יִ֤חַר אַפְּךָ֙ בִּ֔/י וַאֲדַבְּרָ֖ה
 JDG.6.39	9	spoke	Gideon	carried	carried Gideon (after the speech word) at JDG.6.39	וַאֲדַבְּרָ֖ה	אַ֣ךְ הַפָּ֑עַם אֲנַסֶּ֤ה נָּא רַק הַפַּ֙עַם֙ בַּגִּזָּ֔ה יְהִי
 JDG.7.2	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JDG.7.2	וַיֹּ֤אמֶר	יְהוָה֙ אֶל גִּדְע֔וֹן רַ֗ב הָעָם֙ אֲשֶׁ֣ר אִתָּ֔ךְ מִתִּתִּ֥י
-JDG.7.2	17	saying	Israel	carried	carried Israel (after the speech word) at JDG.7.2	לֵאמֹ֔ר	יָדִ֖י הוֹשִׁ֥יעָה לִּֽ/י
-JDG.7.3	2	called	Israel	carried	carried Israel (after the speech word) at JDG.7.2	קְרָ֨א	נָ֜א בְּאָזְנֵ֤י הָעָם֙ לֵאמֹ֔ר מִֽי יָרֵ֣א וְחָרֵ֔ד יָשֹׁ֥ב
+JDG.7.2	17	saying	Israel	named	Rowley English check 2026-12-10: YHWH quoting Israel	לֵאמֹ֔ר	יָדִ֖י הוֹשִׁ֥יעָה לִּֽ/י
+JDG.7.3	2	called	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	קְרָ֨א	נָ֜א בְּאָזְנֵ֤י הָעָם֙ לֵאמֹ֔ר מִֽי יָרֵ֣א וְחָרֵ֔ד יָשֹׁ֥ב
 JDG.7.3	6	saying	Israel	carried	carried Israel (after the speech word) at JDG.7.2	לֵאמֹ֔ר	מִֽי יָרֵ֣א וְחָרֵ֔ד יָשֹׁ֥ב וְיִצְפֹּ֖ר מֵהַ֣ר הַגִּלְעָ֑ד וַיָּ֣שָׁב
 JDG.7.4	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JDG.7.4	וַיֹּ֨אמֶר	יְהוָ֜ה אֶל גִּדְע֗וֹן עוֹד֮ הָעָ֣ם רָב֒ הוֹרֵ֤ד אוֹתָם֙
 JDG.7.4	17	said	YHWH	carried	carried YHWH (after the speech word) at JDG.7.4	אֹמַ֨ר	אֵלֶ֜יךָ זֶ֣ה יֵלֵ֣ךְ אִתָּ֗ךְ ה֚וּא יֵלֵ֣ךְ אִתָּ֔ךְ וְכֹ֨ל
@@ -2869,7 +2869,7 @@ JDG.21.16	1	said	Israel	carried	carried Israel (after the speech word) at JDG.21
 JDG.21.17	1	said	Israel	carried	carried Israel (after the speech word) at JDG.21.6	וַיֹּ֣אמְר֔וּ	יְרֻשַּׁ֥ת פְּלֵיטָ֖ה לְבִנְיָמִ֑ן וְלֹֽא יִמָּחֶ֥ה שֵׁ֖בֶט מִיִּשְׂרָאֵֽל
 JDG.21.18	12	saying	tribe	carried	carried tribe (after the speech word) at JDG.21.17	לֵאמֹ֔ר	אָר֕וּר נֹתֵ֥ן אִשָּׁ֖ה לְבִנְיָמִֽן
 JDG.21.19	1	said	Israel	carried	carried Israel (after the speech word) at JDG.21.18	וַיֹּאמְר֡וּ	הִנֵּה֩ חַג יְהוָ֨ה בְּשִׁל֜וֹ מִיָּמִ֣ים יָמִ֗ימָה אֲשֶׁ֞ר מִצְּפ֤וֹנָה
-JDG.21.20	1	commanded	Israel	carried	carried Israel (after the speech word) at JDG.21.18	ויצו	אֶת בְּנֵ֥י בִנְיָמִ֖ן לֵאמֹ֑ר לְכ֖וּ וַאֲרַבְתֶּ֥ם בַּכְּרָמִֽים
+JDG.21.20	1	commanded	the elders of the congregation	named	Rowley English check 2026-12-10: elders from 21:16	ויצו	אֶת בְּנֵ֥י בִנְיָמִ֖ן לֵאמֹ֑ר לְכ֖וּ וַאֲרַבְתֶּ֥ם בַּכְּרָמִֽים
 JDG.21.20	5	saying	tribe	carried	carried tribe (after the speech word) at JDG.21.17	לֵאמֹ֑ר	לְכ֖וּ וַאֲרַבְתֶּ֥ם בַּכְּרָמִֽים
 JDG.21.22	9	said	Shiloh	carried	carried Shiloh (after the speech word) at JDG.21.21	וְאָמַ֤רְנוּ	אֲלֵיהֶם֙ חָנּ֣וּנוּ אוֹתָ֔ם כִּ֣י לֹ֥א לָקַ֛חְנוּ אִ֥ישׁ אִשְׁתּ֖וֹ
 RUT.1.8	1	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.1.8	וַתֹּ֤אמֶר	נָעֳמִי֙ לִשְׁתֵּ֣י כַלֹּתֶ֔יהָ לֵ֣כְנָה שֹּׁ֔בְנָה אִשָּׁ֖ה לְבֵ֣ית אִמָּ֑הּ
@@ -3052,13 +3052,13 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1SA.9.6	1	said	Saul	carried	carried Saul (before the verb) at 1SA.9.5	וַיֹּ֣אמֶר	ל֗/וֹ הִנֵּה נָ֤א אִישׁ אֱלֹהִים֙ בָּעִ֣יר הַזֹּ֔את וְהָאִ֣ישׁ
 1SA.9.6	13	spoke	Saul	carried	carried Saul (before the verb) at 1SA.9.5	יְדַבֵּ֖ר	בּ֣וֹא יָב֑וֹא עַתָּה֙ נֵ֣לֲכָה שָּׁ֔ם אוּלַי֙ יַגִּ֣יד לָ֔/נוּ
 1SA.9.7	1	said	Saul	explicit	explicit Saul (after the speech word) at 1SA.9.7	וַיֹּ֨אמֶר	שָׁא֜וּל לְנַעֲר֗וֹ וְהִנֵּ֣ה נֵלֵךְ֮ וּמַה נָּבִ֣יא לָאִישׁ֒ כִּ֤י
-1SA.9.8	3	answered	youth	carried	carried youth (after the speech word) at 1SA.9.8	לַעֲנ֣וֹת	אֶת שָׁא֔וּל וַיֹּ֕אמֶר הִנֵּה֙ נִמְצָ֣א בְיָדִ֔י רֶ֖בַע שֶׁ֣קֶל
+1SA.9.8	3	answered	Saul's young man	named	Rowley English check 2026-12-10: Saul's servant	לַעֲנ֣וֹת	אֶת שָׁא֔וּל וַיֹּ֕אמֶר הִנֵּה֙ נִמְצָ֣א בְיָדִ֔י רֶ֖בַע שֶׁ֣קֶל
 1SA.9.8	6	said	youth	carried	carried youth (after the speech word) at 1SA.9.8	וַיֹּ֕אמֶר	הִנֵּה֙ נִמְצָ֣א בְיָדִ֔י רֶ֖בַע שֶׁ֣קֶל כָּ֑סֶף וְנָֽתַתִּי֙ לְאִ֣ישׁ
 1SA.9.9	4	said	man	explicit	explicit man (after the speech word) at 1SA.9.9	אָמַ֤ר	הָאִישׁ֙ בְּלֶכְתּוֹ֙ לִדְר֣וֹשׁ אֱלֹהִ֔ים לְכ֥וּ וְנֵלְכָ֖ה עַד הָרֹאֶ֑ה
 1SA.9.9	16	called	day	explicit	explicit day (before the verb) at 1SA.9.9	יִקָּרֵ֥א	לְפָנִ֖ים הָרֹאֶֽה
 1SA.9.10	1	said	Saul	explicit	explicit Saul (after the speech word) at 1SA.9.10	וַיֹּ֨אמֶר	שָׁא֧וּל לְנַעֲר֛וֹ ט֥וֹב דְּבָרְךָ֖ לְכָ֣ה נֵלֵ֑כָה וַיֵּֽלְכוּ֙ אֶל
 1SA.9.11	11	said	God	carried	carried God (after the speech word) at 1SA.8.8	וַיֹּאמְר֣וּ	לָ/הֶ֔ן הֲיֵ֥שׁ בָּזֶ֖ה הָרֹאֶֽה
-1SA.9.12	1	answered	city	carried	carried city (after the speech word) at 1SA.7.14	וַתַּעֲנֶ֧ינָה	אוֹתָ֛ם וַתֹּאמַ֥רְנָה יֵּ֖שׁ הִנֵּ֣ה לְפָנֶ֑יךָ מַהֵ֣ר עַתָּ֗ה כִּ֤י
+1SA.9.12	1	answered	the young women	named	Rowley English check 2026-12-10: young women from 9:11	וַתַּעֲנֶ֧ינָה	אוֹתָ֛ם וַתֹּאמַ֥רְנָה יֵּ֖שׁ הִנֵּ֣ה לְפָנֶ֑יךָ מַהֵ֣ר עַתָּ֗ה כִּ֤י
 1SA.9.12	3	said	city	carried	carried city (after the speech word) at 1SA.7.14	וַתֹּאמַ֥רְנָה	יֵּ֖שׁ הִנֵּ֣ה לְפָנֶ֑יךָ מַהֵ֣ר עַתָּ֗ה כִּ֤י הַיּוֹם֙ בָּ֣א
 1SA.9.13	23	called		not-quotation	not a quotation; afterward the invited ones eat. They are not speaking. The women of the city are speaking, from 1SA.9.12	הַקְּרֻאִ֑ים	וְעַתָּ֣ה עֲל֔וּ כִּֽי אֹת֥וֹ כְהַיּ֖וֹם תִּמְצְא֥וּן אֹתֽוֹ
 1SA.9.15	11	saying	YHWH	carried	carried YHWH (before the verb) at 1SA.9.15	לֵאמֹֽר	
@@ -3155,7 +3155,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1SA.14.24	10	saying	Saul	carried	carried Saul (after the speech word) at 1SA.14.24	לֵאמֹ֗ר	אָר֣וּר הָ֠אִישׁ אֲשֶׁר יֹ֨אכַל לֶ֜חֶם עַד הָעֶ֗רֶב וְנִקַּמְתִּי֙
 1SA.14.28	1	answered	man	explicit	explicit man (after the speech word) at 1SA.14.28	וַיַּעַן֩	אִ֨ישׁ מֵֽהָעָ֜ם וַיֹּ֗אמֶר הַשְׁבֵּעַ֩ הִשְׁבִּ֨יעַ אָבִ֤יךָ אֶת הָעָם֙
 1SA.14.28	4	said	man	carried	carried man (after the speech word) at 1SA.14.28	וַיֹּ֗אמֶר	הַשְׁבֵּעַ֩ הִשְׁבִּ֨יעַ אָבִ֤יךָ אֶת הָעָם֙ לֵאמֹ֔ר אָר֥וּר הָאִ֛ישׁ
-1SA.14.28	10	saying	man	carried	carried man (after the speech word) at 1SA.14.28	לֵאמֹ֔ר	אָר֥וּר הָאִ֛ישׁ אֲשֶׁר יֹ֥אכַל לֶ֖חֶם הַיּ֑וֹם וַיָּ֖עַף הָעָֽם
+1SA.14.28	10	saying	Saul	named	Rowley English check 2026-12-10: quoting Saul's oath	לֵאמֹ֔ר	אָר֥וּר הָאִ֛ישׁ אֲשֶׁר יֹ֥אכַל לֶ֖חֶם הַיּ֑וֹם וַיָּ֖עַף הָעָֽם
 1SA.14.29	1	said	Jonathan	explicit	explicit Jonathan (after the speech word) at 1SA.14.29	וַיֹּ֙אמֶר֙	יֽוֹנָתָ֔ן עָכַ֥ר אָבִ֖י אֶת הָאָ֑רֶץ רְאוּ נָא֙ כִּֽי
 1SA.14.33	3	saying		not-quotation	no person is named; they told Saul, saying, Behold, the people are sinning. The people are inside the report. They are not the speaker	לֵאמֹ֔ר	הִנֵּ֥ה הָעָ֛ם חֹטִ֥אים לַֽיהוָ֖ה לֶאֱכֹ֣ל עַל הַדָּ֑ם וַיֹּ֣אמֶר
 1SA.14.33	11	said	Saul	named	named Saul from 1SA.14.33; he said, You have dealt treacherously. They told Saul. This verb has no subject noun	וַיֹּ֣אמֶר	בְּגַדְתֶּ֔ם גֹּֽלּוּ אֵלַ֥י הַיּ֖וֹם אֶ֥בֶן גְּדוֹלָֽה
@@ -3268,7 +3268,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1SA.18.21	12	said	Saul	explicit	explicit Saul (after the speech word) at 1SA.18.21	וַיֹּ֤אמֶר	שָׁאוּל֙ אֶל דָּוִ֔ד בִּשְׁתַּ֛יִם תִּתְחַתֵּ֥ן בִּ֖/י הַיּֽוֹם
 1SA.18.22	1	commanded	Saul	explicit	explicit Saul (after the speech word) at 1SA.18.22	וַיְצַ֨ו	שָׁא֜וּל אֶת עֲבָדָ֗ו דַּבְּר֨וּ אֶל דָּוִ֤ד בַּלָּט֙ לֵאמֹ֔ר
 1SA.18.22	5	spoke	Israel	carried	carried Israel (after the speech word) at 1SA.17.53	דַּבְּר֨וּ	אֶל דָּוִ֤ד בַּלָּט֙ לֵאמֹ֔ר הִנֵּ֨ה חָפֵ֤ץ בְּ/ךָ֙ הַמֶּ֔לֶךְ
-1SA.18.22	9	saying	Saul	carried	carried Saul (after the speech word) at 1SA.18.22	לֵאמֹ֔ר	הִנֵּ֨ה חָפֵ֤ץ בְּ/ךָ֙ הַמֶּ֔לֶךְ וְכָל עֲבָדָ֖יו אֲהֵב֑וּךָ וְעַתָּ֖ה
+1SA.18.22	9	saying	Saul	named	Rowley English check 2026-12-10: commanded speech; Saul	לֵאמֹ֔ר	הִנֵּ֨ה חָפֵ֤ץ בְּ/ךָ֙ הַמֶּ֔לֶךְ וְכָל עֲבָדָ֖יו אֲהֵב֑וּךָ וְעַתָּ֖ה
 1SA.18.23	1	spoke	Saul	explicit	explicit Saul (after the speech word) at 1SA.18.23	וַֽיְדַבְּר֞וּ	עַבְדֵ֤י שָׁאוּל֙ בְּאָזְנֵ֣י דָוִ֔ד אֶת הַדְּבָרִ֖ים הָאֵ֑לֶּה וַיֹּ֣אמֶר
 1SA.18.23	9	said	David	explicit	explicit David (after the speech word) at 1SA.18.23	וַיֹּ֣אמֶר	דָּוִ֗ד הַֽנְקַלָּ֤ה בְעֵֽינֵיכֶם֙ הִתְחַתֵּ֣ן בַּמֶּ֔לֶךְ וְאָנֹכִ֖י אִֽישׁ רָ֥שׁ
 1SA.18.24	5	saying	David	carried	carried David (after the speech word) at 1SA.18.23	לֵאמֹ֑ר	כַּדְּבָרִ֥ים הָאֵ֖לֶּה דִּבֶּ֥ר דָּוִֽד
@@ -3337,8 +3337,8 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1SA.21.9	1	said	priest	explicit	explicit priest (after the speech word) at 1SA.21.9	וַיֹּ֣אמֶר	הַכֹּהֵ֗ן חֶרֶב֩ גָּלְיָ֨ת הַפְּלִשְׁתִּ֜י אֲשֶׁר הִכִּ֣יתָ בְּעֵ֣מֶק הָאֵלָ֗ה
 1SA.21.9	25	said	David	explicit	explicit David (after the speech word) at 1SA.21.9	וַיֹּ֧אמֶר	דָּוִ֛ד אֵ֥ין כָּמ֖וֹהָ תְּנֶ֥נָּה
 1SA.21.11	1	said	Achish	explicit	explicit Achish (after the speech word) at 1SA.21.11	וַיֹּ֨אמְר֜וּ	עַבְדֵ֤י אָכִישׁ֙ אֵלָ֔יו הֲלוֹא זֶ֥ה דָוִ֖ד מֶ֣לֶךְ הָאָ֑רֶץ
-1SA.21.11	12	answered	Achish	carried	carried Achish (after the speech word) at 1SA.21.11	יַעֲנ֤וּ	בַמְּחֹלוֹת֙ לֵאמֹ֔ר הִכָּ֤ה שָׁאוּל֙ באלפו וְדָוִ֖ד ברבבתו
-1SA.21.11	14	saying	David	carried	carried David (after the speech word) at 1SA.21.10	לֵאמֹ֔ר	הִכָּ֤ה שָׁאוּל֙ באלפו וְדָוִ֖ד ברבבתו
+1SA.21.11	12	answered		not-quotation	Rowley English check 2026-12-10: unnamed singers; no person named in verse	יַעֲנ֤וּ	בַמְּחֹלוֹת֙ לֵאמֹ֔ר הִכָּ֤ה שָׁאוּל֙ באלפו וְדָוִ֖ד ברבבתו
+1SA.21.11	14	saying		not-quotation	Rowley English check 2026-12-10: unnamed singers; no person named in verse	לֵאמֹ֔ר	הִכָּ֤ה שָׁאוּל֙ באלפו וְדָוִ֖ד ברבבתו
 1SA.21.14	1	said	Achish	explicit	explicit Achish (after the speech word) at 1SA.21.14	וַיֹּ֥אמֶר	אָכִ֖ישׁ אֶל עֲבָדָ֑יו הִנֵּ֤ה תִרְאוּ֙ אִ֣ישׁ מִשְׁתַּגֵּ֔עַ לָ֛מָּה
 1SA.22.3	6	said	David	carried	carried David (after the speech word) at 1SA.22.3	וַיֹּ֣אמֶר	אֶל מֶ֣לֶךְ מוֹאָ֗ב יֵֽצֵא נָ֞א אָבִ֤י וְאִמִּי֙ אִתְּכֶ֔ם
 1SA.22.5	1	said	Gad	explicit	explicit Gad (after the speech word) at 1SA.22.5	וַיֹּאמֶר֩	גָּ֨ד הַנָּבִ֜יא אֶל דָּוִ֗ד לֹ֤א תֵשֵׁב֙ בַּמְּצוּדָ֔ה לֵ֥ךְ
@@ -3380,7 +3380,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1SA.24.8	8	called	David	named	named David; David called after Saul, saying, My lord the king, in 1SA.24.8. This word has no subject noun.	וַיִּקְרָ֧א	אַֽחֲרֵי שָׁא֛וּל לֵאמֹ֖ר אֲדֹנִ֣י הַמֶּ֑לֶךְ וַיַּבֵּ֤ט שָׁאוּל֙ אַֽחֲרָ֔יו
 1SA.24.8	11	saying	David	carried	carried David (after the speech word) at 1SA.24.8	לֵאמֹ֖ר	אֲדֹנִ֣י הַמֶּ֑לֶךְ וַיַּבֵּ֤ט שָׁאוּל֙ אַֽחֲרָ֔יו וַיִּקֹּ֨ד דָּוִ֥ד אַפַּ֛יִם
 1SA.24.9	1	said	David	explicit	explicit David (after the speech word) at 1SA.24.9	וַיֹּ֤אמֶר	דָּוִד֙ לְשָׁא֔וּל לָ֧מָּה תִשְׁמַ֛ע אֶת דִּבְרֵ֥י אָדָ֖ם לֵאמֹ֑ר
-1SA.24.9	9	saying	David	carried	carried David (after the speech word) at 1SA.24.9	לֵאמֹ֑ר	הִנֵּ֣ה דָוִ֔ד מְבַקֵּ֖שׁ רָעָתֶֽךָ
+1SA.24.9	9	saying	men	named	Rowley English check 2026-12-10: David quoting men	לֵאמֹ֑ר	הִנֵּ֣ה דָוִ֔ד מְבַקֵּ֖שׁ רָעָתֶֽךָ
 1SA.24.10	13	said	YHWH	carried	carried YHWH (after the speech word) at 1SA.24.10	וְאָמַ֥ר	לַהֲרָגֲךָ֖ וַתָּ֣חָס עָלֶ֑יךָ וָאֹמַ֗ר לֹא אֶשְׁלַ֤ח יָדִי֙ בַּֽאדֹנִ֔י
 1SA.24.10	17	said	David	carried	carried David (after the speech word) at 1SA.24.9	וָאֹמַ֗ר	לֹא אֶשְׁלַ֤ח יָדִי֙ בַּֽאדֹנִ֔י כִּי מְשִׁ֥יחַ יְהוָ֖ה הֽוּא
 1SA.24.13	2	said	YHWH	carried	carried YHWH (after the speech word) at 1SA.24.12	יֹאמַ֗ר	מְשַׁל֙ הַקַּדְמֹנִ֔י מֵרְשָׁעִ֖ים יֵ֣צֵא רֶ֑שַׁע וְיָדִ֖י לֹ֥א תִֽהְיֶה
@@ -3468,7 +3468,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1SA.29.3	1	said	Philistine	explicit	explicit Philistine (after the speech word) at 1SA.29.3	וַיֹּֽאמְרוּ֙	שָׂרֵ֣י פְלִשְׁתִּ֔ים מָ֖ה הָעִבְרִ֣ים הָאֵ֑לֶּה וַיֹּ֨אמֶר אָכִ֜ישׁ אֶל
 1SA.29.3	7	said	Achish	explicit	explicit Achish (after the speech word) at 1SA.29.3	וַיֹּ֨אמֶר	אָכִ֜ישׁ אֶל שָׂרֵ֣י פְלִשְׁתִּ֗ים הֲלֽוֹא זֶ֨ה דָוִ֜ד עֶ֣בֶד
 1SA.29.4	5	said	Philistine	explicit	explicit Philistine (after the speech word) at 1SA.29.4	וַיֹּ֣אמְרוּ	ל/וֹ֩ שָׂרֵ֨י פְלִשְׁתִּ֜ים הָשֵׁ֣ב אֶת הָאִ֗ישׁ וְיָשֹׁב֙ אֶל
-1SA.29.5	5	answered	Philistine	carried	carried Philistine (after the speech word) at 1SA.29.4	יַעֲנוּ	ל֛/וֹ בַּמְּחֹל֖וֹת לֵאמֹ֑ר הִכָּ֤ה שָׁאוּל֙ בַּֽאֲלָפָ֔יו וְדָוִ֖ד ברבבתו
+1SA.29.5	5	answered		not-quotation	Rowley English check 2026-12-10: unnamed singers; no person named in verse	יַעֲנוּ	ל֛/וֹ בַּמְּחֹל֖וֹת לֵאמֹ֑ר הִכָּ֤ה שָׁאוּל֙ בַּֽאֲלָפָ֔יו וְדָוִ֖ד ברבבתו
 1SA.29.5	8	saying	man	carried	carried man (before the verb) at 1SA.29.4	לֵאמֹ֑ר	הִכָּ֤ה שָׁאוּל֙ בַּֽאֲלָפָ֔יו וְדָוִ֖ד ברבבתו
 1SA.29.6	1	called	Achish	explicit	explicit Achish (after the speech word) at 1SA.29.6	וַיִּקְרָ֨א	אָכִ֜ישׁ אֶל דָּוִ֗ד וַיֹּ֣אמֶר אֵ֠לָיו חַי יְהוָ֞ה כִּי
 1SA.29.6	5	said	Achish	carried	carried Achish (after the speech word) at 1SA.29.6	וַיֹּ֣אמֶר	אֵ֠לָיו חַי יְהוָ֞ה כִּי יָשָׁ֣ר אַתָּ֗ה וְט֣וֹב בְּ֠עֵינַי
@@ -3508,7 +3508,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2SA.1.15	5	said	David	carried	carried David (after the speech word) at 2SA.1.15	וַיֹּ֖אמֶר	גַּ֣שׁ פְּגַע בּ֑/וֹ וַיַּכֵּ֖הוּ וַיָּמֹֽת
 2SA.1.16	1	said	David	explicit	explicit David (after the speech word) at 2SA.1.16	וַיֹּ֤אמֶר	אֵלָיו֙ דָּוִ֔ד דמיך עַל רֹאשֶׁ֑ךָ כִּ֣י פִ֗יךָ עָנָ֤ה
 2SA.1.16	9	answered		not-quotation	not a quotation; the verb answers for or against, as a witness. It does not introduce a quotation	עָנָ֤ה	בְ/ךָ֙ לֵאמֹ֔ר אָנֹכִ֥י מֹתַ֖תִּי אֶת מְשִׁ֥יחַ יְהוָֽה
-2SA.1.16	11	saying	David	carried	carried David (after the speech word) at 2SA.1.16	לֵאמֹ֔ר	אָנֹכִ֥י מֹתַ֖תִּי אֶת מְשִׁ֥יחַ יְהוָֽה
+2SA.1.16	11	saying	the Amalekite	named	Rowley English check 2026-12-10: David quoting the Amalekite	לֵאמֹ֔ר	אָנֹכִ֥י מֹתַ֖תִּי אֶת מְשִׁ֥יחַ יְהוָֽה
 2SA.1.18	1	said	David	carried	carried David (after the speech word) at 2SA.1.17	וַיֹּ֕אמֶר	לְלַמֵּ֥ד בְּנֵֽי יְהוּדָ֖ה קָ֑שֶׁת הִנֵּ֥ה כְתוּבָ֖ה עַל סֵ֥פֶר
 2SA.2.1	7	saying	David	carried	carried David (after the speech word) at 2SA.2.1	לֵאמֹר֙	הַאֶעֱלֶ֗ה בְּאַחַת֙ עָרֵ֣י יְהוּדָ֔ה וַיֹּ֧אמֶר יְהוָ֛ה אֵלָ֖יו עֲלֵ֑ה
 2SA.2.1	12	said	YHWH	explicit	explicit YHWH (after the speech word) at 2SA.2.1	וַיֹּ֧אמֶר	יְהוָ֛ה אֵלָ֖יו עֲלֵ֑ה וַיֹּ֧אמֶר דָּוִ֛ד אָ֥נָה אֶעֱלֶ֖ה וַיֹּ֥אמֶר
@@ -3584,7 +3584,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2SA.7.5	2	said	YHWH	carried	carried YHWH (after the speech word) at 2SA.7.4	וְאָֽמַרְתָּ֙	אֶל עַבְדִּ֣י אֶל דָּוִ֔ד כֹּ֖ה אָמַ֣ר יְהוָ֑ה הַאַתָּ֛ה
 2SA.7.5	8	said	YHWH	explicit	explicit YHWH (after the speech word) at 2SA.7.5	אָמַ֣ר	יְהוָ֑ה הַאַתָּ֛ה תִּבְנֶה לִּ֥/י בַ֖יִת לְשִׁבְתִּֽי
 2SA.7.7	8	spoke	YHWH	carried	carried YHWH (after the speech word) at 2SA.7.5	דִּבַּ֗רְתִּי	אֶת אַחַד֙ שִׁבְטֵ֣י יִשְׂרָאֵ֔ל אֲשֶׁ֣ר צִוִּ֗יתִי לִרְע֛וֹת אֶת
-2SA.7.7	14	commanded	YHWH	carried	carried YHWH (after the speech word) at 2SA.7.5	צִוִּ֗יתִי	לִרְע֛וֹת אֶת עַמִּ֥י אֶת יִשְׂרָאֵ֖ל לֵאמֹ֑ר לָ֛מָּה לֹֽא
+2SA.7.7	14	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	צִוִּ֗יתִי	לִרְע֛וֹת אֶת עַמִּ֥י אֶת יִשְׂרָאֵ֖ל לֵאמֹ֑ר לָ֛מָּה לֹֽא
 2SA.7.7	20	saying	YHWH	carried	carried YHWH (after the speech word) at 2SA.7.5	לֵאמֹ֑ר	לָ֛מָּה לֹֽא בְנִיתֶ֥ם לִ֖/י בֵּ֥ית אֲרָזִֽים
 2SA.7.8	3	said	YHWH	carried	carried YHWH (after the speech word) at 2SA.7.5	תֹאמַ֞ר	לְעַבְדִּ֣י לְדָוִ֗ד כֹּ֤ה אָמַר֙ יְהוָ֣ה צְבָא֔וֹת אֲנִ֤י לְקַחְתִּ֙יךָ֙
 2SA.7.8	7	said	YHWH	explicit	explicit YHWH (after the speech word) at 2SA.7.8	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת אֲנִ֤י לְקַחְתִּ֙יךָ֙ מִן הַנָּוֶ֔ה מֵאַחַ֖ר הַצֹּ֑אן
@@ -3729,7 +3729,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2SA.14.31	7	said	Joab	carried	carried Joab (after the speech word) at 2SA.14.31	וַיֹּ֣אמֶר	אֵלָ֔יו לָ֣מָּה הִצִּ֧יתוּ עֲבָדֶ֛ךָ אֶת הַחֶלְקָ֥ה אֲשֶׁר לִ֖/י
 2SA.14.32	1	said	Absalom	explicit	explicit Absalom (after the speech word) at 2SA.14.32	וַיֹּ֣אמֶר	אַבְשָׁל֣וֹם אֶל יוֹאָ֡ב הִנֵּ֣ה שָׁלַ֣חְתִּי אֵלֶ֣יךָ לֵאמֹ֡ר בֹּ֣א
 2SA.14.32	8	saying	Absalom	named	named Absalom in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֡ר	בֹּ֣א הֵ֠נָּה וְאֶשְׁלְחָה֩ אֹתְךָ֨ אֶל הַמֶּ֜לֶךְ לֵאמֹ֗ר לָ֤מָּה
-2SA.14.32	15	saying	Absalom	carried	carried Absalom (after the speech word) at 2SA.14.32	לֵאמֹ֗ר	לָ֤מָּה בָּ֙אתִי֙ מִגְּשׁ֔וּר ט֥וֹב לִ֖/י עֹ֣ד אֲנִי שָׁ֑ם
+2SA.14.32	15	saying	Absalom	named	Rowley English check 2026-12-10: commanded speech; Absalom	לֵאמֹ֗ר	לָ֤מָּה בָּ֙אתִי֙ מִגְּשׁ֔וּר ט֥וֹב לִ֖/י עֹ֣ד אֲנִי שָׁ֑ם
 2SA.14.33	7	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַיִּקְרָ֤א	אֶל אַבְשָׁלוֹם֙ וַיָּבֹ֣א אֶל הַמֶּ֔לֶךְ וַיִּשְׁתַּ֨חוּ ל֧/וֹ עַל
 2SA.15.2	19	called	Absalom	explicit	explicit Absalom (after the speech word) at 2SA.15.2	וַיִּקְרָ֨א	אַבְשָׁל֤וֹם אֵלָיו֙ וַיֹּ֗אמֶר אֵֽי מִזֶּ֥ה עִיר֙ אַ֔תָּה וַיֹּ֕אמֶר
 2SA.15.2	22	said	Absalom	carried	carried Absalom (after the speech word) at 2SA.15.2	וַיֹּ֗אמֶר	אֵֽי מִזֶּ֥ה עִיר֙ אַ֔תָּה וַיֹּ֕אמֶר מֵאַחַ֥ד שִׁבְטֵֽי יִשְׂרָאֵ֖ל
@@ -4005,7 +4005,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1KI.2.30	6	said	Benaiah	carried	carried Benaiah (after the speech word) at 1KI.2.30	וַיֹּ֨אמֶר	אֵלָ֜יו כֹּֽה אָמַ֤ר הַמֶּ֙לֶךְ֙ צֵ֔א וַיֹּ֥אמֶר לֹ֖א כִּ֣י
 1KI.2.30	9	said	king	explicit	explicit king (after the speech word) at 1KI.2.30	אָמַ֤ר	הַמֶּ֙לֶךְ֙ צֵ֔א וַיֹּ֥אמֶר לֹ֖א כִּ֣י פֹ֣ה אָמ֑וּת וַיָּ֨שֶׁב
 1KI.2.30	12	said	king	carried	carried king (after the speech word) at 1KI.2.30	וַיֹּ֥אמֶר	לֹ֖א כִּ֣י פֹ֣ה אָמ֑וּת וַיָּ֨שֶׁב בְּנָיָ֤הוּ אֶת הַמֶּ֙לֶךְ֙
-1KI.2.30	22	saying	Benaiah	carried	carried Benaiah (after the speech word) at 1KI.2.30	לֵאמֹ֔ר	כֹּֽה דִבֶּ֥ר יוֹאָ֖ב וְכֹ֥ה עָנָֽנִי
+1KI.2.30	22	saying	Joab	named	Rowley English check 2026-12-10: Benaiah quoting Joab	לֵאמֹ֔ר	כֹּֽה דִבֶּ֥ר יוֹאָ֖ב וְכֹ֥ה עָנָֽנִי
 1KI.2.30	24	spoke	Joab	explicit	explicit Joab (after the speech word) at 1KI.2.30	דִבֶּ֥ר	יוֹאָ֖ב וְכֹ֥ה עָנָֽנִי
 1KI.2.30	27	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	עָנָֽנִי	
 1KI.2.31	1	said	king	explicit	explicit king (after the speech word) at 1KI.2.31	וַיֹּ֧אמֶר	ל֣/וֹ הַמֶּ֗לֶךְ עֲשֵׂה֙ כַּאֲשֶׁ֣ר דִּבֶּ֔ר וּפְגַע בּ֖/וֹ וּקְבַרְתּ֑וֹ
@@ -4118,7 +4118,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1KI.12.10	7	saying	youth	named	named youth in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹר֒	כֹּֽה תֹאמַ֣ר לָעָ֣ם הַזֶּ֡ה אֲשֶׁר֩ דִּבְּר֨וּ אֵלֶ֜יךָ לֵאמֹ֗ר
 1KI.12.10	9	said	king	carried	carried king (after the speech word) at 1KI.12.6	תֹאמַ֣ר	לָעָ֣ם הַזֶּ֡ה אֲשֶׁר֩ דִּבְּר֨וּ אֵלֶ֜יךָ לֵאמֹ֗ר אָבִ֙יךָ֙ הִכְבִּ֣יד
 1KI.12.10	13	spoke	youth	carried	carried youth (after the speech word) at 1KI.12.10	דִּבְּר֨וּ	אֵלֶ֜יךָ לֵאמֹ֗ר אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת עֻלֵּ֔נוּ וְאַתָּ֖ה הָקֵ֣ל
-1KI.12.10	15	saying	king	carried	carried king (after the speech word) at 1KI.12.6	לֵאמֹ֗ר	אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת עֻלֵּ֔נוּ וְאַתָּ֖ה הָקֵ֣ל מֵעָלֵ֑ינוּ כֹּ֚ה
+1KI.12.10	15	saying	the people	named	Rowley English check 2026-12-10: quoting the people	לֵאמֹ֗ר	אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת עֻלֵּ֔נוּ וְאַתָּ֖ה הָקֵ֣ל מֵעָלֵ֑ינוּ כֹּ֚ה
 1KI.12.10	24	spoke	king	carried	carried king (after the speech word) at 1KI.12.6	תְּדַבֵּ֣ר	אֲלֵיהֶ֔ם קָֽטָנִּ֥י עָבָ֖ה מִמָּתְנֵ֥י אָבִֽי
 1KI.12.12	10	spoke	king	explicit	explicit king (after the speech word) at 1KI.12.12	דִּבֶּ֤ר	הַמֶּ֙לֶךְ֙ לֵאמֹ֔ר שׁ֥וּבוּ אֵלַ֖י בַּיּ֥וֹם הַשְּׁלִישִֽׁי
 1KI.12.12	12	saying	king	named	named king in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֔ר	שׁ֥וּבוּ אֵלַ֖י בַּיּ֥וֹם הַשְּׁלִישִֽׁי
@@ -4145,7 +4145,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1KI.13.6	3	said	king	carried	carried king (after the speech word) at 1KI.13.6	וַיֹּ֣אמֶר	אֶל אִ֣ישׁ הָאֱלֹהִ֗ים חַל נָ֞א אֶת פְּנֵ֨י יְהוָ֤ה
 1KI.13.7	1	spoke	king	explicit	explicit king (after the speech word) at 1KI.13.7	וַיְדַבֵּ֤ר	הַמֶּ֙לֶךְ֙ אֶל אִ֣ישׁ הָאֱלֹהִ֔ים בֹּאָה אִתִּ֥י הַבַּ֖יְתָה וּֽסְעָ֑דָה
 1KI.13.8	1	said	God	explicit	explicit God (after the speech word) at 1KI.13.8	וַיֹּ֤אמֶר	אִישׁ הָֽאֱלֹהִים֙ אֶל הַמֶּ֔לֶךְ אִם תִּתֶּן לִ/י֙ אֶת
-1KI.13.9	3	commanded	God	carried	carried God (after the speech word) at 1KI.13.8	צִוָּ֣ה	אֹתִ֗י בִּדְבַ֤ר יְהוָה֙ לֵאמֹ֔ר לֹא תֹ֥אכַל לֶ֖חֶם וְלֹ֣א
+1KI.13.9	3	commanded	YHWH	named	Rowley English check 2026-12-10: word of YHWH	צִוָּ֣ה	אֹתִ֗י בִּדְבַ֤ר יְהוָה֙ לֵאמֹ֔ר לֹא תֹ֥אכַל לֶ֖חֶם וְלֹ֣א
 1KI.13.9	7	saying	God	carried	carried God (after the speech word) at 1KI.13.8	לֵאמֹ֔ר	לֹא תֹ֥אכַל לֶ֖חֶם וְלֹ֣א תִשְׁתֶּה מָּ֑יִם וְלֹ֣א תָשׁ֔וּב
 1KI.13.11	24	spoke	God	carried	carried God (after the speech word) at 1KI.13.11	דִּבֶּ֣ר	אֶל הַמֶּ֔לֶךְ וַֽיְסַפְּר֖וּם לַאֲבִיהֶֽם
 1KI.13.12	1	spoke	God	carried	carried God (after the speech word) at 1KI.13.8	וַיְדַבֵּ֤ר	אֲלֵהֶם֙ אֲבִיהֶ֔ם אֵֽי זֶ֥ה הַדֶּ֖רֶךְ הָלָ֑ךְ וַיִּרְא֣וּ בָנָ֗יו
@@ -4341,7 +4341,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1KI.21.19	3	saying	YHWH	carried	carried YHWH (after the speech word) at 1KI.21.17	לֵאמֹ֗ר	כֹּ֚ה אָמַ֣ר יְהוָ֔ה הֲרָצַ֖חְתָּ וְגַם יָרָ֑שְׁתָּ וְדִבַּרְתָּ֨ אֵלָ֜יו
 1KI.21.19	5	said	YHWH	explicit	explicit YHWH (after the speech word) at 1KI.21.19	אָמַ֣ר	יְהוָ֔ה הֲרָצַ֖חְתָּ וְגַם יָרָ֑שְׁתָּ וְדִבַּרְתָּ֨ אֵלָ֜יו לֵאמֹ֗ר כֹּ֚ה
 1KI.21.19	10	spoke	YHWH	carried	carried YHWH (after the speech word) at 1KI.21.19	וְדִבַּרְתָּ֨	אֵלָ֜יו לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהוָ֔ה בִּמְק֗וֹם אֲשֶׁ֨ר לָקְק֤וּ
-1KI.21.19	12	saying	YHWH	carried	carried YHWH (after the speech word) at 1KI.21.19	לֵאמֹ֗ר	כֹּ֚ה אָמַ֣ר יְהוָ֔ה בִּמְק֗וֹם אֲשֶׁ֨ר לָקְק֤וּ הַכְּלָבִים֙ אֶת
+1KI.21.19	12	saying	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	לֵאמֹ֗ר	כֹּ֚ה אָמַ֣ר יְהוָ֔ה בִּמְק֗וֹם אֲשֶׁ֨ר לָקְק֤וּ הַכְּלָבִים֙ אֶת
 1KI.21.19	14	said	YHWH	explicit	explicit YHWH (after the speech word) at 1KI.21.19	אָמַ֣ר	יְהוָ֔ה בִּמְק֗וֹם אֲשֶׁ֨ר לָקְק֤וּ הַכְּלָבִים֙ אֶת דַּ֣ם נָב֔וֹת
 1KI.21.20	1	said	Ahab	explicit	explicit Ahab (after the speech word) at 1KI.21.20	וַיֹּ֤אמֶר	אַחְאָב֙ אֶל אֵ֣לִיָּ֔הוּ הַֽמְצָאתַ֖נִי אֹיְבִ֑י וַיֹּ֣אמֶר מָצָ֔אתִי יַ֚עַן
 1KI.21.20	7	said	Elijah	reply	reply of Elijah, addressed by Ahab at 1KI.21.20; this speech word has no name of its own	וַיֹּ֣אמֶר	מָצָ֔אתִי יַ֚עַן הִתְמַכֶּרְךָ֔ לַעֲשׂ֥וֹת הָרַ֖ע בְּעֵינֵ֥י יְהוָֽה
@@ -4421,7 +4421,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2KI.1.9	18	spoke	king	explicit	explicit king (before the verb) at 2KI.1.9	דִּבֶּ֖ר	רֵֽדָה
 2KI.1.10	1	answered	Elijah	explicit	explicit Elijah (after the speech word) at 2KI.1.10	וַיַּעֲנֶ֣ה	אֵלִיָּ֗הוּ וַיְדַבֵּר֮ אֶל שַׂ֣ר הַחֲמִשִּׁים֒ וְאִם אִ֤ישׁ אֱלֹהִים֙
 2KI.1.10	3	spoke	Elijah	carried	carried Elijah (after the speech word) at 2KI.1.10	וַיְדַבֵּר֮	אֶל שַׂ֣ר הַחֲמִשִּׁים֒ וְאִם אִ֤ישׁ אֱלֹהִים֙ אָ֔נִי תֵּ֤רֶד
-2KI.1.11	8	answered	Elijah	carried	carried Elijah (after the speech word) at 2KI.1.10	וַיַּ֙עַן֙	וַיְדַבֵּ֣ר אֵלָ֔יו אִ֚ישׁ הָאֱלֹהִ֔ים כֹּֽה אָמַ֥ר הַמֶּ֖לֶךְ מְהֵרָ֥ה
+2KI.1.11	8	answered	second captain of fifty	named	Rowley English check 2026-12-10: second captain of fifty	וַיַּ֙עַן֙	וַיְדַבֵּ֣ר אֵלָ֔יו אִ֚ישׁ הָאֱלֹהִ֔ים כֹּֽה אָמַ֥ר הַמֶּ֖לֶךְ מְהֵרָ֥ה
 2KI.1.11	9	spoke	God	explicit	explicit God (after the speech word) at 2KI.1.11	וַיְדַבֵּ֣ר	אֵלָ֔יו אִ֚ישׁ הָאֱלֹהִ֔ים כֹּֽה אָמַ֥ר הַמֶּ֖לֶךְ מְהֵרָ֥ה רֵֽדָה
 2KI.1.11	14	said	king	explicit	explicit king (after the speech word) at 2KI.1.11	אָמַ֥ר	הַמֶּ֖לֶךְ מְהֵרָ֥ה רֵֽדָה
 2KI.1.12	1	answered	Elijah	explicit	explicit Elijah (after the speech word) at 2KI.1.12	וַיַּ֣עַן	אֵלִיָּה֮ וַיְדַבֵּ֣ר אֲלֵיהֶם֒ אִם אִ֤ישׁ הָֽאֱלֹהִים֙ אָ֔נִי תֵּ֤רֶד
@@ -4553,7 +4553,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2KI.5.20	1	said	Gehazi	explicit	explicit Gehazi (after the speech word) at 2KI.5.20	וַיֹּ֣אמֶר	גֵּיחֲזִ֗י נַעַר֮ אֱלִישָׁ֣ע אִישׁ הָאֱלֹהִים֒ הִנֵּ֣ה חָשַׂ֣ךְ אֲדֹנִ֗י
 2KI.5.21	13	said	peace	explicit	explicit peace (after the speech word) at 2KI.5.21	וַיֹּ֥אמֶר	הֲשָׁלֽוֹם
 2KI.5.22	1	said	peace	explicit	explicit peace (after the speech word) at 2KI.5.22	וַיֹּ֣אמֶר	שָׁל֗וֹם אֲדֹנִי֮ שְׁלָחַ֣נִי לֵאמֹר֒ הִנֵּ֣ה עַתָּ֡ה זֶ֠ה בָּ֣אוּ
-2KI.5.22	5	saying	peace	carried	carried peace (after the speech word) at 2KI.5.22	לֵאמֹר֒	הִנֵּ֣ה עַתָּ֡ה זֶ֠ה בָּ֣אוּ אֵלַ֧י שְׁנֵֽי נְעָרִ֛ים מֵהַ֥ר
+2KI.5.22	5	saying	Gehazi	named	Rowley English check 2026-12-10: Gehazi speaking falsely	לֵאמֹר֒	הִנֵּ֣ה עַתָּ֡ה זֶ֠ה בָּ֣אוּ אֵלַ֧י שְׁנֵֽי נְעָרִ֛ים מֵהַ֥ר
 2KI.5.23	1	said	Naaman	explicit	explicit Naaman (after the speech word) at 2KI.5.23	וַיֹּ֣אמֶר	נַעֲמָ֔ן הוֹאֵ֖ל קַ֣ח כִּכָּרָ֑יִם וַיִּפְרָץ בּ֗/וֹ וַיָּצַר֩ כִּכְּרַ֨יִם
 2KI.5.25	6	said	Elisha	explicit	explicit Elisha (after the speech word) at 2KI.5.25	וַיֹּ֤אמֶר	אֵלָיו֙ אֱלִישָׁ֔ע מאן גֵּחֲזִ֑י וַיֹּ֕אמֶר לֹֽא הָלַ֥ךְ עַבְדְּךָ֖
 2KI.5.25	11	said	Elisha	carried	carried Elisha (after the speech word) at 2KI.5.25	וַיֹּ֕אמֶר	לֹֽא הָלַ֥ךְ עַבְדְּךָ֖ אָ֥נֶה וָאָֽנָה
@@ -4625,9 +4625,9 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2KI.8.6	11	saying	king	carried	carried king (after the speech word) at 2KI.8.6	לֵאמֹ֗ר	הָשֵׁ֤יב אֶת כָּל אֲשֶׁר לָ/הּ֙ וְאֵת֙ כָּל תְּבוּאֹ֣ת
 2KI.8.7	11	saying	Elisha	carried	carried Elisha (after the speech word) at 2KI.8.7	לֵאמֹ֔ר	בָּ֛א אִ֥ישׁ הָאֱלֹהִ֖ים עַד הֵֽנָּה
 2KI.8.8	1	said	king	explicit	explicit king (after the speech word) at 2KI.8.8	וַיֹּ֨אמֶר	הַמֶּ֜לֶךְ אֶל חֲזָהאֵ֗ל קַ֤ח בְּיָֽדְךָ֙ מִנְחָ֔ה וְלֵ֕ךְ לִקְרַ֖את
-2KI.8.8	16	saying	king	carried	carried king (after the speech word) at 2KI.8.8	לֵאמֹ֔ר	הַאֶחְיֶ֖ה מֵחֳלִ֥י זֶֽה
+2KI.8.8	16	saying	Ben-Hadad	named	Rowley English check 2026-12-10: commanded speech; king of Aram	לֵאמֹ֔ר	הַאֶחְיֶ֖ה מֵחֳלִ֥י זֶֽה
 2KI.8.9	16	said	Aram	explicit	explicit Aram (after the speech word) at 2KI.8.9	וַיֹּ֗אמֶר	בִּנְךָ֨ בֶן הֲדַ֤ד מֶֽלֶךְ אֲרָם֙ שְׁלָחַ֤נִי אֵלֶ֙יךָ֙ לֵאמֹ֔ר
-2KI.8.9	24	saying	Aram	carried	carried Aram (before the verb) at 2KI.8.9	לֵאמֹ֔ר	הַאֶחְיֶ֖ה מֵחֳלִ֥י זֶֽה
+2KI.8.9	24	saying	Ben-Hadad	named	Rowley English check 2026-12-10: Hazael delivering Ben-Hadad's message	לֵאמֹ֔ר	הַאֶחְיֶ֖ה מֵחֳלִ֥י זֶֽה
 2KI.8.10	1	said	Elisha	explicit	explicit Elisha (after the speech word) at 2KI.8.10	וַיֹּ֤אמֶר	אֵלָיו֙ אֱלִישָׁ֔ע לֵ֥ךְ אֱמָר לא חָיֹ֣ה תִחְיֶ֑ה וְהִרְאַ֥נִי
 2KI.8.10	5	said	Elisha	carried	carried Elisha (after the speech word) at 2KI.8.10	אֱמָר	לא חָיֹ֣ה תִחְיֶ֑ה וְהִרְאַ֥נִי יְהוָ֖ה כִּֽי מ֥וֹת יָמֽוּת
 2KI.8.12	1	said	Hazael	explicit	explicit Hazael (after the speech word) at 2KI.8.12	וַיֹּ֣אמֶר	חֲזָאֵ֔ל מַדּ֖וּעַ אֲדֹנִ֣י בֹכֶ֑ה וַיֹּ֡אמֶר כִּֽי יָדַ֡עְתִּי אֵ֣ת
@@ -4882,7 +4882,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1CH.11.7	6	called	David	explicit	explicit David (after the speech word) at 1CH.11.7	קָרְאוּ	ל֖/וֹ עִ֥יר דָּוִֽיד
 1CH.11.17	3	said	David	carried	carried David (after the speech word) at 1CH.11.17	וַיֹּאמַ֑ר	מִ֚י יַשְׁקֵ֣נִי מַ֔יִם מִבּ֥וֹר בֵּֽית לֶ֖חֶם אֲשֶׁ֥ר בַּשָּֽׁעַר
 1CH.11.19	1	said	David	carried	carried David (after the speech word) at 1CH.11.18	וַיֹּ֡אמֶר	חָלִילָה֩ לִּ֨/י מֵאֱלֹהַ֜י מֵעֲשׂ֣וֹת זֹ֗את הֲדַ֣ם הָאֲנָשִׁים֩ הָאֵ֨לֶּה
-1CH.12.17	4	answered	to come out	carried	carried to come out (after the speech word) at 1CH.12.17	וַיַּ֙עַן֙	וַיֹּ֣אמֶר אִם לְשָׁל֞וֹם בָּאתֶ֤ם אֵלַי֙ לְעָזְרֵ֔נִי יִֽהְיֶה עֲלֵיכֶ֛ם
+1CH.12.17	4	answered	David	named	Rowley English check 2026-12-10: David speaking	וַיַּ֙עַן֙	וַיֹּ֣אמֶר אִם לְשָׁל֞וֹם בָּאתֶ֤ם אֵלַי֙ לְעָזְרֵ֔נִי יִֽהְיֶה עֲלֵיכֶ֛ם
 1CH.12.17	5	said	to come out	carried	carried to come out (after the speech word) at 1CH.12.17	וַיֹּ֣אמֶר	אִם לְשָׁל֞וֹם בָּאתֶ֤ם אֵלַי֙ לְעָזְרֵ֔נִי יִֽהְיֶה עֲלֵיכֶ֛ם לֵבָ֖ב
 1CH.12.19	18	saying	David	carried	carried David (after the speech word) at 1CH.12.18	לֵאמֹ֔ר	בְּרָאשֵׁ֕ינוּ יִפּ֖וֹל אֶל אֲדֹנָ֥יו שָׁאֽוּל
 1CH.13.2	1	said	David	explicit	explicit David (after the speech word) at 1CH.13.2	וַיֹּ֨אמֶר	דָּוִ֜יד לְכֹ֣ל קְהַ֣ל יִשְׂרָאֵ֗ל אִם עֲלֵיכֶ֨ם ט֜וֹב וּמִן
@@ -4915,7 +4915,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1CH.17.4	2	said	God	carried	carried God (after the speech word) at 1CH.17.3	וְאָמַרְתָּ֙	אֶל דָּוִ֣יד עַבְדִּ֔י כֹּ֖ה אָמַ֣ר יְהוָ֑ה לֹ֥א אַתָּ֛ה
 1CH.17.4	7	said	YHWH	explicit	explicit YHWH (after the speech word) at 1CH.17.4	אָמַ֣ר	יְהוָ֑ה לֹ֥א אַתָּ֛ה תִּבְנֶה לִּ֥/י הַבַּ֖יִת לָשָֽׁבֶת
 1CH.17.6	7	spoke	YHWH	carried	carried YHWH (after the speech word) at 1CH.17.4	דִּבַּ֗רְתִּי	אֶת אַחַד֙ שֹׁפְטֵ֣י יִשְׂרָאֵ֔ל אֲשֶׁ֥ר צִוִּ֛יתִי לִרְע֥וֹת אֶת
-1CH.17.6	13	commanded	YHWH	carried	carried YHWH (after the speech word) at 1CH.17.4	צִוִּ֛יתִי	לִרְע֥וֹת אֶת עַמִּ֖י לֵאמֹ֑ר לָ֛מָּה לֹא בְנִיתֶ֥ם לִ֖/י
+1CH.17.6	13	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	צִוִּ֛יתִי	לִרְע֥וֹת אֶת עַמִּ֖י לֵאמֹ֑ר לָ֛מָּה לֹא בְנִיתֶ֥ם לִ֖/י
 1CH.17.6	17	saying	YHWH	carried	carried YHWH (after the speech word) at 1CH.17.4	לֵאמֹ֑ר	לָ֛מָּה לֹא בְנִיתֶ֥ם לִ֖/י בֵּ֥ית אֲרָזִֽים
 1CH.17.7	3	said	YHWH	carried	carried YHWH (after the speech word) at 1CH.17.4	תֹאמַ֞ר	לְעַבְדִּ֣י לְדָוִ֗יד כֹּ֤ה אָמַר֙ יְהוָ֣ה צְבָא֔וֹת אֲנִ֤י לְקַחְתִּ֙יךָ֙
 1CH.17.7	7	said	YHWH	explicit	explicit YHWH (after the speech word) at 1CH.17.7	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת אֲנִ֤י לְקַחְתִּ֙יךָ֙ מִן הַנָּוֶ֔ה מִֽן אַחֲרֵ֖י
@@ -5030,7 +5030,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 2CH.10.10	7	saying	youth	named	named youth in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹר֒	כֹּֽה תֹאמַ֡ר לָעָם֩ אֲשֶׁר דִּבְּר֨וּ אֵלֶ֜יךָ לֵאמֹ֗ר אָבִ֙יךָ֙
 2CH.10.10	9	said	king	carried	carried king (after the speech word) at 2CH.10.6	תֹאמַ֡ר	לָעָם֩ אֲשֶׁר דִּבְּר֨וּ אֵלֶ֜יךָ לֵאמֹ֗ר אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת
 2CH.10.10	12	spoke	youth	carried	carried youth (after the speech word) at 2CH.10.10	דִּבְּר֨וּ	אֵלֶ֜יךָ לֵאמֹ֗ר אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת עֻלֵּ֔נוּ וְאַתָּ֖ה הָקֵ֣ל
-2CH.10.10	14	saying	king	carried	carried king (after the speech word) at 2CH.10.6	לֵאמֹ֗ר	אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת עֻלֵּ֔נוּ וְאַתָּ֖ה הָקֵ֣ל מֵעָלֵ֑ינוּ כֹּ֚ה
+2CH.10.10	14	saying	the people	named	Rowley English check 2026-12-10: quoting the people	לֵאמֹ֗ר	אָבִ֙יךָ֙ הִכְבִּ֣יד אֶת עֻלֵּ֔נוּ וְאַתָּ֖ה הָקֵ֣ל מֵעָלֵ֑ינוּ כֹּ֚ה
 2CH.10.10	23	said	king	carried	carried king (after the speech word) at 2CH.10.6	תֹּאמַ֣ר	אֲלֵהֶ֔ם קָֽטָנִּ֥י עָבָ֖ה מִמָּתְנֵ֥י אָבִֽי
 2CH.10.12	10	spoke	king	explicit	explicit king (after the speech word) at 2CH.10.12	דִּבֶּ֤ר	הַמֶּ֙לֶךְ֙ לֵאמֹ֔ר שׁ֥וּבוּ אֵלַ֖י בַּיּ֥וֹם הַשְּׁלִשִֽׁי
 2CH.10.12	12	saying	king	named	named king in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֔ר	שׁ֥וּבוּ אֵלַ֖י בַּיּ֥וֹם הַשְּׁלִשִֽׁי
@@ -5226,7 +5226,7 @@ EZR.1.1	24	saying	voice	carried	carried voice (after the speech word) at EZR.1.1
 EZR.1.2	2	said	Cyrus	explicit	explicit Cyrus (after the speech word) at EZR.1.2	אָמַ֗ר	כֹּ֚רֶשׁ מֶ֣לֶךְ פָּרַ֔ס כֹּ֚ל מַמְלְכ֣וֹת הָאָ֔רֶץ נָ֣תַן לִ֔/י
 EZR.2.61	15	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקָּרֵ֖א	עַל שְׁמָֽם
 EZR.2.63	1	said	governor	explicit	explicit governor (after the speech word) at EZR.2.63	וַיֹּ֤אמֶר	הַתִּרְשָׁ֙תָא֙ לָ/הֶ֔ם אֲשֶׁ֥ר לֹא יֹאכְל֖וּ מִקֹּ֣דֶשׁ הַקֳּדָשִׁ֑ים עַ֛ד
-EZR.3.11	1	answered	priest	carried	carried priest (after the speech word) at EZR.3.10	וַֽ֠יַּעֲנוּ	בְּהַלֵּ֨ל וּבְהוֹדֹ֤ת לַֽיהוָה֙ כִּ֣י ט֔וֹב כִּֽי לְעוֹלָ֥ם חַסְדּ֖וֹ
+EZR.3.11	1	answered	the priests, Levites, and sons of Asaph	named	Rowley English check 2026-12-10: praising YHWH	וַֽ֠יַּעֲנוּ	בְּהַלֵּ֨ל וּבְהוֹדֹ֤ת לַֽיהוָה֙ כִּ֣י ט֔וֹב כִּֽי לְעוֹלָ֥ם חַסְדּ֖וֹ
 EZR.4.2	7	said	Judah	carried	carried Judah (after the speech word) at EZR.4.1	וַיֹּאמְר֤וּ	לָהֶם֙ נִבְנֶ֣ה עִמָּכֶ֔ם כִּ֣י כָ/כֶ֔ם נִדְר֖וֹשׁ לֵֽאלֹהֵיכֶ֑ם ולא
 EZR.4.3	1	said	Zerubbabel	explicit	explicit Zerubbabel (after the speech word) at EZR.4.3	וַיֹּאמֶר֩	לָ/הֶ֨ם זְרֻבָּבֶ֜ל וְיֵשׁ֗וּעַ וּשְׁאָ֨ר רָאשֵׁ֤י הָֽאָבוֹת֙ לְיִשְׂרָאֵ֔ל לֹֽא
 EZR.4.3	23	commanded	king	explicit	explicit king (after the speech word) at EZR.4.3	צִוָּ֔נוּ	הַמֶּ֖לֶךְ כּ֥וֹרֶשׁ מֶֽלֶךְ פָּרָֽס
@@ -5253,7 +5253,7 @@ EZR.10.12	4	said	Judah	carried	carried Judah (after the speech word) at EZR.10.9
 NEH.1.3	1	said	Hanani and the men of Judah	named	named in NEH.1.2; those left is what they say, not the speaker	וַיֹּאמְרוּ֮	לִ/י֒ הַֽנִּשְׁאָרִ֞ים אֲשֶֽׁר נִשְׁאֲר֤וּ מִן הַשְּׁבִי֙ שָׁ֣ם בַּמְּדִינָ֔ה
 NEH.1.5	1	said	Hanani	carried	carried Hanani (after the speech word) at NEH.1.2	וָאֹמַ֗ר	אָֽנָּ֤א יְהוָה֙ אֱלֹהֵ֣י הַשָּׁמַ֔יִם הָאֵ֥ל הַגָּד֖וֹל וְהַנּוֹרָ֑א שֹׁמֵ֤ר
 NEH.1.7	13	commanded		not-quotation	not a quotation; we have not kept the commandments and the statutes and the judgments which you commanded Moses your servant. It points back	צִוִּ֖יתָ	אֶת מֹשֶׁ֥ה עַבְדֶּֽךָ
-NEH.1.8	6	commanded	Hanani	carried	carried Hanani (after the speech word) at NEH.1.2	צִוִּ֛יתָ	אֶת מֹשֶׁ֥ה עַבְדְּךָ֖ לֵאמֹ֑ר אַתֶּ֣ם תִּמְעָ֔לוּ אֲנִ֕י אָפִ֥יץ
+NEH.1.8	6	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH's command to Moses	צִוִּ֛יתָ	אֶת מֹשֶׁ֥ה עַבְדְּךָ֖ לֵאמֹ֑ר אַתֶּ֣ם תִּמְעָ֔לוּ אֲנִ֕י אָפִ֥יץ
 NEH.1.8	10	saying	Hanani	carried	carried Hanani (after the speech word) at NEH.1.2	לֵאמֹ֑ר	אַתֶּ֣ם תִּמְעָ֔לוּ אֲנִ֕י אָפִ֥יץ אֶתְכֶ֖ם בָּעַמִּֽים
 NEH.2.2	1	said	king	explicit	explicit king (after the speech word) at NEH.2.2	וַיֹּאמֶר֩	לִ֨/י הַמֶּ֜לֶךְ מַדּ֣וּעַ פָּנֶ֣יךָ רָעִ֗ים וְאַתָּה֙ אֵֽינְךָ֣ חוֹלֶ֔ה
 NEH.2.3	1	said	king	carried	carried king (after the speech word) at NEH.2.2	וָאֹמַ֣ר	לַמֶּ֔לֶךְ הַמֶּ֖לֶךְ לְעוֹלָ֣ם יִחְיֶ֑ה מַדּ֜וּעַ לֹא יֵרְע֣וּ פָנַ֗י
@@ -5290,7 +5290,7 @@ NEH.5.14	4	commanded		not-quotation	not a quotation; from the day he commanded m
 NEH.6.2	5	saying	Sanballat	carried	carried Sanballat (after the speech word) at NEH.6.2	לֵאמֹ֔ר	לְכָ֞ה וְנִֽוָּעֲדָ֥ה יַחְדָּ֛ו בַּכְּפִירִ֖ים בְּבִקְעַ֣ת אוֹנ֑וֹ וְהֵ֙מָּה֙ חֹֽשְׁבִ֔ים
 NEH.6.3	4	saying	Sanballat	carried	carried Sanballat (after the speech word) at NEH.6.2	לֵאמֹ֔ר	מְלָאכָ֤ה גְדוֹלָה֙ אֲנִ֣י עֹשֶׂ֔ה וְלֹ֥א אוּכַ֖ל לָרֶ֑דֶת לָ֣מָּה
 NEH.6.6	6	said	Geshem	carried	carried Geshem (after the speech word) at NEH.6.6	אֹמֵ֔ר	אַתָּ֤ה וְהַיְּהוּדִים֙ חֹשְׁבִ֣ים לִמְר֔וֹד עַל כֵּ֛ן אַתָּ֥ה בוֹנֶ֖ה
-NEH.6.7	4	called	Geshem	carried	carried Geshem (after the speech word) at NEH.6.6	לִקְרֹא֩	עָלֶ֨יךָ בִֽירוּשָׁלִַ֜ם לֵאמֹ֗ר מֶ֚לֶךְ בִּֽיהוּדָ֔ה וְעַתָּה֙ יִשָּׁמַ֣ע לַמֶּ֔לֶךְ
+NEH.6.7	4	called	prophets	named	Rowley English check 2026-12-10: Sanballat's letter quoting alleged prophets	לִקְרֹא֩	עָלֶ֨יךָ בִֽירוּשָׁלִַ֜ם לֵאמֹ֗ר מֶ֚לֶךְ בִּֽיהוּדָ֔ה וְעַתָּה֙ יִשָּׁמַ֣ע לַמֶּ֔לֶךְ
 NEH.6.7	7	saying	Geshem	carried	carried Geshem (after the speech word) at NEH.6.6	לֵאמֹ֗ר	מֶ֚לֶךְ בִּֽיהוּדָ֔ה וְעַתָּה֙ יִשָּׁמַ֣ע לַמֶּ֔לֶךְ כַּדְּבָרִ֣ים הָאֵ֑לֶּה וְעַתָּ֣ה
 NEH.6.8	3	saying	Geshem	carried	carried Geshem (after the speech word) at NEH.6.6	לֵאמֹ֔ר	לֹ֤א נִֽהְיָה֙ כַּדְּבָרִ֣ים הָאֵ֔לֶּה אֲשֶׁ֖ר אַתָּ֣ה אוֹמֵ֑ר כִּ֥י
 NEH.6.8	10	said	Geshem	carried	carried Geshem (after the speech word) at NEH.6.6	אוֹמֵ֑ר	כִּ֥י מִֽלִּבְּךָ֖ אַתָּ֥ה בוֹדָֽאם
@@ -5384,7 +5384,7 @@ EST.6.5	9	said	king	explicit	explicit king (after the speech word) at EST.6.5	ו
 EST.6.6	3	said	king	explicit	explicit king (after the speech word) at EST.6.6	וַיֹּ֤אמֶר	ל/וֹ֙ הַמֶּ֔לֶךְ מַה לַעֲשׂ֕וֹת בָּאִ֕ישׁ אֲשֶׁ֥ר הַמֶּ֖לֶךְ חָפֵ֣ץ
 EST.6.6	13	said	Haman	explicit	explicit Haman (after the speech word) at EST.6.6	וַיֹּ֤אמֶר	הָמָן֙ בְּלִבּ֔וֹ לְמִ֞י יַחְפֹּ֥ץ הַמֶּ֛לֶךְ לַעֲשׂ֥וֹת יְקָ֖ר יוֹתֵ֥ר
 EST.6.7	1	said	Haman	explicit	explicit Haman (after the speech word) at EST.6.7	וַיֹּ֥אמֶר	הָמָ֖ן אֶל הַמֶּ֑לֶךְ אִ֕ישׁ אֲשֶׁ֥ר הַמֶּ֖לֶךְ חָפֵ֥ץ בִּיקָרֽוֹ
-EST.6.9	22	called	noble	carried	carried noble (before the verb) at EST.6.9	וְקָרְא֣וּ	לְפָנָ֔יו כָּ֚כָה יֵעָשֶׂ֣ה לָאִ֔ישׁ אֲשֶׁ֥ר הַמֶּ֖לֶךְ חָפֵ֥ץ בִּיקָרֽוֹ
+EST.6.9	22	called	Haman	named	Rowley English check 2026-12-10: Haman dictating proclamation to king	וְקָרְא֣וּ	לְפָנָ֔יו כָּ֚כָה יֵעָשֶׂ֣ה לָאִ֔ישׁ אֲשֶׁ֥ר הַמֶּ֖לֶךְ חָפֵ֥ץ בִּיקָרֽוֹ
 EST.6.10	1	said	king	explicit	explicit king (after the speech word) at EST.6.10	וַיֹּ֨אמֶר	הַמֶּ֜לֶךְ לְהָמָ֗ן מַ֠הֵר קַ֣ח אֶת הַלְּב֤וּשׁ וְאֶת הַסּוּס֙
 EST.6.10	11	spoke	king	carried	carried king (after the speech word) at EST.6.10	דִּבַּ֔רְתָּ	וַֽעֲשֵׂה כֵן֙ לְמָרְדֳּכַ֣י הַיְּהוּדִ֔י הַיּוֹשֵׁ֖ב בְּשַׁ֣עַר הַמֶּ֑לֶךְ אַל
 EST.6.10	24	spoke	king	carried	carried king (after the speech word) at EST.6.10	דִּבַּֽרְתָּ	
@@ -5500,7 +5500,7 @@ JOB.16.3	8	answered		not-quotation	not a quotation; the verb does not introduce 
 JOB.16.4	4	spoke	Job	carried	carried Job (after the speech word) at JOB.16.1	אֲדַ֫בֵּ֥רָה	ל֤וּ יֵ֪שׁ נַפְשְׁכֶ֡ם תַּ֤חַת נַפְשִׁ֗י אַחְבִּ֣ירָה עֲלֵיכֶ֣ם בְּמִלִּ֑ים
 JOB.16.6	2	spoke	Job	carried	carried Job (after the speech word) at JOB.16.1	אֲ֭דַבְּרָה	לֹא יֵחָשֵׂ֣ךְ כְּאֵבִ֑י וְ֝אַחְדְּלָ֗ה מַה מִנִּ֥י יַהֲלֹֽךְ
 JOB.16.8	8	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	יַעֲנֶֽה	
-JOB.17.14	2	called	strength	carried	carried strength (after the speech word) at JOB.17.9	קָ֭רָאתִי	אָ֣בִי אָ֑תָּה אִמִּ֥י וַ֝אֲחֹתִ֗י לָֽרִמָּֽה
+JOB.17.14	2	called	Job	named	Rowley English check 2026-12-10: Job speaking	קָ֭רָאתִי	אָ֣בִי אָ֑תָּה אִמִּ֥י וַ֝אֲחֹתִ֗י לָֽרִמָּֽה
 JOB.18.1	1	answered	Bildad	explicit	explicit Bildad (after the speech word) at JOB.18.1	וַ֭יַּעַן	בִּלְדַּ֥ד הַשֻּׁחִ֗י וַיֹּאמַֽר
 JOB.18.1	4	said	Bildad	carried	carried Bildad (after the speech word) at JOB.18.1	וַיֹּאמַֽר	
 JOB.18.2	8	spoke	light	carried	carried light (after the speech word) at JOB.17.12	נְדַבֵּֽר	
@@ -5621,7 +5621,7 @@ JOB.42.7	22	spoke	land	carried	carried land (before the verb) at JOB.38.13	דִ�
 JOB.42.8	29	spoke	land	carried	carried land (before the verb) at JOB.38.13	דִבַּרְתֶּ֥ם	אֵלַ֛י נְכוֹנָ֖ה כְּעַבְדִּ֥י אִיּֽוֹב
 JOB.42.9	10	spoke	YHWH	explicit	explicit YHWH (after the speech word) at JOB.42.9	דִּבֶּ֥ר	אֲלֵיהֶ֖ם יְהוָ֑ה וַיִּשָּׂ֥א יְהוָ֖ה אֶת פְּנֵ֥י אִיּֽוֹב
 JOB.42.14	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֤א	שֵׁם הָֽאַחַת֙ יְמִימָ֔ה וְשֵׁ֥ם הַשֵּׁנִ֖ית קְצִיעָ֑ה וְשֵׁ֥ם הַשְּׁלִישִׁ֖ית
-PSA.2.5	2	spoke	all	carried	carried all (after the speech word) at PSA.1.3	יְדַבֵּ֣ר	אֵלֵ֣ימוֹ בְאַפּ֑וֹ וּֽבַחֲרוֹנ֥וֹ יְבַהֲלֵֽמוֹ
+PSA.2.5	2	spoke	YHWH	named	Rowley English check 2026-12-10: YHWH speaking in wrath	יְדַבֵּ֣ר	אֵלֵ֣ימוֹ בְאַפּ֑וֹ וּֽבַחֲרוֹנ֥וֹ יְבַהֲלֵֽמוֹ
 PSA.2.7	5	said	day	explicit	explicit day (after the speech word) at PSA.2.7	אָמַ֘ר	אֵלַ֥י בְּנִ֥י אַ֑תָּה אֲ֝נִ֗י הַיּ֥וֹם יְלִדְתִּֽיךָ
 PSA.3.2	2	said	many	explicit	explicit many (before the verb) at PSA.3.2	אֹמְרִ֪ים	לְנַ֫פְשִׁ֥י אֵ֤ין יְֽשׁוּעָ֓תָה בֵֽאלֹהִ֬ים סֶֽלָה
 PSA.3.4	4	called	David	heading	heading David; the psalm opens of David, and this word is his I. His name is not the subject of this word	אֶקְרָ֑א	וַיַּֽעֲנֵ֨נִי מֵהַ֖ר קָדְשׁ֣וֹ סֶֽלָה
@@ -5651,7 +5651,7 @@ PSA.16.2	1	said	David	heading	heading David; the psalm opens of David. The point
 PSA.17.6	2	called	David	heading	heading David; the psalm opens of David, and this word is his I. His name is not the subject of this word	קְרָאתִ֣יךָ	כִֽי תַעֲנֵ֣נִי אֵ֑ל הַֽט אָזְנְךָ֥ לִ֝֗/י שְׁמַ֣ע אִמְרָתִֽי
 PSA.17.6	4	answered	God	named	named God in this verse; you will answer me, and the written word is El	תַעֲנֵ֣נִי	אֵ֑ל הַֽט אָזְנְךָ֥ לִ֝֗/י שְׁמַ֣ע אִמְרָתִֽי
 PSA.17.10	4	spoke		not-quotation	not a quotation; they speak proudly. No words of a speech are written	דִּבְּר֥וּ	בְגֵאֽוּת
-PSA.18.1	1	said	God	carried	carried God (after the speech word) at PSA.10.4	וַיֹּאמַ֡ר	אֶרְחָמְךָ֖ יְהוָ֣ה חִזְקִֽי
+PSA.18.1	1	said	David	heading	Rowley English check 2026-12-10: psalm of David	וַיֹּאמַ֡ר	אֶרְחָמְךָ֖ יְהוָ֣ה חִזְקִֽי
 PSA.18.3	2	called		not-quotation	not a quotation; I call on YHWH. No words of a speech are written on this verb	אֶקְרָ֣א	יְהוָ֑ה וּמִן אֹ֝יְבַ֗י אִוָּשֵֽׁעַ
 PSA.18.6	2	called		not-quotation	not a quotation; I call on YHWH. No words of a speech are written on this verb	אֶֽקְרָ֣א	יְהוָה֮ וְאֶל אֱלֹהַ֪י אֲשַׁ֫וֵּ֥עַ יִשְׁמַ֣ע מֵהֵיכָל֣וֹ קוֹלִ֑י וְ֝שַׁוְעָתִ֗י
 PSA.18.41	7	answered		not-quotation	not a quotation; he did not answer them. No words of an answer are written	עָנָֽם	
@@ -5665,7 +5665,7 @@ PSA.22.2	5	answered		not-quotation	not a quotation; and you do not answer. No wo
 PSA.22.21	6	answered		not-quotation	not a quotation; you have answered me. No words of an answer are written	עֲנִיתָֽנִי	
 PSA.27.7	4	called	David	heading	heading David; the psalm opens of David, and this word is his I. His name is not the subject of this word	אֶקְרָ֗א	וְחָנֵּ֥נִי וַעֲנֵֽנִי
 PSA.27.7	6	answered	YHWH	named	named YHWH in this verse; answer me, and this verb has no subject noun	וַעֲנֵֽנִי	
-PSA.27.8	2	said	land	carried	carried land (after the speech word) at PSA.25.13	אָמַ֣ר	לִ֭בִּי בַּקְּשׁ֣וּ פָנָ֑י אֶת פָּנֶ֖יךָ יְהוָ֣ה אֲבַקֵּֽשׁ
+PSA.27.8	2	said	David	heading	Rowley English check 2026-12-10: psalm of David	אָמַ֣ר	לִ֭בִּי בַּקְּשׁ֣וּ פָנָ֑י אֶת פָּנֶ֖יךָ יְהוָ֣ה אֲבַקֵּֽשׁ
 PSA.28.1	4	called	David	heading	heading David; the psalm opens of David, and this word is his I. His name is not the subject of this word	אֶקְרָ֗א	צוּרִי֮ אַֽל תֶּחֱרַ֪שׁ מִ֫מֶּ֥נִּי פֶּן תֶּֽחֱשֶׁ֥ה מִמֶּ֑נִּי וְ֝נִמְשַׁ֗לְתִּי
 PSA.28.3	8	spoke		not-quotation	not a quotation; who speak peace with their neighbors. No words of a speech are written	דֹּבְרֵ֣י	שָׁ֭לוֹם עִם רֵֽעֵיהֶ֑ם וְ֝רָעָ֗ה בִּלְבָבָֽם
 PSA.29.9	9	said		not-quotation	not a quotation; in his temple all of it says, Glory. No person is named	אֹמֵ֥ר	כָּבֽוֹד
@@ -5759,7 +5759,7 @@ PSA.73.8	6	spoke		not-quotation	not a quotation; they speak from on high. No wor
 PSA.73.11	1	said		not-quotation	not a quotation; and they say, How does God know? No person is named	וְֽאָמְר֗וּ	אֵיכָ֥ה יָדַֽע אֵ֑ל וְיֵ֖שׁ דֵּעָ֣ה בְעֶלְיֽוֹן
 PSA.73.15	2	said		not-quotation	not a quotation; if I had said, I will speak thus. No person is named	אָ֭מַרְתִּי	אֲסַפְּרָ֥ה כְמ֑וֹ הִנֵּ֤ה ד֭וֹר בָּנֶ֣יךָ בָגָֽדְתִּי
 PSA.74.8	1	said		not-quotation	not a quotation; they said in their hearts, Let us burn them. No person is named	אָמְר֣וּ	בְ֭לִבָּם נִינָ֣ם יָ֑חַד שָׂרְפ֖וּ כָל מוֹעֲדֵי אֵ֣ל בָּאָֽרֶץ
-PSA.75.4	1	said	YHWH	carried	carried YHWH (after the speech word) at PSA.74.18	אָמַ֣רְתִּי	לַֽ֭הוֹלְלִים אַל תָּהֹ֑לּוּ וְ֝לָרְשָׁעִ֗ים אַל תָּרִ֥ימוּ קָֽרֶן
+PSA.75.4	1	said	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	אָמַ֣רְתִּי	לַֽ֭הוֹלְלִים אַל תָּהֹ֑לּוּ וְ֝לָרְשָׁעִ֗ים אַל תָּרִ֥ימוּ קָֽרֶן
 PSA.75.5	5	spoke		not-quotation	not a quotation; do not speak with a haughty neck. No words of a speech are written	תְּדַבְּר֖וּ	בְצַוָּ֣אר עָתָֽק
 PSA.77.4	6	spoke		not-quotation	not a quotation; I am so troubled that I cannot speak. No words are written	אֲדַבֵּֽר	
 PSA.77.10	1	said		not-quotation	not a quotation; then I said, This is my grief. No person is named	וָ֭אֹמַר	חַלּ֣וֹתִי הִ֑יא שְׁ֝נ֗וֹת יְמִ֣ין עֶלְיֽוֹן
@@ -5772,7 +5772,7 @@ PSA.79.10	2	said	Goiim	explicit	explicit Goiim (after the speech word) at PSA.79
 PSA.80.18	6	called		not-quotation	not a quotation; and we will call on your name. No words of a speech are written	נִקְרָֽא	
 PSA.81.7	2	called		not-quotation	not a quotation; you called in trouble, and I delivered you. No words of that call are written	קָרָ֗אתָ	וָאֲחַ֫לְּצֶ֥ךָּ אֶ֭עֶנְךָ בְּסֵ֣תֶר רַ֑עַם אֶבְחָֽנְךָ֨ עַל מֵ֖י מְרִיבָ֣ה
 PSA.81.7	4	answered		not-quotation	not a quotation; I answered you in the secret place of thunder. No words of the answer are written	אֶ֭עֶנְךָ	בְּסֵ֣תֶר רַ֑עַם אֶבְחָֽנְךָ֨ עַל מֵ֖י מְרִיבָ֣ה סֶֽלָה
-PSA.82.6	2	said	God	carried	carried God (before the verb) at PSA.82.1	אָ֭מַרְתִּי	אֱלֹהִ֣ים אַתֶּ֑ם וּבְנֵ֖י עֶלְי֣וֹן כֻּלְּכֶֽם
+PSA.82.6	2	said	God	named	Rowley English check 2026-12-10: God speaking	אָ֭מַרְתִּי	אֱלֹהִ֣ים אַתֶּ֑ם וּבְנֵ֖י עֶלְי֣וֹן כֻּלְּכֶֽם
 PSA.83.4	1	said		not-quotation	not a quotation; they said, Come, and let us cut them off. No person is named	אָמְר֗וּ	לְ֭כוּ וְנַכְחִידֵ֣ם מִגּ֑וֹי וְלֹֽא יִזָּכֵ֖ר שֵֽׁם יִשְׂרָאֵ֣ל עֽוֹד
 PSA.83.12	2	said		not-quotation	not a quotation; who said, Let us take possession of the pastures of God. No person is named	אָ֭מְרוּ	נִ֣ירֲשָׁה אֵ֝֗ת נְא֣וֹת אֱלֹהִֽים
 PSA.85.8	3	spoke	God	explicit	explicit God (after the speech word) at PSA.85.8	יְדַבֵּר֮	הָאֵ֪ל יְה֫וָ֥ה כִּ֤י יְדַבֵּ֬ר שָׁל֗וֹם אֶל עַמּ֥וֹ וְאֶל
@@ -5798,7 +5798,7 @@ PSA.94.4	2	spoke		not-quotation	not a quotation; they pour out arrogant words. N
 PSA.94.4	4	said		not-quotation	not a quotation; all the workers of iniquity boast. No quotation is written	יִֽ֝תְאַמְּר֗וּ	כָּל פֹּ֥עֲלֵי אָֽוֶן
 PSA.94.7	1	said		not-quotation	not a quotation; they say, Yah will not see. No person is named	וַ֭יֹּ֣אמְרוּ	לֹ֣א יִרְאֶה יָּ֑הּ וְלֹא יָ֝בִ֗ין אֱלֹהֵ֥י יַעֲקֹֽב
 PSA.94.18	2	said		not-quotation	not a quotation; when I said, My foot is slipping. No person is named	אָ֭מַרְתִּי	מָ֣טָה רַגְלִ֑י חַסְדְּךָ֥ יְ֝הוָ֗ה יִסְעָדֵֽנִי
-PSA.95.10	5	said	YHWH	carried	carried YHWH (after the speech word) at PSA.94.23	וָאֹמַ֗ר	עַ֤ם תֹּעֵ֣י לֵבָ֣ב הֵ֑ם וְ֝הֵ֗ם לֹא יָדְע֥וּ דְרָכָֽי
+PSA.95.10	5	said	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	וָאֹמַ֗ר	עַ֤ם תֹּעֵ֣י לֵבָ֣ב הֵ֑ם וְ֝הֵ֗ם לֹא יָדְע֥וּ דְרָכָֽי
 PSA.96.10	1	said		not-quotation	not a quotation; say among the nations, YHWH reigns. No person is named	אִמְר֤וּ	בַגּוֹיִ֨ם יְה֘וָ֤ה מָלָ֗ךְ אַף תִּכּ֣וֹן תֵּ֭בֵל בַּל תִּמּ֑וֹט
 PSA.99.6	5	called		not-quotation	not a quotation; Samuel among those who called on his name. No words of a speech are written	בְּקֹרְאֵ֣י	שְׁמ֑וֹ קֹרִ֥אים אֶל יְ֝הוָ֗ה וְה֣וּא יַעֲנֵֽם
 PSA.99.6	7	called		not-quotation	not a quotation; they called to YHWH, and he answered them. No words of that call are written	קֹרִ֥אים	אֶל יְ֝הוָ֗ה וְה֣וּא יַעֲנֵֽם
@@ -5811,7 +5811,7 @@ PSA.102.2	13	answered		not-quotation	not a quotation; answer me speedily. No wor
 PSA.102.24	1	said		not-quotation	not a quotation; I say, My God, do not take me away in the midst of my days. No person is named	אֹמַ֗ר	אֵלִ֗י אַֽל תַּ֭עֲלֵנִי בַּחֲצִ֣י יָמָ֑י בְּד֖וֹר דּוֹרִ֣ים שְׁנוֹתֶֽיךָ
 PSA.105.1	3	called		not-quotation	not a quotation; call on his name. Make known his deeds. No quotation is written on this verb	קִרְא֣וּ	בִּשְׁמ֑וֹ הוֹדִ֥יעוּ בָ֝עַמִּ֗ים עֲלִילוֹתָֽיו
 PSA.105.8	5	commanded	word	explicit	explicit word (before the verb) at PSA.105.8	צִ֝וָּ֗ה	לְאֶ֣לֶף דּֽוֹר
-PSA.105.11	1	saying	YHWH	carried	carried YHWH (after the speech word) at PSA.105.3	לֵאמֹ֗ר	לְ/ךָ֗ אֶתֵּ֥ן אֶת אֶֽרֶץ כְּנָ֑עַן חֶ֝֗בֶל נַחֲלַתְכֶֽם
+PSA.105.11	1	saying	YHWH	named	Rowley English check 2026-12-10: YHWH's covenant promise	לֵאמֹ֗ר	לְ/ךָ֗ אֶתֵּ֥ן אֶת אֶֽרֶץ כְּנָ֑עַן חֶ֝֗בֶל נַחֲלַתְכֶֽם
 PSA.105.16	1	called	famine	explicit	explicit famine (after the speech word) at PSA.105.16	וַיִּקְרָ֣א	רָ֭עָב עַל הָאָ֑רֶץ כָּֽל מַטֵּה לֶ֥חֶם שָׁבָֽר
 PSA.105.31	1	said		not-quotation	not a quotation; he said, and there came flies. No words of a speech are written	אָ֭מַר	וַיָּבֹ֣א עָרֹ֑ב כִּ֝נִּ֗ים בְּכָל גְּבוּלָֽם
 PSA.105.34	1	said		not-quotation	not a quotation; he said, and the locusts came. No words of a speech are written	אָ֭מַר	וַיָּבֹ֣א אַרְבֶּ֑ה וְ֝יֶ֗לֶק וְאֵ֣ין מִסְפָּֽר
@@ -6049,7 +6049,7 @@ ISA.13.3	2	commanded		not-quotation	not a quotation; I have commanded my consecr
 ISA.13.3	5	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קָרָ֤אתִי	גִבּוֹרַי֙ לְאַפִּ֔י עַלִּיזֵ֖י גַּאֲוָתִֽי
 ISA.13.22	1	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	וְעָנָ֤ה	אִיִּים֙ בְּאַלְמנוֹתָ֔יו וְתַנִּ֖ים בְּהֵ֣יכְלֵי עֹ֑נֶג וְקָר֤וֹב לָבוֹא֙ עִתָּ֔הּ
 ISA.14.4	7	said	sojourner	carried	carried sojourner (after the speech word) at ISA.14.1	וְאָמָ֑רְתָּ	אֵ֚יךְ שָׁבַ֣ת נֹגֵ֔שׂ שָׁבְתָ֖ה מַדְהֵבָֽה
-ISA.14.10	2	answered	Lebanon	carried	carried Lebanon (after the speech word) at ISA.14.8	יַֽעֲנ֔וּ	וְיֹאמְר֖וּ אֵלֶ֑יךָ גַּם אַתָּ֛ה חֻלֵּ֥יתָ כָמ֖וֹנוּ אֵלֵ֥ינוּ נִמְשָֽׁלְתָּ
+ISA.14.10	2	answered	the kings of the nations	named	Rowley English check 2026-12-10: kings in Sheol (14:9)	יַֽעֲנ֔וּ	וְיֹאמְר֖וּ אֵלֶ֑יךָ גַּם אַתָּ֛ה חֻלֵּ֥יתָ כָמ֖וֹנוּ אֵלֵ֥ינוּ נִמְשָֽׁלְתָּ
 ISA.14.10	3	said	Lebanon	carried	carried Lebanon (after the speech word) at ISA.14.8	וְיֹאמְר֖וּ	אֵלֶ֑יךָ גַּם אַתָּ֛ה חֻלֵּ֥יתָ כָמ֖וֹנוּ אֵלֵ֥ינוּ נִמְשָֽׁלְתָּ
 ISA.14.13	2	said	hell	carried	carried hell (after the speech word) at ISA.14.11	אָמַ֤רְתָּ	בִֽלְבָבְךָ֙ הַשָּׁמַ֣יִם אֶֽעֱלֶ֔ה מִמַּ֥עַל לְכֽוֹכְבֵי אֵ֖ל אָרִ֣ים כִּסְאִ֑י
 ISA.14.20	11	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יִקָּרֵ֥א	לְעוֹלָ֖ם זֶ֥רַע מְרֵעִֽים
@@ -6075,9 +6075,9 @@ ISA.20.3	1	said	YHWH	explicit	explicit YHWH (after the speech word) at ISA.20.3	
 ISA.20.6	1	said	coastland	explicit	explicit coastland (after the speech word) at ISA.20.6	וְ֠אָמַר	יֹשֵׁ֨ב הָאִ֣י הַזֶּה֮ בַּיּ֣וֹם הַהוּא֒ הִנֵּה כֹ֣ה מַבָּטֵ֗נוּ
 ISA.21.6	3	said	coastland	carried	carried coastland (after the speech word) at ISA.20.6	אָמַ֛ר	אֵלַ֖י אֲדֹנָ֑י לֵ֚ךְ הַעֲמֵ֣ד הַֽמְצַפֶּ֔ה אֲשֶׁ֥ר יִרְאֶ֖ה יַגִּֽיד
 ISA.21.8	1	called	lion	explicit	explicit lion (after the speech word) at ISA.21.8	וַיִּקְרָ֖א	אַרְיֵ֑ה עַל מִצְפֶּ֣ה אֲדֹנָ֗י אָנֹכִ֞י עֹמֵ֤ד תָּמִיד֙ יוֹמָ֔ם
-ISA.21.9	8	answered	man	carried	carried man (after the speech word) at ISA.21.9	וַיַּ֣עַן	וַיֹּ֗אמֶר נָפְלָ֤ה נָֽפְלָה֙ בָּבֶ֔ל וְכָל פְּסִילֵ֥י אֱלֹהֶ֖יהָ שִׁבַּ֥ר
+ISA.21.9	8	answered	one of the horsemen	named	Rowley English check 2026-12-10: watchman report	וַיַּ֣עַן	וַיֹּ֗אמֶר נָפְלָ֤ה נָֽפְלָה֙ בָּבֶ֔ל וְכָל פְּסִילֵ֥י אֱלֹהֶ֖יהָ שִׁבַּ֥ר
 ISA.21.9	9	said	man	carried	carried man (after the speech word) at ISA.21.9	וַיֹּ֗אמֶר	נָפְלָ֤ה נָֽפְלָה֙ בָּבֶ֔ל וְכָל פְּסִילֵ֥י אֱלֹהֶ֖יהָ שִׁבַּ֥ר לָאָֽרֶץ
-ISA.21.11	4	called	man	carried	carried man (after the speech word) at ISA.21.9	קֹרֵ֣א	מִשֵּׂעִ֔יר שֹׁמֵר֙ מַה מִלַּ֔יְלָה שֹׁמֵ֖ר מַה מִלֵּֽיל
+ISA.21.11	4	called		not-quotation	Rowley English check 2026-12-10: unnamed caller from Seir	קֹרֵ֣א	מִשֵּׂעִ֔יר שֹׁמֵר֙ מַה מִלַּ֔יְלָה שֹׁמֵ֖ר מַה מִלֵּֽיל
 ISA.21.12	1	said	man	carried	carried man (after the speech word) at ISA.21.9	אָמַ֣ר	שֹׁמֵ֔ר אָתָ֥ה בֹ֖קֶר וְגַם לָ֑יְלָה אִם תִּבְעָי֥וּן בְּעָ֖יוּ
 ISA.21.16	3	said	morning	carried	carried morning (after the speech word) at ISA.21.12	אָמַ֥ר	אֲדֹנָ֖י אֵלָ֑י בְּע֤וֹד שָׁנָה֙ כִּשְׁנֵ֣י שָׂכִ֔יר וְכָלָ֖ה כָּל
 ISA.21.17	12	spoke	vision	explicit	explicit vision (after the speech word) at ISA.22.1	דִּבֵּֽר	
@@ -6207,13 +6207,13 @@ ISA.39.8	9	spoke	Hizkiah	carried	carried Hizkiah (after the speech word) at ISA.
 ISA.39.8	10	said	Hizkiah	carried	carried Hizkiah (after the speech word) at ISA.39.8	וַיֹּ֕אמֶר	כִּ֥י יִהְיֶ֛ה שָׁל֥וֹם וֶאֱמֶ֖ת בְּיָמָֽי
 ISA.40.1	4	said	peace	carried	carried peace (after the speech word) at ISA.39.8	יֹאמַ֖ר	אֱלֹהֵיכֶֽם
 ISA.40.2	1	spoke	man	carried	carried man (after the speech word) at ISA.39.3	דַּבְּר֞וּ	עַל לֵ֤ב יְרֽוּשָׁלִַ֙ם֙ וְקִרְא֣וּ אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ
-ISA.40.2	5	called	man	carried	carried man (after the speech word) at ISA.39.3	וְקִרְא֣וּ	אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י
+ISA.40.2	5	called	God	named	Rowley English check 2026-12-10: commanded speech; God	וְקִרְא֣וּ	אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י
 ISA.40.3	2	called	a voice	explicit	explicit a voice (before the speech word) at ISA.40.3. A voice cries, In the wilderness prepare the way of YHWH.	קוֹרֵ֔א	בַּמִּדְבָּ֕ר פַּנּ֖וּ דֶּ֣רֶךְ יְהוָ֑ה יַשְּׁרוּ֙ בָּעֲרָבָ֔ה מְסִלָּ֖ה לֵאלֹהֵֽינוּ
 ISA.40.5	11	spoke	voice	explicit	explicit voice (after the speech word) at ISA.40.6	דִּבֵּֽר	
 ISA.40.6	2	said	voice	carried	carried voice (after the speech word) at ISA.40.6	אֹמֵ֣ר	קְרָ֔א וְאָמַ֖ר מָ֣ה אֶקְרָ֑א כָּל הַבָּשָׂ֣ר חָצִ֔יר וְכָל
 ISA.40.6	3	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	קְרָ֔א	וְאָמַ֖ר מָ֣ה אֶקְרָ֑א כָּל הַבָּשָׂ֣ר חָצִ֔יר וְכָל חַסְדּ֖וֹ
 ISA.40.6	4	said	voice	carried	carried voice (after the speech word) at ISA.40.6	וְאָמַ֖ר	מָ֣ה אֶקְרָ֑א כָּל הַבָּשָׂ֣ר חָצִ֔יר וְכָל חַסְדּ֖וֹ כְּצִ֥יץ
-ISA.40.6	6	called	voice	carried	carried voice (after the speech word) at ISA.40.6	אֶקְרָ֑א	כָּל הַבָּשָׂ֣ר חָצִ֔יר וְכָל חַסְדּ֖וֹ כְּצִ֥יץ הַשָּׂדֶֽה
+ISA.40.6	6	called		not-quotation	Rowley English check 2026-12-10: unnamed speaker in text	אֶקְרָ֑א	כָּל הַבָּשָׂ֣ר חָצִ֔יר וְכָל חַסְדּ֖וֹ כְּצִ֥יץ הַשָּׂדֶֽה
 ISA.40.9	16	said	YHWH	carried	carried YHWH (before the verb) at ISA.40.7	אִמְרִי֙	לְעָרֵ֣י יְהוּדָ֔ה הִנֵּ֖ה אֱלֹהֵיכֶֽם
 ISA.40.25	5	said	artificer	carried	carried artificer (after the speech word) at ISA.40.20	יֹאמַ֖ר	קָדֽוֹשׁ
 ISA.40.26	13	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יִקְרָ֔א	מֵרֹ֤ב אוֹנִים֙ וְאַמִּ֣יץ כֹּ֔חַ אִ֖ישׁ לֹ֥א נֶעְדָּֽר
@@ -6438,7 +6438,7 @@ JER.1.17	5	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.1.14	�
 JER.1.17	11	commanded		not-quotation	not a quotation; I command you. Do not be dismayed before them. The speech is already open. This verb does not open a quotation	אֲצַוֶּ֑ךָּ	אַל תֵּחַת֙ מִפְּנֵיהֶ֔ם פֶּֽן אֲחִתְּךָ֖ לִפְנֵיהֶֽם
 JER.1.19	9	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָ֖ה לְהַצִּילֶֽךָ
 JER.2.1	5	saying	YHWH	carried	carried YHWH (after the speech word) at JER.2.1	לֵאמֹֽר	
-JER.2.2	2	called	YHWH	carried	carried YHWH (after the speech word) at JER.2.1	וְקָֽרָאתָ֩	בְאָזְנֵ֨י יְרוּשָׁלִַ֜ם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהוָ֔ה זָכַ֤רְתִּי לָ/ךְ֙
+JER.2.2	2	called	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	וְקָֽרָאתָ֩	בְאָזְנֵ֨י יְרוּשָׁלִַ֜ם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהוָ֔ה זָכַ֤רְתִּי לָ/ךְ֙
 JER.2.2	5	saying	YHWH	carried	carried YHWH (after the speech word) at JER.2.1	לֵאמֹ֗ר	כֹּ֚ה אָמַ֣ר יְהוָ֔ה זָכַ֤רְתִּי לָ/ךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת
 JER.2.2	7	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.2.2	אָמַ֣ר	יְהוָ֔ה זָכַ֤רְתִּי לָ/ךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ
 JER.2.3	12	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָֽה
@@ -6460,7 +6460,7 @@ JER.2.35	1	said	spirit	carried	carried spirit (after the speech word) at JER.2.2
 JER.2.35	12	saying	thief	carried	carried thief (before the verb) at JER.2.26	אָמְרֵ֖ךְ	לֹ֥א חָטָֽאתִי
 JER.3.1	1	saying	YHWH	carried	carried YHWH (after the speech word) at JER.2.37	לֵאמֹ֡ר	הֵ֣ן יְשַׁלַּ֣ח אִ֣ישׁ אֶת אִשְׁתּוֹ֩ וְהָלְכָ֨ה מֵאִתּ֜וֹ וְהָיְתָ֣ה
 JER.3.1	26	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהֹוָֽה
-JER.3.4	3	called	spirit	carried	carried spirit (after the speech word) at JER.2.24	קראתי	לִ֖/י אָבִ֑י אַלּ֥וּף נְעֻרַ֖י אָֽתָּה
+JER.3.4	3	called	Judah	named	Rowley English check 2026-12-10: YHWH quoting Judah	קראתי	לִ֖/י אָבִ֑י אַלּ֥וּף נְעֻרַ֖י אָֽתָּה
 JER.3.5	7	spoke	thief	carried	carried thief (before the verb) at JER.2.26	דברתי	וַתַּעֲשִׂ֥י הָרָע֖וֹת וַתּוּכָֽל
 JER.3.6	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.3.6	וַיֹּ֨אמֶר	יְהוָ֜ה אֵלַ֗י בִּימֵי֙ יֹאשִׁיָּ֣הוּ הַמֶּ֔לֶךְ הֲֽרָאִ֔יתָ אֲשֶׁ֥ר עָשְׂתָ֖ה
 JER.3.7	1	said	YHWH	carried	carried YHWH (after the speech word) at JER.3.6	וָאֹמַ֗ר	אַחֲרֵ֨י עֲשׂוֹתָ֧הּ אֶת כָּל אֵ֛לֶּה אֵלַ֥י תָּשׁ֖וּב וְלֹא
@@ -6542,7 +6542,7 @@ JER.7.20	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.7.20	
 JER.7.21	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.7.21	אָמַ֛ר	יְהוָ֥ה צְבָא֖וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֑ל עֹלוֹתֵיכֶ֛ם סְפ֥וּ עַל זִבְחֵיכֶ֖ם
 JER.7.22	3	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.7.21	דִבַּ֤רְתִּי	אֶת אֲבֽוֹתֵיכֶם֙ וְלֹ֣א צִוִּיתִ֔ים בְּי֛וֹם הוציא אוֹתָ֖ם מֵאֶ֣רֶץ
 JER.7.22	7	commanded		not-quotation	not a quotation; I did not speak to your fathers or command them in the day I brought them out of Egypt concerning burnt offerings. It points back. No quotation opens on this verb	צִוִּיתִ֔ים	בְּי֛וֹם הוציא אוֹתָ֖ם מֵאֶ֣רֶץ מִצְרָ֑יִם עַל דִּבְרֵ֥י עוֹלָ֖ה
-JER.7.23	6	commanded	YHWH	carried	carried YHWH (after the speech word) at JER.7.21	צִוִּ֨יתִי	אוֹתָ֤ם לֵאמֹר֙ שִׁמְע֣וּ בְקוֹלִ֔י וְהָיִ֤יתִי לָ/כֶם֙ לֵֽאלֹהִ֔ים וְאַתֶּ֖ם
+JER.7.23	6	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	צִוִּ֨יתִי	אוֹתָ֤ם לֵאמֹר֙ שִׁמְע֣וּ בְקוֹלִ֔י וְהָיִ֤יתִי לָ/כֶם֙ לֵֽאלֹהִ֔ים וְאַתֶּ֖ם
 JER.7.23	8	saying	YHWH	carried	carried YHWH (after the speech word) at JER.7.21	לֵאמֹר֙	שִׁמְע֣וּ בְקוֹלִ֔י וְהָיִ֤יתִי לָ/כֶם֙ לֵֽאלֹהִ֔ים וְאַתֶּ֖ם תִּֽהְיוּ לִ֣/י
 JER.7.23	22	commanded		not-quotation	not a quotation; walk in all the way that I command you, so that it may be well with you. It points at the way. The quoted words are on the saying earlier in this verse	אֲצַוֶּ֣ה	אֶתְכֶ֔ם לְמַ֖עַן יִיטַ֥ב לָ/כֶֽם
 JER.7.27	1	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.6.30	וְדִבַּרְתָּ֤	אֲלֵיהֶם֙ אֶת כָּל הַדְּבָרִ֣ים הָאֵ֔לֶּה וְלֹ֥א יִשְׁמְע֖וּ אֵלֶ֑יךָ
@@ -6597,11 +6597,11 @@ JER.11.3	4	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.3	
 JER.11.4	2	commanded	YHWH	named	named YHWH; thus says YHWH, from JER.11.3, which I commanded your fathers saying, Obey my voice	צִוִּ֣יתִי	אֶת אֲבֽוֹתֵיכֶ֡ם בְּי֣וֹם הוֹצִיאִֽי אוֹתָ֣ם מֵאֶֽרֶץ מִצְרַיִם֩ מִכּ֨וּר
 JER.11.4	12	saying	YHWH	carried	carried YHWH (after the speech word) at JER.11.3	לֵאמֹ֗ר	שִׁמְע֤וּ בְקוֹלִי֙ וַעֲשִׂיתֶ֣ם אוֹתָ֔ם כְּכֹ֥ל אֲשֶׁר אֲצַוֶּ֖ה אֶתְכֶ֑ם
 JER.11.4	19	commanded		not-quotation	not a quotation; according to all which I command you, so you shall be my people. The quoted words are on the saying earlier in this verse. This verb points at the charge	אֲצַוֶּ֖ה	אֶתְכֶ֑ם וִהְיִ֤יתֶם לִ/י֙ לְעָ֔ם וְאָ֣נֹכִ֔י אֶהְיֶ֥ה לָ/כֶ֖ם לֵאלֹהִֽים
-JER.11.5	16	answered	YHWH	carried	carried YHWH (after the speech word) at JER.10.18	וָאַ֥עַן	וָאֹמַ֖ר אָמֵ֥ן יְהוָֽה
+JER.11.5	16	answered	Jeremiah	named	Rowley English check 2026-12-10: Jeremiah answering YHWH	וָאַ֥עַן	וָאֹמַ֖ר אָמֵ֥ן יְהוָֽה
 JER.11.5	17	said	YHWH	carried	carried YHWH (after the speech word) at JER.10.18	וָאֹמַ֖ר	אָמֵ֥ן יְהוָֽה
 JER.11.6	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.6	וַיֹּ֤אמֶר	יְהוָה֙ אֵלַ֔י קְרָ֨א אֶת כָּל הַדְּבָרִ֤ים הָאֵ֙לֶּה֙ בְּעָרֵ֣י
 JER.11.6	4	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קְרָ֨א	אֶת כָּל הַדְּבָרִ֤ים הָאֵ֙לֶּה֙ בְּעָרֵ֣י יְהוּדָ֔ה וּבְחֻצ֥וֹת יְרוּשָׁלִַ֖ם
-JER.11.6	13	saying	YHWH	carried	carried YHWH (after the speech word) at JER.11.6	לֵאמֹ֑ר	שִׁמְע֗וּ אֶת דִּבְרֵי֙ הַבְּרִ֣ית הַזֹּ֔את וַעֲשִׂיתֶ֖ם אוֹתָֽם
+JER.11.6	13	saying	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	לֵאמֹ֑ר	שִׁמְע֗וּ אֶת דִּבְרֵי֙ הַבְּרִ֣ית הַזֹּ֔את וַעֲשִׂיתֶ֖ם אוֹתָֽם
 JER.11.7	15	saying	YHWH	carried	carried YHWH (after the speech word) at JER.11.6	לֵאמֹ֑ר	שִׁמְע֖וּ בְּקוֹלִֽי
 JER.11.8	20	commanded		not-quotation	not a quotation; they did not do all the words of this covenant which I commanded them to do. It points back	צִוִּ֥יתִי	לַעֲשׂ֖וֹת וְלֹ֥א עָשֽׂוּ
 JER.11.9	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.9	וַיֹּ֥אמֶר	יְהוָ֖ה אֵלָ֑י נִֽמְצָא קֶ֙שֶׁר֙ בְּאִ֣ישׁ יְהוּדָ֔ה וּבְיֹשְׁבֵ֖י יְרוּשָׁלִָֽם
@@ -6610,7 +6610,7 @@ JER.11.14	16	called		not-quotation	not a quotation; the verb does not introduce 
 JER.11.16	6	called	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.16	קָרָ֥א	יְהוָ֖ה שְׁמֵ֑ךְ לְק֣וֹל הֲמוּלָּ֣ה גְדֹלָ֗ה הִצִּ֥ית אֵשׁ֙ עָלֶ֔יהָ
 JER.11.17	5	spoke	fire	carried	carried fire (after the speech word) at JER.11.16	דִּבֶּ֥ר	עָלַ֖יִךְ רָעָ֑ה בִּ֠גְלַל רָעַ֨ת בֵּֽית יִשְׂרָאֵ֜ל וּבֵ֣ית יְהוּדָ֗ה
 JER.11.21	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.21	אָמַ֤ר	יְהוָה֙ עַל אַנְשֵׁ֣י עֲנָת֔וֹת הַֽמְבַקְשִׁ֥ים אֶֽת נַפְשְׁךָ֖ לֵאמֹ֑ר
-JER.11.21	11	saying	YHWH	carried	carried YHWH (after the speech word) at JER.11.21	לֵאמֹ֑ר	לֹ֤א תִנָּבֵא֙ בְּשֵׁ֣ם יְהוָ֔ה וְלֹ֥א תָמ֖וּת בְּיָדֵֽנוּ
+JER.11.21	11	saying	the men of Anathoth	named	Rowley English check 2026-12-10: nested quote; men of Anathoth	לֵאמֹ֑ר	לֹ֤א תִנָּבֵא֙ בְּשֵׁ֣ם יְהוָ֔ה וְלֹ֥א תָמ֖וּת בְּיָדֵֽנוּ
 JER.11.22	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.22	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת הִנְנִ֥י פֹקֵ֖ד עֲלֵיהֶ֑ם הַבַּֽחוּרִים֙ יָמֻ֣תוּ בַחֶ֔רֶב
 JER.12.1	9	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.11.22	אֲדַבֵּ֣ר	אוֹתָ֔ךְ מַדּ֗וּעַ דֶּ֤רֶךְ רְשָׁעִים֙ צָלֵ֔חָה שָׁל֖וּ כָּל בֹּ֥גְדֵי
 JER.12.4	16	said	youth	carried	carried youth (before the verb) at JER.11.22	אָמְר֔וּ	לֹ֥א יִרְאֶ֖ה אֶת אַחֲרִיתֵֽנוּ
@@ -6789,8 +6789,8 @@ JER.23.37	6	answered	YHWH	explicit	explicit YHWH (after the speech word) at JER.
 JER.23.37	9	spoke	YHWH	explicit	explicit YHWH (after the speech word) at JER.23.37	דִּבֶּ֖ר	יְהוָֽה
 JER.23.38	4	said	prophet	carried	carried prophet (before the verb) at JER.23.21	תֹּאמֵרוּ֒	לָכֵ֗ן כֹּ֚ה אָמַ֣ר יְהוָ֔ה יַ֧עַן אֲמָרְכֶ֛ם אֶת הַדָּבָ֥ר
 JER.23.38	7	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.23.38	אָמַ֣ר	יְהוָ֔ה יַ֧עַן אֲמָרְכֶ֛ם אֶת הַדָּבָ֥ר הַזֶּ֖ה מַשָּׂ֣א יְהוָ֑ה
-JER.23.38	10	saying	YHWH	carried	carried YHWH (after the speech word) at JER.23.38	אֲמָרְכֶ֛ם	אֶת הַדָּבָ֥ר הַזֶּ֖ה מַשָּׂ֣א יְהוָ֑ה וָאֶשְׁלַ֤ח אֲלֵיכֶם֙ לֵאמֹ֔ר
-JER.23.38	18	saying	YHWH	carried	carried YHWH from JER.23.38; I sent to you, saying, You shall not say, The burden of YHWH. Thus says YHWH is in this verse	לֵאמֹ֔ר	לֹ֥א תֹאמְר֖וּ מַשָּׂ֥א יְהוָֽה
+JER.23.38	10	saying	the people	named	Rowley English check 2026-12-10: YHWH quoting the people	אֲמָרְכֶ֛ם	אֶת הַדָּבָ֥ר הַזֶּ֖ה מַשָּׂ֣א יְהוָ֑ה וָאֶשְׁלַ֤ח אֲלֵיכֶם֙ לֵאמֹ֔ר
+JER.23.38	18	saying	YHWH	named	Rowley English check 2026-12-10: YHWH's word	לֵאמֹ֔ר	לֹ֥א תֹאמְר֖וּ מַשָּׂ֥א יְהוָֽה
 JER.23.38	20	said	prophet	carried	carried prophet (before the verb) at JER.23.21	תֹאמְר֖וּ	מַשָּׂ֥א יְהוָֽה
 JER.24.3	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.24.3	וַיֹּ֨אמֶר	יְהוָ֜ה אֵלַ֗י מָֽה אַתָּ֤ה רֹאֶה֙ יִרְמְיָ֔הוּ וָאֹמַ֖ר תְּאֵנִ֑ים
 JER.24.3	8	said	YHWH	carried	carried YHWH (after the speech word) at JER.24.3	וָאֹמַ֖ר	תְּאֵנִ֑ים הַתְּאֵנִ֤ים הַטֹּבוֹת֙ טֹב֣וֹת מְאֹ֔ד וְהָֽרָעוֹת֙ רָע֣וֹת מְאֹ֔ד
@@ -6830,7 +6830,7 @@ JER.26.7	8	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.25.4	�
 JER.26.8	4	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.25.4	לְדַבֵּר֙	אֵ֣ת כָּל אֲשֶׁר צִוָּ֣ה יְהוָ֔ה לְדַבֵּ֖ר אֶל כָּל
 JER.26.8	8	commanded	YHWH	explicit	explicit YHWH (after the speech word) at JER.26.8	צִוָּ֣ה	יְהוָ֔ה לְדַבֵּ֖ר אֶל כָּל הָעָ֑ם וַיִּתְפְּשׂ֨וּ אֹת֜וֹ הַכֹּהֲנִ֧ים
 JER.26.8	10	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.26.8	לְדַבֵּ֖ר	אֶל כָּל הָעָ֑ם וַיִּתְפְּשׂ֨וּ אֹת֜וֹ הַכֹּהֲנִ֧ים וְהַנְּבִאִ֛ים וְכָל
-JER.26.8	20	saying	YHWH	carried	carried YHWH (after the speech word) at JER.25.4	לֵאמֹ֖ר	מ֥וֹת תָּמֽוּת
+JER.26.8	20	saying	the priests, the prophets, and all the people	named	Rowley English check 2026-12-10: co-speakers in verse	לֵאמֹ֖ר	מ֥וֹת תָּמֽוּת
 JER.26.9	5	saying	YHWH	carried	carried YHWH (after the speech word) at JER.25.4	לֵאמֹ֗ר	כְּשִׁלוֹ֙ יִֽהְיֶה֙ הַבַּ֣יִת הַזֶּ֔ה וְהָעִ֥יר הַזֹּ֛את תֶּחֱרַ֖ב מֵאֵ֣ין
 JER.26.11	1	said	priest	explicit	explicit priest (after the speech word) at JER.26.11	וַיֹּ֨אמְר֜וּ	הַכֹּהֲנִ֤ים וְהַנְּבִאִים֙ אֶל הַשָּׂרִ֔ים וְאֶל כָּל הָעָ֖ם לֵאמֹ֑ר
 JER.26.11	9	saying	the priests and the prophets	explicit	explicit the priests and the prophets (before the speech word) at JER.26.11; saying to the officials and to all the people, A judgment of death for this man. The people are addressed	לֵאמֹ֑ר	מִשְׁפַּט מָ֙וֶת֙ לָאִ֣ישׁ הַזֶּ֔ה כִּ֤י נִבָּא֙ אֶל הָעִ֣יר
@@ -6848,7 +6848,7 @@ JER.26.18	16	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.26.
 JER.26.19	21	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.26.19	דִּבֶּ֣ר	עֲלֵיהֶ֑ם וַאֲנַ֗חְנוּ עֹשִׂ֛ים רָעָ֥ה גְדוֹלָ֖ה עַל נַפְשׁוֹתֵֽינוּ
 JER.27.1	15	saying	word	carried	carried word (after the speech word) at JER.27.1	לֵאמֹֽר	
 JER.27.2	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.2	אָמַ֤ר	יְהוָה֙ אֵלַ֔י עֲשֵׂ֣ה לְ/ךָ֔ מוֹסֵר֖וֹת וּמֹט֑וֹת וּנְתַתָּ֖ם עַל
-JER.27.4	1	commanded	YHWH	carried	carried YHWH (after the speech word) at JER.27.2	וְצִוִּיתָ֣	אֹתָ֔ם אֶל אֲדֹֽנֵיהֶ֖ם לֵאמֹ֑ר כֹּֽה אָמַ֞ר יְהוָ֤ה צְבָאוֹת֙
+JER.27.4	1	commanded	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	וְצִוִּיתָ֣	אֹתָ֔ם אֶל אֲדֹֽנֵיהֶ֖ם לֵאמֹ֑ר כֹּֽה אָמַ֞ר יְהוָ֤ה צְבָאוֹת֙
 JER.27.4	5	saying	YHWH	carried	carried YHWH (after the speech word) at JER.27.2	לֵאמֹ֑ר	כֹּֽה אָמַ֞ר יְהוָ֤ה צְבָאוֹת֙ אֱלֹהֵ֣י יִשְׂרָאֵ֔ל כֹּ֥ה תֹֽאמְר֖וּ
 JER.27.4	7	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.4	אָמַ֞ר	יְהוָ֤ה צְבָאוֹת֙ אֱלֹהֵ֣י יִשְׂרָאֵ֔ל כֹּ֥ה תֹֽאמְר֖וּ אֶל אֲדֹֽנֵיכֶֽם
 JER.27.4	13	said	Hizkiah	carried	carried Hizkiah (after the speech word) at JER.26.19	תֹֽאמְר֖וּ	אֶל אֲדֹֽנֵיכֶֽם
@@ -6865,7 +6865,7 @@ JER.27.15	4	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	�
 JER.27.16	7	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.27.13	דִּבַּ֣רְתִּי	לֵאמֹ֗ר כֹּה֮ אָמַ֣ר יְהוָה֒ אַֽל תִּשְׁמְע֞וּ אֶל דִּבְרֵ֣י
 JER.27.16	8	saying	YHWH	carried	carried YHWH (after the speech word) at JER.27.13	לֵאמֹ֗ר	כֹּה֮ אָמַ֣ר יְהוָה֒ אַֽל תִּשְׁמְע֞וּ אֶל דִּבְרֵ֣י נְבִֽיאֵיכֶ֗ם
 JER.27.16	10	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.16	אָמַ֣ר	יְהוָה֒ אַֽל תִּשְׁמְע֞וּ אֶל דִּבְרֵ֣י נְבִֽיאֵיכֶ֗ם הַֽנִּבְּאִ֤ים לָ/כֶם֙
-JER.27.16	19	saying	YHWH	carried	carried YHWH (after the speech word) at JER.27.16	לֵאמֹ֔ר	הִנֵּ֨ה כְלֵ֧י בֵית יְהוָ֛ה מוּשָׁבִ֥ים מִבָּבֶ֖לָה עַתָּ֣ה מְהֵרָ֑ה
+JER.27.16	19	saying	the prophets	named	Rowley English check 2026-12-10: nested quote; false prophets	לֵאמֹ֔ר	הִנֵּ֨ה כְלֵ֧י בֵית יְהוָ֛ה מוּשָׁבִ֥ים מִבָּבֶ֖לָה עַתָּ֣ה מְהֵרָ֑ה
 JER.27.19	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.19	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת אֶל הָֽעַמֻּדִ֔ים וְעַל הַיָּ֖ם וְעַל הַמְּכֹנ֑וֹת
 JER.27.21	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.21	אָמַ֛ר	יְהוָ֥ה צְבָא֖וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֑ל עַל הַכֵּלִ֗ים הַנּֽוֹתָרִים֙ בֵּ֣ית
 JER.27.22	9	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָ֔ה וְהַֽעֲלִיתִים֙ וַהֲשִׁ֣יבֹתִ֔ים אֶל הַמָּק֖וֹם הַזֶּֽה
@@ -6911,7 +6911,7 @@ JER.29.24	4	said	Hananiah	carried	carried Hananiah (after the speech word) at JE
 JER.29.24	5	saying	Hananiah	carried	carried Hananiah (after the speech word) at JER.28.17	לֵאמֹֽר	
 JER.29.25	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.29.25	אָמַ֞ר	יְהוָ֧ה צְבָא֛וֹת אֱלֹהֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר יַ֡עַן אֲשֶׁ֣ר אַתָּה֩
 JER.29.25	7	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	יַ֡עַן אֲשֶׁ֣ר אַתָּה֩ שָׁלַ֨חְתָּ בְשִׁמְכָ֜ה סְפָרִ֗ים אֶל כָּל
-JER.29.25	27	saying	YHWH	carried	carried YHWH (after the speech word) at JER.29.25	לֵאמֹֽר	
+JER.29.25	27	saying	Shemaiah	named	Rowley English check 2026-12-10: nested quote; Shemaiah's letters	לֵאמֹֽר	
 JER.29.28	7	saying	Babylon	carried	carried Babylon (after the speech word) at JER.29.28	לֵאמֹ֖ר	אֲרֻכָּ֣ה הִ֑יא בְּנ֤וּ בָתִּים֙ וְשֵׁ֔בוּ וְנִטְע֣וּ גַנּ֔וֹת וְאִכְל֖וּ
 JER.29.29	1	called	Zephaniah	explicit	explicit Zephaniah (after the speech word) at JER.29.29	וַיִּקְרָ֛א	צְפַנְיָ֥ה הַכֹּהֵ֖ן אֶת הַסֵּ֣פֶר הַזֶּ֑ה בְּאָזְנֵ֖י יִרְמְיָ֥הוּ הַנָּבִֽיא
 JER.29.30	6	saying	YHWH	carried	carried YHWH (after the speech word) at JER.29.30	לֵאמֹֽר	
@@ -6970,10 +6970,10 @@ JER.32.3	12	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.32.3
 JER.32.4	14	spoke	Babylon	explicit	explicit Babylon (before the verb) at JER.32.4	וְדִבֶּר	פִּ֣יו עִם פִּ֔יו וְעֵינָ֖יו אֶת עינו תִּרְאֶֽינָה
 JER.32.5	10	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָ֑ה כִּ֧י תִֽלָּחֲמ֛וּ אֶת הַכַּשְׂדִּ֖ים לֹ֥א תַצְלִֽיחוּ
 JER.32.6	1	said	Jeremiah	explicit	explicit Jeremiah (after the speech word) at JER.32.6	וַיֹּ֖אמֶר	יִרְמְיָ֑הוּ הָיָ֥ה דְּבַר יְהוָ֖ה אֵלַ֥י לֵאמֹֽר
-JER.32.6	7	saying	YHWH	carried	carried YHWH (after the speech word) at JER.32.6	לֵאמֹֽר	
+JER.32.6	7	saying	YHWH	named	Rowley English check 2026-12-10: word of YHWH	לֵאמֹֽר	
 JER.32.7	8	saying	YHWH	carried	carried YHWH (after the speech word) at JER.32.6	לֵאמֹ֑ר	קְנֵ֣ה לְ/ךָ֗ אֶת שָׂדִי֙ אֲשֶׁ֣ר בַּעֲנָת֔וֹת כִּ֥י לְ/ךָ֛
 JER.32.8	11	said	Hanamel	carried	carried Hanamel (after the speech word) at JER.32.8	וַיֹּ֣אמֶר	אֵלַ֡י קְנֵ֣ה נָ֠א אֶת שָׂדִ֨י אֲשֶׁר בַּעֲנָת֜וֹת אֲשֶׁ֣ר
-JER.32.13	1	commanded	Hanamel	carried	carried Hanamel (after the speech word) at JER.32.8	וָֽאֲצַוֶּה֙	אֶת בָּר֔וּךְ לְעֵינֵיהֶ֖ם לֵאמֹֽר
+JER.32.13	1	commanded	Jeremiah	named	Rowley English check 2026-12-10: Jeremiah charging Baruch	וָֽאֲצַוֶּה֙	אֶת בָּר֔וּךְ לְעֵינֵיהֶ֖ם לֵאמֹֽר
 JER.32.13	5	saying	Hanamel	carried	carried Hanamel (after the speech word) at JER.32.8	לֵאמֹֽר	
 JER.32.14	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.32.14	אָמַר֩	יְהוָ֨ה צְבָא֜וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֗ל לָק֣וֹחַ אֶת הַסְּפָרִ֣ים הָאֵ֡לֶּה
 JER.32.15	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.32.15	אָמַ֛ר	יְהוָ֥ה צְבָא֖וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֑ל ע֣וֹד יִקָּנ֥וּ בָתִּ֛ים וְשָׂד֥וֹת
@@ -7093,8 +7093,8 @@ JER.36.26	1	commanded	king	explicit	explicit king (after the speech word) at JER
 JER.36.27	18	saying	Baruch	carried	carried Baruch (after the speech word) at JER.36.27	לֵאמֹֽר	
 JER.36.29	5	said	Jehoiakim	carried	carried Jehoiakim (after the speech word) at JER.36.28	תֹּאמַ֔ר	כֹּ֖ה אָמַ֣ר יְהוָ֑ה אַ֠תָּה שָׂרַ֜פְתָּ אֶת הַמְּגִלָּ֤ה הַזֹּאת֙
 JER.36.29	7	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.36.29	אָמַ֣ר	יְהוָ֑ה אַ֠תָּה שָׂרַ֜פְתָּ אֶת הַמְּגִלָּ֤ה הַזֹּאת֙ לֵאמֹ֔ר מַדּוּעַ֩
-JER.36.29	14	saying	YHWH	carried	carried YHWH (after the speech word) at JER.36.29	לֵאמֹ֔ר	מַדּוּעַ֩ כָּתַ֨בְתָּ עָלֶ֜יהָ לֵאמֹ֗ר בֹּֽא יָב֤וֹא מֶֽלֶךְ בָּבֶל֙
-JER.36.29	18	saying	YHWH	carried	carried YHWH (after the speech word) at JER.36.29	לֵאמֹ֗ר	בֹּֽא יָב֤וֹא מֶֽלֶךְ בָּבֶל֙ וְהִשְׁחִית֙ אֶת הָאָ֣רֶץ הַזֹּ֔את
+JER.36.29	14	saying	Jehoiakim	named	Rowley English check 2026-12-10: YHWH quoting Jehoiakim	לֵאמֹ֔ר	מַדּוּעַ֩ כָּתַ֨בְתָּ עָלֶ֜יהָ לֵאמֹ֗ר בֹּֽא יָב֤וֹא מֶֽלֶךְ בָּבֶל֙
+JER.36.29	18	saying	YHWH	named	Rowley English check 2026-12-10: word of YHWH written on the scroll	לֵאמֹ֗ר	בֹּֽא יָב֤וֹא מֶֽלֶךְ בָּבֶל֙ וְהִשְׁחִית֙ אֶת הָאָ֣רֶץ הַזֹּ֔את
 JER.36.30	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.36.30	אָמַ֣ר	יְהוָ֗ה עַל יְהֽוֹיָקִים֙ מֶ֣לֶךְ יְהוּדָ֔ה לֹא יִֽהְיֶה לּ֥/וֹ
 JER.36.31	21	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.36.30	דִּבַּ֥רְתִּי	אֲלֵיהֶ֖ם וְלֹ֥א שָׁמֵֽעוּ
 JER.37.2	11	spoke	land	carried	carried land (after the speech word) at JER.37.2	דִּבֶּ֔ר	בְּיַ֖ד יִרְמְיָ֥הוּ הַנָּבִֽיא
@@ -7103,7 +7103,7 @@ JER.37.6	7	saying	YHWH	carried	carried YHWH (after the speech word) at JER.37.6	
 JER.37.7	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.37.7	אָמַ֤ר	יְהוָה֙ אֱלֹהֵ֣י יִשְׂרָאֵ֔ל כֹּ֤ה תֹֽאמְרוּ֙ אֶל מֶ֣לֶךְ יְהוּדָ֔ה
 JER.37.7	7	said	Chaldea	carried	carried Chaldea (after the speech word) at JER.37.5	תֹֽאמְרוּ֙	אֶל מֶ֣לֶךְ יְהוּדָ֔ה הַשֹּׁלֵ֧חַ אֶתְכֶ֛ם אֵלַ֖י לְדָרְשֵׁ֑נִי הִנֵּ֣ה
 JER.37.9	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.37.9	אָמַ֣ר	יְהוָ֗ה אַל תַּשִּׁ֤אוּ נַפְשֹֽׁתֵיכֶם֙ לֵאמֹ֔ר הָלֹ֛ךְ יֵלְכ֥וּ מֵעָלֵ֖ינוּ
-JER.37.9	7	saying	YHWH	carried	carried YHWH (after the speech word) at JER.37.9	לֵאמֹ֔ר	הָלֹ֛ךְ יֵלְכ֥וּ מֵעָלֵ֖ינוּ הַכַּשְׂדִּ֑ים כִּי לֹ֖א יֵלֵֽכוּ
+JER.37.9	7	saying	Judah	named	Rowley English check 2026-12-10: YHWH quoting Judah	לֵאמֹ֔ר	הָלֹ֛ךְ יֵלְכ֥וּ מֵעָלֵ֖ינוּ הַכַּשְׂדִּ֑ים כִּי לֹ֖א יֵלֵֽכוּ
 JER.37.13	18	saying	Jeremiah	carried	carried Jeremiah (after the speech word) at JER.37.12	לֵאמֹ֔ר	אֶל הַכַּשְׂדִּ֖ים אַתָּ֥ה נֹפֵֽל
 JER.37.14	1	said	Jeremiah	explicit	explicit Jeremiah (after the speech word) at JER.37.14	וַיֹּ֨אמֶר	יִרְמְיָ֜הוּ שֶׁ֗קֶר אֵינֶ֤נִּי נֹפֵל֙ עַל הַכַּשְׂדִּ֔ים וְלֹ֥א שָׁמַ֖ע
 JER.37.17	9	said	king	carried	carried king (after the speech word) at JER.37.17	וַיֹּ֕אמֶר	הֲיֵ֥שׁ דָּבָ֖ר מֵאֵ֣ת יְהוָ֑ה וַיֹּ֤אמֶר יִרְמְיָ֙הוּ֙ יֵ֔שׁ וַיֹּ֕אמֶר
@@ -7180,7 +7180,7 @@ JER.43.1	4	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.42.9	�
 JER.43.2	1	said	Azariah	explicit	explicit Azariah (after the speech word) at JER.43.2	וַיֹּ֨אמֶר	עֲזַרְיָ֤ה בֶן הוֹשַֽׁעְיָה֙ וְיוֹחָנָ֣ן בֶּן קָרֵ֔חַ וְכָל הָאֲנָשִׁ֖ים
 JER.43.2	11	said	Azariah	carried	carried Azariah (after the speech word) at JER.43.2	אֹמְרִ֣ים	אֶֽל יִרְמְיָ֗הוּ שֶׁ֚קֶר אַתָּ֣ה מְדַבֵּ֔ר לֹ֣א שְׁלָחֲךָ֞ יְהוָ֤ה
 JER.43.2	16	spoke	Azariah	carried	carried Azariah (after the speech word) at JER.43.2	מְדַבֵּ֔ר	לֹ֣א שְׁלָחֲךָ֞ יְהוָ֤ה אֱלֹהֵ֙ינוּ֙ לֵאמֹ֔ר לֹֽא תָבֹ֥אוּ מִצְרַ֖יִם
-JER.43.2	21	saying	YHWH	carried	carried YHWH (after the speech word) at JER.43.2	לֵאמֹ֔ר	לֹֽא תָבֹ֥אוּ מִצְרַ֖יִם לָג֥וּר שָֽׁם
+JER.43.2	21	saying	YHWH	named	Rowley English check 2026-12-10: quoting YHWH's message	לֵאמֹ֔ר	לֹֽא תָבֹ֥אוּ מִצְרַ֖יִם לָג֥וּר שָֽׁם
 JER.43.8	7	saying	YHWH	carried	carried YHWH (after the speech word) at JER.43.8	לֵאמֹֽר	
 JER.43.10	1	said	YHWH	carried	carried YHWH (after the speech word) at JER.43.8	וְאָמַרְתָּ֣	אֲלֵיהֶ֡ם כֹּֽה אָמַר֩ יְהוָ֨ה צְבָא֜וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֗ל הִנְנִ֤י
 JER.43.10	4	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.43.10	אָמַר֩	יְהוָ֨ה צְבָא֜וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֗ל הִנְנִ֤י שֹׁלֵ֙חַ֙ וְ֠לָקַחְתִּי אֶת
@@ -7189,7 +7189,7 @@ JER.44.2	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.44.2	
 JER.44.4	9	saying	YHWH	carried	carried YHWH (after the speech word) at JER.43.8	לֵאמֹ֑ר	אַל נָ֣א תַעֲשׂ֗וּ אֵ֛ת דְּבַֽר הַתֹּעֵבָ֥ה הַזֹּ֖את אֲשֶׁ֥ר
 JER.44.7	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.44.7	אָמַ֣ר	יְהוָה֩ אֱלֹהֵ֨י צְבָא֜וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֗ל לָמָה֩ אַתֶּ֨ם עֹשִׂ֜ים
 JER.44.11	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.44.11	אָמַ֞ר	יְהוָ֤ה צְבָאוֹת֙ אֱלֹהֵ֣י יִשְׂרָאֵ֔ל הִנְנִ֨י שָׂ֥ם פָּנַ֛י בָּ/כֶ֖ם
-JER.44.15	1	answered	Egypt	carried	carried Egypt (after the speech word) at JER.43.7	וַיַּעֲנ֣וּ	אֶֽת יִרְמְיָ֗הוּ כָּל הָאֲנָשִׁ֤ים הַיֹּֽדְעִים֙ כִּֽי מְקַטְּר֤וֹת נְשֵׁיהֶם֙
+JER.44.15	1	answered	a large assembly in Pathros	named	Rowley English check 2026-12-10: assembly answering Jeremiah	וַיַּעֲנ֣וּ	אֶֽת יִרְמְיָ֗הוּ כָּל הָאֲנָשִׁ֤ים הַיֹּֽדְעִים֙ כִּֽי מְקַטְּר֤וֹת נְשֵׁיהֶם֙
 JER.44.15	23	saying	YHWH	carried	carried YHWH (after the speech word) at JER.44.7	לֵאמֹֽר	
 JER.44.16	3	spoke	YHWH	carried	carried YHWH (after the speech word) at JER.44.7	דִּבַּ֥רְתָּ	אֵלֵ֖ינוּ בְּשֵׁ֣ם יְהוָ֑ה אֵינֶ֥נּוּ שֹׁמְעִ֖ים אֵלֶֽיךָ
 JER.44.20	1	said	Jeremiah	explicit	explicit Jeremiah (after the speech word) at JER.44.20	וַיֹּ֥אמֶר	יִרְמְיָ֖הוּ אֶל כָּל הָעָ֑ם עַל הַגְּבָרִ֤ים וְעַל הַנָּשִׁים֙
@@ -7318,7 +7318,7 @@ LAM.3.54	5	said	YHWH	carried	carried YHWH (after the speech word) at LAM.3.50	א
 LAM.3.55	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרָ֤אתִי	שִׁמְךָ֙ יְהוָ֔ה מִבּ֖וֹר תַּחְתִּיּֽוֹת
 LAM.3.57	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	אֶקְרָאֶ֔ךָּ	אָמַ֖רְתָּ אַל תִּירָֽא
 LAM.3.57	4	said	YHWH	carried	carried YHWH (after the speech word) at LAM.3.50	אָמַ֖רְתָּ	אַל תִּירָֽא
-LAM.4.15	3	called	land	carried	carried land (after the speech word) at LAM.4.12	קָ֣רְאוּ	לָ֗/מוֹ ס֤וּרוּ ס֙וּרוּ֙ אַל תִּגָּ֔עוּ כִּ֥י נָצ֖וּ גַּם
+LAM.4.15	3	called		not-quotation	Rowley English check 2026-12-10: unnamed speakers; no person named	קָ֣רְאוּ	לָ֗/מוֹ ס֤וּרוּ ס֙וּרוּ֙ אַל תִּגָּ֔עוּ כִּ֥י נָצ֖וּ גַּם
 LAM.4.15	13	said	land	carried	carried land (after the speech word) at LAM.4.12	אָֽמְרוּ֙	בַּגּוֹיִ֔ם לֹ֥א יוֹסִ֖יפוּ לָגֽוּר
 LAM.4.20	8	said	YHWH	carried	carried YHWH (after the speech word) at LAM.4.20	אָמַ֔רְנוּ	בְּצִלּ֖וֹ נִֽחְיֶ֥ה בַגּוֹיִֽם
 EZK.1.28	23	spoke	voice	carried	carried voice (after the speech word) at EZK.1.25	מְדַבֵּֽר	
@@ -7395,7 +7395,7 @@ EZK.9.11	13	commanded		not-quotation	not a quotation; I have done as you command
 EZK.10.2	1	said	YHWH	carried	carried YHWH (after the speech word) at EZK.9.9	וַיֹּ֜אמֶר	אֶל הָאִ֣ישׁ לְבֻ֣שׁ הַבַּדִּ֗ים וַיֹּ֡אמֶר בֹּא֩ אֶל בֵּינ֨וֹת
 EZK.10.2	6	said	YHWH	carried	carried YHWH (after the speech word) at EZK.9.9	וַיֹּ֡אמֶר	בֹּא֩ אֶל בֵּינ֨וֹת לַגַּלְגַּ֜ל אֶל תַּ֣חַת לַכְּר֗וּב וּמַלֵּ֨א
 EZK.10.5	11	spoke	Almighty	explicit	explicit Almighty (before the verb) at EZK.10.5	בְּדַבְּרֽוֹ	
-EZK.10.6	2	commanded	Almighty	carried	carried Almighty (before the verb) at EZK.10.5	בְּצַוֺּתוֹ֙	אֶת הָאִ֤ישׁ לְבֻֽשׁ הַבַּדִּים֙ לֵאמֹ֔ר קַ֥ח אֵשׁ֙ מִבֵּינ֣וֹת
+EZK.10.6	2	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH commanding man in linen	בְּצַוֺּתוֹ֙	אֶת הָאִ֤ישׁ לְבֻֽשׁ הַבַּדִּים֙ לֵאמֹ֔ר קַ֥ח אֵשׁ֙ מִבֵּינ֣וֹת
 EZK.10.6	7	saying	Almighty	carried	carried Almighty (before the verb) at EZK.10.5	לֵאמֹ֔ר	קַ֥ח אֵשׁ֙ מִבֵּינ֣וֹת לַגַּלְגַּ֔ל מִבֵּינ֖וֹת לַכְּרוּבִ֑ים וַיָּבֹא֙ וַֽיַּעֲמֹ֔ד
 EZK.10.13	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קוֹרָ֥א	הַגַּלְגַּ֖ל בְּאָזְנָֽי
 EZK.11.2	1	said	man	explicit	explicit man (after the speech word) at EZK.11.2	וַיֹּ֖אמֶר	אֵלָ֑י בֶּן אָדָ֕ם אֵ֣לֶּה הָאֲנָשִׁ֞ים הַחֹשְׁבִ֥ים אָ֛וֶן וְהַיֹּעֲצִ֥ים
@@ -7617,10 +7617,10 @@ EZK.24.27	7	spoke	Ezekiel	carried	carried Ezekiel (after the speech word) at EZK
 EZK.25.1	5	saying	YHWH	carried	carried YHWH (after the speech word) at EZK.25.1	לֵאמֹֽר	
 EZK.25.3	1	said	YHWH	carried	carried YHWH (after the speech word) at EZK.25.1	וְאָֽמַרְתָּ֙	לִבְנֵ֣י עַמּ֔וֹן שִׁמְע֖וּ דְּבַר אֲדֹנָ֣י יְהוִ֑ה כֹּה אָמַ֣ר
 EZK.25.3	9	said	YHWH	explicit	explicit YHWH (after the speech word) at EZK.25.3	אָמַ֣ר	אֲדֹנָ֣י יְהוִ֡ה יַעַן֩ אָמְרֵ֨ךְ הֶאָ֜ח אֶל מִקְדָּשִׁ֣י כִֽי
-EZK.25.3	13	saying	YHWH	carried	carried YHWH (after the speech word) at EZK.25.3	אָמְרֵ֨ךְ	הֶאָ֜ח אֶל מִקְדָּשִׁ֣י כִֽי נִחָ֗ל וְאֶל אַדְמַ֤ת יִשְׂרָאֵל֙
+EZK.25.3	13	saying	the sons of Ammon	named	Rowley English check 2026-12-10: YHWH quoting Ammon	אָמְרֵ֨ךְ	הֶאָ֜ח אֶל מִקְדָּשִׁ֣י כִֽי נִחָ֗ל וְאֶל אַדְמַ֤ת יִשְׂרָאֵל֙
 EZK.25.6	3	said	YHWH	explicit	explicit YHWH (after the speech word) at EZK.25.6	אָמַר֙	אֲדֹנָ֣י יְהוִ֔ה יַ֚עַן מַחְאֲךָ֣ יָ֔ד וְרַקְעֲךָ֖ בְּרָ֑גֶל וַתִּשְׂמַ֤ח
 EZK.25.8	2	said	YHWH	explicit	explicit YHWH (after the speech word) at EZK.25.8	אָמַ֖ר	אֲדֹנָ֣י יְהוִ֑ה יַ֗עַן אֲמֹ֤ר מוֹאָב֙ וְשֵׂעִ֔יר הִנֵּ֥ה כְּכָֽל
-EZK.25.8	6	saying	YHWH	carried	carried YHWH (after the speech word) at EZK.25.8	אֲמֹ֤ר	מוֹאָב֙ וְשֵׂעִ֔יר הִנֵּ֥ה כְּכָֽל הַגּוֹיִ֖ם בֵּ֥ית יְהוּדָֽה
+EZK.25.8	6	saying	Moab and Seir	named	Rowley English check 2026-12-10: YHWH quoting Moab and Seir	אֲמֹ֤ר	מוֹאָב֙ וְשֵׂעִ֔יר הִנֵּ֥ה כְּכָֽל הַגּוֹיִ֖ם בֵּ֥ית יְהוּדָֽה
 EZK.25.12	2	said	YHWH	explicit	explicit YHWH (after the speech word) at EZK.25.12	אָמַר֙	אֲדֹנָ֣י יְהוִ֔ה יַ֣עַן עֲשׂ֥וֹת אֱד֛וֹם בִּנְקֹ֥ם נָקָ֖ם לְבֵ֣ית
 EZK.25.13	3	said	YHWH	explicit	explicit YHWH (after the speech word) at EZK.25.13	אָמַר֙	אֲדֹנָ֣י יְהוִ֔ה וְנָטִ֤תִי יָדִי֙ עַל אֱד֔וֹם וְהִכְרַתִּ֥י מִמֶּ֖נָּה
 EZK.25.14	15	oracle	YHWH	explicit	explicit YHWH, declaration of the Lord YHWH	נְאֻ֖ם	אֲדֹנָ֥י יְהוִֽה
@@ -8018,7 +8018,7 @@ HOS.14.2	7	said	calf	carried	carried calf (before the verb) at HOS.13.2	אִמְ
 HOS.14.3	9	said	calf	carried	carried calf (before the verb) at HOS.13.2	נֹ֥אמַר	ע֛וֹד אֱלֹהֵ֖ינוּ לְמַעֲשֵׂ֣ה יָדֵ֑ינוּ אֲשֶׁר יְרֻחַ֥ם יָתֽוֹם
 HOS.14.8	6	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	עָנִ֣יתִי	וַאֲשׁוּרֶ֗נּוּ אֲנִי֙ כִּבְר֣וֹשׁ רַֽעֲנָ֔ן מִמֶּ֖נִּי פֶּרְיְךָ֥ נִמְצָֽא
 JOL.1.14	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קִרְא֣וּ	עֲצָרָ֔ה אִסְפ֣וּ זְקֵנִ֗ים כֹּ֚ל יֹשְׁבֵ֣י הָאָ֔רֶץ בֵּ֖ית יְהוָ֣ה
-JOL.1.19	3	called	grain	carried	carried grain (after the speech word) at JOL.1.17	אֶקְרָ֑א	כִּ֣י אֵ֗שׁ אָֽכְלָה֙ נְא֣וֹת מִדְבָּ֔ר וְלֶ֣הָבָ֔ה לִהֲטָ֖ה כָּל
+JOL.1.19	3	called	Joel	named	Rowley English check 2026-12-10: Joel crying to YHWH	אֶקְרָ֑א	כִּ֣י אֵ֗שׁ אָֽכְלָה֙ נְא֣וֹת מִדְבָּ֔ר וְלֶ֣הָבָ֔ה לִהֲטָ֖ה כָּל
 JOL.2.12	3	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָ֔ה שֻׁ֥בוּ עָדַ֖י בְּכָל לְבַבְכֶ֑ם וּבְצ֥וֹם וּבְבְכִ֖י וּבְמִסְפֵּֽד
 JOL.2.15	6	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קִרְא֥וּ	עֲצָרָֽה
 JOL.2.17	8	said	YHWH	explicit	explicit YHWH (before the verb) at JOL.2.17	וְֽיֹאמְר֞וּ	ח֧וּסָה יְהוָ֣ה עַל עַמֶּ֗ךָ וְאַל תִּתֵּ֨ן נַחֲלָתְךָ֤ לְחֶרְפָּה֙
@@ -8029,7 +8029,7 @@ JOL.2.32	4	called		not-quotation	not a quotation; the verb does not introduce a 
 JOL.2.32	15	said	YHWH	explicit	explicit YHWH (after the speech word) at JOL.2.32	אָמַ֣ר	יְהוָ֔ה וּבַ֨שְּׂרִידִ֔ים אֲשֶׁ֥ר יְהוָ֖ה קֹרֵֽא
 JOL.2.32	20	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קֹרֵֽא	
 JOL.3.8	16	spoke	YHWH	explicit	explicit YHWH (before the verb) at JOL.3.8	דִּבֵּֽר	
-JOL.3.9	1	called	Judah	carried	carried Judah (before the verb) at JOL.3.8	קִרְאוּ	זֹאת֙ בַּגּוֹיִ֔ם קַדְּשׁ֖וּ מִלְחָמָ֑ה הָעִ֙ירוּ֙ הַגִּבּוֹרִ֔ים יִגְּשׁ֣וּ יַֽעֲל֔וּ
+JOL.3.9	1	called	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	קִרְאוּ	זֹאת֙ בַּגּוֹיִ֔ם קַדְּשׁ֖וּ מִלְחָמָ֑ה הָעִ֙ירוּ֙ הַגִּבּוֹרִ֔ים יִגְּשׁ֣וּ יַֽעֲל֔וּ
 JOL.3.10	7	said	YHWH	carried	carried YHWH (before the verb) at JOL.3.8	יֹאמַ֖ר	גִּבּ֥וֹר אָֽנִי
 AMO.1.2	1	said	YHWH	explicit	explicit YHWH (after the speech word) at AMO.1.2	וַיֹּאמַ֓ר	יְהוָה֙ מִצִיּ֣וֹן יִשְׁאָ֔ג וּמִירוּשָׁלִַ֖ם יִתֵּ֣ן קוֹל֑וֹ וְאָֽבְלוּ֙ נְא֣וֹת
 AMO.1.3	2	said	YHWH	explicit	explicit YHWH (after the speech word) at AMO.1.3	אָמַ֣ר	יְהוָ֔ה עַל שְׁלֹשָׁה֙ פִּשְׁעֵ֣י דַמֶּ֔שֶׂק וְעַל אַרְבָּעָ֖ה לֹ֣א
@@ -8045,7 +8045,7 @@ AMO.2.3	8	said	YHWH	explicit	explicit YHWH (after the speech word) at AMO.2.3	א
 AMO.2.4	2	said	YHWH	explicit	explicit YHWH (after the speech word) at AMO.2.4	אָמַ֣ר	יְהוָ֔ה עַל שְׁלֹשָׁה֙ פִּשְׁעֵ֣י יְהוּדָ֔ה וְעַל אַרְבָּעָ֖ה לֹ֣א
 AMO.2.6	2	said	YHWH	explicit	explicit YHWH (after the speech word) at AMO.2.6	אָמַ֣ר	יְהוָ֔ה עַל שְׁלֹשָׁה֙ פִּשְׁעֵ֣י יִשְׂרָאֵ֔ל וְעַל אַרְבָּעָ֖ה לֹ֣א
 AMO.2.11	11	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָֽה
-AMO.2.12	7	commanded	brother	carried	carried brother (after the speech word) at AMO.1.9	צִוִּיתֶ֣ם	לֵאמֹ֔ר לֹ֖א תִּנָּבְאֽוּ
+AMO.2.12	7	commanded	Israel	named	Rowley English check 2026-12-10: YHWH rebuking Israel	צִוִּיתֶ֣ם	לֵאמֹ֔ר לֹ֖א תִּנָּבְאֽוּ
 AMO.2.12	8	saying	YHWH	carried	carried YHWH (after the speech word) at AMO.2.4	לֵאמֹ֔ר	לֹ֖א תִּנָּבְאֽוּ
 AMO.2.16	8	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָֽה
 AMO.3.1	6	spoke	YHWH	explicit	explicit YHWH (after the speech word) at AMO.3.1	דִּבֶּ֧ר	יְהוָ֛ה עֲלֵיכֶ֖ם בְּנֵ֣י יִשְׂרָאֵ֑ל עַ֚ל כָּל הַמִּשְׁפָּחָ֔ה אֲשֶׁ֧ר
@@ -8228,7 +8228,7 @@ HAG.2.9	9	said	YHWH	explicit	explicit YHWH (after the speech word) at HAG.2.9	א
 HAG.2.9	16	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH of Hosts	נְאֻ֖ם	יְהוָ֥ה צְבָאֽוֹת
 HAG.2.10	13	saying	YHWH	carried	carried YHWH (after the speech word) at HAG.2.10	לֵאמֹֽר	
 HAG.2.11	2	said	YHWH	explicit	explicit YHWH (after the speech word) at HAG.2.11	אָמַ֖ר	יְהוָ֣ה צְבָא֑וֹת שְׁאַל נָ֧א אֶת הַכֹּהֲנִ֛ים תּוֹרָ֖ה לֵאמֹֽר
-HAG.2.11	10	saying	YHWH	carried	carried YHWH (after the speech word) at HAG.2.11	לֵאמֹֽר	
+HAG.2.11	10	saying	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	לֵאמֹֽר	
 HAG.2.12	22	answered	priest	explicit	explicit priest (after the speech word) at HAG.2.12	וַיַּעֲנ֧וּ	הַכֹּהֲנִ֛ים וַיֹּאמְר֖וּ לֹֽא
 HAG.2.12	24	said	priest	carried	carried priest (after the speech word) at HAG.2.12	וַיֹּאמְר֖וּ	לֹֽא
 HAG.2.13	1	said	Haggai	explicit	explicit Haggai (after the speech word) at HAG.2.13	וַיֹּ֣אמֶר	חַגַּ֔י אִם יִגַּ֧ע טְמֵא נֶ֛פֶשׁ בְּכָל אֵ֖לֶּה הֲיִטְמָ֑א
@@ -8269,12 +8269,12 @@ ZEC.1.13	1	answered	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.1
 ZEC.1.13	5	spoke	YHWH	carried	carried YHWH (after the speech word) at ZEC.1.13	הַדֹּבֵ֥ר	בִּ֖/י דְּבָרִ֣ים טוֹבִ֑ים דְּבָרִ֖ים נִחֻמִֽים
 ZEC.1.14	1	said	messenger	explicit	explicit messenger (after the speech word) at ZEC.1.14	וַיֹּ֣אמֶר	אֵלַ֗י הַמַּלְאָךְ֙ הַדֹּבֵ֣ר בִּ֔/י קְרָ֣א לֵאמֹ֔ר כֹּ֥ה אָמַ֖ר
 ZEC.1.14	4	spoke	messenger	carried	carried messenger (after the speech word) at ZEC.1.14	הַדֹּבֵ֣ר	בִּ֔/י קְרָ֣א לֵאמֹ֔ר כֹּ֥ה אָמַ֖ר יְהוָ֣ה צְבָא֑וֹת קִנֵּ֧אתִי
-ZEC.1.14	6	called	messenger	carried	carried messenger (after the speech word) at ZEC.1.14	קְרָ֣א	לֵאמֹ֔ר כֹּ֥ה אָמַ֖ר יְהוָ֣ה צְבָא֑וֹת קִנֵּ֧אתִי לִירוּשָׁלִַ֛ם וּלְצִיּ֖וֹן
-ZEC.1.14	7	saying	messenger	carried	carried messenger (after the speech word) at ZEC.1.14	לֵאמֹ֔ר	כֹּ֥ה אָמַ֖ר יְהוָ֣ה צְבָא֑וֹת קִנֵּ֧אתִי לִירוּשָׁלִַ֛ם וּלְצִיּ֖וֹן קִנְאָ֥ה
+ZEC.1.14	6	called	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	קְרָ֣א	לֵאמֹ֔ר כֹּ֥ה אָמַ֖ר יְהוָ֣ה צְבָא֑וֹת קִנֵּ֧אתִי לִירוּשָׁלִַ֛ם וּלְצִיּ֖וֹן
+ZEC.1.14	7	saying	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	לֵאמֹ֔ר	כֹּ֥ה אָמַ֖ר יְהוָ֣ה צְבָא֑וֹת קִנֵּ֧אתִי לִירוּשָׁלִַ֛ם וּלְצִיּ֖וֹן קִנְאָ֥ה
 ZEC.1.14	9	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.1.14	אָמַ֖ר	יְהוָ֣ה צְבָא֑וֹת קִנֵּ֧אתִי לִירוּשָׁלִַ֛ם וּלְצִיּ֖וֹן קִנְאָ֥ה גְדוֹלָֽה
 ZEC.1.16	3	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.1.16	אָמַ֣ר	יְהוָ֗ה שַׁ֤בְתִּי לִירוּשָׁלִַ֙ם֙ בְּֽרַחֲמִ֔ים בֵּיתִי֙ יִבָּ֣נֶה בָּ֔/הּ נְאֻ֖ם
 ZEC.1.16	11	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH of Hosts	נְאֻ֖ם	יְהוָ֣ה צְבָא֑וֹת וקוה יִנָּטֶ֖ה עַל יְרוּשָׁלִָֽם
-ZEC.1.17	2	called	line	carried	carried line (before the verb) at ZEC.1.16	קְרָ֣א	לֵאמֹ֗ר כֹּ֤ה אָמַר֙ יְהוָ֣ה צְבָא֔וֹת ע֛וֹד תְּפוּצֶ֥ינָה עָרַ֖י
+ZEC.1.17	2	called	YHWH	named	Rowley English check 2026-12-10: commanded speech; YHWH	קְרָ֣א	לֵאמֹ֗ר כֹּ֤ה אָמַר֙ יְהוָ֣ה צְבָא֔וֹת ע֛וֹד תְּפוּצֶ֥ינָה עָרַ֖י
 ZEC.1.17	3	saying	line	carried	carried line (before the verb) at ZEC.1.16	לֵאמֹ֗ר	כֹּ֤ה אָמַר֙ יְהוָ֣ה צְבָא֔וֹת ע֛וֹד תְּפוּצֶ֥ינָה עָרַ֖י מִטּ֑וֹב
 ZEC.1.17	5	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.1.17	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת ע֛וֹד תְּפוּצֶ֥ינָה עָרַ֖י מִטּ֑וֹב וְנִחַ֨ם יְהוָ֥ה
 ZEC.2.2	1	said	horn	carried	carried horn (after the speech word) at ZEC.1.19	וָאֹמַ֕ר	
@@ -8295,7 +8295,7 @@ ZEC.2.6	14	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	י
 ZEC.2.8	3	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.2.8	אָמַר֮	יְהוָ֣ה צְבָאוֹת֒ אַחַ֣ר כָּב֔וֹד שְׁלָחַ֕נִי אֶל הַגּוֹיִ֖ם הַשֹּׁלְלִ֣ים
 ZEC.2.10	10	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָֽה
 ZEC.3.2	1	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.3.2	וַיֹּ֨אמֶר	יְהוָ֜ה אֶל הַשָּׂטָ֗ן יִגְעַ֨ר יְהוָ֤ה בְּ/ךָ֙ הַשָּׂטָ֔ן וְיִגְעַ֤ר
-ZEC.3.4	1	answered	Joshua	carried	carried Joshua (before the verb) at ZEC.3.3	וַיַּ֣עַן	וַיֹּ֗אמֶר אֶל הָעֹמְדִ֤ים לְפָנָיו֙ לֵאמֹ֔ר הָסִ֛ירוּ הַבְּגָדִ֥ים הַצֹּאִ֖ים
+ZEC.3.4	1	answered	the angel of YHWH	named	Rowley English check 2026-12-10: angel of YHWH	וַיַּ֣עַן	וַיֹּ֗אמֶר אֶל הָעֹמְדִ֤ים לְפָנָיו֙ לֵאמֹ֔ר הָסִ֛ירוּ הַבְּגָדִ֥ים הַצֹּאִ֖ים
 ZEC.3.4	2	said	Joshua	carried	carried Joshua (before the verb) at ZEC.3.3	וַיֹּ֗אמֶר	אֶל הָעֹמְדִ֤ים לְפָנָיו֙ לֵאמֹ֔ר הָסִ֛ירוּ הַבְּגָדִ֥ים הַצֹּאִ֖ים מֵעָלָ֑יו
 ZEC.3.4	6	saying	Joshua	carried	carried Joshua (before the verb) at ZEC.3.3	לֵאמֹ֔ר	הָסִ֛ירוּ הַבְּגָדִ֥ים הַצֹּאִ֖ים מֵעָלָ֑יו וַיֹּ֣אמֶר אֵלָ֗יו רְאֵ֨ה הֶעֱבַ֤רְתִּי
 ZEC.3.4	11	said	Joshua	carried	carried Joshua (before the verb) at ZEC.3.3	וַיֹּ֣אמֶר	אֵלָ֗יו רְאֵ֨ה הֶעֱבַ֤רְתִּי מֵעָלֶ֙יךָ֙ עֲוֺנֶ֔ךָ וְהַלְבֵּ֥שׁ אֹתְךָ֖ מַחֲלָצֽוֹת
@@ -8308,7 +8308,7 @@ ZEC.3.10	6	called		not-quotation	not a quotation; the verb does not introduce a 
 ZEC.4.1	3	spoke	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	הַדֹּבֵ֣ר	בִּ֑/י וַיְעִירֵ֕נִי כְּאִ֖ישׁ אֲשֶׁר יֵע֥וֹר מִשְּׁנָתֽוֹ
 ZEC.4.2	1	said	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	וַיֹּ֣אמֶר	אֵלַ֔י מָ֥ה אַתָּ֖ה רֹאֶ֑ה ויאמר רָאִ֣יתִי וְהִנֵּ֣ה מְנוֹרַת֩
 ZEC.4.2	6	said	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	ויאמר	רָאִ֣יתִי וְהִנֵּ֣ה מְנוֹרַת֩ זָהָ֨ב כֻּלָּ֜הּ וְגֻלָּ֣הּ עַל רֹאשָׁ֗הּ
-ZEC.4.4	1	answered	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	וָאַ֙עַן֙	וָֽאֹמַ֔ר אֶל הַמַּלְאָ֛ךְ הַדֹּבֵ֥ר בִּ֖/י לֵאמֹ֑ר מָה אֵ֖לֶּה
+ZEC.4.4	1	answered	Zechariah	named	Rowley English check 2026-12-10: Zechariah asking angel	וָאַ֙עַן֙	וָֽאֹמַ֔ר אֶל הַמַּלְאָ֛ךְ הַדֹּבֵ֥ר בִּ֖/י לֵאמֹ֑ר מָה אֵ֖לֶּה
 ZEC.4.4	2	said	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	וָֽאֹמַ֔ר	אֶל הַמַּלְאָ֛ךְ הַדֹּבֵ֥ר בִּ֖/י לֵאמֹ֑ר מָה אֵ֖לֶּה אֲדֹנִֽי
 ZEC.4.4	5	spoke	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	הַדֹּבֵ֥ר	בִּ֖/י לֵאמֹ֑ר מָה אֵ֖לֶּה אֲדֹנִֽי
 ZEC.4.4	7	saying	messenger	carried	carried messenger (after the speech word) at ZEC.4.1	לֵאמֹ֑ר	מָה אֵ֖לֶּה אֲדֹנִֽי
@@ -8322,9 +8322,9 @@ ZEC.4.6	4	saying	messenger	carried	carried messenger (after the speech word) at 
 ZEC.4.6	10	saying	messenger	carried	carried messenger (after the speech word) at ZEC.4.5	לֵאמֹ֑ר	לֹ֤א בְחַ֙יִל֙ וְלֹ֣א בְכֹ֔חַ כִּ֣י אִם בְּרוּחִ֔י אָמַ֖ר
 ZEC.4.6	18	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.4.6	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
 ZEC.4.8	5	saying	YHWH	carried	carried YHWH (after the speech word) at ZEC.4.8	לֵאמֹֽר	
-ZEC.4.11	1	answered	army	carried	carried army (before the verb) at ZEC.4.9	וָאַ֖עַן	וָאֹמַ֣ר אֵלָ֑יו מַה שְּׁנֵ֤י הַזֵּיתִים֙ הָאֵ֔לֶה עַל יְמִ֥ין
+ZEC.4.11	1	answered	Zechariah	named	Rowley English check 2026-12-10: Zechariah asking angel	וָאַ֖עַן	וָאֹמַ֣ר אֵלָ֑יו מַה שְּׁנֵ֤י הַזֵּיתִים֙ הָאֵ֔לֶה עַל יְמִ֥ין
 ZEC.4.11	2	said	army	carried	carried army (before the verb) at ZEC.4.9	וָאֹמַ֣ר	אֵלָ֑יו מַה שְּׁנֵ֤י הַזֵּיתִים֙ הָאֵ֔לֶה עַל יְמִ֥ין הַמְּנוֹרָ֖ה
-ZEC.4.12	1	answered	army	carried	carried army (before the verb) at ZEC.4.9	וָאַ֣עַן	שֵׁנִ֔ית וָאֹמַ֖ר אֵלָ֑יו מַה שְׁתֵּ֞י שִׁבֲּלֵ֣י הַזֵּיתִ֗ים אֲשֶׁר֙
+ZEC.4.12	1	answered	Zechariah	named	Rowley English check 2026-12-10: Zechariah asking angel	וָאַ֣עַן	שֵׁנִ֔ית וָאֹמַ֖ר אֵלָ֑יו מַה שְׁתֵּ֞י שִׁבֲּלֵ֣י הַזֵּיתִ֗ים אֲשֶׁר֙
 ZEC.4.12	3	said	army	carried	carried army (before the verb) at ZEC.4.9	וָאֹמַ֖ר	אֵלָ֑יו מַה שְׁתֵּ֞י שִׁבֲּלֵ֣י הַזֵּיתִ֗ים אֲשֶׁר֙ בְּיַ֗ד שְׁנֵי֙
 ZEC.4.13	1	said	army	carried	carried army (before the verb) at ZEC.4.9	וַיֹּ֤אמֶר	אֵלַי֙ לֵאמֹ֔ר הֲל֥וֹא יָדַ֖עְתָּ מָה אֵ֑לֶּה וָאֹמַ֖ר לֹ֥א
 ZEC.4.13	3	saying	army	carried	carried army (before the verb) at ZEC.4.9	לֵאמֹ֔ר	הֲל֥וֹא יָדַ֖עְתָּ מָה אֵ֑לֶּה וָאֹמַ֖ר לֹ֥א אֲדֹנִֽי
@@ -8343,7 +8343,7 @@ ZEC.5.8	1	said	messenger	carried	carried messenger (after the speech word) at ZE
 ZEC.5.10	1	said	messenger	carried	carried messenger (after the speech word) at ZEC.5.5	וָאֹמַ֕ר	אֶל הַמַּלְאָ֖ךְ הַדֹּבֵ֣ר בִּ֑/י אָ֛נָה הֵ֥מָּה מֽוֹלִכ֖וֹת אֶת
 ZEC.5.10	4	spoke	messenger	carried	carried messenger (after the speech word) at ZEC.5.5	הַדֹּבֵ֣ר	בִּ֑/י אָ֛נָה הֵ֥מָּה מֽוֹלִכ֖וֹת אֶת הָאֵיפָֽה
 ZEC.5.11	1	said	messenger	carried	carried messenger (after the speech word) at ZEC.5.5	וַיֹּ֣אמֶר	אֵלַ֔י לִבְנֽוֹת לָ֥/הֿ בַ֖יִת בְּאֶ֣רֶץ שִׁנְעָ֑ר וְהוּכַ֛ן וְהֻנִּ֥יחָה
-ZEC.6.4	1	answered	Shinar	carried	carried Shinar (before the verb) at ZEC.5.11	וָאַ֙עַן֙	וָֽאֹמַ֔ר אֶל הַמַּלְאָ֖ךְ הַדֹּבֵ֣ר בִּ֑/י מָה אֵ֖לֶּה אֲדֹנִֽי
+ZEC.6.4	1	answered	Zechariah	named	Rowley English check 2026-12-10: Zechariah asking angel	וָאַ֙עַן֙	וָֽאֹמַ֔ר אֶל הַמַּלְאָ֖ךְ הַדֹּבֵ֣ר בִּ֑/י מָה אֵ֖לֶּה אֲדֹנִֽי
 ZEC.6.4	2	said	Shinar	carried	carried Shinar (before the verb) at ZEC.5.11	וָֽאֹמַ֔ר	אֶל הַמַּלְאָ֖ךְ הַדֹּבֵ֣ר בִּ֑/י מָה אֵ֖לֶּה אֲדֹנִֽי
 ZEC.6.4	5	spoke	Shinar	carried	carried Shinar (before the verb) at ZEC.5.11	הַדֹּבֵ֣ר	בִּ֑/י מָה אֵ֖לֶּה אֲדֹנִֽי
 ZEC.6.5	1	answered	messenger	explicit	explicit messenger (after the speech word) at ZEC.6.5	וַיַּ֥עַן	הַמַּלְאָ֖ךְ וַיֹּ֣אמֶר אֵלָ֑י אֵ֗לֶּה אַרְבַּע֙ רֻח֣וֹת הַשָּׁמַ֔יִם יוֹצְא֕וֹת
@@ -8387,7 +8387,7 @@ ZEC.8.19	2	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.8.19	
 ZEC.8.20	2	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.8.20	אָמַ֖ר	יְהוָ֣ה צְבָא֑וֹת עֹ֚ד אֲשֶׁ֣ר יָבֹ֣אוּ עַמִּ֔ים וְיֹשְׁבֵ֖י עָרִ֥ים
 ZEC.8.21	6	saying	YHWH	carried	carried YHWH (after the speech word) at ZEC.8.20	לֵאמֹ֗ר	נֵלְכָ֤ה הָלוֹךְ֙ לְחַלּוֹת֙ אֶת פְּנֵ֣י יְהוָ֔ה וּלְבַקֵּ֖שׁ אֶת
 ZEC.8.23	2	said	YHWH	explicit	explicit YHWH (after the speech word) at ZEC.8.23	אָמַר֮	יְהוָ֣ה צְבָאוֹת֒ בַּיָּמִ֣ים הָהֵ֔מָּה אֲשֶׁ֤ר יַחֲזִ֙יקוּ֙ עֲשָׂרָ֣ה אֲנָשִׁ֔ים
-ZEC.8.23	18	saying	YHWH	carried	carried YHWH (after the speech word) at ZEC.8.23	לֵאמֹ֗ר	נֵֽלְכָה֙ עִמָּכֶ֔ם כִּ֥י שָׁמַ֖עְנוּ אֱלֹהִ֥ים עִמָּכֶֽם
+ZEC.8.23	18	saying	ten men from every tongue of the nations	named	Rowley English check 2026-12-10: written subject in verse	לֵאמֹ֗ר	נֵֽלְכָה֙ עִמָּכֶ֔ם כִּ֥י שָׁמַ֖עְנוּ אֱלֹהִ֥ים עִמָּכֶֽם
 ZEC.9.10	9	spoke	peace	explicit	explicit peace (after the speech word) at ZEC.9.10	וְדִבֶּ֥ר	שָׁל֖וֹם לַגּוֹיִ֑ם וּמָשְׁלוֹ֙ מִיָּ֣ם עַד יָ֔ם וּמִנָּהָ֖ר עַד
 ZEC.10.2	3	spoke	teraphim	explicit	explicit teraphim (before the verb) at ZEC.10.2	דִּבְּרוּ	אָ֗וֶן וְהַקּֽוֹסְמִים֙ חָ֣זוּ שֶׁ֔קֶר וַֽחֲלֹמוֹת֙ הַשָּׁ֣וא יְדַבֵּ֔רוּ הֶ֖בֶל
 ZEC.10.2	10	spoke	teraphim	carried	carried teraphim (before the verb) at ZEC.10.2	יְדַבֵּ֔רוּ	הֶ֖בֶל יְנַֽחֵמ֑וּן עַל כֵּן֙ נָסְע֣וּ כְמוֹ צֹ֔אן יַעֲנ֖וּ
@@ -8644,7 +8644,7 @@ MAT.13.3	2	spoke	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	ἐλ
 MAT.13.3	7	saying	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	λέγων,	Ἰδού, ἐξῆλθεν ὁ σπείρων τοῦ σπείρειν.
 MAT.13.10	5	said	the disciples	explicit	explicit the disciples (before the speech word) at MAT.13.10	εἶπον	αὐτῷ, Διὰ τί ἐν παραβολαῖς λαλεῖς αὐτοῖς;
 MAT.13.10	11	spoke	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	λαλεῖς	αὐτοῖς;
-MAT.13.11	3	answered	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	ἀποκριθεὶς	εἶπεν αὐτοῖς ὅτι Ὑμῖν δέδοται γνῶναι τὰ μυστήρια
+MAT.13.11	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς ὅτι Ὑμῖν δέδοται γνῶναι τὰ μυστήρια
 MAT.13.11	4	said	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	εἶπεν	αὐτοῖς ὅτι Ὑμῖν δέδοται γνῶναι τὰ μυστήρια τῆς
 MAT.13.13	6	spoke	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	λαλῶ,	ὅτι βλέποντες οὐ βλέπουσι, καὶ ἀκούοντες οὐκ ἀκούουσιν,
 MAT.13.14	9	saying	Propheteia	carried	carried Propheteia (in the clause) at MAT.13.14	λέγουσα,Ἀκοῇ	ἀκούσετε, καὶ οὐ μὴ συνῆτε·καὶ βλέποντες βλέψετε, καὶ
@@ -8662,7 +8662,7 @@ MAT.13.34	14	spoke	Jesus	carried	carried Jesus (in the clause) at MAT.13.34	ἐ�
 MAT.13.35	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.13.34	ῥηθὲν	διὰ τοῦ προφήτου, λέγοντος,Ἀνοίξω ἐν παραβολαῖς τὸ στόμα
 MAT.13.35	8	saying	Jesus	carried	carried Jesus (in the clause) at MAT.13.34	λέγοντος,Ἀνοίξω	ἐν παραβολαῖς τὸ στόμα μου,ἐρεύξομαι κεκρυμμένα ἀπὸ καταβολῆς
 MAT.13.36	17	saying	his disciples	explicit	explicit his disciples (before the speech word) at MAT.13.36; explain to us the parable	λέγοντες,	Φράσον ἡμῖν τὴν παραβολὴν τῶν ζιζανίων τοῦ ἀγροῦ.
-MAT.13.37	3	answered	Jesus	carried	carried Jesus (in the clause) at MAT.13.36	ἀποκριθεὶς	εἶπεν αὐτοῖς, Ὁ σπείρων τὸ καλὸν σπέρμα ἐστὶν
+MAT.13.37	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς, Ὁ σπείρων τὸ καλὸν σπέρμα ἐστὶν
 MAT.13.37	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.13.36	εἶπεν	αὐτοῖς, Ὁ σπείρων τὸ καλὸν σπέρμα ἐστὶν ὁ
 MAT.13.51	1	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.13.51	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Συνήκατε ταῦτα πάντα; Λέγουσιν αὐτῷ,
 MAT.13.51	8	said	Aggelos	carried	carried Aggelos (in the clause) at MAT.13.49	Λέγουσιν	αὐτῷ, Ναί, Κύριε.
@@ -8706,10 +8706,10 @@ MAT.15.22	12	saying	Gune	carried	carried Gune (in the clause) at MAT.15.22	λέ�
 MAT.15.23	4	answered		not-quotation	not a quotation; answered not a word. No speech is quoted on this verb	ἀπεκρίθη	αὐτῇ λόγον. Καὶ προσελθόντες οἱ μαθηταὶ αὐτοῦ ἠρώτων
 MAT.15.23	14	saying	his disciples	explicit	explicit his disciples (before the speech word) at MAT.15.23; send her away, for she cries after us	λέγοντες,	Ἀπόλυσον αὐτήν, ὅτι κράζει ὄπισθεν ἡμῶν.
 MAT.15.23	18	cried		not-quotation	not a quotation; she cries after us. Her words are not written. The Canaanite woman cried at MAT.15.22	κράζει	ὄπισθεν ἡμῶν.
-MAT.15.24	3	answered	Jesus	carried	carried Jesus (in the clause) at MAT.15.21	ἀποκριθεὶς	εἶπεν, Οὐκ ἀπεστάλην εἰ μὴ εἰς τὰ πρόβατα
+MAT.15.24	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	εἶπεν, Οὐκ ἀπεστάλην εἰ μὴ εἰς τὰ πρόβατα
 MAT.15.24	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.15.21	εἶπεν,	Οὐκ ἀπεστάλην εἰ μὴ εἰς τὰ πρόβατα τὰ
 MAT.15.25	6	saying	Thugater	carried	carried Thugater (in the clause) at MAT.15.22	λέγουσα,	Κύριε, βοήθει μοι.
-MAT.15.26	3	answered	Jesus	carried	carried Jesus (in the clause) at MAT.15.21	ἀποκριθεὶς	εἶπεν, Οὐκ ἔστι καλὸν λαβεῖν τὸν ἄρτον τῶν
+MAT.15.26	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	εἶπεν, Οὐκ ἔστι καλὸν λαβεῖν τὸν ἄρτον τῶν
 MAT.15.26	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.15.21	εἶπεν,	Οὐκ ἔστι καλὸν λαβεῖν τὸν ἄρτον τῶν τέκνων
 MAT.15.27	3	said	Jesus	carried	carried Jesus (in the clause) at MAT.15.21	εἶπε,	Ναί, Κύριε· καὶ γὰρ τὰ κυνάρια ἐσθίει ἀπὸ
 MAT.15.28	2	answered	Jesus	explicit	explicit Jesus (in the clause) at MAT.15.28	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπεν αὐτῇ, Ὦ γύναι, μεγάλη σου
@@ -8719,7 +8719,7 @@ MAT.15.32	8	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.15.32	ε�
 MAT.15.33	2	said	his disciples	explicit	explicit his disciples (after the speech word) at MAT.15.33	λέγουσιν	αὐτῷ οἱ μαθηταὶ αὐτοῦ, Πόθεν ἡμῖν ἐν ἐρημίᾳ
 MAT.15.34	2	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.15.34	λέγει	αὐτοῖς ὁ Ἰησοῦς, Πόσους ἄρτους ἔχετε; Οἱ δὲ
 MAT.15.34	11	said	Artos	carried	carried Artos (in the clause) at MAT.15.33	εἶπον,	Ἑπτά, καὶ ὀλίγα ἰχθύδια.
-MAT.16.2	3	answered	Jesus	carried	carried Jesus (in the clause) at MAT.15.34	ἀποκριθεὶς	εἶπεν αὐτοῖς, Ὀψίας γενομένης λέγετε, Εὐδία· πυρράζει γὰρ
+MAT.16.2	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	εἶπεν αὐτοῖς, Ὀψίας γενομένης λέγετε, Εὐδία· πυρράζει γὰρ
 MAT.16.2	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.15.34	εἶπεν	αὐτοῖς, Ὀψίας γενομένης λέγετε, Εὐδία· πυρράζει γὰρ ὁ
 MAT.16.2	8	said	Jesus	carried	carried Jesus (in the clause) at MAT.15.34	λέγετε,	Εὐδία· πυρράζει γὰρ ὁ οὐρανός.
 MAT.16.6	4	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.16.6	εἶπεν	αὐτοῖς, Ὁρᾶτε καὶ προσέχετε ἀπὸ τῆς ζύμης τῶν
@@ -8783,7 +8783,7 @@ MAT.18.28	20	saying	Doulos	carried	carried Doulos (in the clause) at MAT.18.28	�
 MAT.18.29	12	saying	Sundoulos	carried	carried Sundoulos (in the clause) at MAT.18.29	λέγων,	Μακροθύμησον ἐπ᾿ ἐμοί, καὶ πάντα ἀποδώσω σοι.
 MAT.18.32	7	said	Lord	explicit	explicit Lord (in the clause) at MAT.18.32	λέγει	αὐτῷ, Δοῦλε πονηρέ, πᾶσαν τὴν ὀφειλὴν ἐκείνην ἀφῆκά
 MAT.19.3	9	saying	Pharisaios	carried	carried Pharisaios (in the clause) at MAT.19.3	λέγοντες	αὐτῷ, Εἰ ἔξεστιν ἀνθρώπῳ ἀπολῦσαι τὴν γυναῖκα αὐτοῦ
-MAT.19.4	3	answered	Jesus	carried	carried Jesus (in the clause) at MAT.19.1	ἀποκριθεὶς	εἶπεν αὐτοῖς, Οὐκ ἀνέγνωτε ὅτι ὁ ποιήσας ἀπ᾿
+MAT.19.4	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pharisees	ἀποκριθεὶς	εἶπεν αὐτοῖς, Οὐκ ἀνέγνωτε ὅτι ὁ ποιήσας ἀπ᾿
 MAT.19.4	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.19.1	εἶπεν	αὐτοῖς, Οὐκ ἀνέγνωτε ὅτι ὁ ποιήσας ἀπ᾿ ἀρχῆς
 MAT.19.5	2	said	Jesus	carried	carried Jesus (in the clause) at MAT.19.1	εἶπεν,	Ἕνεκεν τούτου καταλείψει ἄνθρωπος τὸν πατέρα καὶ τὴν
 MAT.19.7	1	said	Moses	explicit	explicit Moses (in the clause) at MAT.19.7	Λέγουσιν	αὐτῷ, Τί οὖν Μωσῆς ἐνετείλατο δοῦναι βιβλίον ἀποστασίου,
@@ -8814,7 +8814,7 @@ MAT.20.7	1	said	others standing idle	named	named others standing idle from MAT.2
 MAT.20.7	7	said	a householder	named	named a householder from MAT.20.1; he says, You also go into the vineyard	Λέγει	αὐτοῖς, Ὑπάγετε καὶ ὑμεῖς εἰς τὸν ἀμπελῶνα, καὶ
 MAT.20.8	4	said	Lord	explicit	explicit Lord (in the clause) at MAT.20.8	λέγει	ὁ κύριος τοῦ ἀμπελῶνος τῷ ἐπιτρόπῳ αὐτοῦ, Κάλεσον
 MAT.20.12	1	saying	the first ones	named	named the first ones from MAT.20.10; saying, These last worked one hour. They grumbled at MAT.20.11. This verb has no subject noun. They are not the disciples	λέγοντες	ὅτι Οὗτοι οἱ ἔσχατοι μίαν ὥραν ἐποίησαν, καὶ
-MAT.20.13	3	answered	Lord	carried	carried Lord (in the clause) at MAT.20.8	ἀποκριθεὶς	εἶπεν ἑνὶ αὐτῶν, Ἑταῖρε, οὐκ ἀδικῶ σε· οὐχὶ
+MAT.20.13	3	answered	the landowner	named	Rowley English check 2026-12-10: parable speaker; landowner	ἀποκριθεὶς	εἶπεν ἑνὶ αὐτῶν, Ἑταῖρε, οὐκ ἀδικῶ σε· οὐχὶ
 MAT.20.13	4	said	Lord	carried	carried Lord (in the clause) at MAT.20.8	εἶπεν	ἑνὶ αὐτῶν, Ἑταῖρε, οὐκ ἀδικῶ σε· οὐχὶ δηναρίου
 MAT.20.17	17	said	Jesus	carried	carried Jesus (in the clause) at MAT.20.17	εἶπεν	αὐτοῖς,
 MAT.20.21	3	said	Jesus	named	named Jesus from MAT.20.17; he said to her, What do you want? She came to him at MAT.20.20	εἶπεν	αὐτῇ, Τί θέλεις; Λέγει αὐτῷ, Εἰπὲ ἵνα καθίσωσιν
@@ -8862,7 +8862,7 @@ MAT.21.25	16	saying	Presbuteros	carried	carried Presbuteros (in the clause) at M
 MAT.21.25	18	said	Jesus	carried	carried Jesus (in the clause) at MAT.21.24	εἴπωμεν,	Ἐξ οὐρανοῦ, ἐρεῖ ἡμῖν, Διὰ τί οὖν οὐκ
 MAT.21.25	21	said	Jesus	carried	carried Jesus (in the clause) at MAT.21.24	ἐρεῖ	ἡμῖν, Διὰ τί οὖν οὐκ ἐπιστεύσατε αὐτῷ;
 MAT.21.26	3	said	Jesus	carried	carried Jesus (in the clause) at MAT.21.24	εἴπωμεν,	Ἐξ ἀνθρώπων, φοβούμεθα τὸν ὄχλον· πάντες γὰρ ἔχουσι
-MAT.21.27	2	answered	Presbuteros	carried	carried Presbuteros (in the clause) at MAT.21.23	ἀποκριθέντες	τῷ Ἰησοῦ εἶπον, Οὐκ οἴδαμεν. Ἔφη αὐτοῖς καὶ
+MAT.21.27	2	answered	the chief priests and the elders	named	Rowley English check 2026-12-10: answering Jesus	ἀποκριθέντες	τῷ Ἰησοῦ εἶπον, Οὐκ οἴδαμεν. Ἔφη αὐτοῖς καὶ
 MAT.21.27	5	said	Presbuteros	carried	carried Presbuteros (in the clause) at MAT.21.23	εἶπον,	Οὐκ οἴδαμεν. Ἔφη αὐτοῖς καὶ αὐτός, Οὐδὲ ἐγὼ
 MAT.21.27	8	said	Jesus	carried	carried Jesus (in the clause) at MAT.21.24	Ἔφη	αὐτοῖς καὶ αὐτός, Οὐδὲ ἐγὼ λέγω ὑμῖν ἐν
 MAT.21.27	14	said	Jesus	carried	carried Jesus (in the clause) at MAT.21.24	λέγω	ὑμῖν ἐν ποίᾳ ἐξουσίᾳ ταῦτα ποιῶ.
@@ -8936,7 +8936,7 @@ MAT.25.8	6	said	Aggelos	carried	carried Aggelos (in the clause) at MAT.24.36	ε�
 MAT.25.9	1	answered	the prudent ones	explicit	explicit the prudent ones (after the speech word) at MAT.25.9	Ἀπεκρίθησαν	δὲ αἱ φρόνιμοι, λέγουσαι, Μήποτε οὐκ ἀρκέσῃ ἡμῖν
 MAT.25.9	5	saying	Lampas	carried	carried Lampas (in the clause) at MAT.25.8	λέγουσαι,	Μήποτε οὐκ ἀρκέσῃ ἡμῖν καὶ ὑμῖν· πορεύεσθε δὲ
 MAT.25.11	8	saying	Parthenos	carried	carried Parthenos (in the clause) at MAT.25.11	λέγουσαι,	Κύριε, Κύριε, ἄνοιξον ἡμῖν.
-MAT.25.12	3	answered	Numphios	carried	carried Numphios (in the clause) at MAT.25.10	ἀποκριθεὶς	εἶπεν, Ἀμὴν λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς.
+MAT.25.12	3	answered	the bridegroom	named	Rowley English check 2026-12-10: parable speaker; bridegroom	ἀποκριθεὶς	εἶπεν, Ἀμὴν λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς.
 MAT.25.12	4	said	Numphios	carried	carried Numphios (in the clause) at MAT.25.10	εἶπεν,	Ἀμὴν λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς.
 MAT.25.12	6	said	Numphios	carried	carried Numphios (in the clause) at MAT.25.10	λέγω	ὑμῖν, οὐκ οἶδα ὑμᾶς.
 MAT.25.20	12	saying	Lord	carried	carried Lord (in the clause) at MAT.25.19	λέγων,	Κύριε, πέντε τάλαντά μοι παρέδωκας· ἴδε, ἄλλα πέντε
@@ -8953,9 +8953,9 @@ MAT.25.40	2	answered	Basileus	explicit	explicit Basileus (in the clause) at MAT.
 MAT.25.40	5	said	Basileus	explicit	explicit Basileus (in the clause) at MAT.25.40	ἐρεῖ	αὐτοῖς, Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον ἐποιήσατε ἑνὶ
 MAT.25.40	8	said	Basileus	explicit	explicit Basileus (in the clause) at MAT.25.40	λέγω	ὑμῖν, ἐφ᾿ ὅσον ἐποιήσατε ἑνὶ τούτων τῶν ἀδελφῶν
 MAT.25.41	2	said	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	ἐρεῖ	καὶ τοῖς ἐξ εὐωνύμων, Πορεύεσθε ἀπ᾿ ἐμοῦ, οἱ
-MAT.25.44	2	answered	Aggelos	carried	carried Aggelos (in the clause) at MAT.25.31	ἀποκριθήσονται	αὐτῷ καὶ αὐτοί, λέγοντες, Κύριε, πότε σὲ εἴδομεν
+MAT.25.44	2	answered	those on His left	named	Rowley English check 2026-12-10: answering the King	ἀποκριθήσονται	αὐτῷ καὶ αὐτοί, λέγοντες, Κύριε, πότε σὲ εἴδομεν
 MAT.25.44	6	saying	Aggelos	carried	carried Aggelos (in the clause) at MAT.25.31	λέγοντες,	Κύριε, πότε σὲ εἴδομεν πεινῶντα, ἢ διψῶντα, ἢ
-MAT.25.45	2	answered	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	ἀποκριθήσεται	αὐτοῖς, λέγων, Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον οὐκ
+MAT.25.45	2	answered	the King	named	Rowley English check 2026-12-10: answering those on His left	ἀποκριθήσεται	αὐτοῖς, λέγων, Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον οὐκ
 MAT.25.45	4	saying	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	λέγων,	Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον οὐκ ἐποιήσατε ἑνὶ
 MAT.25.45	6	said	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	λέγω	ὑμῖν, ἐφ᾿ ὅσον οὐκ ἐποιήσατε ἑνὶ τούτων τῶν
 MAT.26.1	11	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.26.1	εἶπε	τοῖς μαθηταῖς αὐτοῦ,
@@ -8974,7 +8974,7 @@ MAT.26.18	16	said	Kairos	explicit	explicit Kairos (in the clause) at MAT.26.18	�
 MAT.26.21	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.26.19	εἶπεν,	Ἀμὴν λέγω ὑμῖν ὅτι εἷς ἐξ ὑμῶν παραδώσει
 MAT.26.21	6	said	Jesus	carried	carried Jesus (in the clause) at MAT.26.19	λέγω	ὑμῖν ὅτι εἷς ἐξ ὑμῶν παραδώσει με.
 MAT.26.22	5	saying	Jesus	carried	carried Jesus (in the clause) at MAT.26.19	λέγειν	αὐτῷ ἕκαστος αὐτῶν, Μήτι ἐγώ εἰμι, Κύριε;
-MAT.26.23	3	answered	Jesus	carried	carried Jesus (in the clause) at MAT.26.19	ἀποκριθεὶς	εἶπεν, Ὁ ἐμβάψας μετ᾿ ἐμοῦ ἐν τῷ τρυβλίῳ
+MAT.26.23	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	εἶπεν, Ὁ ἐμβάψας μετ᾿ ἐμοῦ ἐν τῷ τρυβλίῳ
 MAT.26.23	4	said	Jesus	carried	carried Jesus (in the clause) at MAT.26.19	εἶπεν,	Ὁ ἐμβάψας μετ᾿ ἐμοῦ ἐν τῷ τρυβλίῳ τὴν
 MAT.26.25	1	answered	Ioudas	explicit	explicit Ioudas (in the clause) at MAT.26.25	Ἀποκριθεὶς	δὲ Ἰούδας ὁ παραδιδοὺς αὐτὸν εἶπε, Μήτι ἐγώ
 MAT.26.25	7	said	Ioudas	explicit	explicit Ioudas (in the clause) at MAT.26.25	εἶπε,	Μήτι ἐγώ εἰμι, ῥαββί; Λέγει αὐτῷ, Σὺ εἶπας.
@@ -9015,7 +9015,7 @@ MAT.26.64	1	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.26.64	Λέ
 MAT.26.64	6	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.26.64	εἶπας.	Πλὴν λέγω ὑμῖν, ἀπ᾿ ἄρτι ὄψεσθε τὸν υἱὸν
 MAT.26.64	8	said	Jesus	carried	carried Jesus (in the clause) at MAT.26.64	λέγω	ὑμῖν, ἀπ᾿ ἄρτι ὄψεσθε τὸν υἱὸν τοῦ ἀνθρώπου
 MAT.26.65	8	saying	Archiereus	carried	carried Archiereus (in the clause) at MAT.26.65	λέγων	ὅτι Ἐβλασφήμησε· τί ἔτι χρείαν ἔχομεν μαρτύρων; Ἴδε,
-MAT.26.66	6	answered	Pseudomartur	carried	carried Pseudomartur (in the clause) at MAT.26.61	ἀποκριθέντες	εἶπον, Ἔνοχος θανάτου ἐστί.
+MAT.26.66	6	answered	the chief priests and the whole Sanhedrin	named	Rowley English check 2026-12-10: answering Caiaphas	ἀποκριθέντες	εἶπον, Ἔνοχος θανάτου ἐστί.
 MAT.26.66	7	said	Pseudomartur	carried	carried Pseudomartur (in the clause) at MAT.26.61	εἶπον,	Ἔνοχος θανάτου ἐστί.
 MAT.26.68	1	saying	Pseudomartur	carried	carried Pseudomartur (in the clause) at MAT.26.61	λέγοντες,	Προφήτευσον ἡμῖν, Χριστέ. Τίς ἐστιν ὁ παίσας σε;
 MAT.26.69	14	saying	Paidiske	carried	carried Paidiske (in the clause) at MAT.26.69	λέγουσα,	Καὶ σὺ ἦσθα μετὰ Ἰησοῦ τοῦ Γαλιλαίου.
@@ -9046,8 +9046,8 @@ MAT.27.22	1	said	Pilatos	explicit	explicit Pilatos (in the clause) at MAT.27.22	
 MAT.27.22	10	saying		not-quotation	not a quotation; Jesus who is called Christ. Called is a label. No speaker is stored.	λεγόμενον	Χριστόν; Λέγουσιν αὐτῷ πάντες, Σταυρωθήτω.
 MAT.27.22	12	said	Presbuteros	carried	carried Presbuteros (in the clause) at MAT.27.20	Λέγουσιν	αὐτῷ πάντες, Σταυρωθήτω.
 MAT.27.23	4	said	Egemon	explicit	explicit Egemon (in the clause) at MAT.27.23	ἔφη,	Τί γὰρ κακὸν ἐποίησεν; Οἱ δὲ περισσῶς ἔκραζον,
-MAT.27.23	12	cried	Presbuteros	carried	carried Presbuteros (in the clause) at MAT.27.20	ἔκραζον,	λέγοντες, Σταυρωθήτω.
-MAT.27.23	13	saying	Presbuteros	carried	carried Presbuteros (in the clause) at MAT.27.20	λέγοντες,	Σταυρωθήτω.
+MAT.27.23	12	cried	the crowd	named	Rowley English check 2026-12-10: crowd shouting	ἔκραζον,	λέγοντες, Σταυρωθήτω.
+MAT.27.23	13	saying	the crowd	named	Rowley English check 2026-12-10: crowd shouting	λέγοντες,	Σταυρωθήτω.
 MAT.27.24	20	saying	Thorubos	carried	carried Thorubos (in the clause) at MAT.27.24	λέγων,	Ἀθῷός εἰμι ἀπὸ τοῦ αἵματος τοῦ δικαίου τούτου·
 MAT.27.25	2	answered	Laos	explicit	explicit Laos (in the clause) at MAT.27.25	ἀποκριθεὶς	πᾶς ὁ λαὸς εἶπε, Τὸ αἷμα αὐτοῦ ἐφ᾿
 MAT.27.25	6	said	Laos	explicit	explicit Laos (in the clause) at MAT.27.25	εἶπε,	Τὸ αἷμα αὐτοῦ ἐφ᾿ ἡμᾶς καὶ ἐπὶ τὰ
@@ -9077,7 +9077,7 @@ MAT.28.10	2	said	Jesus	carried	carried Jesus (in the clause) at MAT.28.9	λέγ�
 MAT.28.13	1	saying	the chief priests	named	named the chief priests from MAT.28.11; assembled with the elders, they say, Say that his disciples stole him. This participle has no new subject noun. His disciples are inside the lie	λέγοντες,	Εἴπατε ὅτι Οἱ μαθηταὶ αὐτοῦ νυκτὸς ἐλθόντες ἔκλεψαν
 MAT.28.13	2	said	the soldiers	named	named the soldiers from MAT.28.12; Say that his disciples stole him. They do as instructed at MAT.28.15. His disciples are inside the lie	Εἴπατε	ὅτι Οἱ μαθηταὶ αὐτοῦ νυκτὸς ἐλθόντες ἔκλεψαν αὐτὸν
 MAT.28.18	5	spoke	Exousia	explicit	explicit Exousia (in the clause) at MAT.28.18	ἐλάλησεν	αὐτοῖς, λέγων, Ἐδόθη μοι πᾶσα ἐξουσία ἐν οὐρανῷ
-MAT.28.18	7	saying	Jesus	carried	carried Jesus (in the clause) at MAT.28.18	λέγων,	Ἐδόθη μοι πᾶσα ἐξουσία ἐν οὐρανῷ καὶ ἐπὶ
+MAT.28.18	7	saying	Jesus	named	Rowley English check 2026-12-10: Jesus speaking	λέγων,	Ἐδόθη μοι πᾶσα ἐξουσία ἐν οὐρανῷ καὶ ἐπὶ
 MRK.1.7	3	saying	Ioannes	carried	carried Ioannes (in the clause) at MRK.1.6	λέγων,	Ἔρχεται ὁ ἰσχυρότερός μου ὀπίσω μου, οὗ οὐκ
 MRK.1.15	2	saying	Jesus	carried	carried Jesus (in the clause) at MRK.1.14	λέγων	ὅτι Πεπλήρωται ὁ καιρός, καὶ ἤγγικεν ἡ βασιλεία
 MRK.1.17	2	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.1.17	εἶπεν	αὐτοῖς ὁ Ἰησοῦς, Δεῦτε ὀπίσω μου, καὶ ποιήσω
@@ -9124,7 +9124,7 @@ MRK.3.28	2	said	Satan	carried	carried Satan (in the clause) at MRK.3.26	λέγω
 MRK.3.30	2	said	Grammateus	carried	carried Grammateus (in the clause) at MRK.3.22	ἔλεγον,	Πνεῦμα ἀκάθαρτον ἔχει.
 MRK.3.32	6	said	Meter	explicit	explicit Meter (in the clause) at MRK.3.32	εἶπον	δὲ αὐτῷ, Ἰδού, ἡ μήτηρ σου καὶ οἱ
 MRK.3.33	2	answered	Meter	explicit	explicit Meter (in the clause) at MRK.3.33	ἀπεκρίθη	αὐτοῖς λέγων, Τίς ἐστιν ἡ μήτηρ μου ἢ
-MRK.3.33	4	saying	Ochlos	carried	carried Ochlos (in the clause) at MRK.3.32	λέγων,	Τίς ἐστιν ἡ μήτηρ μου ἢ οἱ ἀδελφοί
+MRK.3.33	4	saying	Jesus	named	Rowley English check 2026-12-10: Jesus speaking	λέγων,	Τίς ἐστιν ἡ μήτηρ μου ἢ οἱ ἀδελφοί
 MRK.3.34	8	said	Meter	explicit	explicit Meter (in the clause) at MRK.3.34	λέγει,	Ἴδε, ἡ μήτηρ μου καὶ οἱ ἀδελφοί μου.
 MRK.4.2	8	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.4.1	ἔλεγεν	αὐτοῖς ἐν τῇ διδαχῇ αὐτοῦ,
 MRK.4.9	2	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.4.1	ἔλεγεν	αὐτοῖς, Ὁ ἔχων ὦτα ἀκούειν ἀκουέτω.
@@ -9179,7 +9179,7 @@ MRK.6.24	12	said	Basileus	carried	carried Basileus (in the clause) at MRK.6.22	�
 MRK.6.25	10	saying	Erodias	carried	carried Erodias (in the clause) at MRK.6.19	λέγουσα,	Θέλω ἵνα μοι δῷς ἐξαυτῆς ἐπὶ πίνακι τὴν
 MRK.6.31	2	said	Basileus	carried	carried Basileus (in the clause) at MRK.6.27	εἶπεν	αὐτοῖς, Δεῦτε ὑμεῖς αὐτοὶ κατ᾿ ἰδίαν εἰς ἔρημον
 MRK.6.35	11	said	Topos	explicit	explicit Topos (in the clause) at MRK.6.35	λέγουσιν	ὅτι Ἔρημός ἐστιν ὁ τόπος, καὶ ἤδη ὥρα
-MRK.6.37	3	answered	Topos	carried	carried Topos (in the clause) at MRK.6.35	ἀποκριθεὶς	εἶπεν αὐτοῖς, Δότε αὐτοῖς ὑμεῖς φαγεῖν. Καὶ λέγουσιν
+MRK.6.37	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς, Δότε αὐτοῖς ὑμεῖς φαγεῖν. Καὶ λέγουσιν
 MRK.6.37	4	said	Topos	carried	carried Topos (in the clause) at MRK.6.35	εἶπεν	αὐτοῖς, Δότε αὐτοῖς ὑμεῖς φαγεῖν. Καὶ λέγουσιν αὐτῷ,
 MRK.6.37	11	said	his disciples	named	named his disciples from MRK.6.35; shall we buy bread. Jesus answered first in this verse. This verb has no subject noun	λέγουσιν	αὐτῷ, Ἀπελθόντες ἀγοράσωμεν διακοσίων δηναρίων ἄρτους, καὶ δῶμεν
 MRK.6.38	3	said	Topos	carried	carried Topos (in the clause) at MRK.6.35	λέγει	αὐτοῖς, Πόσους ἄρτους ἔχετε; Ὑπάγετε καὶ ἴδετε. Καὶ
@@ -9196,7 +9196,7 @@ MRK.7.14	6	said	Korban	carried	carried Korban (in the clause) at MRK.7.11	ἔλ�
 MRK.7.18	2	said	Korban	carried	carried Korban (in the clause) at MRK.7.11	λέγει	αὐτοῖς, Οὕτω καὶ ὑμεῖς ἀσύνετοί ἐστε; Οὐ νοεῖτε
 MRK.7.20	1	said	Korban	carried	carried Korban (in the clause) at MRK.7.11	Ἔλεγε	δὲ ὅτι Τὸ ἐκ τοῦ ἀνθρώπου ἐκπορευόμενον, ἐκεῖνο
 MRK.7.27	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.7.27	εἶπεν	αὐτῇ, Ἄφες πρῶτον χορτασθῆναι τὰ τέκνα· οὐ γὰρ
-MRK.7.28	3	answered	Jesus	carried	carried Jesus (in the clause) at MRK.7.27	ἀπεκρίθη	καὶ λέγει αὐτῷ, Ναί, Κύριε· καὶ γὰρ τὰ
+MRK.7.28	3	answered	the Syrophoenician woman	named	Rowley English check 2026-12-10: woman answering Jesus	ἀπεκρίθη	καὶ λέγει αὐτῷ, Ναί, Κύριε· καὶ γὰρ τὰ
 MRK.7.28	5	said	Jesus	carried	carried Jesus (in the clause) at MRK.7.27	λέγει	αὐτῷ, Ναί, Κύριε· καὶ γὰρ τὰ κυνάρια ὑποκάτω
 MRK.7.29	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.7.27	εἶπεν	αὐτῇ, Διὰ τοῦτον τὸν λόγον ὕπαγε· ἐξελήλυθε τὸ
 MRK.7.34	8	said	Jesus	carried	carried Jesus (in the clause) at MRK.7.27	λέγει	αὐτῷ, Ἐφφαθά, ὅ ἐστι, Διανοίχθητι.
@@ -9243,7 +9243,7 @@ MRK.9.13	2	said	Elias	explicit	explicit Elias (in the clause) at MRK.9.13	λέγ
 MRK.9.17	2	answered	one from the crowd	explicit	explicit one from the crowd (after the speech word) at MRK.9.17	ἀποκριθεὶς	εἷς ἐκ τοῦ ὄχλου εἶπε, Διδάσκαλε, ἤνεγκα τὸν
 MRK.9.17	7	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.9.15	εἶπε,	Διδάσκαλε, ἤνεγκα τὸν υἱόν μου πρός σε, ἔχοντα
 MRK.9.18	18	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.9.15	εἶπον	τοῖς μαθηταῖς σου ἵνα αὐτὸ ἐκβάλωσι, καὶ οὐκ
-MRK.9.19	3	answered	Ochlos	carried	carried Ochlos (in the clause) at MRK.9.15	ἀποκριθεὶς	αὐτῷ λέγει, Ὦ γενεὰ ἄπιστος, ἕως πότε πρὸς
+MRK.9.19	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	αὐτῷ λέγει, Ὦ γενεὰ ἄπιστος, ἕως πότε πρὸς
 MRK.9.19	5	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.9.15	λέγει,	Ὦ γενεὰ ἄπιστος, ἕως πότε πρὸς ὑμᾶς ἔσομαι;
 MRK.9.21	15	said	Chronos	carried	carried Chronos (in the clause) at MRK.9.21	εἶπε,	Παιδιόθεν.
 MRK.9.23	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.9.23	εἶπεν	αὐτῷ, Τὸ εἰ δύνασαι πιστεῦσαι, πάντα δυνατὰ τῷ
@@ -9260,7 +9260,7 @@ MRK.9.38	1	answered	Ioannes	explicit	explicit Ioannes (in the clause) at MRK.9.3
 MRK.9.38	6	saying	Ioannes	named	named Ioannes in this verse; saying continues that speaker. This word has no subject noun	λέγων,	Διδάσκαλε, εἴδομέν τινα ἐν τῷ ὀνόματί σου ἐκβάλλοντα
 MRK.9.39	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.9.39	εἶπε,	Μὴ κωλύετε αὐτόν· οὐδεὶς γάρ ἐστιν ὃς ποιήσει
 MRK.9.41	16	said	Jesus	carried	carried Jesus (in the clause) at MRK.9.39	λέγω	ὑμῖν, οὐ μὴ ἀπολέσῃ τὸν μισθὸν αὐτοῦ.
-MRK.10.3	3	answered	Skolex	carried	carried Skolex (in the clause) at MRK.9.48	ἀποκριθεὶς	εἶπεν αὐτοῖς, Τί ὑμῖν ἐνετείλατο Μωσῆς;
+MRK.10.3	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pharisees	ἀποκριθεὶς	εἶπεν αὐτοῖς, Τί ὑμῖν ἐνετείλατο Μωσῆς;
 MRK.10.3	4	said	Skolex	carried	carried Skolex (in the clause) at MRK.9.48	εἶπεν	αὐτοῖς, Τί ὑμῖν ἐνετείλατο Μωσῆς;
 MRK.10.4	3	said	Pharisaios	carried	carried Pharisaios (in the clause) at MRK.10.2	εἶπον,	Μωσῆς ἐπέτρεψε βιβλίον ἀποστασίου γράψαι, καὶ ἀπολῦσαι.
 MRK.10.5	2	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.5	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπεν αὐτοῖς, Πρὸς τὴν σκληροκαρδίαν ὑμῶν
@@ -9270,7 +9270,7 @@ MRK.10.14	7	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.14	ε�
 MRK.10.15	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.10.14	λέγω	ὑμῖν, ὃς ἐὰν μὴ δέξηται τὴν βασιλείαν τοῦ
 MRK.10.18	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.18	εἶπεν	αὐτῷ, Τί με λέγεις ἀγαθόν; Οὐδεὶς ἀγαθός, εἰ
 MRK.10.18	8	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.18	λέγεις	ἀγαθόν; Οὐδεὶς ἀγαθός, εἰ μὴ εἷς, ὁ Θεός.
-MRK.10.20	3	answered	God	carried	carried God (in the clause) at MRK.10.18	ἀποκριθεὶς	εἶπεν αὐτῷ, Διδάσκαλε, ταῦτα πάντα ἐφυλαξάμην ἐκ νεότητός
+MRK.10.20	3	answered	the rich man	named	Rowley English check 2026-12-10: man answering Jesus	ἀποκριθεὶς	εἶπεν αὐτῷ, Διδάσκαλε, ταῦτα πάντα ἐφυλαξάμην ἐκ νεότητός
 MRK.10.20	4	said	God	carried	carried God (in the clause) at MRK.10.18	εἶπεν	αὐτῷ, Διδάσκαλε, ταῦτα πάντα ἐφυλαξάμην ἐκ νεότητός μου.
 MRK.10.21	9	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.21	εἶπεν	αὐτῷ, Ἕν σοι ὑστερεῖ· ὕπαγε, ὅσα ἔχεις πώλησον,
 MRK.10.23	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.23	λέγει	τοῖς μαθηταῖς αὐτοῦ, Πῶς δυσκόλως οἱ τὰ χρήματα
@@ -9290,9 +9290,9 @@ MRK.10.39	9	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.39	ε�
 MRK.10.42	6	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.42	λέγει	αὐτοῖς, Οἴδατε ὅτι οἱ δοκοῦντες ἄρχειν τῶν ἐθνῶν
 MRK.10.47	9	cried	Nazoraios	explicit	explicit Nazoraios (in the clause) at MRK.10.47	κράζειν	καὶ λέγειν, Ὁ υἱὸς Δαβίδ, Ἰησοῦ, ἐλέησόν με.
 MRK.10.47	11	saying	Nazoraios	explicit	explicit Nazoraios (in the clause) at MRK.10.47	λέγειν,	Ὁ υἱὸς Δαβίδ, Ἰησοῦ, ἐλέησόν με.
-MRK.10.48	11	cried	Nazoraios	carried	carried Nazoraios (in the clause) at MRK.10.47	ἔκραζεν,	Υἱὲ Δαβίδ, ἐλέησόν με.
+MRK.10.48	11	cried	Bartimaeus	named	Rowley English check 2026-12-10: Bartimaeus (10:46)	ἔκραζεν,	Υἱὲ Δαβίδ, ἐλέησόν με.
 MRK.10.49	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.49	εἶπεν	αὐτὸν φωνηθῆναι· καὶ φωνοῦσι τὸν τυφλόν, λέγοντες αὐτῷ,
-MRK.10.49	12	saying	Uios	carried	carried Uios (in the clause) at MRK.10.35	λέγοντες	αὐτῷ, Θάρσει· ἔγειραι, φωνεῖ σε.
+MRK.10.49	12	saying		not-quotation	Rowley English check 2026-12-10: unnamed callers; no person named	λέγοντες	αὐτῷ, Θάρσει· ἔγειραι, φωνεῖ σε.
 MRK.10.51	2	answered	Jesus	explicit	explicit Jesus (after the speech word) at MRK.10.51	ἀποκριθεὶς	λέγει αὐτῷ ὁ Ἰησοῦς, Τί θέλεις ποιήσω σοί;
 MRK.10.51	3	said	Jesus	carried	carried Jesus (in the clause) at MRK.10.49	λέγει	αὐτῷ ὁ Ἰησοῦς, Τί θέλεις ποιήσω σοί; Ὁ
 MRK.10.51	6	said	Jesus	carried	carried Jesus (in the clause) at MRK.10.49	Ἰησοῦς,	Τί θέλεις ποιήσω σοί; Ὁ δὲ τυφλὸς εἶπεν
@@ -9326,7 +9326,7 @@ MRK.11.31	5	saying	Presbuteros	carried	carried Presbuteros (in the clause) at MR
 MRK.11.31	7	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.29	εἴπωμεν,	Ἐξ οὐρανοῦ, ἐρεῖ, Διὰ τί οὖν οὐκ ἐπιστεύσατε
 MRK.11.31	10	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.29	ἐρεῖ,	Διὰ τί οὖν οὐκ ἐπιστεύσατε αὐτῷ;
 MRK.11.32	3	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.29	εἴπωμεν,	Ἐξ ἀνθρώπων, ἐφοβοῦντο τὸν λαόν· ἅπαντες γὰρ εἶχον
-MRK.11.33	2	answered	Presbuteros	carried	carried Presbuteros (in the clause) at MRK.11.27	ἀποκριθέντες	λέγουσι τῷ Ἰησοῦ, Οὐκ οἴδαμεν. Καὶ ὁ Ἰησοῦς
+MRK.11.33	2	answered	the chief priests, scribes, and elders	named	Rowley English check 2026-12-10: answering Jesus	ἀποκριθέντες	λέγουσι τῷ Ἰησοῦ, Οὐκ οἴδαμεν. Καὶ ὁ Ἰησοῦς
 MRK.11.33	3	said	Presbuteros	carried	carried Presbuteros (in the clause) at MRK.11.27	λέγουσι	τῷ Ἰησοῦ, Οὐκ οἴδαμεν. Καὶ ὁ Ἰησοῦς ἀποκριθεὶς
 MRK.11.33	11	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.33	ἀποκριθεὶς	λέγει αὐτοῖς, Οὐδὲ ἐγὼ λέγω ὑμῖν ἐν ποίᾳ
 MRK.11.33	12	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.33	λέγει	αὐτοῖς, Οὐδὲ ἐγὼ λέγω ὑμῖν ἐν ποίᾳ ἐξουσίᾳ
@@ -9391,7 +9391,7 @@ MRK.14.16	14	said	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.1
 MRK.14.18	6	said	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.14.14	εἶπεν	ὁ Ἰησοῦς, Ἀμὴν λέγω ὑμῖν ὅτι εἷς ἐξ
 MRK.14.18	10	said	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.14.14	λέγω	ὑμῖν ὅτι εἷς ἐξ ὑμῶν παραδώσει με, ὁ
 MRK.14.19	6	saying	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.14.14	λέγειν	αὐτῷ εἷς καθ᾿ εἷς, Μήτι ἐγώ; Καὶ ἄλλος,
-MRK.14.20	3	answered	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.14.14	ἀποκριθεὶς	εἶπεν αὐτοῖς, Εἷς ἐκ τῶν δώδεκα, ὁ ἐμβαπτόμενος
+MRK.14.20	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς, Εἷς ἐκ τῶν δώδεκα, ὁ ἐμβαπτόμενος
 MRK.14.20	4	said	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.14.14	εἶπεν	αὐτοῖς, Εἷς ἐκ τῶν δώδεκα, ὁ ἐμβαπτόμενος μετ᾿
 MRK.14.22	14	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.22	εἶπε,	Λάβετε, φάγετε· τοῦτό ἐστι τὸ σῶμά μου.
 MRK.14.24	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.22	εἶπεν	αὐτοῖς, Τοῦτό ἐστι τὸ αἷμά μου, τὸ τῆς
@@ -9428,7 +9428,7 @@ MRK.14.69	8	saying	Paidiske	explicit	explicit Paidiske (in the clause) at MRK.14
 MRK.14.70	11	said	Uperetes	carried	carried Uperetes (in the clause) at MRK.14.65	ἔλεγον	τῷ Πέτρῳ, Ἀληθῶς ἐξ αὐτῶν εἶ· καὶ γὰρ
 MRK.14.71	14	said	Galilaios	carried	carried Galilaios (in the clause) at MRK.14.70	λέγετε.	
 MRK.14.72	13	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.72	εἶπεν	αὐτῷ ὁ Ἰησοῦς ὅτι Πρὶν ἀλέκτορα φωνῆσαι δίς,
-MRK.15.2	14	answered	Basileus	carried	carried Basileus (in the clause) at MRK.15.2	ἀποκριθεὶς	εἶπεν αὐτῷ, Σὺ λέγεις.
+MRK.15.2	14	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pilate	ἀποκριθεὶς	εἶπεν αὐτῷ, Σὺ λέγεις.
 MRK.15.2	15	said	Basileus	carried	carried Basileus (in the clause) at MRK.15.2	εἶπεν	αὐτῷ, Σὺ λέγεις.
 MRK.15.2	16	said	Basileus	carried	carried Basileus (in the clause) at MRK.15.2	αὐτῷ,	Σὺ λέγεις.
 MRK.15.2	18	said	Archiereus	explicit	explicit Archiereus (in the clause) at MRK.15.3	λέγεις.	
@@ -9442,9 +9442,9 @@ MRK.15.12	4	answered	Pilatos	explicit	explicit Pilatos (in the clause) at MRK.15
 MRK.15.12	5	answered	Pilatos	explicit	explicit Pilatos (in the clause) at MRK.15.12	πάλιν	εἶπεν αὐτοῖς, Τί οὖν θέλετε ποιήσω ὃν λέγετε
 MRK.15.12	6	said	Pilatos	explicit	explicit Pilatos (in the clause) at MRK.15.12	εἶπεν	αὐτοῖς, Τί οὖν θέλετε ποιήσω ὃν λέγετε βασιλέα
 MRK.15.12	13	said	Pilatos	explicit	explicit Pilatos (in the clause) at MRK.15.12	λέγετε	βασιλέα τῶν Ἰουδαίων;
-MRK.15.13	4	cried	Archiereus	carried	carried Archiereus (in the clause) at MRK.15.11	ἔκραξαν,	Σταύρωσον αὐτόν.
+MRK.15.13	4	cried	the crowd	named	Rowley English check 2026-12-10: crowd shouting	ἔκραξαν,	Σταύρωσον αὐτόν.
 MRK.15.14	4	said	Pilatos	explicit	explicit Pilatos (in the clause) at MRK.15.14	ἔλεγεν	αὐτοῖς, Τί γὰρ κακὸν ἐποίησεν; Οἱ δὲ περισσοτέρως
-MRK.15.14	13	cried	Archiereus	carried	carried Archiereus (in the clause) at MRK.15.11	ἔκραξαν,	Σταύρωσον αὐτόν.
+MRK.15.14	13	cried	the crowd	named	Rowley English check 2026-12-10: crowd shouting	ἔκραξαν,	Σταύρωσον αὐτόν.
 MRK.15.28	6	saying	Graphe	carried	carried Graphe (in the clause) at MRK.15.28	λέγουσα,	Καὶ μετὰ ἀνόμων ἐλογίσθη.
 MRK.15.29	11	saying	Stratiotes	carried	carried Stratiotes (in the clause) at MRK.15.16	λέγοντες,	Οὐά, ὁ καταλύων τὸν ναὸν καὶ ἐν τρισὶν
 MRK.15.31	12	said	Archiereus	carried	carried Archiereus (in the clause) at MRK.15.31	ἔλεγον,	Ἄλλους ἔσωσεν, ἑαυτὸν οὐ δύναται σῶσαι.
@@ -9505,7 +9505,7 @@ LUK.3.7	1	said	Bounos	carried	carried Bounos (in the clause) at LUK.3.5	Ἔλε�
 LUK.3.8	10	saying	Bounos	carried	carried Bounos (in the clause) at LUK.3.5	λέγειν	ἐν ἑαυτοῖς, Πατέρα ἔχομεν τὸν Ἀβραάμ· λέγω γὰρ
 LUK.3.8	17	said	God	explicit	explicit God (in the clause) at LUK.3.8	λέγω	γὰρ ὑμῖν ὅτι δύναται ὁ Θεὸς ἐκ τῶν
 LUK.3.10	6	saying	Ochlos	carried	carried Ochlos (in the clause) at LUK.3.10	λέγοντες,	Τί οὖν ποιήσομεν;
-LUK.3.11	1	answered	God	carried	carried God (in the clause) at LUK.3.8	Ἀποκριθεὶς	δὲ λέγει αὐτοῖς, Ὁ ἔχων δύο χιτῶνας μεταδότω
+LUK.3.11	1	answered	John the Baptist	named	Rowley English check 2026-12-10: John answering the crowds	Ἀποκριθεὶς	δὲ λέγει αὐτοῖς, Ὁ ἔχων δύο χιτῶνας μεταδότω
 LUK.3.11	3	said	God	carried	carried God (in the clause) at LUK.3.8	λέγει	αὐτοῖς, Ὁ ἔχων δύο χιτῶνας μεταδότω τῷ μὴ
 LUK.3.12	7	said	Telones	explicit	explicit Telones (in the clause) at LUK.3.12	εἶπον	πρὸς αὐτόν, Διδάσκαλε, τί ποιήσομεν;
 LUK.3.13	3	said	God	carried	carried God (in the clause) at LUK.3.8	εἶπε	πρὸς αὐτούς, Μηδὲν πλέον παρὰ τὸ διατεταγμένον ὑμῖν
@@ -9624,12 +9624,12 @@ LUK.8.8	15	saying	Simon	carried	carried Simon (in the clause) at LUK.7.43	λέγ
 LUK.8.9	7	saying	his disciples	explicit	explicit his disciples (before the speech word) at LUK.8.9	λέγοντες,	Τίς εἴη ἡ παραβολὴ αὕτη;
 LUK.8.10	3	said	Simon	carried	carried Simon (in the clause) at LUK.7.43	εἶπεν,	Ὑμῖν δέδοται γνῶναι τὰ μυστήρια τῆς βασιλείας τοῦ
 LUK.8.20	4	saying	Logos	carried	carried Logos (in the clause) at LUK.8.11	λεγόντων,	Ἡ μήτηρ σου καὶ οἱ ἀδελφοί σου ἑστήκασιν
-LUK.8.21	3	answered	Logos	carried	carried Logos (in the clause) at LUK.8.11	ἀποκριθεὶς	εἶπε πρὸς αὐτούς, Μήτηρ μου καὶ ἀδελφοί μου
+LUK.8.21	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	εἶπε πρὸς αὐτούς, Μήτηρ μου καὶ ἀδελφοί μου
 LUK.8.21	4	said	Logos	carried	carried Logos (in the clause) at LUK.8.11	εἶπε	πρὸς αὐτούς, Μήτηρ μου καὶ ἀδελφοί μου οὗτοί
 LUK.8.22	17	said	Jesus	named	named Jesus from LUK.7.40; he said, Let us go across. His disciples got into the boat with him. They are not the speaker. Luke 8:1-21 do not write the name	εἶπε	πρὸς αὐτούς, Διέλθωμεν εἰς τὸ πέραν τῆς λίμνης.
 LUK.8.24	5	saying	his disciples	named	named his disciples from LUK.8.22; they woke him, saying, Master, we are perishing. This verb has no subject noun	λέγοντες,	Ἐπιστάτα, ἐπιστάτα, ἀπολλύμεθα. Ὁ δὲ ἐγερθεὶς ἐπετίμησε τῷ
 LUK.8.25	1	said	Pistis	explicit	explicit Pistis (in the clause) at LUK.8.25	Εἶπε	δὲ αὐτοῖς, Ποῦ ἐστιν ἡ πίστις ὑμῶν; Φοβηθέντες
-LUK.8.25	12	saying	his disciples	carried	carried his disciples from LUK.8.24; saying to one another, Who then is this. He spoke to them first in this verse. No subject noun	λέγοντες	πρὸς ἀλλήλους, Τίς ἄρα οὗτός ἐστιν, ὅτι καὶ
+LUK.8.25	12	saying	his disciples	named	Rowley English check 2026-12-10: disciples speaking	λέγοντες	πρὸς ἀλλήλους, Τίς ἄρα οὗτός ἐστιν, ὅτι καὶ
 LUK.8.28	12	said	a certain man	named	named a certain man from LUK.8.27; he saw Jesus and said, What have I to do with you. He had demons. The demons are not the subject of this verb	εἶπε,	Τί ἐμοὶ καὶ σοί, Ἰησοῦ, υἱὲ τοῦ Θεοῦ
 LUK.8.30	6	saying	Jesus	carried	carried Jesus (in the clause) at LUK.8.30	λέγων,	Τί σοι ἐστὶν ὄνομα; Ὁ δὲ εἶπε, Λεγεών,
 LUK.8.30	13	said	Legeon	explicit	explicit Legeon (in the clause) at LUK.8.30	εἶπε,	Λεγεών, ὅτι δαιμόνια πολλὰ εἰσῆλθεν εἰς αὐτόν.
@@ -9656,7 +9656,7 @@ LUK.9.13	11	said	Ochlos	carried	carried Ochlos (in the clause) at LUK.9.11	εἶ
 LUK.9.14	6	said	Erodes	carried	carried Erodes (in the clause) at LUK.9.9	Εἶπε	δὲ πρὸς τοὺς μαθητὰς αὐτοῦ, Κατακλίνατε αὐτοὺς κλισίας
 LUK.9.18	16	saying	Erodes	carried	carried Erodes (in the clause) at LUK.9.9	λέγων,	Τίνα με λέγουσιν οἱ ὄχλοι εἶναι;
 LUK.9.18	19	said	Ochlos	explicit	explicit Ochlos (in the clause) at LUK.9.18	λέγουσιν	οἱ ὄχλοι εἶναι;
-LUK.9.19	3	answered	Ochlos	carried	carried Ochlos (in the clause) at LUK.9.18	ἀποκριθέντες	εἶπον, Ἰωάννην τὸν βαπτιστήν· ἄλλοι δὲ Ἠλίαν· ἄλλοι
+LUK.9.19	3	answered	the disciples	named	Rowley English check 2026-12-10: disciples answering Jesus	ἀποκριθέντες	εἶπον, Ἰωάννην τὸν βαπτιστήν· ἄλλοι δὲ Ἠλίαν· ἄλλοι
 LUK.9.19	4	said	Ochlos	carried	carried Ochlos (in the clause) at LUK.9.18	εἶπον,	Ἰωάννην τὸν βαπτιστήν· ἄλλοι δὲ Ἠλίαν· ἄλλοι δὲ
 LUK.9.20	1	said	Prophetes	carried	carried Prophetes (in the clause) at LUK.9.19	Εἶπε	δὲ αὐτοῖς, Ὑμεῖς δὲ τίνα με λέγετε εἶναι;
 LUK.9.20	8	said	Prophetes	carried	carried Prophetes (in the clause) at LUK.9.19	λέγετε	εἶναι; Ἀποκριθεὶς δὲ ὁ Πέτρος εἶπε, Τὸν Χριστὸν
@@ -9720,7 +9720,7 @@ LUK.11.2	1	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	Ε�
 LUK.11.2	6	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	λέγετε,Πάτερ	ἡμῶν ὁ ἐν τοῖς οὐρανοῖς,ἁγιασθήτω τὸ ὄνομά σου.Ἐλθέτω
 LUK.11.5	2	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	εἶπε	πρὸς αὐτούς, Τίς ἐξ ὑμῶν ἕξει φίλον, καὶ
 LUK.11.5	16	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	εἴπῃ	αὐτῷ, Φίλε, χρῆσόν μοι τρεῖς ἄρτους,
-LUK.11.7	3	answered	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	ἀποκριθεὶς	εἴπῃ, Μή μοι κόπους πάρεχε· ἤδη ἡ θύρα
+LUK.11.7	3	answered	the friend	named	Rowley English check 2026-12-10: parable speaker; friend inside	ἀποκριθεὶς	εἴπῃ, Μή μοι κόπους πάρεχε· ἤδη ἡ θύρα
 LUK.11.7	4	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	εἴπῃ,	Μή μοι κόπους πάρεχε· ἤδη ἡ θύρα κέκλεισται,
 LUK.11.8	1	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	Λέγω	ὑμῖν, εἰ καὶ οὐ δώσει αὐτῷ ἀναστάς, διὰ
 LUK.11.9	3	said	Ioannes	carried	carried Ioannes (in the clause) at LUK.11.1	λέγω,	αἰτεῖτε, καὶ δοθήσεται ὑμῖν· ζητεῖτε, καὶ εὑρήσετε· κρούετε,
@@ -9779,7 +9779,7 @@ LUK.13.3	2	said	Jesus	carried	carried Jesus (in the clause) at LUK.13.2	λέγω
 LUK.13.5	2	said	Purgos	carried	carried Purgos (in the clause) at LUK.13.4	λέγω	ὑμῖν· ἀλλ᾿ ἐὰν μὴ μετανοῆτε, πάντες ὁμοίως ἀπολεῖσθε.
 LUK.13.6	1	said	Purgos	carried	carried Purgos (in the clause) at LUK.13.4	Ἔλεγε	δὲ ταύτην τὴν παραβολήν· Συκῆν εἶχέ τις ἐν
 LUK.13.7	1	said	Purgos	carried	carried Purgos (in the clause) at LUK.13.4	Εἶπε	δὲ πρὸς τὸν ἀμπελουργόν, Ἰδού, τρία ἔτη ἔρχομαι
-LUK.13.8	3	answered	Purgos	carried	carried Purgos (in the clause) at LUK.13.4	ἀποκριθεὶς	λέγει αὐτῷ, Κύριε, ἄφες αὐτὴν καὶ τοῦτο τὸ
+LUK.13.8	3	answered	the vineyard-keeper	named	Rowley English check 2026-12-10: parable speaker; vineyard-keeper	ἀποκριθεὶς	λέγει αὐτῷ, Κύριε, ἄφες αὐτὴν καὶ τοῦτο τὸ
 LUK.13.8	4	said	Purgos	carried	carried Purgos (in the clause) at LUK.13.4	λέγει	αὐτῷ, Κύριε, ἄφες αὐτὴν καὶ τοῦτο τὸ ἔτος,
 LUK.13.12	8	said	Jesus	explicit	explicit Jesus (in the clause) at LUK.13.12	εἶπεν	αὐτῇ, Γύναι, ἀπολέλυσαι τῆς ἀσθενείας σου.
 LUK.13.14	1	answered	Archisunagogos	explicit	explicit Archisunagogos (in the clause) at LUK.13.14	Ἀποκριθεὶς	δὲ ὁ ἀρχισυνάγωγος, ἀγανακτῶν ὅτι τῷ σαββάτῳ ἐθεράπευσεν
@@ -9793,7 +9793,7 @@ LUK.13.23	1	said	someone	explicit	explicit someone (before the speech word) at L
 LUK.13.23	12	said	the Lord	named	named the Lord from LUK.13.15; he said to them. Someone asked. This verb has no subject noun. The words are in LUK.13.24	εἶπε	πρὸς αὐτούς,
 LUK.13.24	9	said	the Lord	carried	carried the Lord (after the speech word) at LUK.13.23; I say to you, they will seek to enter	λέγω	ὑμῖν, ζητήσουσιν εἰσελθεῖν, καὶ οὐκ ἰσχύσουσιν.
 LUK.13.25	19	saying	Opheiletes	carried	carried Opheiletes (in the clause) at LUK.13.4	λέγοντες,	Κύριε, Κύριε, ἄνοιξον ἡμῖν· καὶ ἀποκριθεὶς ἐρεῖ ὑμῖν,
-LUK.13.25	25	answered	Oikodespotes	carried	carried Oikodespotes (in the clause) at LUK.13.25	ἀποκριθεὶς	ἐρεῖ ὑμῖν, Οὐκ οἶδα ὑμᾶς, πόθεν ἐστέ·
+LUK.13.25	25	answered	the master of the house	named	Rowley English check 2026-12-10: parable speaker; master of the house	ἀποκριθεὶς	ἐρεῖ ὑμῖν, Οὐκ οἶδα ὑμᾶς, πόθεν ἐστέ·
 LUK.13.25	26	said	Oikodespotes	carried	carried Oikodespotes (in the clause) at LUK.13.25	ἐρεῖ	ὑμῖν, Οὐκ οἶδα ὑμᾶς, πόθεν ἐστέ·
 LUK.13.26	3	saying	Oikodespotes	carried	carried Oikodespotes (in the clause) at LUK.13.25	λέγειν,	Ἐφάγομεν ἐνώπιόν σου καὶ ἐπίομεν, καὶ ἐν ταῖς
 LUK.13.27	2	said	Oikodespotes	carried	carried Oikodespotes (in the clause) at LUK.13.25	ἐρεῖ,	Λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς πόθεν ἐστέ· ἀπόστητε
@@ -9805,7 +9805,7 @@ LUK.13.35	21	said	Oikos	carried	carried Oikos (in the clause) at LUK.13.35	εἴ
 LUK.14.3	2	answered	Jesus	explicit	explicit Jesus (in the clause) at LUK.14.3	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπε πρὸς τοὺς νομικοὺς καὶ Φαρισαίους,
 LUK.14.3	5	said	Jesus	explicit	explicit Jesus (in the clause) at LUK.14.3	εἶπε	πρὸς τοὺς νομικοὺς καὶ Φαρισαίους, λέγων, Εἰ ἔξεστι
 LUK.14.3	11	saying	Jesus	named	named Jesus in this verse; saying continues that speaker. This word has no subject noun	λέγων,	Εἰ ἔξεστι τῷ σαββάτῳ θεραπεύειν;
-LUK.14.5	2	answered	Jesus	carried	carried Jesus (in the clause) at LUK.14.3	ἀποκριθεὶς	πρὸς αὐτοὺς εἶπε, Τίνος ὑμῶν ὄνος ἢ βοῦς
+LUK.14.5	2	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	πρὸς αὐτοὺς εἶπε, Τίνος ὑμῶν ὄνος ἢ βοῦς
 LUK.14.5	5	said	Onos	explicit	explicit Onos (in the clause) at LUK.14.5	εἶπε,	Τίνος ὑμῶν ὄνος ἢ βοῦς εἰς φρέαρ ἐμπεσεῖται,
 LUK.14.7	1	said	Bous	carried	carried Bous (in the clause) at LUK.14.5	Ἔλεγε	δὲ πρὸς τοὺς κεκλημένους παραβολήν, ἐπέχων πῶς τὰς
 LUK.14.7	12	saying	Bous	carried	carried Bous (in the clause) at LUK.14.5	λέγων	πρὸς αὐτούς,
@@ -9903,7 +9903,7 @@ LUK.18.29	6	said	Peter	carried	carried Peter (in the clause) at LUK.18.28	λέγ
 LUK.18.31	5	said	Peter	carried	carried Peter (in the clause) at LUK.18.28	εἶπε	πρὸς αὐτούς, Ἰδού, ἀναβαίνομεν εἰς Ἱεροσόλυμα, καὶ τελεσθήσεται
 LUK.18.34	18	saying	Peter	carried	carried Peter (in the clause) at LUK.18.28	λεγόμενα.	
 LUK.18.38	3	saying	Nazoraios	carried	carried Nazoraios (in the clause) at LUK.18.37	λέγων,	Ἰησοῦ, υἱὲ Δαβίδ, ἐλέησόν με.
-LUK.18.39	12	cried	Nazoraios	carried	carried Nazoraios (in the clause) at LUK.18.37	ἔκραζεν,	Υἱὲ Δαβίδ, ἐλέησόν με.
+LUK.18.39	12	cried	a blind man	named	Rowley English check 2026-12-10: blind man (18:35)	ἔκραζεν,	Υἱὲ Δαβίδ, ἐλέησόν με.
 LUK.18.41	1	saying	Jesus	carried	carried Jesus (in the clause) at LUK.18.40	λέγων,	Τί σοι θέλεις ποιήσω; Ὁ δὲ εἶπε, Κύριε,
 LUK.18.41	8	said	Jesus	carried	carried Jesus (in the clause) at LUK.18.40	εἶπε,	Κύριε, ἵνα ἀναβλέψω.
 LUK.18.42	4	said	Jesus	explicit	explicit Jesus (in the clause) at LUK.18.42	εἶπεν	αὐτῷ, Ἀνάβλεψον· ἡ πίστις σου σέσωκέ σε.
@@ -9933,7 +9933,7 @@ LUK.19.33	6	said	Lord	explicit	explicit Lord (in the clause) at LUK.19.33	εἶ�
 LUK.19.34	3	said	Lord	explicit	explicit Lord (in the clause) at LUK.19.34	εἶπον,	Ὁ Κύριος αὐτοῦ χρείαν ἔχει.
 LUK.19.38	1	saying	Lord	carried	carried Lord (in the clause) at LUK.19.34	λέγοντες,Εὐλογημένος	ὁ ἐρχόμενοςβασιλεὺς ἐν ὀνόματι Κυρίου·εἰρήνη ἐν οὐρανῷ,καὶ δόξα
 LUK.19.39	8	said	Lord	carried	carried Lord (in the clause) at LUK.19.33	εἶπον	πρὸς αὐτόν, Διδάσκαλε, ἐπιτίμησον τοῖς μαθηταῖς σου.
-LUK.19.40	2	answered	Lord	carried	carried Lord (in the clause) at LUK.19.34	ἀποκριθεὶς	εἶπεν αὐτοῖς, Λέγω ὑμῖν ὅτι ἐὰν οὗτοι σιωπήσωσιν,
+LUK.19.40	2	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pharisees	ἀποκριθεὶς	εἶπεν αὐτοῖς, Λέγω ὑμῖν ὅτι ἐὰν οὗτοι σιωπήσωσιν,
 LUK.19.40	3	said	Lord	carried	carried Lord (in the clause) at LUK.19.34	εἶπεν	αὐτοῖς, Λέγω ὑμῖν ὅτι ἐὰν οὗτοι σιωπήσωσιν, οἱ
 LUK.19.40	5	said	Lithos	explicit	explicit Lithos (in the clause) at LUK.19.40	Λέγω	ὑμῖν ὅτι ἐὰν οὗτοι σιωπήσωσιν, οἱ λίθοι κεκράξονται.
 LUK.19.40	13	cried	Lithos	explicit	explicit Lithos (in the clause) at LUK.19.40	κεκράξονται.	
@@ -9942,7 +9942,7 @@ LUK.19.46	1	saying	Lord	carried	carried Lord (in the clause) at LUK.19.34	λέγ
 LUK.20.2	2	said	Laos	carried	carried Laos (in the clause) at LUK.19.48	εἶπον	πρὸς αὐτόν, λέγοντες, Εἰπὲ ἡμῖν, ἐν ποίᾳ ἐξουσίᾳ
 LUK.20.2	3	saying	Grammateus	carried	carried Grammateus (in the clause) at LUK.20.1	πρὸς	αὐτόν, λέγοντες, Εἰπὲ ἡμῖν, ἐν ποίᾳ ἐξουσίᾳ ταῦτα
 LUK.20.2	6	said	Laos	carried	carried Laos (in the clause) at LUK.19.48	Εἰπὲ	ἡμῖν, ἐν ποίᾳ ἐξουσίᾳ ταῦτα ποιεῖς, ἢ τίς
-LUK.20.3	1	answered	Laos	carried	carried Laos (in the clause) at LUK.19.48	Ἀποκριθεὶς	δὲ εἶπε πρὸς αὐτούς, Ἐρωτήσω ὑμᾶς κἀγὼ ἕνα
+LUK.20.3	1	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering chief priests/scribes/elders	Ἀποκριθεὶς	δὲ εἶπε πρὸς αὐτούς, Ἐρωτήσω ὑμᾶς κἀγὼ ἕνα
 LUK.20.3	3	said	Laos	carried	carried Laos (in the clause) at LUK.19.48	εἶπε	πρὸς αὐτούς, Ἐρωτήσω ὑμᾶς κἀγὼ ἕνα λόγον, καὶ
 LUK.20.3	12	said	Laos	carried	carried Laos (in the clause) at LUK.19.48	εἴπατέ	μοι·
 LUK.20.5	6	saying	Grammateus	carried	carried Grammateus (in the clause) at LUK.20.1	λέγοντες	ὅτι Ἐὰν εἴπωμεν, Ἐξ οὐρανοῦ, ἐρεῖ, Διὰ τί
@@ -9960,7 +9960,7 @@ LUK.20.17	5	said	Lord	carried	carried Lord (in the clause) at LUK.20.15	εἶπ�
 LUK.20.21	4	saying	Archiereus	carried	carried Archiereus (in the clause) at LUK.20.19	λέγοντες,	Διδάσκαλε, οἴδαμεν ὅτι ὀρθῶς λέγεις καὶ διδάσκεις· καὶ
 LUK.20.21	9	said	Lord	carried	carried Lord (in the clause) at LUK.20.15	λέγεις	καὶ διδάσκεις· καὶ οὐ λαμβάνεις πρόσωπον, ἀλλ᾿ ἐπ᾿
 LUK.20.23	6	said	Lord	carried	carried Lord (in the clause) at LUK.20.15	εἶπε	πρὸς αὐτούς, Τί με πειράζετε;
-LUK.20.24	9	answered	Archiereus	carried	carried Archiereus (in the clause) at LUK.20.19	Ἀποκριθέντες	δὲ εἶπον, Καίσαρος.
+LUK.20.24	9	answered	the spies	named	Rowley English check 2026-12-10: spies sent in 20:20	Ἀποκριθέντες	δὲ εἶπον, Καίσαρος.
 LUK.20.24	11	said	Archiereus	carried	carried Archiereus (in the clause) at LUK.20.19	εἶπον,	Καίσαρος.
 LUK.20.25	3	said	Lord	carried	carried Lord (in the clause) at LUK.20.15	εἶπεν	αὐτοῖς, Ἀπόδοτε τοίνυν τὰ Καίσαρος Καίσαρι, καὶ τὰ
 LUK.20.28	1	saying	Archiereus	carried	carried Archiereus (in the clause) at LUK.20.19	λέγοντες,	Διδάσκαλε, Μωσῆς ἔγραψεν ἡμῖν, Ἐάν τινος ἀδελφὸς ἀποθάνῃ
@@ -10042,7 +10042,7 @@ LUK.22.71	3	said	Grammateus	carried	carried Grammateus (in the clause) at LUK.22
 LUK.23.2	5	saying	Grammateus	carried	carried Grammateus (in the clause) at LUK.22.66	λέγοντες,	Τοῦτον εὕρομεν διαστρέφοντα τὸ ἔθνος, καὶ κωλύοντα Καίσαρι
 LUK.23.2	16	saying		not-quotation	not his quotation here; inside their accusation, they say that he says he is Christ a king	λέγοντα	ἑαυτὸν Χριστὸν βασιλέα εἶναι.
 LUK.23.3	6	saying	Pilatos	carried	carried Pilatos (in the clause) at LUK.23.3	λέγων,	Σὺ εἶ ὁ βασιλεὺς τῶν Ἰουδαίων; Ὁ δὲ
-LUK.23.3	15	answered	Basileus	carried	carried Basileus (in the clause) at LUK.23.3	ἀποκριθεὶς	αὐτῷ ἔφη, Σὺ λέγεις.
+LUK.23.3	15	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pilate	ἀποκριθεὶς	αὐτῷ ἔφη, Σὺ λέγεις.
 LUK.23.3	17	said	Basileus	carried	carried Basileus (in the clause) at LUK.23.3	ἔφη,	Σὺ λέγεις.
 LUK.23.3	19	said	Pilatos	explicit	explicit Pilatos (in the clause) at LUK.23.4	λέγεις.	
 LUK.23.4	4	said	Pilatos	explicit	explicit Pilatos (in the clause) at LUK.23.4	εἶπε	πρὸς τοὺς ἀρχιερεῖς καὶ τοὺς ὄχλους, Οὐδὲν εὑρίσκω
@@ -10098,7 +10098,7 @@ JHN.1.15	6	cried	John	explicit	explicit John (before the speech word) at JHN.1.1
 JHN.1.15	7	saying	Ioannes	carried	carried Ioannes (in the clause) at JHN.1.15	λέγων,	Οὗτος ἦν ὃν εἶπον, Ὁ ὀπίσω μου ἐρχόμενος
 JHN.1.15	11	said	Ioannes	carried	carried Ioannes (in the clause) at JHN.1.15	εἶπον,	Ὁ ὀπίσω μου ἐρχόμενος ἔμπροσθέν μου γέγονεν· ὅτι
 JHN.1.21	10	said	Elias	carried	carried Elias (in the clause) at JHN.1.21	λέγει,	Οὐκ εἰμί. Ὁ προφήτης εἶ σύ; Καὶ ἀπεκρίθη,
-JHN.1.21	18	answered	Prophetes	carried	carried Prophetes (in the clause) at JHN.1.21	ἀπεκρίθη,	Οὔ.
+JHN.1.21	18	answered	John	named	Rowley English check 2026-12-10: John the Baptist answering	ἀπεκρίθη,	Οὔ.
 JHN.1.22	1	said	Ioudaios	carried	carried Ioudaios (in the clause) at JHN.1.19	Εἶπον	οὖν αὐτῷ, Τίς εἶ; Ἵνα ἀπόκρισιν δῶμεν τοῖς
 JHN.1.22	13	said	Prophetes	carried	carried Prophetes (in the clause) at JHN.1.21	λέγεις	περὶ σεαυτοῦ;
 JHN.1.23	1	said	Phone	explicit	explicit Phone (in the clause) at JHN.1.23	Ἔφη,	Ἐγὼ φωνὴ βοῶντος ἐν τῇ ἐρήμῳ, Εὐθύνατε τὴν
@@ -10306,7 +10306,7 @@ JHN.7.45	11	said	Uperetes	carried	carried Uperetes (in the clause) at JHN.7.45	�
 JHN.7.46	1	answered	Uperetes	explicit	explicit Uperetes (in the clause) at JHN.7.46	Ἀπεκρίθησαν	οἱ ὑπηρέται, Οὐδέποτε οὕτως ἐλάλησεν ἄνθρωπος, ὡς οὗτος
 JHN.7.47	1	answered	Pharisaios	explicit	explicit Pharisaios (in the clause) at JHN.7.47	Ἀπεκρίθησαν	οὖν αὐτοῖς οἱ Φαρισαῖοι, Μὴ καὶ ὑμεῖς πεπλάνησθε;
 JHN.7.50	1	said	Nikodemos	explicit	explicit Nikodemos (in the clause) at JHN.7.50	Λέγει	Νικόδημος πρὸς αὐτούς — ὁ ἐλθὼν νυκτὸς πρὸς
-JHN.7.52	1	answered	Pharisaios	carried	carried Pharisaios (in the clause) at JHN.7.47	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Μὴ καὶ σὺ ἐκ τῆς
+JHN.7.52	1	answered	the Pharisees	named	Rowley English check 2026-12-10: Pharisees answering Nicodemus	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Μὴ καὶ σὺ ἐκ τῆς
 JHN.7.52	3	said	Pharisaios	carried	carried Pharisaios (in the clause) at JHN.7.47	εἶπον	αὐτῷ, Μὴ καὶ σὺ ἐκ τῆς Γαλιλαίας εἶ;
 JHN.8.4	1	said	Gune	explicit	explicit Gune (in the clause) at JHN.8.4	λέγουσιν	αὐτῷ, Διδάσκαλε, αὕτη ἡ γυνὴ κατειλήφθη ἐπαυτοφώρῳ μοιχευομένη.
 JHN.8.5	14	said	Laos	carried	carried Laos (in the clause) at JHN.8.2	λέγεις;	
@@ -10342,7 +10342,7 @@ JHN.8.33	12	said	Jesus	carried	carried Jesus (in the clause) at JHN.8.31	λέγ�
 JHN.8.34	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.34	Ἀπεκρίθη	αὐτοῖς ὁ Ἰησοῦς, Ἀμὴν ἀμὴν λέγω ὑμῖν ὅτι
 JHN.8.34	7	said	Doulos	explicit	explicit Doulos (in the clause) at JHN.8.34	λέγω	ὑμῖν ὅτι πᾶς ὁ ποιῶν τὴν ἁμαρτίαν δοῦλός
 JHN.8.38	8	spoke	Logos	carried	carried Logos (in the clause) at JHN.8.37	λαλῶ·	καὶ ὑμεῖς οὖν ὃ ἑωράκατε παρὰ τῷ πατρὶ
-JHN.8.39	1	answered	the Jews who had believed him	carried	carried the Jews who had believed him from JHN.8.33; they answered, Our father is Abraham. Jesus speaks at JHN.8.34. This verb has no subject noun. Abraham is what they said	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Ὁ πατὴρ ἡμῶν Ἀβραάμ ἐστι.
+JHN.8.39	1	answered	the Jews who had believed him	named	Rowley English check 2026-12-10: answering Jesus	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Ὁ πατὴρ ἡμῶν Ἀβραάμ ἐστι.
 JHN.8.39	3	said	the Jews who had believed him	carried	carried the Jews who had believed him from JHN.8.33; they said, Our father is Abraham. Same clause as the answer. Abraham is what they said	εἶπον	αὐτῷ, Ὁ πατὴρ ἡμῶν Ἀβραάμ ἐστι. Λέγει αὐτοῖς
 JHN.8.39	10	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.39	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Εἰ τέκνα τοῦ Ἀβραὰμ ἦτε,
 JHN.8.40	11	spoke	Jesus	carried	carried Jesus (in the clause) at JHN.8.39	λελάληκα,	ἣν ἤκουσα παρὰ τοῦ Θεοῦ· τοῦτο Ἀβραὰμ οὐκ
@@ -10397,13 +10397,13 @@ JHN.9.24	11	said	Goneus	carried	carried Goneus (in the clause) at JHN.9.23	εἶ
 JHN.9.25	1	answered	the man who was blind	named	named the man who was blind from JHN.9.24; that one answered. This verb has no subject noun	Ἀπεκρίθη	οὖν ἐκεῖνος καὶ εἶπεν, Εἰ ἁμαρτωλός ἐστιν, οὐκ
 JHN.9.25	5	said	the man who was blind	carried	carried the man who was blind (after the speech word) at JHN.9.25; he said, One thing I know, that though I was blind, now I see	εἶπεν,	Εἰ ἁμαρτωλός ἐστιν, οὐκ οἶδα· ἓν οἶδα, ὅτι
 JHN.9.26	1	said	Goneus	carried	carried Goneus (in the clause) at JHN.9.23	Εἶπον	δὲ αὐτῷ πάλιν, Τί ἐποίησέ σοι; Πῶς ἤνοιξέ
-JHN.9.27	1	answered	the man who was blind	carried	carried the man who was blind (after the speech word) at JHN.9.25; he answered them, I told you already	Ἀπεκρίθη	αὐτοῖς, Εἶπον ὑμῖν ἤδη, καὶ οὐκ ἠκούσατε. Τί
+JHN.9.27	1	answered	the man who was blind	named	Rowley English check 2026-12-10: answering the Pharisees	Ἀπεκρίθη	αὐτοῖς, Εἶπον ὑμῖν ἤδη, καὶ οὐκ ἠκούσατε. Τί
 JHN.9.27	3	said	the man who was blind	carried	carried the man who was blind (after the speech word) at JHN.9.25; I said to you already. He says it in JHN.9.11 and JHN.9.15	Εἶπον	ὑμῖν ἤδη, καὶ οὐκ ἠκούσατε. Τί πάλιν θέλετε
 JHN.9.28	5	said	the Jews	named	named the Jews from JHN.9.18; they reviled him and said, You are that one's disciple. Disciple is inside. They call him again at JHN.9.24. This verb has no subject noun	εἶπον,	Σὺ εἶ μαθητὴς ἐκείνου· ἡμεῖς δὲ τοῦ Μωσέως
 JHN.9.29	5	spoke		not-quotation	not a quotation; we know that God has spoken to Moses. The words are not written. God is the subject. Moses is the one spoken to	λελάληκεν	ὁ Θεός· τοῦτον δὲ οὐκ οἴδαμεν πόθεν ἐστίν.
 JHN.9.30	1	answered	the man	explicit	explicit the man (before the speech word) at JHN.9.30; the man answered them	Ἀπεκρίθη	ὁ ἄνθρωπος καὶ εἶπεν αὐτοῖς, Ἐν γὰρ τούτῳ
 JHN.9.30	5	said	the man	explicit	explicit the man (before the speech word) at JHN.9.30; the man said to them, In this is a marvel	εἶπεν	αὐτοῖς, Ἐν γὰρ τούτῳ θαυμαστόν ἐστιν, ὅτι ὑμεῖς
-JHN.9.34	1	answered	the Jews	carried	carried the Jews from JHN.9.28; they answered, You were born entirely in sins. The man is addressed	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Ἐν ἁμαρτίαις σὺ ἐγεννήθης ὅλος,
+JHN.9.34	1	answered	the Jews	named	Rowley English check 2026-12-10: answering the formerly blind man	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Ἐν ἁμαρτίαις σὺ ἐγεννήθης ὅλος,
 JHN.9.34	3	said	the Jews	carried	carried the Jews from JHN.9.34; and said. The noun is not repeated	εἶπον	αὐτῷ, Ἐν ἁμαρτίαις σὺ ἐγεννήθης ὅλος, καὶ σὺ
 JHN.9.35	11	said	Jesus	carried	carried Jesus (in the clause) at JHN.9.35	εἶπεν	αὐτῷ, Σὺ πιστεύεις εἰς τὸν υἱὸν τοῦ Θεοῦ;
 JHN.9.36	1	answered	that one	explicit	explicit that one (after the speech word) at JHN.9.36	Ἀπεκρίθη	ἐκεῖνος καὶ εἶπε, Τίς ἐστι, Κύριε, ἵνα πιστεύσω
@@ -10485,7 +10485,7 @@ JHN.12.21	13	saying	Pharisaios	carried	carried Pharisaios (in the clause) at JHN
 JHN.12.22	4	said	Philippos	explicit	explicit Philippos (in the clause) at JHN.12.22	λέγει	τῷ Ἀνδρέᾳ· καὶ πάλιν Ἀνδρέας καὶ Φίλιππος λέγουσι
 JHN.12.22	12	said	Philippos	explicit	explicit Philippos (in the clause) at JHN.12.22	λέγουσι	τῷ Ἰησοῦ.
 JHN.12.23	4	answered	Ora	explicit	explicit Ora (in the clause) at JHN.12.23	ἀπεκρίνατο	αὐτοῖς λέγων, Ἐλήλυθεν ἡ ὥρα ἵνα δοξασθῇ ὁ
-JHN.12.23	6	saying	Jesus	carried	carried Jesus (in the clause) at JHN.12.23	λέγων,	Ἐλήλυθεν ἡ ὥρα ἵνα δοξασθῇ ὁ υἱὸς τοῦ
+JHN.12.23	6	saying	Jesus	named	Rowley English check 2026-12-10: Jesus speaking	λέγων,	Ἐλήλυθεν ἡ ὥρα ἵνα δοξασθῇ ὁ υἱὸς τοῦ
 JHN.12.24	3	said	Kokkos	explicit	explicit Kokkos (in the clause) at JHN.12.24	λέγω	ὑμῖν, ἐὰν μὴ ὁ κόκκος τοῦ σίτου πεσὼν
 JHN.12.27	8	said	Jesus	named	named Jesus from JHN.12.23; what shall I say? Father, save me from this hour. JHN.12.24 through JHN.12.26 do not write the name. Father is the address. He speaks the words, then says he came for this hour	εἴπω;	Πάτερ, σῶσόν με ἐκ τῆς ὥρας ταύτης. Ἀλλὰ
 JHN.12.29	8	said	Ochlos	explicit	explicit Ochlos (in the clause) at JHN.12.29	ἔλεγε	βροντὴν γεγονέναι· ἄλλοι ἔλεγον, Ἄγγελος αὐτῷ λελάληκεν.
@@ -10832,7 +10832,7 @@ ACT.8.34	7	said	Eunouchos	explicit	explicit Eunouchos (in the clause) at ACT.8.3
 ACT.8.34	14	said	Prophetes	explicit	explicit Prophetes (in the clause) at ACT.8.34	λέγει	τοῦτο; Περὶ ἑαυτοῦ, ἢ περὶ ἑτέρου τινός;
 ACT.8.36	12	said	Eunouchos	explicit	explicit Eunouchos (in the clause) at ACT.8.36	φησιν	ὁ εὐνοῦχος, Ἰδού, ὕδωρ· τί κωλύει με βαπτισθῆναι;
 ACT.8.37	1	said	Philippos	explicit	explicit Philippos (in the clause) at ACT.8.37	Εἶπε	δὲ ὁ Φίλιππος, Εἰ πιστεύεις ἐξ ὅλης τῆς
-ACT.8.37	12	answered	Philippos	carried	carried Philippos (in the clause) at ACT.8.37	Ἀποκριθεὶς	δὲ εἶπε, Πιστεύω τὸν υἱὸν τοῦ Θεοῦ εἶναι
+ACT.8.37	12	answered	the Ethiopian eunuch	named	Rowley English check 2026-12-10: eunuch answering Philip	Ἀποκριθεὶς	δὲ εἶπε, Πιστεύω τὸν υἱὸν τοῦ Θεοῦ εἶναι
 ACT.8.37	14	said	Philippos	carried	carried Philippos (in the clause) at ACT.8.37	εἶπε,	Πιστεύω τὸν υἱὸν τοῦ Θεοῦ εἶναι τὸν Ἰησοῦν
 ACT.9.4	8	saying	Saulos	carried	carried Saulos (in the clause) at ACT.9.1	λέγουσαν	αὐτῷ, Σαούλ, Σαούλ, τί με διώκεις;
 ACT.9.5	1	said	Saulos	carried	carried Saulos (in the clause) at ACT.9.1	Εἶπε	δέ, Τίς εἶ, Κύριε; Ὁ δὲ Κύριος εἶπεν,
@@ -10956,7 +10956,7 @@ ACT.19.2	11	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	
 ACT.19.3	1	said	Akulas	carried	carried Akulas (in the clause) at ACT.18.26	Εἶπέ	τε πρὸς αὐτούς, Εἰς τί οὖν ἐβαπτίσθητε; Οἱ
 ACT.19.3	11	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	εἶπον,	Εἰς τὸ Ἰωάννου βάπτισμα.
 ACT.19.4	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.19.4	Εἶπε	δὲ Παῦλος, Ἰωάννης μὲν ἐβάπτισε βάπτισμα μετανοίας, τῷ
-ACT.19.4	11	saying	Ioannes	carried	carried Ioannes (in the clause) at ACT.19.4	λέγων	εἰς τὸν ἐρχόμενον μετ᾿ αὐτὸν ἵνα πιστεύσωσι, τοῦτ᾿
+ACT.19.4	11	saying	John	named	Rowley English check 2026-12-10: Paul quoting John	λέγων	εἰς τὸν ἐρχόμενον μετ᾿ αὐτὸν ἵνα πιστεύσωσι, τοῦτ᾿
 ACT.19.6	15	spoke	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	ἐλάλουν	τε γλώσσαις καὶ προεφήτευον.
 ACT.19.13	22	saying	seven sons of Sceva	named	named seven sons of Sceva from ACT.19.14; some of the itinerant Jewish exorcists say, We adjure you by Jesus. The next verse says seven sons of Sceva were doing this. Paul is the one they name	λέγοντες,	Ὁρκίζομεν ὑμᾶς τὸν Ἰησοῦν ὃν ὁ Παῦλος κηρύσσει.
 ACT.19.15	1	answered	the evil spirit	explicit	explicit the evil spirit (after the speech word) at ACT.19.15	Ἀποκριθὲν	δὲ τὸ πνεῦμα τὸ πονηρὸν εἶπε, Τὸν Ἰησοῦν
@@ -10965,7 +10965,7 @@ ACT.19.21	19	saying	Paul	carried	carried Paul (in the clause) at ACT.19.21	εἰ
 ACT.19.25	9	said	Argurokopos	carried	carried Argurokopos (in the clause) at ACT.19.24	εἶπεν,	Ἄνδρες, ἐπίστασθε ὅτι ἐκ ταύτης τῆς ἐργασίας ἡ
 ACT.19.26	21	saying	Paul	carried	carried Paul (in the clause) at ACT.19.26	λέγων	ὅτι οὐκ εἰσὶ θεοὶ οἱ διὰ χειρῶν γινόμενοι.
 ACT.19.28	7	cried	Artemis	explicit	explicit Artemis (in the clause) at ACT.19.28	ἔκραζον	λέγοντες, Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
-ACT.19.28	8	saying	God	carried	carried God (in the clause) at ACT.19.26	λέγοντες,	Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
+ACT.19.28	8	saying	the craftsmen	named	Rowley English check 2026-12-10: craftsmen shouting	λέγοντες,	Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
 ACT.19.32	6	cried	Ekklesia	explicit	explicit Ekklesia (in the clause) at ACT.19.32	ἔκραζον·	ἦν γὰρ ἡ ἐκκλησία συγκεχυμένη, καὶ οἱ πλείους
 ACT.19.34	15	cried	all	named	named all; one voice from all cried for about two hours, Great is Artemis of the Ephesians, in ACT.19.34. This word has no subject noun.	κραζόντων,	Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
 ACT.19.35	7	said	the city clerk	explicit	explicit the city clerk (before the speech word) at ACT.19.35; he says, Men of Ephesus, what man is there who does not know. A man is inside the speech. Men of Ephesus is the address	φησίν,	Ἄνδρες Ἐφέσιοι, τίς γάρ ἐστιν ἄνθρωπος ὃς οὐ
@@ -10995,7 +10995,7 @@ ACT.21.39	22	saying		not-quotation	not a quotation; Permit me to speak to the pe
 ACT.21.40	23	saying	Paul	carried	carried Paul (in the clause) at ACT.21.40	λέγων,	
 ACT.22.2	13	said	Paul	named	named Paul from ACT.21.40; he was addressing them in the Hebrew dialect, and he says. A Jewish man in ACT.22.3 is what he says about himself	φησιν,	
 ACT.22.7	9	saying	Archiereus	carried	carried Archiereus (in the clause) at ACT.22.5	λεγούσης	μοι, Σαούλ, Σαούλ, τί με διώκεις;
-ACT.22.8	3	answered	Archiereus	carried	carried Archiereus (in the clause) at ACT.22.5	ἀπεκρίθην,	Τίς εἶ, Κύριε; Εἶπέ τε πρός με, Ἐγώ
+ACT.22.8	3	answered	Paul	named	Rowley English check 2026-12-10: Paul recounting his answer	ἀπεκρίθην,	Τίς εἶ, Κύριε; Εἶπέ τε πρός με, Ἐγώ
 ACT.22.8	7	said	Archiereus	carried	carried Archiereus (in the clause) at ACT.22.5	Εἶπέ	τε πρός με, Ἐγώ εἰμι Ἰησοῦς ὁ Ναζωραῖος
 ACT.22.9	19	saying	Nazoraios	carried	carried Nazoraios (in the clause) at ACT.22.8	λαλοῦντός	μοι.
 ACT.22.10	1	said	Nazoraios	carried	carried Nazoraios (in the clause) at ACT.22.8	Εἶπον	δέ, Τί ποιήσω, Κύριε; Ὁ δὲ Κύριος εἶπε
@@ -11040,7 +11040,7 @@ ACT.24.10	1	answered	Paul	explicit	explicit Paul (in the clause) at ACT.24.10	�
 ACT.24.10	9	saying	Paul	explicit	explicit Paul (in the clause) at ACT.24.10	λέγειν,	Ἐκ πολλῶν ἐτῶν ὄντα σε κριτὴν τῷ ἔθνει
 ACT.24.14	10	said	Ioudaios	carried	carried Ioudaios (in the clause) at ACT.24.9	λέγουσιν	αἵρεσιν, οὕτω λατρεύω τῷ πατρῴῳ Θεῷ, πιστεύων πᾶσι
 ACT.24.20	4	said	Ioudaios	carried	carried Ioudaios (in the clause) at ACT.24.9	εἰπάτωσαν,	εἴ τι εὗρον ἐν ἐμοὶ ἀδίκημα, στάντος μου
-ACT.24.21	7	cried	Paul	carried	carried Paul (in the clause) at ACT.24.10	ἔκραξα	ἑστὼς ἐν αὐτοῖς, ὅτι Περὶ ἀναστάσεως νεκρῶν ἐγὼ
+ACT.24.21	7	cried	Paul	named	Rowley English check 2026-12-10: Paul speaking	ἔκραξα	ἑστὼς ἐν αὐτοῖς, ὅτι Περὶ ἀναστάσεως νεκρῶν ἐγὼ
 ACT.24.22	14	saying	Paul	carried	carried Paul (in the clause) at ACT.24.10	εἰπών,	Ὅταν Λυσίας ὁ χιλίαρχος καταβῇ, διαγνώσομαι τὰ καθ᾿
 ACT.24.25	18	answered	Phelix	explicit	explicit Phelix (in the clause) at ACT.24.25	ἀπεκρίθη,	Τὸ νῦν ἔχον πορεύου· καιρὸν δὲ μεταλαβὼν μετακαλέσομαί
 ACT.25.4	5	answered	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.4	ἀπεκρίθη,	τηρεῖσθαι τὸν Παῦλον ἐν Καισαρείᾳ, ἑαυτὸν δὲ μέλλειν
@@ -11049,9 +11049,9 @@ ACT.25.5	6	said	Phestos	carried	carried Phestos (in the clause) at ACT.25.4	φη
 ACT.25.9	9	answered	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.9	ἀποκριθεὶς	τῷ Παύλῳ εἶπε, Θέλεις εἰς Ἱεροσόλυμα ἀναβάς, ἐκεῖ
 ACT.25.9	12	said	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.9	εἶπε,	Θέλεις εἰς Ἱεροσόλυμα ἀναβάς, ἐκεῖ περὶ τούτων κρίνεσθαι
 ACT.25.10	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.25.10	Εἶπε	δὲ ὁ Παῦλος, Ἐπὶ τοῦ βήματος Καίσαρος ἑστώς
-ACT.25.12	8	answered	Phestos	carried	carried Phestos (in the clause) at ACT.25.12	ἀπεκρίθη,	Καίσαρα ἐπικέκλησαι; Ἐπὶ Καίσαρα πορεύσῃ.
+ACT.25.12	8	answered	Festus	named	Rowley English check 2026-12-10: Festus answering Paul	ἀπεκρίθη,	Καίσαρα ἐπικέκλησαι; Ἐπὶ Καίσαρα πορεύσῃ.
 ACT.25.14	16	saying	Phestos	carried	carried Phestos (in the clause) at ACT.25.14	λέγων,	Ἀνήρ τίς ἐστι καταλελειμμένος ὑπὸ Φήλικος δέσμιος,
-ACT.25.16	3	answered	Desmios	carried	carried Desmios (in the clause) at ACT.25.14	ἀπεκρίθην,	ὅτι οὐκ ἔστιν ἔθος Ῥωμαίοις χαρίζεσθαί τινα ἄνθρωπον
+ACT.25.16	3	answered	Festus	named	Rowley English check 2026-12-10: Festus recounting his answer	ἀπεκρίθην,	ὅτι οὐκ ἔστιν ἔθος Ῥωμαίοις χαρίζεσθαί τινα ἄνθρωπον
 ACT.25.20	9	said	Paul	carried	carried Paul (in the clause) at ACT.25.19	ἔλεγον,	εἰ βούλοιτο πορεύεσθαι εἰς Ἱερουσαλήμ, κἀκεῖ κρίνεσθαι περὶ
 ACT.25.22	6	said	Agrippas	carried	carried Agrippas (in the clause) at ACT.25.22	ἔφη,	Ἐβουλόμην καὶ αὐτὸς τοῦ ἀνθρώπου ἀκοῦσαι. Ὁ δέ,
 ACT.25.22	16	said	Agrippas	carried	carried Agrippas (in the clause) at ACT.25.22	φησίν,	ἀκούσῃ αὐτοῦ.
@@ -11109,7 +11109,7 @@ ROM.6.19	2	said	Thanatos	carried	carried Thanatos (in the clause) at ROM.6.9	λ�
 ROM.7.1	8	spoke	Nomos	explicit	explicit Nomos (in the clause) at ROM.7.1	λαλῶ	— ὅτι ὁ νόμος κυριεύει τοῦ ἀνθρώπου ἐφ᾿
 ROM.7.7	3	said	Nomos	explicit	explicit Nomos (in the clause) at ROM.7.7	ἐροῦμεν;	Ὁ νόμος ἁμαρτία; Μὴ γένοιτο· ἀλλὰ τὴν ἁμαρτίαν
 ROM.7.7	28	said	Nomos	explicit	explicit Nomos (in the clause) at ROM.7.7	ἔλεγεν,	Οὐκ ἐπιθυμήσεις·
-ROM.8.15	15	cried	Christ	carried	carried Christ (in the clause) at ROM.8.10	κράζομεν,	Ἀββᾶ, ὁ πατήρ.
+ROM.8.15	15	cried	sons of God	named	Rowley English check 2026-12-10: believers crying Abba	κράζομεν,	Ἀββᾶ, ὁ πατήρ.
 ROM.8.31	3	said	Christ	carried	carried Christ (in the clause) at ROM.8.10	ἐροῦμεν	πρὸς ταῦτα; Εἰ ὁ Θεὸς ὑπὲρ ἡμῶν, τίς
 ROM.9.1	2	said	Thanatos	carried	carried Thanatos (in the clause) at ROM.8.38	λέγω	ἐν Χριστῷ, οὐ ψεύδομαι, συμμαρτυρούσης μοι τῆς συνειδήσεώς
 ROM.9.12	1	said		not-quotation	no subject is written; it was said to her, The older will serve the younger. God in ROM.9.11 is named for his purpose	ἐρρήθη	αὐτῇ ὅτι Ὁ μείζων δουλεύσει τῷ ἐλάσσονι.
@@ -11454,7 +11454,7 @@ REV.10.3	2	cried	Leon	explicit	explicit Leon (in the clause) at REV.10.3	ἔκρ
 REV.10.3	10	cried	Bronte	explicit	explicit Bronte (in the clause) at REV.10.3	ἔκραξεν,	ἐλάλησαν αἱ ἑπτὰ βρονταὶ τὰς ἑαυτῶν φωνάς.
 REV.10.3	11	spoke	Bronte	explicit	explicit Bronte (in the clause) at REV.10.3	ἐλάλησαν	αἱ ἑπτὰ βρονταὶ τὰς ἑαυτῶν φωνάς.
 REV.10.4	3	spoke	Bronte	explicit	explicit Bronte (in the clause) at REV.10.4	ἐλάλησαν	αἱ ἑπτὰ βρονταί τὰς φωνὰς ἑαυτῶν, ἔμελλον γράφειν·
-REV.10.4	18	saying	Leon	carried	carried Leon (in the clause) at REV.10.3	λέγουσάν	μοι, Σφράγισον ἃ ἐλάλησαν αἱ ἑπτὰ βρονταί, καὶ
+REV.10.4	18	saying	a voice from heaven	named	Rowley English check 2026-12-10: voice from heaven	λέγουσάν	μοι, Σφράγισον ἃ ἐλάλησαν αἱ ἑπτὰ βρονταί, καὶ
 REV.10.4	22	spoke	Bronte	explicit	explicit Bronte (in the clause) at REV.10.4	ἐλάλησαν	αἱ ἑπτὰ βρονταί, καὶ μὴ ταῦτα γράψῃς.
 REV.10.8	10	saying	Phone	carried	carried Phone (in the clause) at REV.10.8	λαλοῦσα	μετ᾿ ἐμοῦ, καὶ λέγουσα, Ὕπαγε, λάβε τὸ βιβλαρίδιον
 REV.10.8	14	saying	Phone	carried	carried Phone (in the clause) at REV.10.8	λέγουσα,	Ὕπαγε, λάβε τὸ βιβλαρίδιον τὸ ἠνεῳγμένον ἐν τῇ
@@ -11497,7 +11497,7 @@ REV.18.16	2	saying	Emporos	carried	carried Emporos (in the clause) at REV.18.15	
 REV.18.18	2	cried	every shipmaster, and everyone who sails, and sailors, and as many as work the sea	named	named every shipmaster, and everyone who sails, and sailors, and as many as work the sea from REV.18.17; they cried, saying, What city is like the great city? This word has no subject noun.	ἔκραζον,	ὁρῶντες τὸν καπνὸν τῆς πυρώσεως αὐτῆς, λέγοντες,Τίς ὁμοία
 REV.18.18	9	saying	Omilos	carried	carried Omilos (in the clause) at REV.18.17	λέγοντες,Τίς	ὁμοία τῇ πόλει τῇ μεγάλῃ;
 REV.18.19	9	cried	Polis	explicit	explicit Polis (in the clause) at REV.18.19	ἔκραζον	κλαίοντες καὶ πενθοῦντες, λέγοντες,Οὐαί, οὐαί, ἡ πόλις ἡ
-REV.18.19	13	saying	Nautes	carried	carried Nautes (in the clause) at REV.18.17	λέγοντες,Οὐαί,	οὐαί, ἡ πόλις ἡ μεγάλη,ἐν ᾗ ἐπλούτησαν πάντες
+REV.18.19	13	saying	every shipmaster, passenger, and sailor	named	Rowley English check 2026-12-10: sailors weeping	λέγοντες,Οὐαί,	οὐαί, ἡ πόλις ἡ μεγάλη,ἐν ᾗ ἐπλούτησαν πάντες
 REV.18.21	15	saying	Aggelos	carried	carried Aggelos (in the clause) at REV.18.21	λέγων,Οὕτως	ὁρμήματι βληθήσεταιΒαβυλὼν ἡ μεγάλη πόλις,καὶ οὐ μὴ εὑρεθῇ
 REV.19.3	3	said	Kapnos	explicit	explicit Kapnos (in the clause) at REV.19.3	εἴρηκαν,Ἁλληλούϊα·καὶ	ὁ καπνὸς αὐτῆς ἀναβαίνει εἰς τοὺς αἰῶνας τῶν
 REV.19.4	22	saying	Presbuteros	carried	carried Presbuteros (in the clause) at REV.19.4	λέγοντες,	Ἀμήν· Ἁλληλούϊα.
