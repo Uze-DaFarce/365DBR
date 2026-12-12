@@ -131,19 +131,30 @@ CITATION_REGEX = re.compile(
     rf")"
 )
 
+def _normalize_verse_spec(v_str: str) -> str:
+  clean = v_str.strip().replace("—", "-").replace("–", "-")
+  first_chunk = re.split(r"[\s,]", clean)[0]
+  m = re.match(r"^(\d+)(?:-(\d+))?$", first_chunk)
+  if m:
+    start, end = m.group(1), m.group(2)
+    return f"{start}-{end}" if (end and end != start) else start
+  digits = re.sub(r"\D", "", first_chunk)
+  return digits or "1"
+
+
 def build_365dbr_url(book_code: str, ch_verse_str: str) -> str:
   clean = ch_verse_str.strip().replace("—", "-").replace("–", "-")
   if book_code in ONE_CHAPTER_CODES and ":" not in clean:
-    first_v = re.split(r"[-\s,]", clean)[0]
-    first_v = re.sub(r"\D", "", first_v) or "1"
-    return f"/365DBR/bible.html?book={book_code}&chapter=1&verse={first_v}&fullverse=1"
+    v_spec = _normalize_verse_spec(clean)
+    return (
+        f"/365DBR/bible.html?book={book_code}&chapter=1&verse={v_spec}&fullverse=1"
+    )
   if ":" in clean:
     ch_part, v_part = clean.split(":", 1)
     ch = re.sub(r"\D", "", ch_part) or "1"
-    first_v = re.split(r"[-\s,]", v_part.strip())[0]
-    first_v = re.sub(r"\D", "", first_v) or "1"
+    v_spec = _normalize_verse_spec(v_part)
     return (
-        f"/365DBR/bible.html?book={book_code}&chapter={ch}&verse={first_v}&fullverse=1"
+        f"/365DBR/bible.html?book={book_code}&chapter={ch}&verse={v_spec}&fullverse=1"
     )
   else:
     ch = re.split(r"[-\s,]", clean)[0]
@@ -326,7 +337,7 @@ def parse_manuscript_to_json(cleaned_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-education",
             "short_slug": "edu",
             "title": "What Does the Bible Say About Education?",
-            "subtitle": "Foundational Truths for Parents and Students Survival Guide",
+            "subtitle": "Foundational Truths, Biblically Backed",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
             "attributions": [
@@ -377,7 +388,7 @@ def parse_manuscript_to_json(cleaned_md: str) -> dict:
             field_id = f"fl_edu_lab{lab_num}_input_{input_counter}"
             label_part = re.sub(r"_+", "", stripped).strip()
             label_clean = re.sub(r"^[\-\*\s]+", "", label_part).replace("*", "").strip()
-            is_numeric_audit = "Weekly " in label_clean and "hours:" in label_clean
+            is_numeric_audit = "Weekly " in label_clean and ("hours:" in label_clean or "hours (" in label_clean)
             is_signature = any(k in label_clean for k in ["Signatures:", "Date Signed:"])
             target_list.append({
                 "type": "lab_input",
@@ -406,7 +417,7 @@ def parse_manuscript_to_json(cleaned_md: str) -> dict:
         bare = strip_md_wrappers(line)
         is_heading_line = line.startswith("#") or (line.startswith("**") and line.endswith("**"))
 
-        if bare.startswith("What Does the Bible Say About Education?") or bare.startswith("Foundational Truths for Parents and Students"):
+        if bare.startswith("What Does the Bible Say About Education?") or bare.startswith("Foundational Truths"):
             continue
         if bare.startswith("About This Resource & Attribution"):
             continue
@@ -1297,9 +1308,9 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
             {
                 "@type": ["Book", "LearningResource"],
                 "@id": f"{EDU_CANONICAL_URL}#book",
-                "name": "What Does the Bible Say About Education?: Foundational Truths for Parents and Students Survival Guide",
+                "name": "What Does the Bible Say About Education?: Foundational Truths, Biblically Backed",
                 "headline": "What Does the Bible Say About Education?",
-                "alternativeHeadline": "Foundational Truths for Parents and Students Survival Guide",
+                "alternativeHeadline": "Foundational Truths, Biblically Backed",
                 "author": [
                     {"@type": "Person", "name": "Rowley Shaw"},
                     {"@type": "Person", "name": "Patty Shaw"}
@@ -1430,10 +1441,10 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
             <div class="print-qr-url">mt-sin.ai/fl/</div>
         </div>
         <div class="print-qr-item">
-            <div class="print-qr-title">Book 1 Online</div>
-            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fgod" alt="Book Online QR"/>
+            <div class="print-qr-title">Book 2 Online</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fedu" alt="Book 2 Online QR"/>
             <div class="print-qr-desc">Tap any verse online for live Hebrew/Greek interlinear</div>
-            <div class="print-qr-url">mt-sin.ai/fl/god</div>
+            <div class="print-qr-url">mt-sin.ai/fl/edu</div>
         </div>
         <div class="print-qr-item">
             <div class="print-qr-title">365 Daily Bible Plan</div>
@@ -4402,7 +4413,7 @@ HUB_CARD_TEMPLATES = {
         <div>
           <span class="book-badge">Foundations Book 2</span>
           <h2>What Does the Bible Say About Education?</h2>
-          <p class="book-card-sub">Foundational Truths for Parents and Students Survival Guide</p>
+          <p class="book-card-sub">Foundational Truths, Biblically Backed</p>
           <p>
             By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Ken Ham</strong>, <strong>Patricia Engler</strong>, and <strong>Answers in Genesis (AiG)</strong>. Exposes the "Concordance Trap" and the myth of secular neutrality while passing the baton from Parent-Led mandate (Part I) to Student-Owned tactical survival (Part II).
           </p>
