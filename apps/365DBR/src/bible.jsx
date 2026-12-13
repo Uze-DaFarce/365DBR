@@ -22,6 +22,7 @@ const formatVerseRef = (vid) => formatVerseRefRaw(vid, typeof BOOK_NAMES !== 'un
 
 /** --- CONFIGURATION & CONSTANTS --- **/
 const IS_KIDS_MODE = new URLSearchParams(window.location.search).get('mode') === 'kids';
+const IS_FL_EMBED = !IS_KIDS_MODE && typeof window !== 'undefined' && window !== window.parent && new URLSearchParams(window.location.search).has('fullverse');
 const LS_PREFIX = IS_KIDS_MODE ? 'kids_' : '';
 if (IS_KIDS_MODE && typeof document !== 'undefined') {
   document.documentElement.classList.add('kids-mode');
@@ -1237,6 +1238,8 @@ function App() {
   // Playback
   const [playbackStatus, setPlaybackStatus] = useState('stopped');
   const [playbackVerseId, setPlaybackVerseId] = useState(null);
+  const playbackVerseIdRef = useRef(playbackVerseId);
+  useEffect(() => { playbackVerseIdRef.current = playbackVerseId; }, [playbackVerseId]);
   const [activeVerseId, setActiveVerseId] = useState(null);
   const [activeVerseRange, setActiveVerseRange] = useState(null); // { book, chapter, start, end }
   const activeVerseIdRef = useRef(activeVerseId);
@@ -1567,6 +1570,42 @@ function App() {
       return () => window.removeEventListener('dbr:open-browse', onOpen);
   }, []);
 
+  // Same-origin postMessage navigation for embedded Foundations Scripture Reader read-along
+  useEffect(() => {
+      if (!index) return undefined;
+      const onMessage = (e) => {
+          if (e.origin !== window.location.origin) return;
+          const msg = e.data;
+          if (!msg || msg.type !== 'dbr-navigate') return;
+          const b = String(msg.book || '').toUpperCase();
+          const c = String(msg.chapter || '');
+          if (!b || !c || !index[b] || !index[b][c]) return;
+          setIsBrowseOpen(false);
+          setSelectedBook(b);
+          setSelectedChapter(c);
+          if (msg.verse) {
+              const rMatch = String(msg.verse).match(/^(\d+)(?:[-–](\d+))?$/);
+              const startV = rMatch ? rMatch[1] : String(msg.verse);
+              const endV = rMatch && rMatch[2] ? parseInt(rMatch[2], 10) : parseInt(startV, 10);
+              const fullVid = `${b}.${c}.${startV}`;
+              setTargetScrollVerse(fullVid);
+              setActiveVerseId(fullVid);
+              if (rMatch) {
+                  setActiveVerseRange({ book: b, chapter: c, start: parseInt(startV, 10), end: endV });
+              } else {
+                  setActiveVerseRange(null);
+              }
+          } else {
+              const firstVid = `${b}.${c}.1`;
+              setTargetScrollVerse(firstVid);
+              setActiveVerseId(firstVid);
+              setActiveVerseRange(null);
+          }
+      };
+      window.addEventListener('message', onMessage);
+      return () => window.removeEventListener('message', onMessage);
+  }, [index]);
+
 
   // Persistence & URL Sync
   useEffect(() => {
@@ -1814,6 +1853,9 @@ function App() {
         setLoading(true);
         setError(null);
         setVerseMap(null);
+        synthRef.current?.cancel();
+        setPlaybackStatus('stopped');
+        setPlaybackVerseId(null);
 
         try {
             const indexedDays = index[selectedBook][selectedChapter];
@@ -1924,6 +1966,7 @@ function App() {
   // Observer for Scroll Tracking
   useEffect(() => {
     const handleVerseClickedEvent = (e) => {
+        setActiveVerseId(e.detail.vid);
         setTargetScrollVerse(e.detail.vid);
         setActiveVerseRange(null);
     };
@@ -2180,20 +2223,47 @@ function App() {
       }
   }, [sortedVids]);
 
-  const handleToggle = () => {
+  const onStopPlayback = useCallback(() => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-      if (!usableVoice) return;
+      synthRef.current?.cancel();
+      setPlaybackStatus('stopped');
+      setPlaybackVerseId(null);
+  }, []);
+
+  const handleToggle = useCallback(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      if (IS_FL_EMBED || !usableVoice || !verseMap) return;
+      const currentActive = activeVerseIdRef.current;
+      const currentPlayback = playbackVerseIdRef.current;
+
       if (playbackStatus === 'playing') {
-          window.speechSynthesis.pause();
+          synthRef.current?.pause();
           setPlaybackStatus('paused');
       } else if (playbackStatus === 'paused') {
-          window.speechSynthesis.resume();
-          setPlaybackStatus('playing');
+          const targetGroup = currentActive ? (groupedVids.find(g => g.includes(currentActive)) || [currentActive]) : null;
+          const targetLeader = targetGroup ? targetGroup[0] : null;
+          if (targetLeader && targetLeader !== currentPlayback && verseMap[targetLeader]) {
+              setPlaybackStatus('playing');
+              playVerse(targetLeader, currentPlayback || targetLeader);
+          } else if (synthRef.current?.paused && synthRef.current?.speaking) {
+              synthRef.current.resume();
+              setPlaybackStatus('playing');
+          } else {
+              const resumeVid = targetLeader || currentPlayback || sortedVids[0];
+              if (resumeVid && verseMap[resumeVid]) {
+                  setPlaybackStatus('playing');
+                  playVerse(resumeVid, currentPlayback || resumeVid);
+              }
+          }
       } else {
-          setPlaybackStatus('playing');
-          playVerse(activeVerseIdRef.current || sortedVids[0]);
+          const startVerse = currentActive || sortedVids[0];
+          if (startVerse && verseMap[startVerse]) {
+              setPlaybackStatus('playing');
+              setPlaybackVerseId(startVerse);
+              playVerse(startVerse);
+          }
       }
-  };
+  }, [playbackStatus, groupedVids, sortedVids, verseMap, usableVoice]);
 
   // Focal change: previous focal moves to the middle (compare) slot.
   const handleFocalChange = useCallback((newFocal) => {
@@ -2217,18 +2287,27 @@ function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
       switch(e.key) {
         case 'ArrowLeft': navigateChapter(-1); break;
         case 'ArrowRight': navigateChapter(1); break;
         case 'ArrowUp': e.preventDefault(); navigateVerse(-1); break;
         case 'ArrowDown': e.preventDefault(); navigateVerse(1); break;
-        case 'k': case 'K': if (usableVoice) handleToggle(); break;
+        case 'k': case 'K': if (!IS_FL_EMBED && usableVoice && verseMap) handleToggle(); break;
+        case 'Escape':
+          if (isBrowseOpen) return;
+          if (isCompareOpen || isFocalOpen) {
+            setIsCompareOpen(false);
+            setIsFocalOpen(false);
+          } else if (playbackStatus !== 'stopped') {
+            onStopPlayback();
+          }
+          break;
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [sortedVids, playbackStatus, navigateChapter, navigateVerse, usableVoice]);
+  }, [sortedVids, playbackStatus, isBrowseOpen, isCompareOpen, isFocalOpen, navigateChapter, navigateVerse, usableVoice, verseMap, handleToggle, onStopPlayback]);
 
   return (
     <div className="min-h-screen bg-[#fdfcfb] text-stone-900 pb-20">
@@ -2402,10 +2481,15 @@ function App() {
                      )}
                  </div>
 
-                 {/* Listen Button - Hidden when only low-quality robotic voices (e.g. Linux eSpeak) exist */}
-                 {usableVoice && verseMap && (
+                 {/* Listen Button - Hidden in embedded Foundations Scripture Reader and when only robotic voices exist */}
+                 {!IS_FL_EMBED && usableVoice && verseMap && (
                      <div className="flex items-center">
-                         <button onClick={handleToggle} aria-keyshortcuts="k" className={`px-3 min-[450px]:px-5 py-1 rounded-full font-black text-[12px] uppercase tracking-tighter transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 ${playbackStatus==='playing'?'bg-amber-600 text-white':'bg-stone-200 text-stone-600'} hover:opacity-90 transition-opacity`}>
+                         {playbackStatus !== 'stopped' && (
+                           <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1.5 text-stone-400 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">
+                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                           </button>
+                         )}
+                         <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-3 min-[450px]:px-5 py-1 rounded-full font-black text-[12px] uppercase tracking-tighter transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 ${playbackStatus==='playing'?'bg-amber-600 text-white':'bg-stone-200 text-stone-600'} hover:opacity-90 transition-opacity`}>
                             {playbackStatus==='playing'?'Pause':(playbackStatus==='paused'?'Resume':'Listen')}
                          </button>
                      </div>

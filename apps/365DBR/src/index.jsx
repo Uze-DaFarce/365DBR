@@ -2179,7 +2179,13 @@ const App = () => {
   }, [sortedVids]);
 
   useEffect(() => {
-    if (playbackStatus === 'playing' || loading || !verseMap || groupedVids.length === 0) return;
+    const handleVerseClickedEvent = (e) => {
+      if (e?.detail?.vid) setActiveVerseId(e.detail.vid);
+    };
+    window.addEventListener('verseclicked', handleVerseClickedEvent);
+    if (playbackStatus === 'playing' || loading || !verseMap || groupedVids.length === 0) {
+      return () => window.removeEventListener('verseclicked', handleVerseClickedEvent);
+    }
     const observer = new IntersectionObserver((entries) => {
       // Suspend observer during programmatic scroll to prevent bounce-back and skipped verses
       if (isNavigatingRef.current) return;
@@ -2227,6 +2233,7 @@ const App = () => {
     return () => {
         observer.disconnect();
         window.removeEventListener('scroll', handleScroll);
+        window.removeEventListener('verseclicked', handleVerseClickedEvent);
     };
   }, [playbackStatus, loading, verseMap, groupedVids]);
 
@@ -2245,7 +2252,7 @@ const App = () => {
         case 'k': case 'K': if (usableVoice) handleToggle(); break;
         case 'Escape':
           if (isCompareOpen || isFocalOpen) { setIsCompareOpen(false); setIsFocalOpen(false); }
-          else if (playbackStatus !== 'stopped') { synthRef.current.cancel(); setPlaybackStatus('stopped'); }
+          else if (playbackStatus !== 'stopped') { synthRef.current?.cancel(); setPlaybackStatus('stopped'); setPlaybackVerseId(null); }
           break;
       }
     };
@@ -2472,12 +2479,22 @@ const App = () => {
       isTransitioningRef.current = false; 
     }
     else if (playbackStatus === 'paused') { 
-      setPlaybackStatus('playing');
-      isTransitioningRef.current = true;
-      // Resume from current highlighted verse (where user scrolled to while paused)
-      const resumeVerse = currentActive || currentPlayback || sortedVids[0];
-      if (resumeVerse && verseMap[resumeVerse]) {
-        playVerse(resumeVerse);
+      const targetGroup = currentActive ? (groupedVids.find(g => g.includes(currentActive)) || [currentActive]) : null;
+      const targetLeader = targetGroup ? targetGroup[0] : null;
+      if (targetLeader && targetLeader !== currentPlayback && verseMap?.[targetLeader]) {
+        setPlaybackStatus('playing');
+        isTransitioningRef.current = true;
+        playVerse(targetLeader, currentPlayback);
+      } else if (synthRef.current?.paused && synthRef.current?.speaking) {
+        synthRef.current.resume();
+        setPlaybackStatus('playing');
+      } else {
+        const resumeVerse = targetLeader || currentPlayback || sortedVids[0];
+        if (resumeVerse && verseMap?.[resumeVerse]) {
+          setPlaybackStatus('playing');
+          isTransitioningRef.current = true;
+          playVerse(resumeVerse, currentPlayback || resumeVerse);
+        }
       }
     }
     else { 
@@ -2488,7 +2505,7 @@ const App = () => {
       setPlaybackVerseId(startVerse);
       playVerse(startVerse);
     }
-  }, [playbackStatus, sortedVids, verseMap, usableVoice]);
+  }, [playbackStatus, groupedVids, sortedVids, verseMap, usableVoice]);
 
   const navigateDate = useCallback((direction) => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -2572,8 +2589,9 @@ const App = () => {
 
   const onStopPlayback = useCallback(() => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    synthRef.current.cancel();
+    synthRef.current?.cancel();
     setPlaybackStatus('stopped');
+    setPlaybackVerseId(null);
   }, []);
 
   return (
