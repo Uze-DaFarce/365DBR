@@ -1905,7 +1905,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
       <div class="container">
 {render_preview_banner_html(doc_data)}        <div class="page-hero">
           <h1>What We Know About God</h1>
-          <p class="subtitle">Foundational Facts, Biblically Backed — 8-Day Personal &amp; Family Study Guide</p>
+          <p class="subtitle">Foundational Facts, Biblically Backed</p>
         </div>
 
 {chr(10).join(body_parts)}
@@ -2002,7 +2002,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-government",
             "short_slug": "gov",
             "title": "What Does the Bible Say About Government?",
-            "subtitle": "Foundational Facts on Law, Order, Politics, and Our Constitutional Republic — Directly from the Infallible Word of God",
+            "subtitle": "Law, Liberty &&amp; God's Word",
             "series_label": "Foundations Library — Book 3 — Foundational Laws, Biblically Backed",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
@@ -2571,7 +2571,7 @@ def parse_love_manuscript_to_json(raw_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-love",
             "short_slug": "love",
             "title": "What Does the Bible Say About Love?",
-            "subtitle": "Foundational Truths on True Devotion, Relationships, and Testing Counterfeits — Directly from the Infallible Word of God",
+            "subtitle": "Foundational Truths, Biblically Backed",
             "series_label": "Foundations Library — Book 4 — Foundational Truths, Biblically Backed",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
@@ -3722,7 +3722,7 @@ def parse_time_manuscript_to_json(raw_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-time",
             "short_slug": "time",
             "title": "What Does the Bible Say About Time?",
-            "subtitle": "Foundational Facts, Biblically Backed",
+            "subtitle": "Work, Play &amp; Eternity",
             "series_label": "Foundations Library — Book 6 — Foundational Facts, Biblically Backed",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
