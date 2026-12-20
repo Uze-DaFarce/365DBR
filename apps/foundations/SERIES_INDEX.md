@@ -205,7 +205,7 @@
 - **Ch 11 Anchors:** 1 Timothy 3:15; Zechariah 4:2; Revelation 2:4–5; Matthew 28:18–20; Psalm 67:1–3; Isaiah 49:6; Acts 13:1–3; Acts 14:21–23; Exodus 12:43; Acts 8:36–39; 1 Corinthians 11:28–29; 1 Peter 5:4; Revelation 22:20
 
 ## Book 6: What Does the Bible Say About Time? (`status: "preview"` — Absorbing *Work & Play*)
-- **Canonical Slug & Routes:** `what-does-the-bible-say-about-time.html` (Short URL: `https://mt-sin.ai/fl/time`) | **Subtitle:** *Foundational Facts, Biblically Backed*
+- **Canonical Slug & Routes:** `what-does-the-bible-say-about-time.html` (Short URL: `https://mt-sin.ai/fl/time`) | **Subtitle:** *Work, Play &amp; Eternity
 - **Structure & Book Anchors:** 4 Parts, 11 Chapters (10 Personal & Family Study Checks + Ch 11 Capstone Study Check & 10-Item Weekly Time & Household Rhythm Audit) — P1: Part I: God's Eternity & Creation Time | P2: Part II: The Present & The Brevity of Life | P3: Part III: Work, Rest & Play | P4: Part IV: The Future & Eternity | **Core Anchors:** Psalm 90:2; Genesis 1:1–5; Ephesians 5:15–16; Colossians 3:23; Galatians 4:4
 - **Authors & Attributions:** Rowley Shaw, Patty Shaw (Mt. Sinai LLC) • Attributing (Earned-Only): Dr. Terry Mortenson, Dr. Steven Boyd, Ken Ham, Answers in Genesis (AiG), Charlie Kirk, Gemini
 - **Interactive Labs / Checklists:** 11 Interactive Study Checks (`fl_time_sc1`..`fl_time_sc11`, including 10 `audit_checkbox` items `fl_time_audit_1..10` in Ch 11)

@@ -371,7 +371,7 @@ const FLApp = (() => {
       desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Biblical Church Health Audit — testing local churches, offices, ordinances, worship, and cults against the infallible Word of God. 100% free to read, print & share.";
     } else if (path.indexOf("time") !== -1) {
       shortUrl = "https://mt-sin.ai/fl/time";
-      title = "Book 6: What Does the Bible Say About Time? (Foundational Facts, Biblically Backed)";
+      title = "Book 6: What Does the Bible Say About Time? (Work, Play &amp; Eternity)";
       desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Weekly Time & Household Rhythm Audit — covering God's Eternity, Redeeming Today, Work, Rest & Play, and Our Eternal Future. 100% free to read, print & share.";
     }
 

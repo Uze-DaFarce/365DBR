@@ -1,8 +1,8 @@
 # What Does the Bible Say About Time?
-> Foundational Facts, Biblically Backed
+> Work, Play &amp; Eternity
 
 **Authors:** Rowley and Patty Shaw (Mt. Sinai LLC) • Attributing: Dr. Terry Mortenson, Dr. Steven Boyd, Ken Ham (Answers in Genesis), and Charlie Kirk, with Gemini
-**Series:** Foundations Library — Book 6 — Foundational Facts, Biblically Backed
+**Series:** Foundations Library — Book 6 — Work, Play &amp; Eternity
 **Scripture Standard:** *Sola Scriptura* (Literal Translations with Masoretic Hebrew WLC & Greek TR/NT Alignment)
 
 ---

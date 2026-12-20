@@ -3,7 +3,7 @@
 > Law, Liberty & God's Word
 
 **Authors:** Rowley and Patty Shaw (Mt. Sinai LLC) • Attributing Nick Freitas, Ken Ham, Patricia Engler, Dr. Nathaniel Jeanson & Answers in Genesis (AiG), and Hillsdale College, with Gemini
-**Series:** Foundations Library — Book 3 — Foundational Laws, Biblically Backed
+**Series:** Foundations Library — Book 3 — Law, Liberty &amp; God's Word
 **Scripture Standard:** *Sola Scriptura* (Literal Translations with Masoretic Hebrew WLC & Greek TR/NT Alignment)
 
 ---
