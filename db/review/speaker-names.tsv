@@ -10737,10 +10737,10 @@ ACT.2.7	6	saying	all	explicit	explicit all (before the speech word) at ACT.2.7; 
 ACT.2.7	15	saying		not-quotation	not a quotation; inside the question, these who are speaking are Galileans. The question is on the previous saying	λαλοῦντες	Γαλιλαῖοι;
 ACT.2.11	5	saying		not-quotation	not a quotation; speaking in our tongues the mighty works of God. No quotation is introduced.	λαλούντων	αὐτῶν ταῖς ἡμετέραις γλώσσαις τὰ μεγαλεῖα τοῦ Θεοῦ.
 ACT.2.12	9	saying	all	explicit	explicit all (before the speech word) at ACT.2.12	λέγοντες,	Τί ἂν θέλοι τοῦτο εἶναι;
-ACT.2.13	4	said	Araps	carried	carried Araps (in the clause) at ACT.2.11	ἔλεγον	ὅτι Γλεύκους μεμεστωμένοι εἰσί.
-ACT.2.16	5	said	Peter	carried	carried Peter (in the clause) at ACT.2.14	εἰρημένον	διὰ τοῦ προφήτου Ἰωήλ,
+ACT.2.13	4	said	others	explicit	explicit others (before the speech word) at ACT.2.13	ἔλεγον	ὅτι Γλεύκους μεμεστωμένοι εἰσί.
+ACT.2.16	5	said		not-quotation	not a quotation; this is what was spoken through the prophet Joel. No quotation is introduced.	εἰρημένον	διὰ τοῦ προφήτου Ἰωήλ,
 ACT.2.17	7	said	God	explicit	explicit God (in the clause) at ACT.2.17	λέγει	ὁ Θεός,ἐκχεῶ ἀπὸ τοῦ πνεύματός μου ἐπὶ πᾶσαν
-ACT.2.25	3	said	God	carried	carried God (in the clause) at ACT.2.24	λέγει	εἰς αὐτόν,Προωρώμην τὸν Κύριον ἐνώπιόν μου διὰ παντός·ὅτι
+ACT.2.25	3	said	David	explicit	explicit David (before the speech word) at ACT.2.25	λέγει	εἰς αὐτόν,Προωρώμην τὸν Κύριον ἐνώπιόν μου διὰ παντός·ὅτι
 ACT.2.29	4	saying		not-quotation	not a quotation; it is permitted to speak. No quotation is introduced.	εἰπεῖν	μετὰ παρρησίας πρὸς ὑμᾶς περὶ τοῦ πατριάρχου Δαβίδ,
 ACT.2.31	2	spoke	David	named	Rowley English check 2026-12-19: David speaking of the resurrection	ἐλάλησε	περὶ τῆς ἀναστάσεως τοῦ Χριστοῦ, ὅτι οὐ κατελείφθη
 ACT.2.34	8	said	Lord	explicit	explicit Lord (in the clause) at ACT.2.34	λέγει	δὲ αὐτός,Εἶπεν ὁ Κύριος τῷ Κυρίῳ μου,Κάθου ἐκ
@@ -10749,7 +10749,7 @@ ACT.2.37	6	said	Martus	carried	carried Martus (in the clause) at ACT.2.32	εἶ�
 ACT.2.38	3	said	Peter	explicit	explicit Peter (in the clause) at ACT.2.38	ἔφη	πρὸς αὐτούς, Μετανοήσατε, καὶ βαπτισθήτω ἕκαστος ὑμῶν ἐπὶ
 ACT.2.40	8	saying	God	carried	carried God (in the clause) at ACT.2.39	λέγων,	Σώθητε ἀπὸ τῆς γενεᾶς τῆς σκολιᾶς ταύτης.
 ACT.3.2	21	saying		not-quotation	not a quotation; the gate of the temple called Beautiful. Beautiful is the name	λεγομένην	Ὡραίαν, τοῦ αἰτεῖν ἐλεημοσύνην παρὰ τῶν εἰσπορευομένων εἰς
-ACT.3.4	9	said	Peter	carried	carried Peter (in the clause) at ACT.3.4	εἶπε,	Βλέψον εἰς ἡμᾶς.
+ACT.3.4	9	said	Peter	explicit	explicit Peter (before the speech word) at ACT.3.4	εἶπε,	Βλέψον εἰς ἡμᾶς.
 ACT.3.6	1	said	Peter	explicit	explicit Peter (in the clause) at ACT.3.6	Εἶπε	δὲ Πέτρος, Ἀργύριον καὶ χρυσίον οὐχ ὑπάρχει μοι·
 ACT.3.12	4	answered	Peter	explicit	explicit Peter (in the clause) at ACT.3.12	ἀπεκρίνατο	πρὸς τὸν λαόν, Ἄνδρες Ἰσραηλῖται, τί θαυμάζετε ἐπὶ
 ACT.3.21	11	spoke	God	explicit	explicit God (in the clause) at ACT.3.21	ἐλάλησεν	ὁ Θεὸς διὰ στόματος πάντων ἁγίων αὐτοῦ προφητῶν
@@ -10768,24 +10768,24 @@ ACT.4.24	11	said	God	explicit	explicit God (in the clause) at ACT.4.24	εἶπο
 ACT.4.25	8	saying	God	named	named God in the clause just before; saying continues that speaker. This word has no subject noun.	εἰπών,Ἵνα	τί ἐφρύαξαν ἔθνη,καὶ λαοὶ ἐμελέτησαν κενά;
 ACT.4.29	18	saying		not-quotation	not a quotation; to speak your word. No quotation is introduced.	λαλεῖν	τὸν λόγον σου,
 ACT.4.31	17	spoke		not-quotation	not a quotation; he spoke the word. The words are not quoted on this verb.	ἐλάλουν	τὸν λόγον τοῦ Θεοῦ μετὰ παρρησίας.
-ACT.4.32	20	said	Topos	carried	carried Topos (in the clause) at ACT.4.31	ἔλεγεν	ἴδιον εἶναι, ἀλλ᾿ ἦν αὐτοῖς ἅπαντα κοινά.
+ACT.4.32	20	said		not-quotation	not a quotation; no one said that anything was his own. The words are an infinitive. No quotation is introduced.	ἔλεγεν	ἴδιον εἶναι, ἀλλ᾿ ἦν αὐτοῖς ἅπαντα κοινά.
 ACT.5.3	1	said	Peter	explicit	explicit Peter (in the clause) at ACT.5.3	Εἶπε	δὲ Πέτρος, Ἀνανία, διὰ τί ἐπλήρωσεν ὁ Σατανᾶς
 ACT.5.8	1	answered	Peter	explicit	explicit Peter (in the clause) at ACT.5.8	Ἀπεκρίθη	δὲ αὐτῇ ὁ Πέτρος, Εἰπέ μοι, εἰ τοσούτου
 ACT.5.8	6	said	Peter	explicit	explicit Peter (in the clause) at ACT.5.8	Εἰπέ	μοι, εἰ τοσούτου τὸ χωρίον ἀπέδοσθε; Ἡ δὲ
 ACT.5.8	15	said	Peter	carried	carried Peter (in the clause) at ACT.5.8	εἶπε,	Ναί, τοσούτου.
 ACT.5.9	4	said	Peter	explicit	explicit Peter (in the clause) at ACT.5.9	εἶπε	πρὸς αὐτήν, Τί ὅτι συνεφωνήθη ὑμῖν πειράσαι τὸ
-ACT.5.19	15	said	Aggelos	carried	carried Aggelos (in the clause) at ACT.5.19	εἶπε,	
+ACT.5.19	15	said	an angel of the Lord	explicit	explicit an angel of the Lord (before the speech word) at ACT.5.19	εἶπε,	
 ACT.5.20	4	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλεῖτε	ἐν τῷ ἱερῷ τῷ λαῷ πάντα τὰ ῥήματα
 ACT.5.23	1	saying	the officers	named	named the officers in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες	ὅτι Τὸ μὲν δεσμωτήριον εὕρομεν κεκλεισμένον ἐν πάσῃ
 ACT.5.25	6	saying	someone	explicit	explicit someone (before the speech word) at ACT.5.25	λέγων	ὅτι Ἰδού, οἱ ἄνδρες οὓς ἔθεσθε ἐν τῇ
 ACT.5.28	1	saying	the high priest	named	named the high priest in the clause just before; saying continues that speaker. This word has no subject noun.	λέγων,	Οὐ παραγγελίᾳ παρηγγείλαμεν ὑμῖν μὴ διδάσκειν ἐπὶ τῷ
 ACT.5.29	1	answered	Peter	explicit	explicit Peter (in the clause) at ACT.5.29	Ἀποκριθεὶς	δὲ ὁ Πέτρος καὶ οἱ ἀπόστολοι εἶπον, Πειθαρχεῖν
 ACT.5.29	8	said	Apostolos	explicit	explicit Apostolos (in the clause) at ACT.5.29	εἶπον,	Πειθαρχεῖν δεῖ Θεῷ μᾶλλον ἢ ἀνθρώποις.
-ACT.5.35	1	said	Nomodidaskalos	carried	carried Nomodidaskalos (in the clause) at ACT.5.34	Εἶπέ	τε πρὸς αὐτούς, Ἄνδρες Ἰσραηλῖται, προσέχετε ἑαυτοῖς ἐπὶ
+ACT.5.35	1	said	Gamaliel	named	named Gamaliel in the clause just before. This word has no subject noun.	Εἶπέ	τε πρὸς αὐτούς, Ἄνδρες Ἰσραηλῖται, προσέχετε ἑαυτοῖς ἐπὶ
 ACT.5.36	8	saying		not-quotation	not a quotation; saying that he was somebody. No words are quoted.	λέγων	εἶναί τινα ἑαυτόν, ᾧ προσεκολλήθη ἀριθμὸς ἀνδρῶν ὡσεὶ
 ACT.5.38	4	said	Galilaios	carried	carried Galilaios (in the clause) at ACT.5.37	λέγω	ὑμῖν, ἀπόστητε ἀπὸ τῶν ἀνθρώπων τούτων, καὶ ἐάσατε
 ACT.5.40	11	saying		not-quotation	not a quotation; they commanded them not to speak. No quotation is introduced.	λαλεῖν	ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ, καὶ ἀπέλυσαν αὐτούς.
-ACT.6.2	9	said	Martus	carried	carried Martus (in the clause) at ACT.5.32	εἶπον,	Οὐκ ἀρεστόν ἐστιν ἡμᾶς, καταλείψαντας τὸν λόγον τοῦ
+ACT.6.2	9	said	the twelve	explicit	explicit the twelve (before the speech word) at ACT.6.2	εἶπον,	Οὐκ ἀρεστόν ἐστιν ἡμᾶς, καταλείψαντας τὸν λόγον τοῦ
 ACT.6.9	9	saying		not-quotation	not a quotation; called the synagogue of the Libertines. No speaker is stored.	λεγομένης	Λιβερτίνων, καὶ Κυρηναίων, καὶ Ἀλεξανδρέων, καὶ τῶν ἀπὸ
 ACT.6.10	11	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλει.	
 ACT.6.11	4	saying	men	explicit	explicit men (before the speech word) at ACT.6.11	λέγοντας	ὅτι Ἀκηκόαμεν αὐτοῦ λαλοῦντος ῥήματα βλάσφημα εἰς Μωσῆν
@@ -10794,10 +10794,10 @@ ACT.6.13	5	saying	false witnesses	explicit	explicit false witnesses (before the 
 ACT.6.14	4	saying	Stephen	named	named Stephen from ACT.6.8; we have heard him saying that Jesus the Nazarene will destroy this place. This is the witnesses testimony. Jesus is inside the speech. This verb has no subject noun	λέγοντος	ὅτι Ἰησοῦς ὁ Ναζωραῖος οὗτος καταλύσει τὸν τόπον
 ACT.7.1	1	said	Archiereus	explicit	explicit Archiereus (in the clause) at ACT.7.1	Εἶπε	δὲ ὁ ἀρχιερεύς, Εἰ ἄρα ταῦτα οὕτως ἔχει;
 ACT.7.2	3	said	Archiereus	carried	carried Archiereus (in the clause) at ACT.7.1	ἔφη,	Ἄνδρες ἀδελφοὶ καὶ πατέρες, ἀκούσατε. Ὁ Θεὸς τῆς
-ACT.7.3	2	said	God	carried	carried God (in the clause) at ACT.7.2	εἶπε	πρὸς αὐτόν, Ἔξελθε ἐκ τῆς γῆς σου καὶ
+ACT.7.3	2	said	God	named	named God in the clause just before. This word has no subject noun.	εἶπε	πρὸς αὐτόν, Ἔξελθε ἐκ τῆς γῆς σου καὶ
 ACT.7.6	1	spoke	God	explicit	explicit God (in the clause) at ACT.7.6	Ἐλάλησε	δὲ οὕτως ὁ Θεός, ὅτι ἔσται τὸ σπέρμα
-ACT.7.7	9	said	God	carried	carried God (in the clause) at ACT.7.6	εἶπεν	ὁ Θεός· καὶ μετὰ ταῦτα ἐξελεύσονται, καὶ λατρεύσουσί
-ACT.7.7	11	said	God	carried	carried God (in the clause) at ACT.7.6	Θεός·	καὶ μετὰ ταῦτα ἐξελεύσονται, καὶ λατρεύσουσί μοι ἐν
+ACT.7.7	9	said	God	explicit	explicit God (after the speech word) at ACT.7.7	εἶπεν	ὁ Θεός· καὶ μετὰ ταῦτα ἐξελεύσονται, καὶ λατρεύσουσί
+ACT.7.7	11	said		not-quotation	not a quotation; the word is the name after said. No quotation is introduced.	Θεός·	καὶ μετὰ ταῦτα ἐξελεύσονται, καὶ λατρεύσουσί μοι ἐν
 ACT.7.26	13	saying	God	carried	carried God (in the clause) at ACT.7.25	εἰπών,	Ἄνδρες, ἀδελφοί ἐστε ὑμεῖς· ἵνα τί ἀδικεῖτε ἀλλήλους;
 ACT.7.27	8	saying	the one who was wronging his neighbor	explicit	explicit the one who was wronging his neighbor (before the speech word) at ACT.7.27	εἰπών,	Τίς σε κατέστησεν ἄρχοντα καὶ δικαστὴν ἐφ᾿ ἡμᾶς;
 ACT.7.33	1	said	Lord	explicit	explicit Lord (in the clause) at ACT.7.33	Εἶπε	δὲ αὐτῷ ὁ Κύριος, Λῦσον τὸ ὑπόδημα τῶν
@@ -10807,7 +10807,7 @@ ACT.7.38	15	saying		not-quotation	not a quotation; the angel who spoke to him. N
 ACT.7.40	1	saying	our fathers	named	named our fathers from ACT.7.39; saying to Aaron, Make us gods. Aaron is addressed. This is Stephen's account. God is not the speaker	εἰπόντες	τῷ Ἀαρών, Ποίησον ἡμῖν θεοὺς οἳ προπορεύσονται ἡμῶν·
 ACT.7.44	16	saying		not-quotation	not a quotation; he who spoke to Moses ordered the making. No quotation is introduced.	λαλῶν	τῷ Μωσῇ, ποιῆσαι αὐτὴν κατὰ τὸν τύπον ὃν
 ACT.7.48	12	said	Ouranos	explicit	explicit Ouranos (in the clause) at ACT.7.49	λέγει,	
-ACT.7.49	14	said	O	carried	carried O (in the clause) at ACT.7.49	λέγει	Κύριος·ἢ τίς τόπος τῆς καταπαύσεώς μου;
+ACT.7.49	14	said	the Lord	explicit	explicit the Lord (after the speech word) at ACT.7.49	λέγει	Κύριος·ἢ τίς τόπος τῆς καταπαύσεώς μου;
 ACT.7.56	2	said	Topos	carried	carried Topos (in the clause) at ACT.7.49	εἶπεν,	Ἰδού, θεωρῶ τοὺς οὐρανοὺς ἀνεῳγμένους, καὶ τὸν υἱὸν
 ACT.7.57	1	cried		not-quotation	not a quotation; cried out, and no words of a speech are written on this verb.	Κράξαντες	δὲ φωνῇ μεγάλῃ, συνέσχον τὰ ὦτα αὐτῶν, καὶ
 ACT.7.59	7	saying	Stephen	explicit	explicit Stephen (before the speech word) at ACT.7.59	λέγοντα,	Κύριε Ἰησοῦ, δέξαι τὸ πνεῦμά μου.
@@ -10820,11 +10820,11 @@ ACT.8.19	1	saying	Simon	named	named Simon in the clause just before; saying cont
 ACT.8.20	3	said	Peter	explicit	explicit Peter (in the clause) at ACT.8.20	εἶπε	πρὸς αὐτόν, Τὸ ἀργύριόν σου σὺν σοὶ εἴη
 ACT.8.24	1	answered	Simon	explicit	explicit Simon (in the clause) at ACT.8.24	Ἀποκριθεὶς	δὲ ὁ Σίμων εἶπε, Δεήθητε ὑμεῖς ὑπὲρ ἐμοῦ
 ACT.8.24	5	said	Simon	explicit	explicit Simon (in the clause) at ACT.8.24	εἶπε,	Δεήθητε ὑμεῖς ὑπὲρ ἐμοῦ πρὸς τὸν Κύριον, ὅπως
-ACT.8.24	19	said	Simon	carried	carried Simon (in the clause) at ACT.8.24	εἰρήκατε.	
+ACT.8.24	19	said		not-quotation	not a quotation; the things you have said. The words were spoken earlier. No quotation is introduced.	εἰρήκατε.	
 ACT.8.25	6	saying		not-quotation	not a quotation; having spoken the word of the Lord. No quotation is introduced.	λαλήσαντες	τὸν λόγον τοῦ Κυρίου, ὑπέστρεψαν εἰς Ἱερουσαλήμ, πολλάς
 ACT.8.26	4	spoke	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.8.26	ἐλάλησε	πρὸς Φίλιππον, λέγων, Ἀνάστηθι καὶ πορεύου κατὰ μεσημβρίαν
 ACT.8.26	7	saying	Aggelos	named	named Aggelos in this verse; saying continues that speaker. This word has no subject noun	λέγων,	Ἀνάστηθι καὶ πορεύου κατὰ μεσημβρίαν ἐπὶ τὴν ὁδὸν
-ACT.8.29	1	said	Dunastes	carried	carried Dunastes (in the clause) at ACT.8.27	Εἶπε	δὲ τὸ πνεῦμα τῷ Φιλίππῳ, Πρόσελθε καὶ κολλήθητι
+ACT.8.29	1	said	the Spirit	explicit	explicit the Spirit (after the speech word) at ACT.8.29	Εἶπε	δὲ τὸ πνεῦμα τῷ Φιλίππῳ, Πρόσελθε καὶ κολλήθητι
 ACT.8.30	12	said	Philippos	explicit	explicit Philippos (in the clause) at ACT.8.30	εἶπεν,	Ἆρά γε γινώσκεις ἃ ἀναγινώσκεις;
 ACT.8.31	3	said	Philippos	carried	carried Philippos (in the clause) at ACT.8.30	εἶπε,	Πῶς γὰρ ἂν δυναίμην, ἐὰν μή τις ὁδηγήσῃ
 ACT.8.34	1	answered	Eunouchos	explicit	explicit Eunouchos (in the clause) at ACT.8.34	Ἀποκριθεὶς	δὲ ὁ εὐνοῦχος τῷ Φιλίππῳ εἶπε, Δέομαί σου,
@@ -10841,16 +10841,16 @@ ACT.9.6	5	said	Jesus	carried	carried Jesus (in the clause) at ACT.9.5	εἶπε,
 ACT.9.6	23	spoke		not-quotation	not a quotation; it will be told you what you must do. No words of a speech are written on this verb.	λαληθήσεταί	σοι τί σε δεῖ ποιεῖν.
 ACT.9.10	10	said	Ananias	explicit	explicit Ananias (in the clause) at ACT.9.10	εἶπε	πρὸς αὐτὸν ὁ Κύριος ἐν ὁράματι, Ἀνανία. Ὁ
 ACT.9.10	15	said	Lord	explicit	explicit Lord (in the clause) at ACT.9.10	ἐν	ὁράματι, Ἀνανία. Ὁ δὲ εἶπεν, Ἰδοὺ ἐγώ, Κύριε.
-ACT.9.10	20	said	Lord	carried	carried Lord (in the clause) at ACT.9.10	εἶπεν,	Ἰδοὺ ἐγώ, Κύριε.
+ACT.9.10	20	said	Ananias	named	named Ananias in this verse. This word has no subject noun.	εἶπεν,	Ἰδοὺ ἐγώ, Κύριε.
 ACT.9.13	1	answered	Ananias	explicit	explicit Ananias (in the clause) at ACT.9.13	Ἀπεκρίθη	δὲ ὁ Ἀνανίας, Κύριε, ἀκήκοα ἀπὸ πολλῶν περὶ
-ACT.9.15	1	said	Ananias	carried	carried Ananias (in the clause) at ACT.9.13	Εἶπε	δὲ πρὸς αὐτὸν ὁ Κύριος, Πορεύου, ὅτι σκεῦος
+ACT.9.15	1	said	the Lord	explicit	explicit the Lord (after the speech word) at ACT.9.15	Εἶπε	δὲ πρὸς αὐτὸν ὁ Κύριος, Πορεύου, ὅτι σκεῦος
 ACT.9.17	15	said	Lord	explicit	explicit Lord (in the clause) at ACT.9.17	εἶπε,	Σαοὺλ ἀδελφέ, ὁ Κύριος ἀπέσταλκέ με, Ἰησοῦς ὁ
 ACT.9.21	7	said	all who heard	explicit	explicit all who heard (before the speech word) at ACT.9.21; they said, Is this not the one who destroyed. The men in ACT.9.7 were traveling with him	ἔλεγον,	Οὐχ οὗτός ἐστιν ὁ πορθήσας ἐν Ἱερουσαλὴμ τοὺς
 ACT.9.27	21	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλησεν	αὐτῷ, καὶ πῶς ἐν Δαμασκῷ ἐπαρρησιάσατο ἐν τῷ
 ACT.9.29	1	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλει	τε καὶ συνεζήτει πρὸς τοὺς Ἑλληνιστάς· οἱ δὲ
 ACT.9.34	2	said	Peter	explicit	explicit Peter (in the clause) at ACT.9.34	εἶπεν	αὐτῷ ὁ Πέτρος, Αἰνέα, ἰᾶταί σε Ἰησοῦς ὁ
 ACT.9.36	11	said	Tabitha	explicit	explicit Tabitha (in the clause) at ACT.9.36	λέγεται	Δορκάς· αὕτη ἦν πλήρης ἀγαθῶν ἔργων καὶ ἐλεημοσυνῶν
-ACT.9.40	16	said	Peter	carried	carried Peter (in the clause) at ACT.9.40	εἶπε,	Ταβιθά, ἀνάστηθι. Ἡ δὲ ἤνοιξε τοὺς ὀφθαλμοὺς αὐτῆς·
+ACT.9.40	16	said	Peter	explicit	explicit Peter (before the speech word) at ACT.9.40	εἶπε,	Ταβιθά, ἀνάστηθι. Ἡ δὲ ἤνοιξε τοὺς ὀφθαλμοὺς αὐτῆς·
 ACT.10.3	17	saying	an angel of God	explicit	explicit an angel of God (before the speech word) at ACT.10.3	εἰπόντα	αὐτῷ, Κορνήλιε.
 ACT.10.4	8	said	Ekatontarchos	carried	carried Ekatontarchos (in the clause) at ACT.10.1	εἶπε,	Τί ἐστι, Κύριε; Εἶπε δὲ αὐτῷ, Αἱ προσευχαί
 ACT.10.4	12	said	Proseuche	explicit	explicit Proseuche (in the clause) at ACT.10.4	Εἶπε	δὲ αὐτῷ, Αἱ προσευχαί σου καὶ αἱ ἐλεημοσύναι
@@ -10858,7 +10858,7 @@ ACT.10.6	13	spoke		not-quotation	not a quotation; the verb does not introduce a 
 ACT.10.7	7	saying		not-quotation	not a quotation; the angel who spoke to Cornelius. No new quotation is introduced.	λαλῶν	τῷ Κορνηλίῳ, φωνήσας δύο τῶν οἰκετῶν αὐτοῦ, καὶ
 ACT.10.14	4	said	Peter	explicit	explicit Peter (in the clause) at ACT.10.14	εἶπε,	Μηδαμῶς, Κύριε· ὅτι οὐδέποτε ἔφαγον πᾶν κοινὸν ἢ
 ACT.10.19	8	said	the Spirit	explicit	explicit the Spirit (after the speech word) at ACT.10.19; the Spirit said to him, Behold, three men are seeking you. Three men are inside the speech	εἶπεν	αὐτῷ τὸ πνεῦμα, Ἰδού, ἄνδρες τρεῖς ζητοῦσί σε.
-ACT.10.21	14	said	Peter	carried	carried Peter (in the clause) at ACT.10.21	εἶπεν,	Ἰδού, ἐγώ εἰμι ὃν ζητεῖτε· τίς ἡ αἰτία
+ACT.10.21	14	said	Peter	explicit	explicit Peter (before the speech word) at ACT.10.21	εἶπεν,	Ἰδού, ἐγώ εἰμι ὃν ζητεῖτε· τίς ἡ αἰτία
 ACT.10.22	3	said	Kornelios	explicit	explicit Kornelios (in the clause) at ACT.10.22	εἶπον,	Κορνήλιος ἑκατοντάρχης, ἀνὴρ δίκαιος καὶ φοβούμενος τὸν Θεόν,
 ACT.10.26	6	saying	Peter	explicit	explicit Peter (before the speech word) at ACT.10.26	λέγων,	Ἀνάστηθι· κἀγὼ αὐτὸς ἄνθρωπός εἰμι.
 ACT.10.28	1	said	Peter	named	named Peter from ACT.10.26; he said to them, You know that it is unlawful. A man in ACT.10.26 is what he said about himself. This verb has no subject noun	ἔφη	τε πρὸς αὐτούς, Ὑμεῖς ἐπίστασθε ὡς ἀθέμιτόν ἐστιν
@@ -10875,7 +10875,7 @@ ACT.11.4	8	saying	Peter	explicit	explicit Peter (before the speech word) at ACT.
 ACT.11.7	4	saying	a voice	explicit	explicit a voice (before the speech word) at ACT.11.7	λεγούσης	μοι, Ἀναστάς, Πέτρε, θῦσον καὶ φάγε.
 ACT.11.8	1	said	Peter	carried	carried Peter (in the clause) at ACT.11.4	Εἶπον	δέ, Μηδαμῶς, Κύριε· ὅτι πᾶν κοινὸν ἢ ἀκάθαρτον
 ACT.11.9	1	answered	Phone	explicit	explicit Phone (in the clause) at ACT.11.9	Ἀπεκρίθη	δέ μοι φωνὴ ἐκ δευτέρου ἐκ τοῦ οὐρανοῦ,
-ACT.11.12	1	said	God	carried	carried God (in the clause) at ACT.11.9	Εἶπε	δέ μοι τὸ πνεῦμα συνελθεῖν αὐτοῖς, μηδὲν διακρινόμενον.
+ACT.11.12	1	said		not-quotation	not a quotation; the Spirit told me to go with them. The words are an infinitive. No quotation is introduced.	Εἶπε	δέ μοι τὸ πνεῦμα συνελθεῖν αὐτοῖς, μηδὲν διακρινόμενον.
 ACT.11.13	14	saying	the angel	explicit	explicit the angel (before the speech word) at ACT.11.13	εἰπόντα	αὐτῷ, Ἀπόστειλον εἰς Ἰόππην ἄνδρας, καὶ μετάπεμψαι Σίμωνα,
 ACT.11.14	2	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλήσει	ῥήματα πρός σε, ἐν οἷς σωθήσῃ σὺ καὶ
 ACT.11.15	6	saying		not-quotation	not a quotation; as I began to speak. No quotation is introduced.	λαλεῖν,	ἐπέπεσε τὸ πνεῦμα τὸ ἅγιον ἐπ᾿ αὐτούς, ὥσπερ
@@ -10885,21 +10885,21 @@ ACT.11.19	20	saying		not-quotation	not a quotation; speaking the word to no one 
 ACT.11.20	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλουν	πρὸς τοὺς Ἑλληνιστάς, εὐαγγελιζόμενοι τὸν Κύριον Ἰησοῦν.
 ACT.12.7	20	saying	an angel of the Lord	named	named an angel of the Lord in this verse; saying continues that speaker. This word has no subject noun.	λέγων,	Ἀνάστα ἐν τάχει. Καὶ ἐξέπεσον αὐτοῦ αἱ ἁλύσεις
 ACT.12.8	1	said	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.12.8	Εἶπέ	τε ὁ ἄγγελος πρὸς αὐτόν, Περίζωσαι καὶ ὑπόδησαι
-ACT.12.8	17	said	Aggelos	carried	carried Aggelos (in the clause) at ACT.12.8	λέγει	αὐτῷ, Περιβαλοῦ τὸ ἱμάτιόν σου, καὶ ἀκολούθει μοι.
+ACT.12.8	17	said	the angel	named	named the angel in this verse. This word has no subject noun.	λέγει	αὐτῷ, Περιβαλοῦ τὸ ἱμάτιόν σου, καὶ ἀκολούθει μοι.
 ACT.12.11	7	said	Lord	explicit	explicit Lord (in the clause) at ACT.12.11	εἶπε,	Νῦν οἶδα ἀληθῶς ὅτι ἐξαπέστειλε Κύριος τὸν ἄγγελον
 ACT.12.15	5	said	Phulakterios	carried	carried Phulakterios (in the clause) at ACT.12.6	εἶπον,	Μαίνῃ. Ἡ δὲ διϊσχυρίζετο οὕτως ἔχειν. Οἱ δ᾿
 ACT.12.15	14	said	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.12.15	ἔλεγον,	Ὁ ἄγγελος αὐτοῦ ἐστιν.
 ACT.12.17	17	said	Lord	carried	carried Lord (in the clause) at ACT.12.17	Εἶπε	δέ, Ἀπαγγείλατε Ἰακώβῳ καὶ τοῖς ἀδελφοῖς ταῦτα. Καὶ
-ACT.13.2	8	said	Saulos	carried	carried Saulos (in the clause) at ACT.13.1	εἶπε	τὸ πνεῦμα τὸ ἅγιον, Ἀφορίσατε δή μοι τὸν
-ACT.13.10	1	said	Paul	carried	carried Paul (in the clause) at ACT.13.9	εἶπεν,	Ὦ πλήρης παντὸς δόλου καὶ πάσης ῥᾳδιουργίας, υἱὲ
+ACT.13.2	8	said	the Holy Spirit	explicit	explicit the Holy Spirit (after the speech word) at ACT.13.2	εἶπε	τὸ πνεῦμα τὸ ἅγιον, Ἀφορίσατε δή μοι τὸν
+ACT.13.10	1	said	Saul, who is also Paul	named	named Saul, who is also Paul in the clause just before. This word has no subject noun.	εἶπεν,	Ὦ πλήρης παντὸς δόλου καὶ πάσης ῥᾳδιουργίας, υἱὲ
 ACT.13.15	15	saying	the rulers of the synagogue	explicit	explicit the rulers of the synagogue (before the speech word) at ACT.13.15	λέγοντες,	Ἄνδρες ἀδελφοί, εἰ ἔστι λόγος ἐν ὑμῖν παρακλήσεως
 ACT.13.15	27	said	Paul	explicit	explicit Paul (in the clause) at ACT.13.16	λέγετε.	
 ACT.13.16	8	said	Paul	explicit	explicit Paul (in the clause) at ACT.13.16	εἶπεν,	Ἄνδρες Ἰσραηλῖται, καὶ οἱ φοβούμενοι τὸν Θεόν, ἀκούσατε.
-ACT.13.22	12	said	God	carried	carried God (in the clause) at ACT.13.21	εἶπε	μαρτυρήσας, Εὗρον Δαβὶδ τὸν τοῦ Ἰεσσαί, ἄνδρα κατὰ
+ACT.13.22	12	said	God	named	named God in the clause just before. This word has no subject noun.	εἶπε	μαρτυρήσας, Εὗρον Δαβὶδ τὸν τοῦ Ἰεσσαί, ἄνδρα κατὰ
 ACT.13.25	8	said	Ioannes	explicit	explicit Ioannes (in the clause) at ACT.13.25	ἔλεγε,	Τίνα με ὑπονοεῖτε εἶναι; Οὐκ εἰμὶ ἐγώ. Ἀλλ᾿
 ACT.13.34	13	said	God	carried	carried God (in the clause) at ACT.13.32	εἴρηκεν	ὅτιΔώσω ὑμῖν τὰ ὅσια Δαβὶδ τὰ πιστά.
 ACT.13.35	5	said	God	carried	carried God (in the clause) at ACT.13.32	λέγει,Οὐ	δώσεις τὸν ὅσιόν σου ἰδεῖν διαφθοράν·
-ACT.13.40	8	said	God	carried	carried God (in the clause) at ACT.13.37	εἰρημένον	ἐν τοῖς προφήταις,
+ACT.13.40	8	said		not-quotation	not a quotation; that which was spoken in the prophets. No quotation is introduced.	εἰρημένον	ἐν τοῖς προφήταις,
 ACT.13.42	15	spoke		not-quotation	not a quotation; they asked that these words be spoken to them. The words are not quoted on this verb.	λαληθῆναι	αὐτοῖς τὰ ῥήματα ταῦτα.
 ACT.13.45	15	saying		not-quotation	not a quotation; the things spoken by Paul. No quotation is introduced.	λεγομένοις,	ἀντιλέγοντες καὶ βλασφημοῦντες.
 ACT.13.46	8	said	Barnabas	explicit	explicit Barnabas (in the clause) at ACT.13.46	εἶπον,	Ὑμῖν ἦν ἀναγκαῖον πρῶτον λαληθῆναι τὸν λόγον τοῦ
@@ -10936,13 +10936,13 @@ ACT.16.35	9	saying	the magistrates	explicit	explicit the magistrates (before the
 ACT.16.37	4	said	Paul	explicit	explicit Paul (in the clause) at ACT.16.37	ἔφη	πρὸς αὐτούς, Δείραντες ἡμᾶς δημοσίᾳ, ἀκατακρίτους, ἀνθρώπους Ῥωμαίους
 ACT.17.7	13	saying		not-quotation	not a quotation; saying that there is another king. The words are an infinitive.	λέγοντες	ἕτερον εἶναι, Ἰησοῦν.
 ACT.17.7	14	saying		not-quotation	not a quotation; another. This word does not introduce a quotation.	ἕτερον	εἶναι, Ἰησοῦν.
-ACT.17.18	13	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.17.14	ἔλεγον,	Τί ἂν θέλοι ὁ σπερμολόγος οὗτος λέγειν; Οἱ
+ACT.17.18	13	said	some	explicit	explicit some (before the speech word) at ACT.17.18	ἔλεγον,	Τί ἂν θέλοι ὁ σπερμολόγος οὗτος λέγειν; Οἱ
 ACT.17.18	20	saying	Kataggeleus	explicit	explicit Kataggeleus (in the clause) at ACT.17.18	λέγειν;	Οἱ δέ, Ξένων δαιμονίων δοκεῖ καταγγελεὺς εἶναι· ὅτι
 ACT.17.19	9	saying	Adelphos	carried	carried Adelphos (in the clause) at ACT.17.14	λέγοντες,	Δυνάμεθα γνῶναι, τίς ἡ καινὴ αὕτη ἡ ὑπὸ
 ACT.17.19	19	saying		not-quotation	not a quotation; the teaching spoken by you. No quotation is introduced.	λαλουμένη	διδαχή;
 ACT.17.21	13	saying		not-quotation	not a quotation; to tell or to hear something new. No quotation is introduced.	λέγειν	τι καὶ ἀκούειν καινότερον.
-ACT.17.22	10	said	Paul	carried	carried Paul (in the clause) at ACT.17.22	ἔφη,	Ἄνδρες Ἀθηναῖοι, κατὰ πάντα ὡς δεισιδαιμονεστέρους ὑμᾶς θεωρῶ.
-ACT.17.28	16	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.17.14	εἰρήκασι,Τοῦ	γὰρ καὶ γένος ἐσμέν.
+ACT.17.22	10	said	Paul	explicit	explicit Paul (before the speech word) at ACT.17.22	ἔφη,	Ἄνδρες Ἀθηναῖοι, κατὰ πάντα ὡς δεισιδαιμονεστέρους ὑμᾶς θεωρῶ.
+ACT.17.28	16	said	some of your own poets	explicit	explicit some of your own poets (before the speech word) at ACT.17.28	εἰρήκασι,Τοῦ	γὰρ καὶ γένος ἐσμέν.
 ACT.17.32	10	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.17.14	εἶπον,	Ἀκουσόμεθά σου πάλιν περὶ τούτου.
 ACT.18.6	9	said	Paul	carried	carried Paul (in the clause) at ACT.18.5	εἶπε	πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν
 ACT.18.9	1	said	Lord	explicit	explicit Lord (in the clause) at ACT.18.9	Εἶπε	δὲ ὁ Κύριος δι᾿ ὁράματος ἐν νυκτὶ τῷ
@@ -10951,7 +10951,7 @@ ACT.18.13	1	saying	the Jews	named	named the Jews in the clause just before; sayi
 ACT.18.14	8	said	Gallion	explicit	explicit Gallion (in the clause) at ACT.18.14	εἶπεν	ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν
 ACT.18.21	4	saying	Akulas	carried	carried Akulas (in the clause) at ACT.18.18	εἰπών,	Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι
 ACT.18.25	12	spoke		not-quotation	not a quotation; Apollos was speaking and teaching the things about the Lord. The words are not written. He is named in ACT.18.24	ἐλάλει	καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος
-ACT.19.2	1	said	Akulas	carried	carried Akulas (in the clause) at ACT.18.26	εἶπε	πρὸς αὐτούς, Εἰ πνεῦμα ἅγιον ἐλάβετε πιστεύσαντες; Οἱ
+ACT.19.2	1	said	Paul	named	named Paul in the clause just before. This word has no subject noun.	εἶπε	πρὸς αὐτούς, Εἰ πνεῦμα ἅγιον ἐλάβετε πιστεύσαντες; Οἱ
 ACT.19.2	11	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	εἶπον	πρὸς αὐτόν, Ἀλλ᾿ οὐδὲ εἰ πνεῦμα ἅγιόν ἐστιν,
 ACT.19.3	1	said	Akulas	carried	carried Akulas (in the clause) at ACT.18.26	Εἶπέ	τε πρὸς αὐτούς, Εἰς τί οὖν ἐβαπτίσθητε; Οἱ
 ACT.19.3	11	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	εἶπον,	Εἰς τὸ Ἰωάννου βάπτισμα.
@@ -10960,9 +10960,9 @@ ACT.19.4	11	saying	John	named	Rowley English check 2026-12-10: Paul quoting John
 ACT.19.6	15	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλουν	τε γλώσσαις καὶ προεφήτευον.
 ACT.19.13	22	saying	seven sons of Sceva	named	named seven sons of Sceva from ACT.19.14; some of the itinerant Jewish exorcists say, We adjure you by Jesus. The next verse says seven sons of Sceva were doing this. Paul is the one they name	λέγοντες,	Ὁρκίζομεν ὑμᾶς τὸν Ἰησοῦν ὃν ὁ Παῦλος κηρύσσει.
 ACT.19.15	1	answered	the evil spirit	explicit	explicit the evil spirit (after the speech word) at ACT.19.15	Ἀποκριθὲν	δὲ τὸ πνεῦμα τὸ πονηρὸν εἶπε, Τὸν Ἰησοῦν
-ACT.19.15	7	said	Paul	carried	carried Paul (in the clause) at ACT.19.13	εἶπε,	Τὸν Ἰησοῦν γινώσκω, καὶ τὸν Παῦλον ἐπίσταμαι· ὑμεῖς
+ACT.19.15	7	said	the evil spirit	explicit	explicit the evil spirit (before the speech word) at ACT.19.15	εἶπε,	Τὸν Ἰησοῦν γινώσκω, καὶ τὸν Παῦλον ἐπίσταμαι· ὑμεῖς
 ACT.19.21	19	saying	Paul	explicit	explicit Paul (before the speech word) at ACT.19.21	εἰπὼν	ὅτι Μετὰ τὸ γενέσθαι με ἐκεῖ, δεῖ με
-ACT.19.25	9	said	Argurokopos	carried	carried Argurokopos (in the clause) at ACT.19.24	εἶπεν,	Ἄνδρες, ἐπίστασθε ὅτι ἐκ ταύτης τῆς ἐργασίας ἡ
+ACT.19.25	9	said	Demetrius	named	named Demetrius in the clause just before. This word has no subject noun.	εἶπεν,	Ἄνδρες, ἐπίστασθε ὅτι ἐκ ταύτης τῆς ἐργασίας ἡ
 ACT.19.26	21	saying	Paul	explicit	explicit Paul (before the speech word) at ACT.19.26	λέγων	ὅτι οὐκ εἰσὶ θεοὶ οἱ διὰ χειρῶν γινόμενοι.
 ACT.19.28	7	cried	Artemis	explicit	explicit Artemis (in the clause) at ACT.19.28	ἔκραζον	λέγοντες, Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
 ACT.19.28	8	saying	the craftsmen	named	Rowley English check 2026-12-10: craftsmen shouting	λέγοντες,	Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
@@ -10973,11 +10973,11 @@ ACT.20.10	9	said	Paul	explicit	explicit Paul (in the clause) at ACT.20.10	εἶ�
 ACT.20.18	6	said	Paul	carried	carried Paul (in the clause) at ACT.20.16	εἶπεν	αὐτοῖς, Ὑμεῖς ἐπίστασθε, ἀπὸ πρώτης ἡμέρας ἀφ᾿ ἧς
 ACT.20.23	10	saying	the Holy Spirit	explicit	explicit the Holy Spirit (before the speech word) at ACT.20.23	λέγον	ὅτι δεσμά με καὶ θλίψεις μένουσιν.
 ACT.20.30	7	saying		not-quotation	not a quotation; men will rise up speaking perverse things. The things are not written as their words	λαλοῦντες	διεστραμμένα, τοῦ ἀποσπᾷν τοὺς μαθητὰς ὀπίσω αὐτῶν.
-ACT.20.35	20	said	Paul	carried	carried Paul (in the clause) at ACT.20.16	εἶπε,	Μακάριόν ἐστι διδόναι μᾶλλον ἢ λαμβάνειν.
+ACT.20.35	20	said	the Lord Jesus	named	named the Lord Jesus in this verse. This word has no subject noun.	εἶπε,	Μακάριόν ἐστι διδόναι μᾶλλον ἢ λαμβάνειν.
 ACT.20.36	3	saying		not-quotation	not a quotation; when he had said these things. No new quotation is introduced.	εἰπών,	θεὶς τὰ γόνατα αὐτοῦ, σὺν πᾶσιν αὐτοῖς προσηύξατο.
-ACT.20.38	7	said	Paul	carried	carried Paul (in the clause) at ACT.20.16	εἰρήκει,	ὅτι οὐκέτι μέλλουσι τὸ πρόσωπον αὐτοῦ θεωρεῖν. Προέπεμπον
+ACT.20.38	7	said		not-quotation	not a quotation; the word which he had said. The words were spoken earlier. No quotation is introduced.	εἰρήκει,	ὅτι οὐκέτι μέλλουσι τὸ πρόσωπον αὐτοῦ θεωρεῖν. Προέπεμπον
 ACT.21.4	12	said	the disciples	named	named the disciples in this verse; they were saying to Paul through the Spirit not to go up to Jerusalem. The Spirit is the means. Paul is the one addressed	ἔλεγον	διὰ τοῦ πνεύματος, μὴ ἀναβαίνειν εἰς Ἱερουσαλήμ.
-ACT.21.11	19	said	Agabos	carried	carried Agabos (in the clause) at ACT.21.10	εἶπε,	Τάδε λέγει τὸ πνεῦμα τὸ ἅγιον, Τὸν ἄνδρα
+ACT.21.11	19	said	Agabus	named	named Agabus in the clause just before. This word has no subject noun.	εἶπε,	Τάδε λέγει τὸ πνεῦμα τὸ ἅγιον, Τὸν ἄνδρα
 ACT.21.11	21	said	Agabos	carried	carried Agabos (in the clause) at ACT.21.10	λέγει	τὸ πνεῦμα τὸ ἅγιον, Τὸν ἄνδρα οὗ ἐστιν
 ACT.21.13	1	answered	Paul	explicit	explicit Paul (in the clause) at ACT.21.13	Ἀπεκρίθη	δὲ ὁ Παῦλος, Τί ποιεῖτε κλαίοντες καὶ συνθρύπτοντές
 ACT.21.13	2	answered	Paul	explicit	explicit Paul (in the clause) at ACT.21.13	δὲ	ὁ Παῦλος, Τί ποιεῖτε κλαίοντες καὶ συνθρύπτοντές μου
@@ -10989,7 +10989,7 @@ ACT.21.28	1	cried	the Jews from Asia	named	named the Jews from Asia from ACT.21.
 ACT.21.36	7	cried	the multitude of the people	explicit	explicit the multitude of the people (before the speech word) at ACT.21.36. The multitude followed, crying, Away with him.	κρᾶζον,	Αἶρε αὐτόν.
 ACT.21.37	9	said	Paul	explicit	explicit Paul (in the clause) at ACT.21.37	λέγει	τῷ χιλιάρχῳ, Εἰ ἔξεστί μοι εἰπεῖν τι πρός
 ACT.21.37	15	saying	Paul	explicit	explicit Paul (in the clause) at ACT.21.37	εἰπεῖν	τι πρός σε; Ὁ δὲ ἔφη, Ἑλληνιστὶ γινώσκεις;
-ACT.21.37	21	said	Paul	carried	carried Paul (in the clause) at ACT.21.37	ἔφη,	Ἑλληνιστὶ γινώσκεις;
+ACT.21.37	21	said	the chief captain	named	named the chief captain in this verse. This word has no subject noun.	ἔφη,	Ἑλληνιστὶ γινώσκεις;
 ACT.21.39	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.21.39	Εἶπε	δὲ ὁ Παῦλος, Ἐγὼ ἄνθρωπος μέν εἰμι Ἰουδαῖος,
 ACT.21.39	22	saying		not-quotation	not a quotation; Permit me to speak to the people. No words of that speech are written. No speaker is stored.	λαλῆσαι	πρὸς τὸν λαόν.
 ACT.21.40	23	saying	Paul	explicit	explicit Paul (before the speech word) at ACT.21.40	λέγων,	
@@ -11008,7 +11008,7 @@ ACT.22.19	2	said	Martus	carried	carried Martus (in the clause) at ACT.22.15	ε�
 ACT.22.21	2	said	Martus	carried	carried Martus (in the clause) at ACT.22.15	εἶπε	πρός με, Πορεύου, ὅτι ἐγὼ εἰς ἔθνη μακρὰν
 ACT.22.22	13	saying	Ioudaios	carried	carried Ioudaios (in the clause) at ACT.21.27	λέγοντες,	Αἶρε ἀπὸ τῆς γῆς τὸν τοιοῦτον· οὐ γὰρ
 ACT.22.24	9	saying		not-quotation	not a quotation; saying he should be examined by scourges. No words are quoted.	εἰπὼν	μάστιξιν ἀνετάζεσθαι αὐτόν, ἵνα ἐπιγνῷ δι᾿ ἣν αἰτίαν
-ACT.22.25	7	said	Martus	carried	carried Martus (in the clause) at ACT.22.15	εἶπε	πρὸς τὸν ἑστῶτα ἑκατόνταρχον ὁ Παῦλος, Εἰ ἄνθρωπον
+ACT.22.25	7	said	Paul	explicit	explicit Paul (after the speech word) at ACT.22.25	εἶπε	πρὸς τὸν ἑστῶτα ἑκατόνταρχον ὁ Παῦλος, Εἰ ἄνθρωπον
 ACT.22.26	9	saying	the centurion	explicit	explicit the centurion (before the speech word) at ACT.22.26	λέγων,	Ὅρα τί μέλλεις ποιεῖν· ὁ γὰρ ἄνθρωπος οὗτος
 ACT.22.27	5	said	Romaios	explicit	explicit Romaios (in the clause) at ACT.22.27	εἶπεν	αὐτῷ, Λέγε μοι, εἰ σὺ Ῥωμαῖος εἶ; Ὁ
 ACT.22.27	7	said	Romaios	explicit	explicit Romaios (in the clause) at ACT.22.27	Λέγε	μοι, εἰ σὺ Ῥωμαῖος εἶ; Ὁ δὲ ἔφη,
@@ -11017,9 +11017,9 @@ ACT.22.28	1	answered	Chiliarchos	explicit	explicit Chiliarchos (in the clause) a
 ACT.22.28	15	said	Paul	explicit	explicit Paul (in the clause) at ACT.22.28	ἔφη,	Ἐγὼ δὲ καὶ γεγέννημαι.
 ACT.23.1	7	said	Paul	explicit	explicit Paul (in the clause) at ACT.23.1	εἶπεν,	Ἄνδρες ἀδελφοί, ἐγὼ πάσῃ συνειδήσει ἀγαθῇ πεπολίτευμαι τῷ
 ACT.23.3	6	said	God	explicit	explicit God (in the clause) at ACT.23.3	εἶπε,	Τύπτειν σε μέλλει ὁ Θεός, τοῖχε κεκονιαμένε· καὶ
-ACT.23.4	4	said	Ioudaios	carried	carried Ioudaios (in the clause) at ACT.21.27	εἶπον,	Τὸν ἀρχιερέα τοῦ Θεοῦ λοιδορεῖς;
+ACT.23.4	4	said	those who stood by	explicit	explicit those who stood by (before the speech word) at ACT.23.4	εἶπον,	Τὸν ἀρχιερέα τοῦ Θεοῦ λοιδορεῖς;
 ACT.23.5	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.23.5	Ἔφη	τε ὁ Παῦλος, Οὐκ ᾔδειν, ἀδελφοί, ὅτι ἐστὶν
-ACT.23.5	18	said	Archiereus	carried	carried Archiereus (in the clause) at ACT.23.5	ἐρεῖς	κακῶς.
+ACT.23.5	18	said		not-quotation	not a quotation; you shall not speak evil of a ruler of your people. The verb is inside the quotation. No quotation is introduced.	ἐρεῖς	κακῶς.
 ACT.23.6	15	cried	Paul	explicit	explicit Paul (in the clause) at ACT.23.6	ἔκραξεν	ἐν τῷ συνεδρίῳ, Ἄνδρες ἀδελφοί, ἐγὼ Φαρισαῖός εἰμι,
 ACT.23.7	4	saying		not-quotation	not a quotation; when he had spoken	λαλήσαντος,	ἐγένετο στάσις τῶν Φαρισαίων καὶ τῶν Σαδδουκαίων, καὶ
 ACT.23.8	4	said	Saddoukaios	explicit	explicit Saddoukaios (in the clause) at ACT.23.8	λέγουσι	μὴ εἶναι ἀνάστασιν, μηδὲ ἄγγελον, μήτε πνεῦμα· Φαρισαῖοι
@@ -11027,36 +11027,36 @@ ACT.23.9	14	saying	the scribes of the Pharisees' party	explicit	explicit the scr
 ACT.23.9	25	spoke	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.23.9	ἐλάλησεν	αὐτῷ ἢ ἄγγελος, μὴ θεομαχῶμεν.
 ACT.23.11	9	said	Lord	explicit	explicit Lord (in the clause) at ACT.23.11	εἶπε,	Θάρσει Παῦλε· ὡς γὰρ διεμαρτύρω τὰ περὶ ἐμοῦ
 ACT.23.12	11	saying		not-quotation	not a quotation; saying neither to eat nor to drink. The words are infinitives.	λέγοντες	μήτε φαγεῖν μήτε πιεῖν ἕως οὗ ἀποκτείνωσι τὸν
-ACT.23.14	8	said	Grammateus	carried	carried Grammateus (in the clause) at ACT.23.9	εἶπον,	Ἀναθέματι ἀνεθεματίσαμεν ἑαυτούς, μηδενὸς γεύσασθαι ἕως οὗ ἀποκτείνωμεν
+ACT.23.14	8	said	those who made this conspiracy	named	named those who made this conspiracy in the clause just before. This word has no subject noun.	εἶπον,	Ἀναθέματι ἀνεθεματίσαμεν ἑαυτούς, μηδενὸς γεύσασθαι ἕως οὗ ἀποκτείνωμεν
 ACT.23.17	8	said	Paul	explicit	explicit Paul (in the clause) at ACT.23.17	ἔφη,	Τὸν νεανίαν τοῦτον ἀπάγαγε πρὸς τὸν χιλίαρχον· ἔχει
 ACT.23.18	11	said	Desmios	explicit	explicit Desmios (in the clause) at ACT.23.18	φησιν,	Ὁ δέσμιος Παῦλος προσκαλεσάμενός με ἠρώτησε τοῦτον τὸν
 ACT.23.18	26	saying		not-quotation	not a quotation; The young man has something to say to you. No words are written. No speaker is stored.	λαλῆσαί	σοι.
 ACT.23.20	1	said	Ioudaios	explicit	explicit Ioudaios (in the clause) at ACT.23.20	Εἶπε	δὲ ὅτι Οἱ Ἰουδαῖοι συνέθεντο τοῦ ἐρωτῆσαί σε,
-ACT.23.23	7	said	Chiliarchos	carried	carried Chiliarchos (in the clause) at ACT.23.22	εἶπεν,	Ἑτοιμάσατε στρατιώτας διακοσίους ὅπως πορευθῶσιν ἕως Καισαρείας, καὶ
+ACT.23.23	7	said	the chief captain	named	named the chief captain in the clause just before. This word has no subject noun.	εἶπεν,	Ἑτοιμάσατε στρατιώτας διακοσίους ὅπως πορευθῶσιν ἕως Καισαρείας, καὶ
 ACT.23.30	21	saying		not-quotation	not a quotation; commanding the accusers to speak. No quotation is introduced.	λέγειν	τὰ πρὸς αὐτὸν ἐπὶ σοῦ. Ἔρρωσο.
 ACT.23.35	3	said	Kategoros	explicit	explicit Kategoros (in the clause) at ACT.23.35	ἔφη,	ὅταν καὶ οἱ κατήγοροί σου παραγένωνται. Ἐκέλευσέ τε
 ACT.24.2	8	saying	Tertullus	explicit	explicit Tertullus (before the speech word) at ACT.24.2	λέγων,	Πολλῆς εἰρήνης τυγχάνοντες διὰ σοῦ, καὶ κατορθωμάτων γινομένων
 ACT.24.10	1	answered	Paul	explicit	explicit Paul (in the clause) at ACT.24.10	Ἀπεκρίθη	δὲ ὁ Παῦλος, νεύσαντος αὐτῷ τοῦ ἡγεμόνος λέγειν,
 ACT.24.10	9	saying	Paul	explicit	explicit Paul (in the clause) at ACT.24.10	λέγειν,	Ἐκ πολλῶν ἐτῶν ὄντα σε κριτὴν τῷ ἔθνει
-ACT.24.14	10	said	Ioudaios	carried	carried Ioudaios (in the clause) at ACT.24.9	λέγουσιν	αἵρεσιν, οὕτω λατρεύω τῷ πατρῴῳ Θεῷ, πιστεύων πᾶσι
-ACT.24.20	4	said	Ioudaios	carried	carried Ioudaios (in the clause) at ACT.24.9	εἰπάτωσαν,	εἴ τι εὗρον ἐν ἐμοὶ ἀδίκημα, στάντος μου
+ACT.24.14	10	said		not-quotation	not a quotation; which they call a sect. No quotation is introduced.	λέγουσιν	αἵρεσιν, οὕτω λατρεύω τῷ πατρῴῳ Θεῷ, πιστεύων πᾶσι
+ACT.24.20	4	said		not-quotation	not a quotation; let them say whether they found any wrong. No quotation is introduced.	εἰπάτωσαν,	εἴ τι εὗρον ἐν ἐμοὶ ἀδίκημα, στάντος μου
 ACT.24.21	7	cried	Paul	named	Rowley English check 2026-12-10: Paul speaking	ἔκραξα	ἑστὼς ἐν αὐτοῖς, ὅτι Περὶ ἀναστάσεως νεκρῶν ἐγὼ
 ACT.24.22	14	saying	Felix	explicit	explicit Felix (before the speech word) at ACT.24.22	εἰπών,	Ὅταν Λυσίας ὁ χιλίαρχος καταβῇ, διαγνώσομαι τὰ καθ᾿
 ACT.24.25	18	answered	Phelix	explicit	explicit Phelix (in the clause) at ACT.24.25	ἀπεκρίθη,	Τὸ νῦν ἔχον πορεύου· καιρὸν δὲ μεταλαβὼν μετακαλέσομαί
 ACT.25.4	5	answered	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.4	ἀπεκρίθη,	τηρεῖσθαι τὸν Παῦλον ἐν Καισαρείᾳ, ἑαυτὸν δὲ μέλλειν
-ACT.25.5	5	said	Phestos	carried	carried Phestos (in the clause) at ACT.25.4	ὑμῖν,	φησί, συγκαταβάντες, εἴ τι ἐστὶν ἐν τῷ ἀνδρὶ
-ACT.25.5	6	said	Phestos	carried	carried Phestos (in the clause) at ACT.25.4	φησί,	συγκαταβάντες, εἴ τι ἐστὶν ἐν τῷ ἀνδρὶ τούτῳ,
+ACT.25.5	5	said		not-quotation	not a quotation; the word is you. The speech word is the next word. No quotation is introduced.	ὑμῖν,	φησί, συγκαταβάντες, εἴ τι ἐστὶν ἐν τῷ ἀνδρὶ
+ACT.25.5	6	said	Festus	named	named Festus in the clause just before. This word has no subject noun.	φησί,	συγκαταβάντες, εἴ τι ἐστὶν ἐν τῷ ἀνδρὶ τούτῳ,
 ACT.25.9	9	answered	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.9	ἀποκριθεὶς	τῷ Παύλῳ εἶπε, Θέλεις εἰς Ἱεροσόλυμα ἀναβάς, ἐκεῖ
 ACT.25.9	12	said	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.9	εἶπε,	Θέλεις εἰς Ἱεροσόλυμα ἀναβάς, ἐκεῖ περὶ τούτων κρίνεσθαι
 ACT.25.10	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.25.10	Εἶπε	δὲ ὁ Παῦλος, Ἐπὶ τοῦ βήματος Καίσαρος ἑστώς
 ACT.25.12	8	answered	Festus	named	Rowley English check 2026-12-10: Festus answering Paul	ἀπεκρίθη,	Καίσαρα ἐπικέκλησαι; Ἐπὶ Καίσαρα πορεύσῃ.
 ACT.25.14	16	saying	Festus	explicit	explicit Festus (before the speech word) at ACT.25.14	λέγων,	Ἀνήρ τίς ἐστι καταλελειμμένος ὑπὸ Φήλικος δέσμιος,
 ACT.25.16	3	answered	Festus	named	Rowley English check 2026-12-10: Festus recounting his answer	ἀπεκρίθην,	ὅτι οὐκ ἔστιν ἔθος Ῥωμαίοις χαρίζεσθαί τινα ἄνθρωπον
-ACT.25.20	9	said	Paul	carried	carried Paul (in the clause) at ACT.25.19	ἔλεγον,	εἰ βούλοιτο πορεύεσθαι εἰς Ἱερουσαλήμ, κἀκεῖ κρίνεσθαι περὶ
-ACT.25.22	6	said	Agrippas	carried	carried Agrippas (in the clause) at ACT.25.22	ἔφη,	Ἐβουλόμην καὶ αὐτὸς τοῦ ἀνθρώπου ἀκοῦσαι. Ὁ δέ,
-ACT.25.22	16	said	Agrippas	carried	carried Agrippas (in the clause) at ACT.25.22	φησίν,	ἀκούσῃ αὐτοῦ.
+ACT.25.20	9	said		not-quotation	not a quotation; I asked whether he were willing to go. No quotation is introduced.	ἔλεγον,	εἰ βούλοιτο πορεύεσθαι εἰς Ἱερουσαλήμ, κἀκεῖ κρίνεσθαι περὶ
+ACT.25.22	6	said	Agrippa	explicit	explicit Agrippa (before the speech word) at ACT.25.22	ἔφη,	Ἐβουλόμην καὶ αὐτὸς τοῦ ἀνθρώπου ἀκοῦσαι. Ὁ δέ,
+ACT.25.22	16	said	Festus	named	named Festus in this verse. This word has no subject noun.	φησίν,	ἀκούσῃ αὐτοῦ.
 ACT.25.24	2	said	Phestos	explicit	explicit Phestos (in the clause) at ACT.25.24	φησιν	ὁ Φῆστος, Ἀγρίππα βασιλεῦ, καὶ πάντες οἱ συμπαρόντες
-ACT.26.1	6	said	Agrippas	carried	carried Agrippas (in the clause) at ACT.26.1	ἔφη,	Ἐπιτρέπεταί σοι ὑπὲρ σεαυτοῦ λέγειν. Τότε ὁ Παῦλος
+ACT.26.1	6	said	Agrippa	explicit	explicit Agrippa (before the speech word) at ACT.26.1	ἔφη,	Ἐπιτρέπεταί σοι ὑπὲρ σεαυτοῦ λέγειν. Τότε ὁ Παῦλος
 ACT.26.1	11	saying	Paul	explicit	explicit Paul (in the clause) at ACT.26.1	λέγειν.	Τότε ὁ Παῦλος ἀπελογεῖτο, ἐκτείνας τὴν χεῖρα,
 ACT.26.14	10	saying		not-quotation	not a quotation; a voice speaking to me. The quotation is on the next saying.	λαλοῦσαν	πρός με καὶ λέγουσαν τῇ Ἑβραΐδι διαλέκτῳ, Σαούλ,
 ACT.26.14	14	saying	a voice	explicit	explicit a voice (before the speech word) at ACT.26.14	λέγουσαν	τῇ Ἑβραΐδι διαλέκτῳ, Σαούλ, Σαούλ, τί με διώκεις;
@@ -11065,9 +11065,9 @@ ACT.26.15	9	said	Jesus	explicit	explicit Jesus (in the clause) at ACT.26.15	ε�
 ACT.26.22	20	saying		not-quotation	not a quotation; saying nothing beyond what the prophets spoke. No quotation is introduced.	λέγων	ὧν τε οἱ προφῆται ἐλάλησαν μελλόντων γίνεσθαι καὶ
 ACT.26.22	25	spoke	Moses	explicit	explicit Moses (in the clause) at ACT.26.22	ἐλάλησαν	μελλόντων γίνεσθαι καὶ Μωσῆς,
 ACT.26.24	10	said	Phestos	explicit	explicit Phestos (in the clause) at ACT.26.24	ἔφη,	Μαίνῃ, Παῦλε· τὰ πολλά σε γράμματα εἰς μανίαν
-ACT.26.25	5	said	Phestos	carried	carried Phestos (in the clause) at ACT.26.24	φησί,	κράτιστε Φῆστε, ἀλλ᾿ ἀληθείας καὶ σωφροσύνης ῥήματα ἀποφθέγγομαι.
+ACT.26.25	5	said	Paul	named	named Paul in the clause just before. This word has no subject noun.	φησί,	κράτιστε Φῆστε, ἀλλ᾿ ἀληθείας καὶ σωφροσύνης ῥήματα ἀποφθέγγομαι.
 ACT.26.26	11	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλῶ·	λανθάνειν γὰρ αὐτόν τι τούτων οὐ πείθομαι οὐδέν·
-ACT.26.28	7	said	Agrippas	carried	carried Agrippas (in the clause) at ACT.26.28	ἔφη,	Ἐν ὀλίγῳ με πείθεις Χριστιανὸν γενέσθαι.
+ACT.26.28	7	said	Agrippa	explicit	explicit Agrippa (before the speech word) at ACT.26.28	ἔφη,	Ἐν ὀλίγῳ με πείθεις Χριστιανὸν γενέσθαι.
 ACT.26.29	4	said	Paul	explicit	explicit Paul (in the clause) at ACT.26.29	εἶπεν,	Εὐξαίμην ἂν τῷ Θεῷ, καὶ ἐν ὀλίγῳ καὶ
 ACT.26.30	3	saying		not-quotation	not a quotation; when he had said these things. No new quotation is introduced.	εἰπόντος	αὐτοῦ, ἀνέστη ὁ βασιλεὺς καὶ ὁ ἡγεμών, ἥ
 ACT.26.31	3	spoke	the king and the governor and Bernice and those sitting with them	named	named the king and the governor and Bernice and those sitting with them; they rose, from ACT.26.30, and when they had withdrawn they spoke to one another, saying, This man does nothing worthy of death. This word has no subject noun.	ἐλάλουν	πρὸς ἀλλήλους, λέγοντες ὅτι Οὐδὲν θανάτου ἄξιον ἢ
@@ -11075,15 +11075,15 @@ ACT.26.31	6	saying	the king and the governor and Bernice and those sitting with 
 ACT.26.32	5	said	Agrippa	explicit	explicit Agrippa (before the speech word) at ACT.26.32; Agrippa said to Festus, This man could have been released. This man is inside the speech	ἔφη,	Ἀπολελύσθαι ἐδύνατο ὁ ἄνθρωπος οὗτος, εἰ μὴ ἐπεκέκλητο
 ACT.27.10	1	saying	Paul	named	named Paul in the clause just before; saying continues that speaker. This word has no subject noun.	λέγων	αὐτοῖς, Ἄνδρες, θεωρῶ ὅτι μετὰ ὕβρεως καὶ πολλῆς
 ACT.27.11	16	saying		not-quotation	not a quotation; the things said by Paul. No quotation is introduced.	λεγομένοις.	
-ACT.27.21	12	said	Paul	carried	carried Paul (in the clause) at ACT.27.21	εἶπεν,	Ἔδει μέν, ὦ ἄνδρες, πειθαρχήσαντάς μοι μὴ ἀνάγεσθαι
+ACT.27.21	12	said	Paul	explicit	explicit Paul (before the speech word) at ACT.27.21	εἶπεν,	Ἔδει μέν, ὦ ἄνδρες, πειθαρχήσαντάς μοι μὴ ἀνάγεσθαι
 ACT.27.24	1	saying	an angel of God	named	named an angel of God in the clause just before; saying continues that speaker. This word has no subject noun.	λέγων,	Μὴ φοβοῦ, Παῦλε· Καίσαρί σε δεῖ παραστῆναι· καὶ
 ACT.27.25	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λελάληταί	μοι.
 ACT.27.31	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.27.31	εἶπεν	ὁ Παῦλος τῷ ἑκατοντάρχῃ καὶ τοῖς στρατιώταις, Ἐὰν
 ACT.27.33	13	saying	Paul	explicit	explicit Paul (before the speech word) at ACT.27.33	λέγων,	Τεσσαρεσκαιδεκάτην σήμερον ἡμέραν προσδοκῶντες ἄσιτοι διατελεῖτε, μηδὲν προσλαβόμενοι.
 ACT.27.35	1	saying		not-quotation	not a quotation; when he had said these things. No new quotation is introduced.	Εἰπὼν	δὲ ταῦτα, καὶ λαβὼν ἄρτον, εὐχαρίστησε τῷ Θεῷ
 ACT.28.4	13	said	Phoneus	explicit	explicit Phoneus (in the clause) at ACT.28.4	ἔλεγον	πρὸς ἀλλήλους, Πάντως φονεύς ἐστιν ὁ ἄνθρωπος οὗτος,
-ACT.28.6	24	said	Stratiotes	carried	carried Stratiotes (in the clause) at ACT.27.32	ἔλεγον	θεὸν αὐτὸν εἶναι.
-ACT.28.17	17	said	Ekatontarchos	carried	carried Ekatontarchos (in the clause) at ACT.28.16	ἔλεγε	πρὸς αὐτούς, Ἄνδρες ἀδελφοί, ἐγὼ οὐδὲν ἐναντίον ποιήσας
+ACT.28.6	24	said		not-quotation	not a quotation; they said that he was a god. The words are an infinitive. No quotation is introduced.	ἔλεγον	θεὸν αὐτὸν εἶναι.
+ACT.28.17	17	said	Paul	named	named Paul in this verse. This word has no subject noun.	ἔλεγε	πρὸς αὐτούς, Ἄνδρες ἀδελφοί, ἐγὼ οὐδὲν ἐναντίον ποιήσας
 ACT.28.21	5	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.28.15	εἶπον,	Ἡμεῖς οὔτε γράμματα περὶ σοῦ ἐδεξάμεθα ἀπὸ τῆς
 ACT.28.21	22	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλησέ	τι περὶ σοῦ πονηρόν.
 ACT.28.24	6	saying		not-quotation	not a quotation; the things spoken. No quotation is introduced.	λεγομένοις,	οἱ δὲ ἠπίστουν.
@@ -11399,35 +11399,35 @@ REV.1.8	11	said	Lord	explicit	explicit Lord (in the clause) at REV.1.8	λέγε�
 REV.1.11	1	saying	a loud voice	named	named a loud voice in the clause just before; saying continues that speaker. This word has no subject noun.	λεγούσης,	Ἐγώ εἰμι τὸ Α καὶ τὸ Ω, ὁ
 REV.1.12	7	spoke		not-quotation	not a quotation; he spoke with him. No words of a speech are written on this verb.	ἐλάλησε	μετ᾿ ἐμοῦ. Καὶ ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς,
 REV.1.17	20	saying	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγων	μοι, Μὴ φοβοῦ· ἐγώ εἰμι ὁ πρῶτος καὶ
-REV.2.1	8	said	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγει	ὁ κρατῶν τοὺς ἑπτὰ ἀστέρας ἐν τῇ δεξιᾷ
-REV.2.7	8	said	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγει	ταῖς ἐκκλησίαις. Τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἐκ
-REV.2.8	9	said	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγει	ὁ πρῶτος καὶ ὁ ἔσχατος, ὃς ἐγένετο νεκρὸς
+REV.2.1	8	said	he who holds the seven stars in his right hand, who walks among the seven golden lampstands	explicit	explicit he who holds the seven stars in his right hand, who walks among the seven golden lampstands (after the speech word) at REV.2.1	λέγει	ὁ κρατῶν τοὺς ἑπτὰ ἀστέρας ἐν τῇ δεξιᾷ
+REV.2.7	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις. Τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἐκ
+REV.2.8	9	said	the first and the last, who became dead and lived	explicit	explicit the first and the last, who became dead and lived (after the speech word) at REV.2.8	λέγει	ὁ πρῶτος καὶ ὁ ἔσχατος, ὃς ἐγένετο νεκρὸς
 REV.2.9	18	saying		not-quotation	not a quotation; those who say they are Jews. The words are an infinitive.	λεγόντων	Ἰουδαίους εἶναι ἑαυτούς, καὶ οὐκ εἰσίν, ἀλλὰ συναγωγὴ
-REV.2.11	8	said	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγει	ταῖς ἐκκλησίαις. Ὁ νικῶν οὐ μὴ ἀδικηθῇ ἐκ
-REV.2.12	10	said	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγει	ὁ ἔχων τὴν ῥομφαίαν τὴν δίστομον τὴν ὀξεῖαν·
-REV.2.17	8	said	Martus	carried	carried Martus (in the clause) at REV.2.13	λέγει	ταῖς ἐκκλησίαις. Τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἀπὸ
+REV.2.11	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις. Ὁ νικῶν οὐ μὴ ἀδικηθῇ ἐκ
+REV.2.12	10	said	he who has the sharp two-edged sword	explicit	explicit he who has the sharp two-edged sword (after the speech word) at REV.2.12	λέγει	ὁ ἔχων τὴν ῥομφαίαν τὴν δίστομον τὴν ὀξεῖαν·
+REV.2.17	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις. Τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἀπὸ
 REV.2.18	10	said	the Son of God	explicit	explicit the Son of God (after the speech word) at REV.2.18	λέγει	ὁ υἱὸς τοῦ Θεοῦ, ὁ ἔχων τοὺς ὀφθαλμοὺς
 REV.2.20	12	saying	Jezebel	explicit	explicit Jezebel (before the speech word) at REV.2.20; who calls herself a prophetess	λέγουσαν	ἑαυτὴν προφῆτιν, διδάσκειν καὶ πλανᾶσθαι ἐμοὺς δούλους πορνεῦσαι
 REV.2.24	3	said	the Son of God	carried	carried the Son of God (after the speech word) at REV.2.18; but to you I say	λέγω	καὶ λοιποῖς τοῖς ἐν Θυατείροις, ὅσοι οὐκ ἔχουσι
-REV.2.24	24	said	Pous	carried	carried Pous (in the clause) at REV.2.18	λέγουσιν,	οὐ βαλῶ ἐφ᾿ ὑμᾶς ἄλλο βάρος.
+REV.2.24	24	said		not-quotation	not a quotation; as they say. No quotation is introduced.	λέγουσιν,	οὐ βαλῶ ἐφ᾿ ὑμᾶς ἄλλο βάρος.
 REV.2.29	8	said	the Spirit	explicit	explicit the Spirit (before the speech word) at REV.2.29	λέγει	ταῖς ἐκκλησίαις.
 REV.3.1	10	said	he who has the seven spirits of God and the seven stars	explicit	explicit he who has the seven spirits of God and the seven stars (after the speech word) at REV.3.1	λέγει	ὁ ἔχων τὰ ἑπτὰ πνεύματα τοῦ Θεοῦ καὶ
-REV.3.6	8	said	Kleptes	carried	carried Kleptes (in the clause) at REV.3.3	λέγει	ταῖς ἐκκλησίαις.
-REV.3.7	10	said	Kleptes	carried	carried Kleptes (in the clause) at REV.3.3	λέγει	ὁ ἅγιος, ὁ ἀληθινός, ὁ ἔχων τὴν κλεῖδα
+REV.3.6	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις.
+REV.3.7	10	said	the holy one, the true one, who has the key of David, who opens and no one shuts, and shuts and no one opens	explicit	explicit the holy one, the true one, who has the key of David, who opens and no one shuts, and shuts and no one opens (after the speech word) at REV.3.7	λέγει	ὁ ἅγιος, ὁ ἀληθινός, ὁ ἔχων τὴν κλεῖδα
 REV.3.9	9	saying		not-quotation	not a quotation; those who say they are Jews. The words are an infinitive.	λεγόντων	ἑαυτοὺς Ἰουδαίους εἶναι, καὶ οὐκ εἰσίν, ἀλλὰ ψεύδονται·
-REV.3.13	8	said	Kleptes	carried	carried Kleptes (in the clause) at REV.3.3	λέγει	ταῖς ἐκκλησίαις.
+REV.3.13	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις.
 REV.3.14	9	said	Martus	explicit	explicit Martus (in the clause) at REV.3.14	λέγει	ὁ Ἀμήν, ὁ μάρτυς ὁ πιστὸς καὶ ἀληθινός,
 REV.3.17	2	said	Martus	carried	carried Martus (in the clause) at REV.3.14	λέγεις	ὅτι Πλούσιός εἰμι, καὶ πεπλούτηκα, καὶ οὐδενὸς χρείαν
-REV.3.22	8	said	Ptochos	carried	carried Ptochos (in the clause) at REV.3.17	λέγει	ταῖς ἐκκλησίαις.
+REV.3.22	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις.
 REV.4.1	20	saying		not-quotation	not a quotation; a voice speaking with me. The quotation is on the next saying.	λαλούσης	μετ᾿ ἐμοῦ, λέγουσα, Ἀνάβα ὧδε, καὶ δείξω σοι
 REV.4.1	23	saying	the first voice	explicit	explicit the first voice (before the speech word) at REV.4.1	λέγουσα,	Ἀνάβα ὧδε, καὶ δείξω σοι ἃ δεῖ γενέσθαι
 REV.4.8	23	saying	the four living creatures	explicit	explicit the four living creatures (before the speech word) at REV.4.8; they say, Holy, holy, holy. A face as a man in REV.4.7 is the third creature	λέγοντα,Ἅγιος,	ἅγιος, ἅγιος, Κύριος ὁ Θεὸς ὁ παντοκράτωρ,ὁ ἦν
 REV.4.10	30	saying	the twenty-four elders	explicit	explicit the twenty-four elders (before the speech word) at REV.4.10	λέγοντες,	
-REV.5.5	6	said	O	carried	carried O (in the clause) at REV.4.8	λέγει	μοι, Μὴ κλαῖε· ἰδού, ἐνίκησεν ὁ λέων ὁ
+REV.5.5	6	said	one of the elders	explicit	explicit one of the elders (before the speech word) at REV.5.5	λέγει	μοι, Μὴ κλαῖε· ἰδού, ἐνίκησεν ὁ λέων ὁ
 REV.5.9	5	saying	the four living creatures and the twenty-four elders	named	named the four living creatures and the twenty-four elders in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες,Ἄξιος	εἶ λαβεῖν τὸ βιβλίον,καὶ ἀνοῖξαι τὰς σφραγῖδας αὐτοῦ·ὅτι
 REV.5.12	1	saying	many angels, and the living creatures, and the elders	named	named many angels, and the living creatures, and the elders in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες	φωνῇ μεγάλῃ,Ἄξιόν ἐστι τὸ ἀρνίον τὸ ἐσφαγμένονλαβεῖν τὴν
 REV.5.13	29	saying	every creature	explicit	explicit every creature (before the speech word) at REV.5.13	λέγοντας,Τῷ	καθημένῳ ἐπὶ τοῦ θρόνου καὶ τῷ ἀρνίῳἡ εὐλογία
-REV.5.14	5	said	Kai	carried	carried Kai (in the clause) at REV.5.10	ἔλεγον,	Ἀμήν. Καὶ οἱ εἰκοσιτέσσαρες πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν
+REV.5.14	5	said	the four living creatures	explicit	explicit the four living creatures (before the speech word) at REV.5.14	ἔλεγον,	Ἀμήν. Καὶ οἱ εἰκοσιτέσσαρες πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν
 REV.6.1	18	saying	one of the four living creatures	explicit	explicit one of the four living creatures (before the speech word) at REV.6.1	λέγοντος,	ὡς φωνῆς βροντῆς, Ἔρχου καὶ βλέπε.
 REV.6.3	11	saying	the second living creature	explicit	explicit the second living creature (before the speech word) at REV.6.3	λέγοντος,	Ἔρχου καὶ βλέπε.
 REV.6.5	11	saying	the third living creature	explicit	explicit the third living creature (before the speech word) at REV.6.5	λέγοντος,	Ἔρχου καὶ βλέπε. Καὶ εἶδον, καὶ ἰδού, ἵππος
@@ -11436,7 +11436,7 @@ REV.6.7	13	saying	the voice of the fourth living creature	explicit	explicit the 
 REV.6.10	2	cried	the souls of those who had been slain	named	named the souls of those who had been slain from REV.6.9; they cried with a loud voice, saying, How long, O Lord. This word has no subject noun.	ἔκραζον	φωνῇ μεγάλῃ, λέγοντες, Ἕως πότε, ὁ δεσπότης, ὁ
 REV.6.10	5	saying	the souls of those who had been slain	named	named the souls of those who had been slain in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες,	Ἕως πότε, ὁ δεσπότης, ὁ ἅγιος καὶ ὁ
 REV.6.11	7	said	Stole	explicit	explicit Stole (in the clause) at REV.6.11	ἐρρέθη	αὐτοῖς ἵνα ἀναπαύσωνται ἔτι χρόνον μικρόν, ἕως οὗ
-REV.6.16	2	said	Megistan	carried	carried Megistan (in the clause) at REV.6.15	λέγουσι	τοῖς ὄρεσι καὶ ταῖς πέτραις, Πέσετε ἐφ᾿ ἡμᾶς,
+REV.6.16	2	said	the kings of the earth and the great men and the rich and the chief captains and the mighty and every slave and every free man	named	named the kings of the earth and the great men and the rich and the chief captains and the mighty and every slave and every free man in the clause just before. This word has no subject noun.	λέγουσι	τοῖς ὄρεσι καὶ ταῖς πέτραις, Πέσετε ἐφ᾿ ἡμᾶς,
 REV.7.2	14	cried		not-quotation	not a quotation; cried out, and no words of a speech are written on this verb.	ἔκραξε	φωνῇ μεγάλῃ τοῖς τέσσαρσιν ἀγγέλοις, οἷς ἐδόθη αὐτοῖς
 REV.7.3	1	saying	another angel	named	named another angel in the clause just before; saying continues that speaker. This word has no subject noun.	λέγων,	Μὴ ἀδικήσητε τὴν γῆν, μήτε τὴν θάλασσαν, μήτε
 REV.7.10	2	cried	a great multitude	named	named a great multitude from REV.7.9; they cried with a loud voice, saying, Salvation belongs to our God. This word has no subject noun.	κράζοντες	φωνῇ μεγάλῃ, λέγοντες, Ἡ σωτηρία τῷ Θεῷ ἡμῶν
@@ -11446,9 +11446,9 @@ REV.7.13	2	answered	one of the elders	explicit	explicit one of the elders (after
 REV.7.13	7	saying	one of the elders	explicit	explicit one of the elders (before the speech word) at REV.7.13	λέγων	μοι, Οὗτοι οἱ περιβεβλημένοι τὰς στολὰς τὰς λευκάς,
 REV.7.14	2	said	Ochlos	carried	carried Ochlos (in the clause) at REV.7.9	εἴρηκα	αὐτῷ, Κύριε, σὺ οἶδας. Καὶ εἶπέ μοι, Οὗτοί
 REV.7.14	8	said	Ochlos	carried	carried Ochlos (in the clause) at REV.7.9	εἶπέ	μοι, Οὗτοί εἰσιν οἱ ἐρχόμενοι ἐκ τῆς θλίψεως
-REV.8.11	6	said	Aster	carried	carried Aster (in the clause) at REV.8.10	λέγεται	Ἄψινθος· καὶ γίνεται τὸ τρίτον τῶν ὑδάτων εἰς
+REV.8.11	6	said		not-quotation	not a quotation; the star is called Wormwood. No quotation is introduced.	λέγεται	Ἄψινθος· καὶ γίνεται τὸ τρίτον τῶν ὑδάτων εἰς
 REV.8.13	10	saying	an angel	explicit	explicit an angel (before the speech word) at REV.8.13	λέγοντος	φωνῇ μεγάλῃ, Οὐαί, οὐαί, οὐαὶ τοῖς κατοικοῦσιν ἐπὶ
-REV.9.4	2	said	Aer	carried	carried Aer (in the clause) at REV.9.2	ἐρρέθη	αὐταῖς ἵνα μὴ ἀδικήσωσι τὸν χόρτον τῆς γῆς,
+REV.9.4	2	said		not-quotation	not a quotation; it was said to them that they should not hurt the grass. No quotation is introduced.	ἐρρέθη	αὐταῖς ἵνα μὴ ἀδικήσωσι τὸν χόρτον τῆς γῆς,
 REV.9.14	1	saying	a voice	named	named a voice in the clause just before; saying continues that speaker. This word has no subject noun.	λέγουσαν	τῷ ἕκτῳ ἀγγέλῳ ὃς εἶχε τὴν σάλπιγγα, Λῦσον
 REV.10.3	2	cried	Leon	explicit	explicit Leon (in the clause) at REV.10.3	ἔκραξε	φωνῇ μεγάλῃ ὥσπερ λέων μυκᾶται· καὶ ὅτε ἔκραξεν,
 REV.10.3	10	cried	Bronte	explicit	explicit Bronte (in the clause) at REV.10.3	ἔκραξεν,	ἐλάλησαν αἱ ἑπτὰ βρονταὶ τὰς ἑαυτῶν φωνάς.
@@ -11459,7 +11459,7 @@ REV.10.4	22	spoke	Bronte	explicit	explicit Bronte (in the clause) at REV.10.4	�
 REV.10.8	10	saying		not-quotation	not a quotation; the voice speaking with me. The quotation is on the next saying.	λαλοῦσα	μετ᾿ ἐμοῦ, καὶ λέγουσα, Ὕπαγε, λάβε τὸ βιβλαρίδιον
 REV.10.8	14	saying	the voice	explicit	explicit the voice (before the speech word) at REV.10.8	λέγουσα,	Ὕπαγε, λάβε τὸ βιβλαρίδιον τὸ ἠνεῳγμένον ἐν τῇ
 REV.10.9	6	saying	Chronos	carried	carried Chronos (in the clause) at REV.10.6	λέγων	αὐτῷ, Δός μοι τὸ βιβλαρίδιον. Καὶ λέγει μοι,
-REV.10.9	13	said	Chronos	carried	carried Chronos (in the clause) at REV.10.6	λέγει	μοι, Λάβε καὶ κατάφαγε αὐτό· καὶ πικρανεῖ σου
+REV.10.9	13	said	the angel	named	named the angel in this verse. This word has no subject noun.	λέγει	μοι, Λάβε καὶ κατάφαγε αὐτό· καὶ πικρανεῖ σου
 REV.10.11	2	said	Chronos	carried	carried Chronos (in the clause) at REV.10.6	λέγει	μοι, Δεῖ σε πάλιν προφητεῦσαι ἐπὶ λαοῖς καὶ
 REV.11.1	11	saying	the angel	explicit	explicit the angel (before the speech word) at REV.11.1	λέγων,	Ἔγειραι, καὶ μέτρησον τὸν ναὸν τοῦ Θεοῦ, καὶ
 REV.11.12	8	saying	a loud voice from heaven	explicit	explicit a loud voice from heaven (before the speech word) at REV.11.12	λέγουσαν	αὐτοῖς, Ἀνάβητε ὧδε. Καὶ ἀνέβησαν εἰς τὸν οὐρανὸν
@@ -11476,7 +11476,7 @@ REV.14.7	1	saying	another angel	named	named another angel in the clause just bef
 REV.14.8	5	saying	another angel	explicit	explicit another angel (before the speech word) at REV.14.8	λέγων,	Ἔπεσεν ἔπεσε Βαβυλὼν ἡ πόλις ἡ μεγάλη, ὅτι
 REV.14.9	6	saying	a third angel	explicit	explicit a third angel (before the speech word) at REV.14.9	λέγων	ἐν φωνῇ μεγάλῃ, Εἴ τις τὸ θηρίον προσκυνεῖ
 REV.14.13	7	saying	a voice from heaven	explicit	explicit a voice from heaven (before the speech word) at REV.14.13	λεγούσης	μοι, Γράψον, Μακάριοι οἱ νεκροὶ οἱ ἐν Κυρίῳ
-REV.14.13	20	said	Kapnos	carried	carried Kapnos (in the clause) at REV.14.11	λέγει	τὸ πνεῦμα, ἵνα ἀναπαύσωνται ἐκ τῶν κόπων αὐτῶν·
+REV.14.13	20	said	the Spirit	explicit	explicit the Spirit (after the speech word) at REV.14.13	λέγει	τὸ πνεῦμα, ἵνα ἀναπαύσωνται ἐκ τῶν κόπων αὐτῶν·
 REV.14.15	8	cried	another angel	explicit	explicit another angel (before the speech word) at REV.14.15. Another angel cried with a loud voice to him who sat on the cloud, Put in your sickle and reap.	κράζων	ἐν μεγάλῃ φωνῇ τῷ καθημένῳ ἐπὶ τῆς νεφέλης,
 REV.14.18	23	saying	another angel who had authority over the fire	explicit	explicit another angel who had authority over the fire (before the speech word) at REV.14.18	λέγων,	Πέμψον σου τὸ δρέπανον τὸ ὀξὺ καὶ τρύγησον
 REV.15.3	14	saying	those who had conquered the beast and his image and his mark	named	named those who had conquered the beast and his image and his mark in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες,Μεγάλα	καὶ θαυμαστὰ τὰ ἔργα σου,Κύριε ὁ Θεὸς ὁ
@@ -11509,15 +11509,15 @@ REV.19.10	10	said	Gamos	carried	carried Gamos (in the clause) at REV.19.7	λέγ
 REV.19.17	10	cried	an angel	named	named an angel; an angel standing in the sun cried with a loud voice, saying to all the birds, Come, gather, in REV.19.17. This word has no subject noun.	ἔκραξε	φωνῇ μεγάλῃ, λέγων πᾶσι τοῖς ὀρνέοις τοῖς πετωμένοις
 REV.19.17	13	saying	an angel	explicit	explicit an angel (before the speech word) at REV.19.17	λέγων	πᾶσι τοῖς ὀρνέοις τοῖς πετωμένοις ἐν μεσουρανήματι, Δεῦτε
 REV.21.3	8	saying	a loud voice from heaven	explicit	explicit a loud voice from heaven (before the speech word) at REV.21.3	λεγούσης,	Ἰδού, ἡ σκηνὴ τοῦ Θεοῦ μετὰ τῶν ἀνθρώπων,
-REV.21.5	2	said	Ponos	carried	carried Ponos (in the clause) at REV.21.4	εἶπεν	ὁ καθήμενος ἐπὶ τοῦ θρόνου, Ἰδού, καινὰ πάντα
-REV.21.5	13	said	Ponos	carried	carried Ponos (in the clause) at REV.21.4	λέγει	μοι, Γράψον· ὅτι οὗτοι οἱ λόγοι ἀληθινοὶ καὶ
+REV.21.5	2	said	he who sits on the throne	explicit	explicit he who sits on the throne (after the speech word) at REV.21.5	εἶπεν	ὁ καθήμενος ἐπὶ τοῦ θρόνου, Ἰδού, καινὰ πάντα
+REV.21.5	13	said	he who sits on the throne	named	named he who sits on the throne in this verse. This word has no subject noun.	λέγει	μοι, Γράψον· ὅτι οὗτοι οἱ λόγοι ἀληθινοὶ καὶ
 REV.21.6	2	said	Ponos	carried	carried Ponos (in the clause) at REV.21.4	εἶπέ	μοι, Γέγονε. Ἐγώ εἰμι τὸ Α καὶ τὸ
 REV.21.9	22	spoke	one of the seven angels who had the seven bowls full of the seven last plagues	explicit	explicit one of the seven angels who had the seven bowls full of the seven last plagues (before the speech word) at REV.21.9	ἐλάλησε	μετ᾿ ἐμοῦ, λέγων, Δεῦρο, δείξω σοι τὴν νύμφην
 REV.21.9	25	saying	one of the seven angels who had the seven bowls full of the seven last plagues	explicit	explicit one of the seven angels who had the seven bowls full of the seven last plagues (before the speech word) at REV.21.9	λέγων,	Δεῦρο, δείξω σοι τὴν νύμφην τοῦ ἀρνίου τὴν
 REV.21.15	3	saying		not-quotation	not a quotation; the one who spoke with me had a golden reed. No quotation is introduced.	λαλῶν	μετ᾿ ἐμοῦ εἶχε κάλαμον χρυσοῦν, ἵνα μετρήσῃ τὴν
 REV.22.6	2	said	Logos	explicit	explicit Logos (in the clause) at REV.22.6	εἶπέ	μοι, Οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί· καὶ
-REV.22.9	2	said	Ioannes	carried	carried Ioannes (in the clause) at REV.22.8	λέγει	μοι, Ὅρα μή· σύνδουλός σου γάρ εἰμι, καὶ
+REV.22.9	2	said	the angel	named	named the angel in the clause just before. This word has no subject noun.	λέγει	μοι, Ὅρα μή· σύνδουλός σου γάρ εἰμι, καὶ
 REV.22.10	2	said	Sundoulos	carried	carried Sundoulos (in the clause) at REV.22.9	λέγει	μοι, Μὴ σφραγίσῃς τοὺς λόγους τῆς προφητείας τοῦ
 REV.22.17	7	said	Numphe	explicit	explicit Numphe (in the clause) at REV.22.17	λέγουσιν,	Ἐλθέ. Καὶ ὁ ἀκούων εἰπάτω, Ἐλθέ. Καὶ ὁ
 REV.22.17	12	said	Aster	carried	carried Aster (in the clause) at REV.22.16	εἰπάτω,	Ἐλθέ. Καὶ ὁ διψῶν ἐλθέτω· καὶ ὁ θέλων
-REV.22.20	1	said	God	carried	carried God (in the clause) at REV.22.19	Λέγει	ὁ μαρτυρῶν ταῦτα, Ναί, ἔρχομαι ταχύ. Ἀμήν. Ναί,
+REV.22.20	1	said	he who testifies these things	explicit	explicit he who testifies these things (after the speech word) at REV.22.20	Λέγει	ὁ μαρτυρῶν ταῦτα, Ναί, ἔρχομαι ταχύ. Ἀμήν. Ναί,
