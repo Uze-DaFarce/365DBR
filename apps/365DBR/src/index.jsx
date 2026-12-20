@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
-import { spaceNestedQuotes, needsThinQuoteGap, sanitizeForSpeech, selectUsableEnglishVoice } from './speech_and_text.js';
+import { spaceNestedQuotes, needsThinQuoteGap } from './speech_and_text.js';
+import { useVoiceEngine } from './use_voice_engine.js';
+import { VoicePicker } from './VoicePicker.jsx';
 
 // Optional DB Strong's — loaded via classic <script src="strongs_optional.js"> (not ES import;
 // esm.sh/run rewrites ./relative imports under script-0.tsx/… and breaks resolution).
@@ -1383,6 +1385,7 @@ const Header = React.memo(({
   onStopPlayback,
   handleToggle,
   hasUsableVoice,
+  voicePickerProps,
   bookmarks
 }) => {
   const handleNavigateToBookmark = (vid) => {
@@ -1570,11 +1573,12 @@ const Header = React.memo(({
 
              </div>
 
-             {/* Listen Button - Hidden when only low-quality robotic voices (e.g. Linux eSpeak) exist */}
+             {/* Compact Listen Pill & Icon-Only Offline Neural Voice Picker */}
              {hasUsableVoice && (
-               <div className="flex items-center">
-                   {playbackStatus !== 'stopped' && <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1.5 text-stone-300 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg></button>}
-                   <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-3 min-[450px]:px-5 py-1 rounded-full font-black text-[12px] uppercase tracking-tighter transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 ${playbackStatus === 'playing' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600'}`}>{playbackStatus === 'playing' ? 'Pause' : playbackStatus === 'paused' ? 'Resume' : 'Listen'}</button>
+               <div className="flex items-center shrink-0">
+                   {playbackStatus !== 'stopped' && <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1 text-stone-300 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded shrink-0"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg></button>}
+                   <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-2 min-[450px]:px-2.5 py-0.5 rounded-full font-black text-[10px] min-[450px]:text-[11px] leading-tight uppercase tracking-tighter transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-1 ${playbackStatus === 'playing' || playbackStatus === 'loading' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600'}`}>{playbackStatus === 'loading' ? 'Load…' : playbackStatus === 'playing' ? 'Pause' : playbackStatus === 'paused' ? 'Resume' : 'Listen'}</button>
+                   {voicePickerProps && <VoicePicker {...voicePickerProps} />}
                </div>
              )}
           </div>
@@ -1749,7 +1753,6 @@ const App = () => {
 
   // ⚡ Bolt Optimization: Memoize formatted date string to avoid parsing/formatting on every render frame
   const formattedDate = useMemo(() => formatDate(currentDate), [currentDate]);
-  const [playbackStatus, setPlaybackStatus] = useState('stopped');
   const [activeVerseId, setActiveVerseId] = useState(initialState.verseId || null); // Visual position (scroll tracking)
   const activeVerseIdRef = useRef(activeVerseId);
   const isNavigatingRef = useRef(false);
@@ -1759,6 +1762,51 @@ const App = () => {
   const [playbackVerseId, setPlaybackVerseId] = useState(null); // Where playback is at
   const playbackVerseIdRef = useRef(playbackVerseId);
   useEffect(() => { playbackVerseIdRef.current = playbackVerseId; }, [playbackVerseId]);
+  const userMovedWhilePausedRef = useRef(false);
+  const pausedScrollYRef = useRef(0);
+
+  const scrollVerseIntoReadingView = useCallback((vid) => {
+    if (!vid) return;
+    const el = document.getElementById(`verse-${vid}`);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const absoluteTop = window.scrollY + rect.top;
+    let offset = 60;
+    if (IS_KIDS_MODE) {
+      const hdr = document.querySelector('header');
+      offset = Math.max(60, (hdr ? hdr.offsetHeight : 56) + 12);
+    }
+    isNavigatingRef.current = true;
+    if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+    navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 750);
+    window.scrollTo({ top: Math.max(0, absoluteTop - offset), behavior: 'smooth' });
+  }, []);
+
+  const handleVerseSpeechStart = useCallback((leaderVid) => {
+    const changed = playbackVerseIdRef.current !== leaderVid;
+    setPlaybackVerseId(leaderVid);
+    setActiveVerseId(leaderVid);
+    if (changed) {
+      scrollVerseIntoReadingView(leaderVid);
+    }
+  }, [scrollVerseIntoReadingView]);
+
+  const handleSpeechPlaybackEnd = useCallback(() => {
+    if (playbackVerseIdRef.current) {
+      setActiveVerseId(playbackVerseIdRef.current);
+      isNavigatingRef.current = true;
+      if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+      navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 900);
+    }
+    setPlaybackVerseId(null);
+    userMovedWhilePausedRef.current = false;
+  }, []);
+
+  const voiceEngine = useVoiceEngine({
+    onVerseStart: handleVerseSpeechStart,
+    onPlaybackEnd: handleSpeechPlaybackEnd,
+  });
+  const { playbackStatus, canListen: hasUsableVoice } = voiceEngine;
   
   // Dynamic State for Translation Slots
   const [availableTranslations, setAvailableTranslations] = useState([]);
@@ -2050,23 +2098,7 @@ const App = () => {
   // Dropdown States
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isFocalOpen, setIsFocalOpen] = useState(false);
-
-  const synthRef = useRef(window.speechSynthesis);
-  const [usableVoice, setUsableVoice] = useState(() =>
-    typeof window !== 'undefined' && window.speechSynthesis
-      ? selectUsableEnglishVoice(window.speechSynthesis.getVoices())
-      : null
-  );
-  useEffect(() => {
-    const synth = window.speechSynthesis;
-    if (!synth) return undefined;
-    const syncVoices = () => setUsableVoice(selectUsableEnglishVoice(synth.getVoices()));
-    syncVoices();
-    synth.addEventListener?.('voiceschanged', syncVoices);
-    return () => synth.removeEventListener?.('voiceschanged', syncVoices);
-  }, []);
   const isTransitioningRef = useRef(false);
-  const playbackStatusRef = useRef('stopped'); // Track playback status in ref for callbacks
 
   // Focal change: previous focal moves to the middle (compare) slot.
   // e.g. LSV focal + KJV middle → pick KJV focal ⇒ middle becomes LSV.
@@ -2180,15 +2212,23 @@ const App = () => {
 
   useEffect(() => {
     const handleVerseClickedEvent = (e) => {
-      if (e?.detail?.vid) setActiveVerseId(e.detail.vid);
+      if (e?.detail?.vid) {
+        if (playbackStatus === 'paused') userMovedWhilePausedRef.current = true;
+        setActiveVerseId(e.detail.vid);
+      }
     };
     window.addEventListener('verseclicked', handleVerseClickedEvent);
-    if (playbackStatus === 'playing' || loading || !verseMap || groupedVids.length === 0) {
+    if (playbackStatus === 'playing' || playbackStatus === 'loading' || loading || !verseMap || groupedVids.length === 0) {
       return () => window.removeEventListener('verseclicked', handleVerseClickedEvent);
     }
     const observer = new IntersectionObserver((entries) => {
       // Suspend observer during programmatic scroll to prevent bounce-back and skipped verses
       if (isNavigatingRef.current) return;
+      // While paused, keep activeVerseId locked to the paused playback verse until the user actually scrolls (>30px)
+      if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+        if (Math.abs(window.scrollY - pausedScrollYRef.current) <= 30) return;
+        userMovedWhilePausedRef.current = true;
+      }
 
       // Check if we are at the absolute bottom of the page first to prevent bounce-back
       if (IS_KIDS_MODE && isNavigatingRef.current) return;
@@ -2211,6 +2251,13 @@ const App = () => {
 
     const handleScroll = () => {
       if (isNavigatingRef.current) return;
+      if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+        if (Math.abs(window.scrollY - pausedScrollYRef.current) > 30) {
+          userMovedWhilePausedRef.current = true;
+        } else {
+          return;
+        }
+      }
       if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
          // Prevent snapping to the last verse if the currently active verse is already fully visible on screen.
          // This preserves keyboard/click navigation for short verses at the end of the page.
@@ -2237,9 +2284,155 @@ const App = () => {
     };
   }, [playbackStatus, loading, verseMap, groupedVids]);
 
-  useEffect(() => {
-    playbackStatusRef.current = playbackStatus;
-  }, [playbackStatus]);
+  const onStopPlayback = useCallback(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    userMovedWhilePausedRef.current = false;
+    voiceEngine.stop();
+    setPlaybackVerseId(null);
+  }, [voiceEngine]);
+
+  const buildDailySpeechQueue = useCallback((startVid, prevSectionVid = null) => {
+    if (!verseMap || !groupedVids.length) return [];
+    const focalSlot = dynamicSlots.bottom;
+    if (!focalSlot) return [];
+    const src = focalSlot.source === 'original' ? 'HEB' : focalSlot.source.toUpperCase();
+
+    const startGroup = groupedVids.find((g) => g.includes(startVid)) || groupedVids[0];
+    const startIdx = Math.max(0, groupedVids.findIndex((g) => g[0] === startGroup[0]));
+
+    let prevSec = prevSectionVid ? getSectionIndex(prevSectionVid) : -1;
+    const queueItems = [];
+
+    for (let i = startIdx; i < groupedVids.length; i++) {
+      const group = groupedVids[i];
+      const leaderVid = group[0];
+      let groupText = '';
+      for (const gVid of group) {
+        const block = verseMap[gVid];
+        if (block?.verses?.[src]) {
+          groupText += extractText(block.verses[src]).trim() + ' ';
+        }
+      }
+      const rawText = groupText.trim();
+      if (!rawText) continue;
+
+      const currentIdx = getSectionIndex(leaderVid);
+      if (currentIdx !== prevSec) {
+        const sectionGroups = groupedVids.filter((g) => getSectionIndex(g[0]) === currentIdx);
+        const sStartVid = sectionGroups[0][0];
+        const sLastGroup = sectionGroups[sectionGroups.length - 1];
+        const sEndVid = sLastGroup[sLastGroup.length - 1];
+        const getEnglishVid = (v) => verseMap[v]?.displayVid || v;
+        const [book, ch, verse] = getEnglishVid(sStartVid).split('.');
+        const [endBook, endCh, endVerse] = getEnglishVid(sEndVid).split('.');
+
+        let introText = '';
+        if (currentIdx === 0) {
+          introText = `Today's reading from the Old Testament, ${BOOK_NAMES[book] || book} chapter ${ch} verse ${verse}`;
+        } else if (currentIdx === 1) {
+          introText = `Today's reading from the New Testament, ${BOOK_NAMES[book] || book} chapter ${ch} verse ${verse}`;
+        } else if (currentIdx === 2) {
+          introText = `Today's reading from the Psalms, chapter ${ch} verse ${verse}`;
+        } else {
+          introText = `Today's reading from the Proverbs, chapter ${ch} verse ${verse}`;
+        }
+
+        if (sStartVid !== sEndVid) {
+          if (book !== endBook) {
+            introText += ` to ${BOOK_NAMES[endBook] || endBook} chapter ${endCh} verse ${endVerse}`;
+          } else if (endCh !== ch) {
+            introText += ` to chapter ${endCh} verse ${endVerse}`;
+          } else {
+            introText += ` to verse ${endVerse}`;
+          }
+        }
+        queueItems.push({ id: `intro-${leaderVid}`, vid: leaderVid, isIntro: true, text: introText });
+        prevSec = currentIdx;
+      }
+
+      queueItems.push({ id: `verse-${leaderVid}`, vid: leaderVid, text: rawText });
+    }
+    return queueItems;
+  }, [verseMap, groupedVids, dynamicSlots]);
+
+  const startPlaybackFrom = useCallback((startVid, prevSectionVid = null, voiceOverride = null) => {
+    const items = buildDailySpeechQueue(startVid, prevSectionVid);
+    if (!items.length) return;
+    userMovedWhilePausedRef.current = false;
+    const firstVid = items[0].vid;
+    setPlaybackVerseId(firstVid);
+    setActiveVerseId(firstVid);
+    scrollVerseIntoReadingView(firstVid);
+    voiceEngine.playItems(items, 0, voiceOverride);
+  }, [buildDailySpeechQueue, voiceEngine, scrollVerseIntoReadingView]);
+
+  const handleDownloadAndPlay = useCallback(async (targetTierId, targetVoiceId, alreadyCached) => {
+    const wasMidReading = Boolean(playbackVerseIdRef.current && !userMovedWhilePausedRef.current);
+    const savedCandidate =
+      (!userMovedWhilePausedRef.current && playbackVerseIdRef.current) ||
+      activeVerseIdRef.current ||
+      playbackVerseIdRef.current;
+    if (!alreadyCached) {
+      const ok = await voiceEngine.downloadVoice(targetTierId, targetVoiceId);
+      if (!ok) return;
+    } else {
+      voiceEngine.selectTierAndVoice(targetTierId, targetVoiceId);
+    }
+    voiceEngine.setIsPickerOpen(false);
+    const candidate = savedCandidate || activeVerseIdRef.current || playbackVerseIdRef.current;
+    const startVid = (candidate && verseMap?.[candidate]) ? candidate : sortedVids[0];
+    if (startVid && verseMap?.[startVid]) {
+      startPlaybackFrom(startVid, wasMidReading ? startVid : null, {
+        tierId: targetTierId,
+        voiceId: targetVoiceId,
+      });
+    }
+  }, [voiceEngine, sortedVids, verseMap, startPlaybackFrom]);
+
+  const handleToggle = useCallback(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    if (!hasUsableVoice || !verseMap) return;
+
+    const currentActive = activeVerseIdRef.current;
+    const currentPlayback = playbackVerseIdRef.current;
+
+    if (playbackStatus === 'playing' || playbackStatus === 'loading') {
+      userMovedWhilePausedRef.current = false;
+      pausedScrollYRef.current = window.scrollY;
+      if (currentPlayback) setActiveVerseId(currentPlayback);
+      voiceEngine.pause();
+      isTransitioningRef.current = false;
+      return;
+    }
+
+    if (!voiceEngine.isActiveVoiceCached) {
+      voiceEngine.setIsPickerOpen(true);
+      return;
+    }
+
+    if (playbackStatus === 'paused') {
+      const targetGroup = currentActive ? (groupedVids.find((g) => g.includes(currentActive)) || [currentActive]) : null;
+      const targetLeader = targetGroup ? targetGroup[0] : null;
+      if (userMovedWhilePausedRef.current && targetLeader && targetLeader !== currentPlayback && verseMap[targetLeader]) {
+        isTransitioningRef.current = true;
+        startPlaybackFrom(targetLeader, currentPlayback);
+      } else {
+        const resumeVid = currentPlayback || targetLeader;
+        if (resumeVid) {
+          setActiveVerseId(resumeVid);
+          scrollVerseIntoReadingView(resumeVid);
+        }
+        voiceEngine.resume();
+      }
+      return;
+    }
+
+    isTransitioningRef.current = true;
+    const startVerse = (currentActive && verseMap[currentActive]) ? currentActive : sortedVids[0];
+    if (startVerse && verseMap[startVerse]) {
+      startPlaybackFrom(startVerse, null);
+    }
+  }, [hasUsableVoice, verseMap, playbackStatus, voiceEngine, groupedVids, sortedVids, startPlaybackFrom, scrollVerseIntoReadingView]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -2249,24 +2442,24 @@ const App = () => {
         case 'ArrowRight': navigateDate(1); break;
         case 'ArrowUp': e.preventDefault(); navigateVerse(-1); break;
         case 'ArrowDown': e.preventDefault(); navigateVerse(1); break;
-        case 'k': case 'K': if (usableVoice) handleToggle(); break;
+        case 'k': case 'K': if (hasUsableVoice) handleToggle(); break;
         case 'Escape':
-          if (isCompareOpen || isFocalOpen) { setIsCompareOpen(false); setIsFocalOpen(false); }
-          else if (playbackStatus !== 'stopped') { synthRef.current?.cancel(); setPlaybackStatus('stopped'); setPlaybackVerseId(null); }
+          if (voiceEngine.isPickerOpen) { voiceEngine.setIsPickerOpen(false); }
+          else if (isCompareOpen || isFocalOpen) { setIsCompareOpen(false); setIsFocalOpen(false); }
+          else if (playbackStatus !== 'stopped') { onStopPlayback(); }
           break;
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentDate, playbackStatus, isCompareOpen, isFocalOpen, sortedVids, verseMap, usableVoice]);
+  }, [currentDate, playbackStatus, isCompareOpen, isFocalOpen, sortedVids, verseMap, hasUsableVoice, handleToggle, onStopPlayback, voiceEngine.isPickerOpen, voiceEngine.setIsPickerOpen]);
 
   useEffect(() => {
     let isMounted = true;
     const initDay = async () => {
       setLoading(true);
       setError(null);
-      synthRef.current.cancel();
-      setPlaybackStatus('stopped');
+      voiceEngine.stop();
       setPlaybackVerseId(null);
       setActiveVerseId(null);
       try {
@@ -2331,182 +2524,6 @@ const App = () => {
     };
   }, [currentDate, retryTick]);
   
-  const playVerse = (vid, previousVid = null) => {
-    if (!verseMap) return;
-
-    // 1. Resolve Group Logic: We always play "Groups"
-    // Find the group containing this vid
-    const group = groupedVids.find(g => g.includes(vid)) || [vid];
-    const leaderVid = group[0];
-
-    // 1. CRITICAL: Stop any current speech
-    window.speechSynthesis.cancel();
-
-    setPlaybackVerseId(leaderVid);
-
-    // 2. Prepare SPEECH-only text (Focal Version)
-    // Accumulate English text for the whole group
-    const focalSlot = dynamicSlots.bottom;
-    if (!focalSlot) return;
-
-    let groupText = '';
-    group.forEach(gVid => {
-        const block = verseMap[gVid];
-        const src = focalSlot.source === 'original' ? 'HEB' : focalSlot.source.toUpperCase();
-        if (block && block.verses && block.verses[src]) {
-            groupText += extractText(block.verses[src]).trim() + ' ';
-        }
-    });
-    
-    const rawText = groupText.trim();
-    if (!rawText) {
-        // Skip to next GROUP if this group is empty
-        const currentGroupIdx = groupedVids.findIndex(g => g[0] === leaderVid);
-        if (currentGroupIdx < groupedVids.length - 1) {
-            playVerse(groupedVids[currentGroupIdx + 1][0], previousVid);
-        } else {
-            setPlaybackStatus('stopped');
-            setPlaybackVerseId(null);
-        }
-        return;
-    }
-
-    // Scroll to the LEADER vid container
-    const el = document.getElementById(`verse-${leaderVid}`);
-    if (el) {
-        const rect = el.getBoundingClientRect();
-        const absoluteTop = window.scrollY + rect.top;
-        const targetY = absoluteTop - 60;
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
-
-    const currentIdx = getSectionIndex(leaderVid);
-    const prevIdx = previousVid ? getSectionIndex(previousVid) : -1; 
-    
-    // 3. Voice Selection (strict English natural voice; abort cleanly if none available)
-    const preferredVoice = selectUsableEnglishVoice(window.speechSynthesis.getVoices()) || usableVoice;
-    if (!preferredVoice) {
-        setPlaybackStatus('stopped');
-        setPlaybackVerseId(null);
-        return;
-    }
-    
-    // Sanitize the verse text
-    const speechText = sanitizeForSpeech(rawText);
-
-    // 5. Play LSV Verse with corrected pronunciation
-    const mainUtterance = new SpeechSynthesisUtterance(speechText);
-    mainUtterance.voice = preferredVoice;
-    mainUtterance.rate = 0.9;
-
-    // 6. Move to next GROUP automatically
-    mainUtterance.onend = () => {
-        if (playbackStatusRef.current !== 'playing') return; 
-        const currentGroupIdx = groupedVids.findIndex(g => g[0] === leaderVid);
-        if (currentGroupIdx < groupedVids.length - 1) {
-            playVerse(groupedVids[currentGroupIdx + 1][0], leaderVid);
-        } else {
-            setPlaybackStatus('stopped');
-            setPlaybackVerseId(null);
-        }
-    };
-
-    // 4. Handle Section Intro
-    if (currentIdx !== prevIdx) {
-        // Range calc based on Group Leaders to accurately reflect visual start/end
-        const sectionGroups = groupedVids.filter(g => getSectionIndex(g[0]) === currentIdx);
-        
-        // Start: First Group's First Vid
-        const startVid = sectionGroups[0][0]; 
-        // End: Last Group's *Last* Vid (to get true extent)
-        const lastGroup = sectionGroups[sectionGroups.length - 1];
-        const endVid = lastGroup[lastGroup.length - 1];
-
-        // For display labels in intro, we want to align with English perception.
-        // If Hebrew 19.1 (Title) is merged with 19.2 (Verse 1), English readers see "19:1".
-        // The `getSlotContent` logic handles rendering labels, but here we just need rough "Chapter X Verse Y".
-        // We'll use the *English Mapped* verse ID if possible for the intro to match user expectation.
-        
-        const getEnglishVid = (v) => verseMap[v]?.displayVid || v;
-        const [book, ch, verse] = getEnglishVid(startVid).split('.');
-        const [endBook, endCh, endVerse] = getEnglishVid(endVid).split('.');
-        
-        let introText = '';
-        if (currentIdx === 0) {
-            introText = `Today's reading from the Old Testament, ${BOOK_NAMES[book] || book} chapter ${ch} verse ${verse}`;
-        } else if (currentIdx === 1) {
-            introText = `Today's reading from the New Testament, ${BOOK_NAMES[book] || book} chapter ${ch} verse ${verse}`;
-        } else if (currentIdx === 2) {
-            introText = `Today's reading from the Psalms, chapter ${ch} verse ${verse}`;
-        } else {
-            introText = `Today's reading from the Proverbs, chapter ${ch} verse ${verse}`;
-        }
-        
-        if (startVid !== endVid) { // Compare original IDs for range check
-            if (book !== endBook) {
-                introText += ` to ${BOOK_NAMES[endBook] || endBook} chapter ${endCh} verse ${endVerse}`;
-            } else if (endCh !== ch) {
-                introText += ` to chapter ${endCh} verse ${endVerse}`;
-            } else {
-                introText += ` to verse ${endVerse}`;
-            }
-        }
-      
-        // Sanitize the intro text so it pronounces the book correctly
-        const intro = new SpeechSynthesisUtterance(sanitizeForSpeech(introText));
-        intro.voice = preferredVoice; 
-        intro.rate = 0.9;
-        intro.onend = () => {
-            window.speechSynthesis.speak(mainUtterance);
-        };
-        window.speechSynthesis.speak(intro);
-    } else {
-        window.speechSynthesis.speak(mainUtterance);
-    }
-};
-
-  const handleToggle = useCallback(() => {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    // ⚡ Bolt Optimization: Use ref to access latest activeVerseId inside stale closures (like event listeners)
-    // to avoid recreating the listener on every scroll event.
-    const currentActive = activeVerseIdRef.current;
-    const currentPlayback = playbackVerseIdRef.current;
-
-    if (!usableVoice) return;
-    if (playbackStatus === 'playing') { 
-      synthRef.current.pause(); 
-      setPlaybackStatus('paused');
-      isTransitioningRef.current = false; 
-    }
-    else if (playbackStatus === 'paused') { 
-      const targetGroup = currentActive ? (groupedVids.find(g => g.includes(currentActive)) || [currentActive]) : null;
-      const targetLeader = targetGroup ? targetGroup[0] : null;
-      if (targetLeader && targetLeader !== currentPlayback && verseMap?.[targetLeader]) {
-        setPlaybackStatus('playing');
-        isTransitioningRef.current = true;
-        playVerse(targetLeader, currentPlayback);
-      } else if (synthRef.current?.paused && synthRef.current?.speaking) {
-        synthRef.current.resume();
-        setPlaybackStatus('playing');
-      } else {
-        const resumeVerse = targetLeader || currentPlayback || sortedVids[0];
-        if (resumeVerse && verseMap?.[resumeVerse]) {
-          setPlaybackStatus('playing');
-          isTransitioningRef.current = true;
-          playVerse(resumeVerse, currentPlayback || resumeVerse);
-        }
-      }
-    }
-    else { 
-      setPlaybackStatus('playing'); 
-      isTransitioningRef.current = true; 
-      // Start from current visible verse, or first verse if none visible
-      const startVerse = currentActive || sortedVids[0];
-      setPlaybackVerseId(startVerse);
-      playVerse(startVerse);
-    }
-  }, [playbackStatus, groupedVids, sortedVids, verseMap, usableVoice]);
-
   const navigateDate = useCallback((direction) => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     // If static mode, navigation is handled by LinkOrButton hrefs unless we intercept here.
@@ -2542,6 +2559,9 @@ const App = () => {
 
     if (nextIndex !== currentIndex) {
         const nextVid = sortedVids[nextIndex];
+        if (voiceEngine.playbackStatusRef.current === 'paused') {
+          userMovedWhilePausedRef.current = true;
+        }
         // ⚡ Bolt Optimization: Update state immediately so subsequent key presses have correct reference context
         // and the UI highlights the target verse even if smooth scrolling lands outside the observer rootMargin.
         setActiveVerseId(nextVid);
@@ -2565,6 +2585,7 @@ const App = () => {
   const scrollToSection = useCallback((index) => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     if (playbackStatus === 'playing' || activeSectionIndex === index) return;
+    if (playbackStatus === 'paused') userMovedWhilePausedRef.current = true;
     const targetVid = sortedVids.find(vid => getSectionIndex(vid) === index);
     if (targetVid) {
       const el = document.getElementById(`verse-${targetVid}`);
@@ -2587,12 +2608,29 @@ const App = () => {
     }
   }, [playbackStatus, activeSectionIndex, sortedVids]);
 
-  const onStopPlayback = useCallback(() => {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    synthRef.current?.cancel();
-    setPlaybackStatus('stopped');
-    setPlaybackVerseId(null);
-  }, []);
+  const voicePickerProps = useMemo(() => ({
+    tiers: voiceEngine.tiers,
+    tierId: voiceEngine.tierId,
+    voiceByTier: voiceEngine.voiceByTier,
+    isOpen: voiceEngine.isPickerOpen,
+    setIsOpen: voiceEngine.setIsPickerOpen,
+    downloadState: voiceEngine.downloadState,
+    ttsError: voiceEngine.ttsError,
+    onSelectTierAndVoice: voiceEngine.selectTierAndVoice,
+    onDownloadAndPlay: handleDownloadAndPlay,
+    onRemoveVoice: voiceEngine.removeVoice,
+  }), [
+    voiceEngine.tiers,
+    voiceEngine.tierId,
+    voiceEngine.voiceByTier,
+    voiceEngine.isPickerOpen,
+    voiceEngine.setIsPickerOpen,
+    voiceEngine.downloadState,
+    voiceEngine.ttsError,
+    voiceEngine.selectTierAndVoice,
+    handleDownloadAndPlay,
+    voiceEngine.removeVoice,
+  ]);
 
   return (
     <div className="min-h-screen bg-[#fdfcfb] text-stone-900 pb-12">
@@ -2619,7 +2657,8 @@ const App = () => {
         playbackStatus={playbackStatus}
         onStopPlayback={onStopPlayback}
         handleToggle={handleToggle}
-        hasUsableVoice={!!usableVoice}
+        hasUsableVoice={hasUsableVoice}
+        voicePickerProps={voicePickerProps}
         bookmarks={bookmarks}
       />
 
@@ -2630,7 +2669,7 @@ const App = () => {
           <ErrorDisplay error={error} date={currentDate} onRetry={() => setRetryTick((t) => t + 1)} />
         ) : groupedVids.map(group => {
             const vid = group[0];
-            const isPlaying = playbackStatus === 'playing';
+            const isPlaying = playbackStatus === 'playing' || playbackStatus === 'loading';
             // ⚡ Bolt Optimization: Short-circuit includes() checks for single-item groups (99% of cases).
             // This avoids O(N) array scans in the hot render path.
             const isCurrentGroup = isPlaying ? (playbackVerseId === vid || (group.length > 1 && group.includes(playbackVerseId))) : false;
@@ -2699,7 +2738,7 @@ const App = () => {
         navigateDate={navigateDate}
         navigateVerse={navigateVerse}
         handleToggle={handleToggle}
-        hasUsableVoice={!!usableVoice}
+        hasUsableVoice={hasUsableVoice}
       />
 
       <ScrollToTop />

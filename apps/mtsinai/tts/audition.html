@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mt. Sinai Self-Hosted TTS — Local Voice Audition &amp; Benchmark</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #b45309;
+      --accent-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 1.45rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 18px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row-between { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 86px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f5f5f4;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover:not(:disabled) { background: #e7e5e4; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.primary:hover:not(:disabled) { background: #292524; }
+    button.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #f5f5f4;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
+    .badge.gpu { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .badge.default { background: var(--accent-bg); color: var(--accent); border-color: #fde68a; }
+    .tier-title { margin: 0 0 2px; font-size: 1.05rem; }
+    .tier-sub { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
+    .voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 10px; }
+    .voice-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fdfcfb;
+    }
+    .voice-card.active { border-color: var(--accent); background: var(--accent-bg); }
+    .voice-name { font-weight: 800; font-size: 0.92rem; }
+    .voice-meta { font-size: 0.76rem; color: var(--muted); }
+    .metrics {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: #f5f5f4;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e7e5e4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mt. Sinai Self-Hosted TTS — Voice Audition &amp; Benchmark</h1>
+    <p class="sub">100% local / self-hosted WASM &amp; WebGPU speech synthesis. Zero external CDNs, zero API cost. Shared across 365DBR &amp; Foundations Library.</p>
+
+    <div class="panel">
+      <div class="row-between">
+        <div class="row">
+          <strong>Audition Text / Multi-Verse Queue:</strong>
+          <button type="button" id="preset-seeded">🎲 Time-Seeded Scripture (3 Verses)</button>
+          <button type="button" id="preset-lexicon">🗣️ Biblical Names &amp; YHWH Strip</button>
+          <button type="button" id="preset-fl">🏛️ Foundations Trinity Point + Refs</button>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-pause" disabled>Pause</button>
+          <button type="button" id="btn-resume" disabled>Resume</button>
+          <button type="button" id="btn-stop" class="danger" disabled>✕ Stop</button>
+        </div>
+      </div>
+      <textarea id="audition-text" aria-label="Audition text"></textarea>
+      <div class="row-between" style="margin-top: 10px;">
+        <div id="status-line" class="metrics">Status: Ready</div>
+        <div id="perf-line" class="metrics">RTF: — · Last Transition Gap: —</div>
+      </div>
+    </div>
+
+    <div id="tiers-container">Loading voice catalog…</div>
+  </div>
+
+  <script type="module" src="./audition.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# ==============================================================================
+# Shared Self-Hosted TTS Assets (apps/mtsinai/tts/.htaccess -> https://mt-sin.ai/tts/)
+# ==============================================================================
+Options -Indexes
+
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType application/octet-stream .onnx .bin
+  AddType text/javascript .mjs
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Origin "^(https://(mt-sin\.ai|daybydaykids\.com|www\.daybydaykids\.com)|http://(localhost|127\.0\.0\.1):8080)$" TTS_CORS=$0
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Preserve root Permissions-Policy & basic hardening against MIME sniffing
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=(), browsing-topics=(), publickey-credentials-get=()"
+
+  # Strict CORS allowlist for verified Mt. Sinai / Kids / localhost origins only
+  Header set Access-Control-Allow-Origin "%{TTS_CORS}e" env=TTS_CORS
+  Header merge Vary "Origin"
+
+  # Scoped Worker CSP: only the dedicated TTS Web Worker receives 'wasm-unsafe-eval'
+  # so root and sub-app HTML pages keep their strict script-src policies untouched.
+  <Files "mts-tts-worker.js">
+    Header set Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; base-uri 'none'"
+  </Files>
+
+  # Local audition harness CSP (allows loading client + worker on localhost / same-origin)
+  <Files "audition.html">
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; base-uri 'self'; frame-ancestors 'none'"
+  </Files>
+
+  # Versioned / SHA-256-verified vendor runtimes & voice weights: immutable 1-year cache
+  <If "%{REQUEST_URI} =~ m#/tts/(vendor|voices)/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # Manifest and client/worker JS: always revalidate so code updates ship immediately
+  <FilesMatch "^(manifest\.json|mts-tts.*\.js|kokoro-phonemize\.js|audition\.(html|js))$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

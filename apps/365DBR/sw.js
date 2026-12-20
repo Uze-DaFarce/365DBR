@@ -1,4 +1,4 @@
-const CACHE_NAME = "dbr-v-20261213_141631";
+const CACHE_NAME = "dbr-v-20261214_191810";
 const DATA_CACHE = "365dbr-static";
 
 const SHELL_ASSETS = [
@@ -111,7 +111,44 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith("/365DBR/")) {
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Shared self-hosted neural TTS assets (/tts/ in prod, /mtsinai/tts/ in local dev):
+  // Serve immutable vendor/ & voices/ cache-first from 'mts-tts-v1' and JS/manifest network-first with offline fallback.
+  if (url.pathname.startsWith("/tts/") || url.pathname.startsWith("/mtsinai/tts/")) {
+    const isImmutableBinary =
+      url.pathname.includes("/vendor/") || url.pathname.includes("/voices/");
+    const canonicalTtsKey = url.origin + url.pathname;
+    event.respondWith(
+      (async () => {
+        const ttsCache = await caches.open("mts-tts-v1");
+        if (isImmutableBinary) {
+          const cached = await ttsCache.match(canonicalTtsKey);
+          if (cached) return cached;
+          const live = await fetch(req);
+          if (live && live.ok) {
+            ttsCache.put(canonicalTtsKey, live.clone()).catch(() => {});
+          }
+          return live;
+        }
+        try {
+          const live = await raceWithTimeout(fetch(req, { cache: "no-cache" }), NAV_TIMEOUT_MS);
+          if (live && live.ok) {
+            ttsCache.put(canonicalTtsKey, live.clone()).catch(() => {});
+            return live;
+          }
+        } catch (_) {}
+        const fallback = await ttsCache.match(canonicalTtsKey);
+        if (fallback) return fallback;
+        return fetch(req);
+      })()
+    );
+    return;
+  }
+
+  if (!url.pathname.startsWith("/365DBR/")) {
     return;
   }
 

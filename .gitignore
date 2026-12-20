@@ -51,3 +51,7 @@ patch_export.py
 
 apps/365DBR/finish_all.py
 **/temp/
+
+# Shared Self-Hosted TTS binaries (fetched via scripts/fetch_tts_assets.py; FTP to /tts/)
+apps/mtsinai/tts/vendor/
+apps/mtsinai/tts/voices/

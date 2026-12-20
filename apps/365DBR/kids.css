@@ -70,6 +70,25 @@ html.kids-mode #root header button[aria-keyshortcuts="k"] {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
+/* Keep VoicePicker popover legible (dark ink on light card) inside dark Kids Mode header */
+html.kids-mode #root header .tts-voice-menu {
+  background-color: #ffffff !important;
+  color: #1c1917 !important;
+}
+html.kids-mode #root header .tts-voice-menu span,
+html.kids-mode #root header .tts-voice-menu p,
+html.kids-mode #root header .tts-voice-menu select,
+html.kids-mode #root header .tts-voice-menu option {
+  color: #1c1917 !important;
+}
+html.kids-mode #root header .tts-voice-menu button.bg-stone-900,
+html.kids-mode #root header .tts-voice-menu button.bg-amber-600 {
+  color: #ffffff !important;
+}
+html.kids-mode #root header .tts-voice-menu button.bg-stone-200 {
+  color: #1c1917 !important;
+}
+
 /* Kids Section Palette: OT=Deep Gold | NT=Navy Blue | Psalms=Teal | Proverbs=Forest Green */
 html.kids-mode #root .bg-amber-600 { background-color: #b87a00 !important; }
 html.kids-mode #root .bg-blue-600 { background-color: #163a6b !important; }

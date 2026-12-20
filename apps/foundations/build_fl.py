@@ -939,7 +939,7 @@ FL_BOOK_REGISTRY = [
         "hub_short": "📖 3: Gov ↗",
         "active_full": "📖 Book 3: What Does the Bible Say About Government?",
         "active_short": "📖 #3: Government",
-        "router_label": "3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)",
+        "router_label": "3: What Does the Bible Say About Government? (Law, Liberty &amp; God's Word)",
     },
     {
         "num": 4,
@@ -987,7 +987,7 @@ FL_BOOK_REGISTRY = [
         "hub_short": "📖 6: Time ↗",
         "active_full": "📖 Book 6: What Does the Bible Say About Time?",
         "active_short": "📖 #6: Time",
-        "router_label": "6: What Does the Bible Say About Time? (Foundational Facts, Biblically Backed)",
+        "router_label": "6: What Does the Bible Say About Time? (Work, Play &amp; Eternity)",
     },
 ]
 
@@ -1604,7 +1604,7 @@ def parse_god_manuscript_to_json(raw_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-god",
             "short_slug": "god",
             "title": "What We Know About God",
-            "full_title": "What Does the Bible Say About God?: What We Know About God — Foundational Facts, Biblically Backed",
+            "full_title": "What Does the Bible Say About God?",
             "subtitle": "Foundational Facts, Biblically Backed",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
@@ -1856,7 +1856,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What Does the Bible Say About God?: What We Know About God — Foundational Facts, Biblically Backed | Foundations Library</title>
+  <title>What Does the Bible Say About God? — Foundational Facts, Biblically Backed | Foundations Library</title>
   <link rel="canonical" href="{GOD_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta name="description" content="A 40-point, 8-day foundational framework of Biblical truth and observational science, cross-referenced directly to the Legacy Standard Bible (LSB), KJV, and Original Hebrew/Greek.">
   <meta property="og:title" content="What We Know About God — Sola Scriptura Foundations" />
@@ -2003,7 +2003,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
             "short_slug": "gov",
             "title": "What Does the Bible Say About Government?",
             "subtitle": "Law, Liberty &&amp; God's Word",
-            "series_label": "Foundations Library — Book 3 — Foundational Laws, Biblically Backed",
+            "series_label": "Foundations Library — Book 3 — Law, Liberty &amp; God's Word",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
             "attributions": [
@@ -3723,7 +3723,7 @@ def parse_time_manuscript_to_json(raw_md: str) -> dict:
             "short_slug": "time",
             "title": "What Does the Bible Say About Time?",
             "subtitle": "Work, Play &amp; Eternity",
-            "series_label": "Foundations Library — Book 6 — Foundational Facts, Biblically Backed",
+            "series_label": "Foundations Library — Book 6 — Work, Play &amp; Eternity",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
             "attributions": [
@@ -4067,7 +4067,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
             {
                 "@type": ["Book", "LearningResource"],
                 "@id": f"{TIME_CANONICAL_URL}#book",
-                "name": "What Does the Bible Say About Time?: Foundational Facts, Biblically Backed",
+                "name": "What Does the Bible Say About Time?: Work, Play &amp; Eternity",
                 "headline": "What Does the Bible Say About Time?",
                 "alternativeHeadline": doc_data["metadata"]["subtitle"],
                 "author": [
@@ -4131,10 +4131,10 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Does the Bible Say About Time?: Foundational Facts, Biblically Backed | Foundations Library</title>
-  <meta name="description" content="What Does the Bible Say About Time?: Foundational Facts, Biblically Backed by Rowley and Patty Shaw (Mt. Sinai LLC), with 11 Study Checks and the 10-Point Weekly Time &amp; Household Rhythm Audit." />
+  <title>What Does the Bible Say About Time?: Work, Play &amp; Eternity | Foundations Library</title>
+  <meta name="description" content="What Does the Bible Say About Time?: Work, Play &amp; Eternity by Rowley and Patty Shaw (Mt. Sinai LLC), with 11 Study Checks and the 10-Point Weekly Time &amp; Household Rhythm Audit." />
   <link rel="canonical" href="{TIME_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
-  <meta property="og:title" content="What Does the Bible Say About Time?: Foundational Facts, Biblically Backed" />
+  <meta property="og:title" content="What Does the Bible Say About Time?: Work, Play &amp; Eternity" />
   <meta property="og:description" content="A 4-Part, 11-Chapter Sola Scriptura guide on God's Eternity, Literal Creation Days, Redeeming Present Opportunities, Diligent Work, Rest &amp; Wholesome Play, and the 10-Point Weekly Time &amp; Household Rhythm Audit." />
   <meta property="og:url" content="{TIME_CANONICAL_URL}" />
   <meta property="og:type" content="book" />
@@ -4469,7 +4469,7 @@ HUB_CARD_TEMPLATES = {
         </div>
         <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="/foundations/what-does-the-bible-say-about-government.html" class="fl-btn fl-btn-primary">📖 Read Book 3: Biblical Government Guide</a>
-          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/gov" data-share-title="Book 3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)" data-share-desc="4 Parts, 14 Chapters &amp; 14 printable family study labs on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic — 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 3</span></button>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/gov" data-share-title="Book 3: What Does the Bible Say About Government? (Law, Liberty &amp; God's Word)" data-share-desc="4 Parts, 14 Chapters &amp; 14 printable family study labs on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic — 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 3</span></button>
         </div>
         <div class="card-print-qr print-only">
           <div class="print-qr-item">
@@ -4557,7 +4557,7 @@ HUB_CARD_TEMPLATES = {
         <div>
           <span class="book-badge">Foundations Book 6</span>
           <h2>What Does the Bible Say About Time?</h2>
-          <p class="book-card-sub">Foundational Facts, Biblically Backed</p>
+          <p class="book-card-sub">Work, Play &amp; Eternity</p>
           <p>
             By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Dr. Terry Mortenson</strong>, <strong>Dr. Steven Boyd</strong>, <strong>Ken Ham &amp; Answers in Genesis</strong>, and <strong>Charlie Kirk</strong>. Anchors our daily clock in the Eternal Creator, literal six-day Creation, redeeming present opportunities, diligent work, true rest in Christ, wholesome celebration, and eternity.
           </p>
@@ -4577,7 +4577,7 @@ HUB_CARD_TEMPLATES = {
         </div>
         <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="/foundations/what-does-the-bible-say-about-time.html" class="fl-btn fl-btn-primary">📖 Read Book 6: Biblical Time Guide</a>
-          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/time" data-share-title="Book 6: What Does the Bible Say About Time? (Foundational Facts, Biblically Backed)" data-share-desc="4 Parts, 11 Chapters, 11 Study Checks &amp; the 10-Point Weekly Time &amp; Household Rhythm Audit — covering God's Eternity, Redeeming Today, Work, Rest &amp; Play, and Our Eternal Future. 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 6</span></button>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/time" data-share-title="Book 6: What Does the Bible Say About Time? (Work, Play &amp; Eternity)" data-share-desc="4 Parts, 11 Chapters, 11 Study Checks &amp; the 10-Point Weekly Time &amp; Household Rhythm Audit — covering God's Eternity, Redeeming Today, Work, Rest &amp; Play, and Our Eternal Future. 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 6</span></button>
         </div>
         <div class="card-print-qr print-only">
           <div class="print-qr-item">
