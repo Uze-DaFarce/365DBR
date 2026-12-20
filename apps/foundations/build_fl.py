@@ -2002,7 +2002,7 @@ def parse_government_manuscript_to_json(raw_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-government",
             "short_slug": "gov",
             "title": "What Does the Bible Say About Government?",
-            "subtitle": "Law, Liberty &&amp; God's Word",
+            "subtitle": "Law, Liberty & God's Word",
             "series_label": "Foundations Library — Book 3 — Law, Liberty &amp; God's Word",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
@@ -2353,7 +2353,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
             {
                 "@type": ["Book", "LearningResource"],
                 "@id": f"{GOV_CANONICAL_URL}#book",
-                "name": "What Does the Bible Say About Government?: Foundational Facts on Law, Order, Politics, and Our Constitutional Republic",
+                "name": "What Does the Bible Say About Government?: Law, Liberty & God's Word",
                 "headline": "What Does the Bible Say About Government?",
                 "alternativeHeadline": doc_data["metadata"]["subtitle"],
                 "author": [
@@ -2419,7 +2419,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic | Foundations Library</title>
-  <meta name="description" content="What Does the Bible Say About Government?: Foundational Facts on Law, Order, Politics, and Our Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Nick Freitas, Ken Ham, Patricia Engler, Answers in Genesis, and Hillsdale College." />
+  <meta name="description" content="What Does the Bible Say About Government?: Law, Liberty &amp; God's Word — Foundational Facts on Law, Order, Politics, and Our Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Nick Freitas, Ken Ham, Patricia Engler, Answers in Genesis, and Hillsdale College." />
   <link rel="canonical" href="{GOV_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta property="og:title" content="What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic" />
   <meta property="og:description" content="A 4-Part, 14-Chapter Sola Scriptura guide on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC)." />
@@ -3722,7 +3722,7 @@ def parse_time_manuscript_to_json(raw_md: str) -> dict:
             "slug": "what-does-the-bible-say-about-time",
             "short_slug": "time",
             "title": "What Does the Bible Say About Time?",
-            "subtitle": "Work, Play &amp; Eternity",
+            "subtitle": "Work, Play & Eternity",
             "series_label": "Foundations Library — Book 6 — Work, Play &amp; Eternity",
             "authors": ["Rowley Shaw", "Patty Shaw"],
             "publisher": "Mt. Sinai LLC",
@@ -4067,7 +4067,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
             {
                 "@type": ["Book", "LearningResource"],
                 "@id": f"{TIME_CANONICAL_URL}#book",
-                "name": "What Does the Bible Say About Time?: Work, Play &amp; Eternity",
+                "name": "What Does the Bible Say About Time?: Work, Play & Eternity",
                 "headline": "What Does the Bible Say About Time?",
                 "alternativeHeadline": doc_data["metadata"]["subtitle"],
                 "author": [
@@ -4449,7 +4449,7 @@ HUB_CARD_TEMPLATES = {
         <div>
           <span class="book-badge">Foundations Book 3</span>
           <h2>What Does the Bible Say About Government?</h2>
-          <p class="book-card-sub">Foundational Facts on Law, Order, Politics &amp; Our Constitutional Republic</p>
+          <p class="book-card-sub">Law, Liberty &amp; God's Word</p>
           <p>
             By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), attributing <strong>Nick Freitas</strong>, <strong>Ken Ham</strong>, <strong>Patricia Engler</strong>, <strong>Dr. Nathaniel Jeanson</strong> &amp; <strong>Answers in Genesis (AiG)</strong>, and <strong>Hillsdale College</strong>. Establishes God's ordained boundaries for Family, Church, and State while contrasting Biblical &amp; Constitutional Law against Marxism, Socialism, and Sharia Law.
           </p>

@@ -359,7 +359,7 @@ const FLApp = (() => {
       desc = "Exposes the Concordance Trap and secular neutrality myth with 8 printable family & student labs and the K–12 Worldview Hour Calculator — 100% free to read, print & share.";
     } else if (path.indexOf("government") !== -1) {
       shortUrl = "https://mt-sin.ai/fl/gov";
-      title = "Book 3: What Does the Bible Say About Government? (Foundational Laws, Biblically Backed)";
+      title = "Book 3: What Does the Bible Say About Government? (Law, Liberty & God's Word)";
       desc = "4 Parts, 14 Chapters & 14 printable family study labs on Civil Authority, the Three Jurisdictions, True Law vs. Sharia & Marxism, and America's Constitutional Republic — 100% free to read, print & share.";
     } else if (path.indexOf("love") !== -1) {
       shortUrl = "https://mt-sin.ai/fl/love";
@@ -371,7 +371,7 @@ const FLApp = (() => {
       desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Biblical Church Health Audit — testing local churches, offices, ordinances, worship, and cults against the infallible Word of God. 100% free to read, print & share.";
     } else if (path.indexOf("time") !== -1) {
       shortUrl = "https://mt-sin.ai/fl/time";
-      title = "Book 6: What Does the Bible Say About Time? (Work, Play &amp; Eternity)";
+      title = "Book 6: What Does the Bible Say About Time? (Work, Play & Eternity)";
       desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Weekly Time & Household Rhythm Audit — covering God's Eternity, Redeeming Today, Work, Rest & Play, and Our Eternal Future. 100% free to read, print & share.";
     }
 
@@ -1331,6 +1331,7 @@ const FLApp = (() => {
   function initBookStudyFramework() {
     const bookId = sanitizeStudyId(document.body?.getAttribute("data-fl-book") || "");
     if (!bookId) return;
+    const lastCompletedKey = `fl_${bookId}_last_completed`;
 
     const unitLabel = document.body.getAttribute("data-fl-unit-label") || "Chapter";
     const unitLabelPlural = unitLabel + "s";
@@ -1487,6 +1488,20 @@ const FLApp = (() => {
         bEntry.lastTitle = unitEl.getAttribute("data-fl-unit-title") || `${unitLabel} ${num}`;
         bEntry.updatedAt = new Date().toISOString();
         saveStudyState(st);
+        try {
+          if (set.has(uid)) {
+            localStorage.setItem(lastCompletedKey, uid);
+          } else if (localStorage.getItem(lastCompletedKey) === uid) {
+            const remaining = units
+              .map((u) => sanitizeStudyId(u.getAttribute("data-fl-unit") || ""))
+              .filter((id) => id && set.has(id));
+            if (remaining.length > 0) {
+              localStorage.setItem(lastCompletedKey, remaining[remaining.length - 1]);
+            } else {
+              localStorage.removeItem(lastCompletedKey);
+            }
+          }
+        } catch (e) {}
         syncUnitCompletionUI();
       });
       wrap.appendChild(btn);
@@ -1529,6 +1544,67 @@ const FLApp = (() => {
     });
 
     syncUnitCompletionUI();
+
+    // 4b. On-Load Progress Resume (Next Incomplete; 100% Complete -> Top of Book)
+    if (!window.location.hash && units.length > 0) {
+      const resumeState = loadStudyState();
+      const resumeBook = ensureBookStudyEntry(resumeState, bookId);
+      const doneSet = new Set(resumeBook.completedUnits);
+      const unitIds = units.map((u) => sanitizeStudyId(u.getAttribute("data-fl-unit") || ""));
+      const validIds = unitIds.filter(Boolean);
+      const allComplete = validIds.length > 0 && validIds.every((id) => doneSet.has(id));
+
+      if (!allComplete) {
+        let lastCompletedId = "";
+        try {
+          lastCompletedId = sanitizeStudyId(localStorage.getItem(lastCompletedKey) || "");
+        } catch (e) {}
+        if (lastCompletedId && !unitIds.includes(lastCompletedId)) {
+          lastCompletedId = "";
+        }
+        if (!lastCompletedId && doneSet.size > 0) {
+          for (let i = unitIds.length - 1; i >= 0; i--) {
+            if (unitIds[i] && doneSet.has(unitIds[i])) {
+              lastCompletedId = unitIds[i];
+              break;
+            }
+          }
+        }
+        if (lastCompletedId) {
+          const lastIdx = unitIds.indexOf(lastCompletedId);
+          let targetEl = null;
+          for (let i = lastIdx + 1; i < units.length; i++) {
+            if (unitIds[i] && !doneSet.has(unitIds[i])) {
+              targetEl = units[i];
+              break;
+            }
+          }
+          if (!targetEl) {
+            for (let i = 0; i < lastIdx; i++) {
+              if (unitIds[i] && !doneSet.has(unitIds[i])) {
+                targetEl = units[i];
+                break;
+              }
+            }
+          }
+          if (targetEl) {
+            if ("scrollRestoration" in history) {
+              history.scrollRestoration = "manual";
+            }
+            requestAnimationFrame(() => {
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+        }
+      } else {
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
+      }
+    }
 
     // 5. Auto-Save Last-Read Chapter/Block via Debounced IntersectionObserver
     let userHasNavigatedOrScrolled = Boolean(window.location.hash) || window.scrollY > 120;
