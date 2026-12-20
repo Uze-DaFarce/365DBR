@@ -1545,64 +1545,98 @@ const FLApp = (() => {
 
     syncUnitCompletionUI();
 
-    // 4b. On-Load Progress Resume (Next Incomplete; 100% Complete -> Top of Book)
-    if (!window.location.hash && units.length > 0) {
+    // 4b. On-Load Progress Resume (Hash Target + Next Incomplete; 100% -> Top)
+    if (units.length > 0) {
       const resumeState = loadStudyState();
       const resumeBook = ensureBookStudyEntry(resumeState, bookId);
-      const doneSet = new Set(resumeBook.completedUnits);
-      const unitIds = units.map((u) => sanitizeStudyId(u.getAttribute("data-fl-unit") || ""));
-      const validIds = unitIds.filter(Boolean);
-      const allComplete = validIds.length > 0 && validIds.every((id) => doneSet.has(id));
+      let rawHash = window.location.hash ? window.location.hash.replace(/^#/, "") : "";
+      try {
+        rawHash = decodeURIComponent(rawHash);
+      } catch (e) {}
+      const hashId = sanitizeStudyId(rawHash);
+      let hashTarget = null;
+      if (hashId) {
+        hashTarget =
+          document.getElementById(hashId) ||
+          document.querySelector(`[data-pid="${CSS.escape(hashId)}"]`) ||
+          document.querySelector(`[data-fl-unit="${CSS.escape(hashId)}"]`);
+      }
 
-      if (!allComplete) {
-        let lastCompletedId = "";
-        try {
-          lastCompletedId = sanitizeStudyId(localStorage.getItem(lastCompletedKey) || "");
-        } catch (e) {}
-        if (lastCompletedId && !unitIds.includes(lastCompletedId)) {
-          lastCompletedId = "";
+      if (hashTarget) {
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
         }
-        if (!lastCompletedId && doneSet.size > 0) {
-          for (let i = unitIds.length - 1; i >= 0; i--) {
-            if (unitIds[i] && doneSet.has(unitIds[i])) {
-              lastCompletedId = unitIds[i];
-              break;
+        requestAnimationFrame(() => {
+          hashTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      } else if (!rawHash || (hashId && resumeBook.lastUnit)) {
+        const doneSet = new Set(resumeBook.completedUnits);
+        const unitIds = units.map((u) => sanitizeStudyId(u.getAttribute("data-fl-unit") || ""));
+        const validIds = unitIds.filter(Boolean);
+        const allComplete = validIds.length > 0 && validIds.every((id) => doneSet.has(id));
+
+        if (!rawHash && allComplete) {
+          if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+          }
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: "auto" });
+          });
+        } else if (hashId && resumeBook.lastUnit) {
+          const fallbackUnit =
+            document.getElementById(resumeBook.lastUnit) ||
+            document.querySelector(`[data-fl-unit="${CSS.escape(resumeBook.lastUnit)}"]`);
+          if (fallbackUnit) {
+            if ("scrollRestoration" in history) {
+              history.scrollRestoration = "manual";
+            }
+            requestAnimationFrame(() => {
+              fallbackUnit.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+        } else if (!allComplete) {
+          let lastCompletedId = "";
+          try {
+            lastCompletedId = sanitizeStudyId(localStorage.getItem(lastCompletedKey) || "");
+          } catch (e) {}
+          if (lastCompletedId && !unitIds.includes(lastCompletedId)) {
+            lastCompletedId = "";
+          }
+          if (!lastCompletedId && doneSet.size > 0) {
+            for (let i = unitIds.length - 1; i >= 0; i--) {
+              if (unitIds[i] && doneSet.has(unitIds[i])) {
+                lastCompletedId = unitIds[i];
+                break;
+              }
             }
           }
-        }
-        if (lastCompletedId) {
-          const lastIdx = unitIds.indexOf(lastCompletedId);
-          let targetEl = null;
-          for (let i = lastIdx + 1; i < units.length; i++) {
-            if (unitIds[i] && !doneSet.has(unitIds[i])) {
-              targetEl = units[i];
-              break;
-            }
-          }
-          if (!targetEl) {
-            for (let i = 0; i < lastIdx; i++) {
+          if (lastCompletedId) {
+            const lastIdx = unitIds.indexOf(lastCompletedId);
+            let targetEl = null;
+            for (let i = lastIdx + 1; i < units.length; i++) {
               if (unitIds[i] && !doneSet.has(unitIds[i])) {
                 targetEl = units[i];
                 break;
               }
             }
-          }
-          if (targetEl) {
-            if ("scrollRestoration" in history) {
-              history.scrollRestoration = "manual";
+            if (!targetEl) {
+              for (let i = 0; i < lastIdx; i++) {
+                if (unitIds[i] && !doneSet.has(unitIds[i])) {
+                  targetEl = units[i];
+                  break;
+                }
+              }
             }
-            requestAnimationFrame(() => {
-              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
+            if (targetEl) {
+              if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+              }
+              requestAnimationFrame(() => {
+                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+              });
+            }
           }
         }
-      } else {
-        if ("scrollRestoration" in history) {
-          history.scrollRestoration = "manual";
-        }
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: 0, behavior: "auto" });
-        });
       }
     }
 
