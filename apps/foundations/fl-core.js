@@ -159,9 +159,34 @@ const FLApp = (() => {
     }
   }
 
-  function closeReader() {
+  function openReader(rawHref, refLabel, anchorEl, opts) {
+    const drawer = document.getElementById("bible-drawer");
+    const frame = document.getElementById("bible-frame");
+    const title = document.getElementById("drawer-title");
+    const extLink = document.getElementById("drawer-ext");
+    if (!drawer || !frame) return;
+
+    const targetUrl = normalizeScriptureUrl(rawHref);
+    if (title && refLabel) title.textContent = refLabel;
+    if (extLink && targetUrl) extLink.setAttribute("href", targetUrl);
+
+    if (!(opts && opts.skipIframeSrc) && targetUrl && frame.getAttribute("src") !== targetUrl) {
+      frame.setAttribute("src", targetUrl);
+    }
+
+    withScrollLock(anchorEl || null, () => {
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      drawer.removeAttribute("inert");
+      drawer.inert = false;
+      document.body.classList.add("drawer-open");
+    });
+  }
+
+  function closeReader(opts) {
     const drawer = document.getElementById("bible-drawer");
     if (!drawer) return;
+    const wasOpen = drawer.classList.contains("open");
     if (document.activeElement && drawer.contains(document.activeElement)) {
       document.activeElement.blur();
     }
@@ -172,6 +197,9 @@ const FLApp = (() => {
       drawer.inert = true;
       document.body.classList.remove("drawer-open");
     });
+    if (wasOpen) {
+      document.dispatchEvent(new CustomEvent("fl:reader-closed", { detail: { fromTts: Boolean(opts && opts.fromTts) } }));
+    }
   }
 
   /* ==========================================================================
@@ -775,31 +803,30 @@ const FLApp = (() => {
       if (!rawHref.includes("365DBR") && !rawHref.includes("bible.html")) return;
 
       e.preventDefault();
-      const targetUrl = normalizeScriptureUrl(rawHref);
       const refLabel = (link.textContent || "Scripture").trim();
-
-      if (title) title.textContent = refLabel;
-      if (extLink) extLink.setAttribute("href", targetUrl);
-
-      if (frame.getAttribute("src") !== targetUrl) {
-        frame.setAttribute("src", targetUrl);
-      }
-
-      withScrollLock(link, () => {
-        drawer.classList.add("open");
-        drawer.setAttribute("aria-hidden", "false");
-        drawer.removeAttribute("inert");
-        drawer.inert = false;
-        document.body.classList.add("drawer-open");
-      });
+      openReader(rawHref, refLabel, link);
     });
 
     if (closeBtn) {
-      closeBtn.addEventListener("click", closeReader);
+      closeBtn.addEventListener("click", () => closeReader());
     }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        const ttsModeMenu = document.getElementById("fl-tts-mode-menu");
+        if (ttsModeMenu && !ttsModeMenu.hidden) {
+          ttsModeMenu.hidden = true;
+          const mBtn = document.getElementById("fl-tts-mode-btn");
+          if (mBtn) mBtn.setAttribute("aria-expanded", "false");
+          return;
+        }
+        const ttsPicker = document.getElementById("fl-tts-picker");
+        if (ttsPicker && !ttsPicker.hidden) {
+          ttsPicker.hidden = true;
+          const vBtn = document.getElementById("fl-tts-voice-btn");
+          if (vBtn) vBtn.setAttribute("aria-expanded", "false");
+          return;
+        }
         const studyPop = document.getElementById("fl-study-popover");
         if (studyPop && !studyPop.hidden) {
           studyPop.hidden = true;
@@ -1217,6 +1244,13 @@ const FLApp = (() => {
     noteBtn.textContent = "📝 Study Note";
     pop.appendChild(noteBtn);
 
+    const listenBtn = document.createElement("button");
+    listenBtn.type = "button";
+    listenBtn.className = "fl-study-pop-btn";
+    listenBtn.setAttribute("data-study-pop-action", "listen-here");
+    listenBtn.textContent = "🔊 Listen Here";
+    pop.appendChild(listenBtn);
+
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "fl-study-pop-close";
@@ -1279,6 +1313,10 @@ const FLApp = (() => {
         pop.hidden = true;
         pop.removeAttribute("data-active-pid");
         renderOrUpdateNoteCard(blockEl, bookId, pid, true);
+      } else if (act === "listen-here") {
+        pop.hidden = true;
+        pop.removeAttribute("data-active-pid");
+        document.dispatchEvent(new CustomEvent("fl:tts-start-from", { detail: { el: blockEl } }));
       } else if (act === "close") {
         pop.hidden = true;
         pop.removeAttribute("data-active-pid");
@@ -1506,6 +1544,28 @@ const FLApp = (() => {
       });
       wrap.appendChild(btn);
       unitEl.appendChild(wrap);
+    });
+
+    // Programmatic completion hook (used by fl-tts.js after verifying full unit playback)
+    document.addEventListener("fl:mark-unit-complete", (ev) => {
+      const targetUid = sanitizeStudyId((ev.detail && ev.detail.unitId) || "");
+      if (!targetUid) return;
+      const unitEl = units.find((u) => sanitizeStudyId(u.getAttribute("data-fl-unit") || "") === targetUid);
+      if (!unitEl) return;
+      const st = loadStudyState();
+      const bEntry = ensureBookStudyEntry(st, bookId);
+      const set = new Set(bEntry.completedUnits);
+      if (set.has(targetUid)) return;
+      set.add(targetUid);
+      bEntry.completedUnits = Array.from(set);
+      bEntry.lastUnit = targetUid;
+      bEntry.lastTitle = unitEl.getAttribute("data-fl-unit-title") || targetUid;
+      bEntry.updatedAt = new Date().toISOString();
+      saveStudyState(st);
+      try {
+        localStorage.setItem(lastCompletedKey, targetUid);
+      } catch (e) {}
+      syncUnitCompletionUI();
     });
 
     // 4. Stamp Study Triggers & Restore Highlights / Notes on [data-pid] blocks
@@ -1959,5 +2019,11 @@ const FLApp = (() => {
     initCoBranding();
   });
 
-  return { printLab, printAllLabs, clearLab, closeReader, toggleToc, openShareModal };
+  function markUnitComplete(unitId) {
+    if (!unitId) return;
+    document.dispatchEvent(new CustomEvent("fl:mark-unit-complete", { detail: { unitId } }));
+  }
+
+  return { printLab, printAllLabs, clearLab, openReader, closeReader, findReadingAnchor, markUnitComplete, toggleToc, openShareModal };
 })();
+window.FLApp = FLApp;

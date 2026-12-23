@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
-import { spaceNestedQuotes, needsThinQuoteGap } from './speech_and_text.js';
+import { spaceNestedQuotes, needsThinQuoteGap, computeVerseScrollTop, isPhoneLandscape, getHeaderClearance, findTopVisibleVerseId } from './speech_and_text.js';
 import { useVoiceEngine } from './use_voice_engine.js';
 import { VoicePicker } from './VoicePicker.jsx';
 
@@ -34,7 +34,7 @@ if (IS_KIDS_MODE && typeof document !== 'undefined') {
     const kl = document.createElement('link');
     kl.id = 'dbr-kids-css';
     kl.rel = 'stylesheet';
-    kl.href = 'kids.css?v=20261125_162525';
+    kl.href = 'kids.css?v=20261221_2';
     document.head.appendChild(kl);
   if (!document.getElementById('dbr-kids-bridge')) {
     const kb = document.createElement('script');
@@ -246,7 +246,7 @@ const getBasePath = () => {
     }
     return '';
 };
-const STATIC_CACHE = '365dbr-static';
+const STATIC_CACHE = 'dbr-data-v1';
 const canonicalCacheUrl = (url) => {
   try {
     const u = new URL(url, window.location.href);
@@ -955,9 +955,8 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
         if (selection && selection.type === 'Range' && selection.toString().length > 0) return;
         const el = document.getElementById(`verse-${vid}`);
         if (el) {
-            const rect = el.getBoundingClientRect();
-            const absoluteTop = window.scrollY + rect.top;
-            const targetY = absoluteTop - 60;
+            const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
+            const targetY = computeVerseScrollTop(el, offset);
             window.scrollTo({ top: targetY, behavior: 'smooth' });
             window.dispatchEvent(new CustomEvent('verseclicked', { detail: { vid } }));
         }
@@ -1030,15 +1029,15 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
 
         if (slotName === 'top') {
             bgClass = isActive ? 'bg-stone-900 border-amber-600 shadow-md' : 'bg-stone-50/50 border-stone-100';
-            textClass = slotConfig.isHebrewGreek ? (isHebrew ? 'hebrew text-[16px] md:text-2xl text-right' : 'greek text-base md:text-xl text-left') : 'text-lg md:text-3xl font-serif italic';
+            textClass = slotConfig.isHebrewGreek ? (isHebrew ? 'hebrew text-[16px] md:text-2xl text-right dbr-slot-top-text' : 'greek text-base md:text-xl text-left dbr-slot-top-text') : 'text-lg md:text-3xl font-serif italic leading-tight dbr-slot-top-text';
             colorClass = isActive ? 'text-white' : 'text-stone-500';
         } else if (slotName === 'middle') {
             bgClass = isActive ? 'bg-stone-200 shadow-lg border-stone-800 ring-1 ring-stone-800/50' : 'bg-white/40 border-transparent opacity-80';
-            textClass = 'text-lg md:text-3xl font-serif italic tracking-tighter';
+            textClass = 'text-lg md:text-3xl font-serif italic leading-tight tracking-tighter dbr-slot-middle-text';
             colorClass = isActive ? 'text-stone-900 font-bold' : 'text-stone-500';
         } else if (slotName === 'bottom') {
             bgClass = isActive ? `${focalTheme.bg} shadow-xl ${focalTheme.border} ring-1 ${focalTheme.ring}` : 'bg-white/40 border-transparent opacity-80';
-            textClass = 'text-lg md:text-5xl font-serif font-black leading-[1.1] tracking-tight';
+            textClass = 'text-lg md:text-5xl font-serif font-black leading-[1.1] tracking-tight dbr-slot-bottom-text';
             colorClass = isActive ? 'text-black' : 'text-stone-500';
         }
 
@@ -1053,7 +1052,7 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
             : `text-xs md:text-sm font-serif italic mb-0.5 opacity-90 ${colorClass}`;
 
         return (
-            <div className={`px-2 py-1 md:px-3 md:py-1.5 rounded-lg transition-all duration-300 border-b-2 ${bgClass}`}>
+            <div data-slot={slotName} className={`px-2 py-1 md:px-3 md:py-1.5 rounded-lg transition-all duration-300 border-b-2 ${bgClass}`}>
                 <div className="flex justify-between items-center mb-0.5">
                     <span className={`text-[7px] md:text-[10px] font-black uppercase mb-0.5 block ${isActive && slotName !== 'top' ? focalTheme.text : 'text-stone-400'}`}>
                         {typeof slotConfig.label === 'function' ? slotConfig.label(isHebrew) : slotConfig.label}
@@ -1576,7 +1575,7 @@ const Header = React.memo(({
              {/* Compact Listen Pill & Icon-Only Offline Neural Voice Picker */}
              {hasUsableVoice && (
                <div className="flex items-center shrink-0">
-                   {playbackStatus !== 'stopped' && <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1 text-stone-300 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded shrink-0"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg></button>}
+                   {playbackStatus !== 'stopped' && <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1 text-stone-400 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded shrink-0"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" style={{ width: '14px', height: '14px', display: 'block' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg></button>}
                    <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-2 min-[450px]:px-2.5 py-0.5 rounded-full font-black text-[10px] min-[450px]:text-[11px] leading-tight uppercase tracking-tighter transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-1 ${playbackStatus === 'playing' || playbackStatus === 'loading' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600'}`}>{playbackStatus === 'loading' ? 'Load…' : playbackStatus === 'playing' ? 'Pause' : playbackStatus === 'paused' ? 'Resume' : 'Listen'}</button>
                    {voicePickerProps && <VoicePicker {...voicePickerProps} />}
                </div>
@@ -1591,7 +1590,7 @@ const Header = React.memo(({
 const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, navigateDate, navigateVerse, handleToggle, hasUsableVoice }) => {
   return (
     <footer id="footer" className="fixed bottom-0 left-0 right-0 z-50 w-full bg-stone-100/95 backdrop-blur border-t border-stone-200 py-1 px-1 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] print:static print:shadow-none">
-      <div className="max-w-7xl mx-auto text-[8px] md:text-[8px] text-stone-500 leading-tight text-center font-serif">
+      <div className="max-w-7xl mx-auto text-[8px] md:text-[8px] text-stone-500 leading-tight text-center font-serif" style={{ paddingRight: '2rem', paddingLeft: '2rem' }}>
         <span className="font-serif italic block mb-0.5 tracking-widest text-stone-400 max-w-xl mx-auto">
             {readingLabel}
             {readingTime > 0 && <span className="opacity-75"> · {readingTime} min read</span>}
@@ -1640,6 +1639,7 @@ const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, n
         </>
         )}
       </div>
+      <ScrollToTop />
     </footer>
   );
 });
@@ -1668,13 +1668,15 @@ const ScrollToTop = React.memo(() => {
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top"
       title="Scroll to top"
-      className={`fixed bottom-20 right-4 z-40 p-2 rounded-full bg-stone-900/80 text-white shadow-xl transition-all duration-300 hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 print:hidden ${show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}
+      style={{ position: 'absolute', right: '4px', bottom: '4px', zIndex: 10 }}
+      className={`w-6 h-6 flex items-center justify-center rounded-full bg-stone-900/85 text-white shadow transition-opacity duration-200 hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 print:hidden ${show ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
     >
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" style={{ width: '14px', height: '14px', display: 'block' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
       </svg>
     </button>
   );
@@ -1767,20 +1769,45 @@ const App = () => {
 
   const scrollVerseIntoReadingView = useCallback((vid) => {
     if (!vid) return;
-    const el = document.getElementById(`verse-${vid}`);
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const absoluteTop = window.scrollY + rect.top;
-    let offset = 60;
+    const doScroll = (behavior) => {
+      const el = document.getElementById(`verse-${vid}`);
+      if (!el) return;
+      const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
+      const targetY = computeVerseScrollTop(el, offset);
+      isNavigatingRef.current = true;
+      if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+      navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 900);
+      window.scrollTo({ top: targetY, behavior });
+    };
+    doScroll('smooth');
     if (IS_KIDS_MODE) {
-      const hdr = document.querySelector('header');
-      offset = Math.max(60, (hdr ? hdr.offsetHeight : 56) + 12);
+      // Re-verify after React renders playing header/card state so focal verse is never clipped or off-screen
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`verse-${vid}`);
+        if (!el) return;
+        const offset = getHeaderClearance(60);
+        const rect = el.getBoundingClientRect();
+        const ftr = document.getElementById('footer') || document.querySelector('footer');
+        const safeBottom = ftr ? ftr.getBoundingClientRect().top : window.innerHeight;
+        if (rect.top < offset - 6 || rect.top > safeBottom - 36) {
+          doScroll('smooth');
+        }
+      });
     }
-    isNavigatingRef.current = true;
-    if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
-    navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 750);
-    window.scrollTo({ top: Math.max(0, absoluteTop - offset), behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    const onOrientationChange = () => {
+      if (!isPhoneLandscape()) return;
+      const vid = playbackVerseIdRef.current || activeVerseIdRef.current;
+      if (!vid) return;
+      setTimeout(() => {
+        if (isPhoneLandscape()) scrollVerseIntoReadingView(vid);
+      }, 150);
+    };
+    window.addEventListener('orientationchange', onOrientationChange);
+    return () => window.removeEventListener('orientationchange', onOrientationChange);
+  }, [scrollVerseIntoReadingView]);
 
   const handleVerseSpeechStart = useCallback((leaderVid) => {
     const changed = playbackVerseIdRef.current !== leaderVid;
@@ -2086,10 +2113,13 @@ const App = () => {
       if (!loading && targetScrollVerse && verseMap) {
           const el = document.getElementById(`verse-${targetScrollVerse}`);
           if (el) {
-              const rect = el.getBoundingClientRect();
-              const absoluteTop = window.scrollY + rect.top;
-              const targetY = absoluteTop - 60;
-              window.scrollTo({ top: targetY, behavior: 'smooth' });
+              const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
+              const targetY = computeVerseScrollTop(el, offset);
+              isNavigatingRef.current = true;
+              if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+              navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 900);
+              setActiveVerseId(targetScrollVerse);
+              window.scrollTo({ top: targetY, behavior: IS_KIDS_MODE ? 'auto' : 'smooth' });
               setTargetScrollVerse(null);
           }
       }
@@ -2214,6 +2244,9 @@ const App = () => {
     const handleVerseClickedEvent = (e) => {
       if (e?.detail?.vid) {
         if (playbackStatus === 'paused') userMovedWhilePausedRef.current = true;
+        isNavigatingRef.current = true;
+        if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+        navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 750);
         setActiveVerseId(e.detail.vid);
       }
     };
@@ -2221,36 +2254,49 @@ const App = () => {
     if (playbackStatus === 'playing' || playbackStatus === 'loading' || loading || !verseMap || groupedVids.length === 0) {
       return () => window.removeEventListener('verseclicked', handleVerseClickedEvent);
     }
-    const observer = new IntersectionObserver((entries) => {
-      // Suspend observer during programmatic scroll to prevent bounce-back and skipped verses
-      if (isNavigatingRef.current) return;
-      // While paused, keep activeVerseId locked to the paused playback verse until the user actually scrolls (>30px)
-      if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
-        if (Math.abs(window.scrollY - pausedScrollYRef.current) <= 30) return;
-        userMovedWhilePausedRef.current = true;
-      }
+    const observer = IS_KIDS_MODE
+      ? null
+      : new IntersectionObserver((entries) => {
+          // Suspend observer during programmatic scroll to prevent bounce-back and skipped verses
+          if (isNavigatingRef.current) {
+            if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+              pausedScrollYRef.current = window.scrollY;
+            }
+            return;
+          }
+          // While paused, keep activeVerseId locked to the paused playback verse until the user actually scrolls (>30px)
+          if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+            if (Math.abs(window.scrollY - pausedScrollYRef.current) <= 30) return;
+            userMovedWhilePausedRef.current = true;
+          }
 
-      // Check if we are at the absolute bottom of the page first to prevent bounce-back
-      if (IS_KIDS_MODE && isNavigatingRef.current) return;
-      // Use scrollHeight and Math.ceil/floor tolerance for cross-browser sub-pixel accuracy
-      if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
-          return; // Let handleScroll manage the final verse
-      }
+          // Use scrollHeight and Math.ceil/floor tolerance for cross-browser sub-pixel accuracy
+          if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
+              return; // Let handleScroll manage the final verse
+          }
 
-      const intersecting = entries.filter(e => e.isIntersecting);
-      if (intersecting.length > 0) {
-        const bestEntry = intersecting.sort((a, b) => Math.abs(a.boundingClientRect.top - 120) - Math.abs(b.boundingClientRect.top - 120))[0];
-        setActiveVerseId(bestEntry.target.id.replace('verse-', ''));
-      }
-    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
-    groupedVids.forEach((group) => {
-      const vid = group[0]; // Observe the group container ID
-      const el = document.getElementById(`verse-${vid}`);
-      if (el) observer.observe(el);
-    });
+          const intersecting = entries.filter(e => e.isIntersecting);
+          if (intersecting.length > 0) {
+            const bestEntry = intersecting.sort((a, b) => Math.abs(a.boundingClientRect.top - 120) - Math.abs(b.boundingClientRect.top - 120))[0];
+            setActiveVerseId(bestEntry.target.id.replace('verse-', ''));
+          }
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    if (observer) {
+      groupedVids.forEach((group) => {
+        const vid = group[0]; // Observe the group container ID
+        const el = document.getElementById(`verse-${vid}`);
+        if (el) observer.observe(el);
+      });
+    }
 
+    let kidsScrollRaf = null;
     const handleScroll = () => {
-      if (isNavigatingRef.current) return;
+      if (isNavigatingRef.current) {
+        if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+          pausedScrollYRef.current = window.scrollY;
+        }
+        return;
+      }
       if (playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
         if (Math.abs(window.scrollY - pausedScrollYRef.current) > 30) {
           userMovedWhilePausedRef.current = true;
@@ -2266,19 +2312,33 @@ const App = () => {
              if (activeEl) {
                  const rect = activeEl.getBoundingClientRect();
                  // If the active verse is visible within the viewport (allowing some margin for sticky headers)
-                 if (rect.top >= 50 && rect.bottom <= window.innerHeight) {
+                 const topMargin = IS_KIDS_MODE ? getHeaderClearance(60) - 10 : 50;
+                 if (rect.top >= topMargin && rect.bottom <= window.innerHeight) {
                      return;
                  }
              }
          }
          const lastGroup = groupedVids[groupedVids.length - 1];
          if (lastGroup) setActiveVerseId(lastGroup[0]);
+         return;
+      }
+      if (IS_KIDS_MODE) {
+        if (kidsScrollRaf) return;
+        kidsScrollRaf = requestAnimationFrame(() => {
+          kidsScrollRaf = null;
+          if (isNavigatingRef.current) return;
+          const topVid = findTopVisibleVerseId(groupedVids, getHeaderClearance(60));
+          if (topVid && topVid !== activeVerseIdRef.current) {
+            setActiveVerseId(topVid);
+          }
+        });
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
-        observer.disconnect();
+        if (observer) observer.disconnect();
+        if (kidsScrollRaf) cancelAnimationFrame(kidsScrollRaf);
         window.removeEventListener('scroll', handleScroll);
         window.removeEventListener('verseclicked', handleVerseClickedEvent);
     };
@@ -2573,10 +2633,8 @@ const App = () => {
 
         const el = document.getElementById(`verse-${nextVid}`);
         if (el) {
-            // Align with Reading Zone (approx 125px from top) to trigger IntersectionObserver correctly
-            const rect = el.getBoundingClientRect();
-            const absoluteTop = window.scrollY + rect.top;
-            const targetY = absoluteTop - 60;
+            const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
+            const targetY = computeVerseScrollTop(el, offset);
             window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
     }
@@ -2740,8 +2798,6 @@ const App = () => {
         handleToggle={handleToggle}
         hasUsableVoice={hasUsableVoice}
       />
-
-      <ScrollToTop />
     </div>
   );
 };

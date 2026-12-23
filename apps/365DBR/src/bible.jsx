@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
-import { spaceNestedQuotes, needsThinQuoteGap } from './speech_and_text.js';
+import { spaceNestedQuotes, needsThinQuoteGap, computeVerseScrollTop, isPhoneLandscape, getHeaderClearance, findTopVisibleVerseId } from './speech_and_text.js';
 import { useVoiceEngine } from './use_voice_engine.js';
 import { VoicePicker } from './VoicePicker.jsx';
 
@@ -26,6 +26,16 @@ const formatVerseRef = (vid) => formatVerseRefRaw(vid, typeof BOOK_NAMES !== 'un
 const IS_KIDS_MODE = new URLSearchParams(window.location.search).get('mode') === 'kids';
 const IS_FL_EMBED = !IS_KIDS_MODE && typeof window !== 'undefined' && window !== window.parent && new URLSearchParams(window.location.search).has('fullverse');
 const LS_PREFIX = IS_KIDS_MODE ? 'kids_' : '';
+if (IS_FL_EMBED && typeof document !== 'undefined') {
+  try {
+    if (!document.getElementById('dbr-fl-tts-style')) {
+      const st = document.createElement('style');
+      st.id = 'dbr-fl-tts-style';
+      st.textContent = '::highlight(dbr-fl-word){background-color:rgba(251,191,36,0.72);color:#1c1917;}';
+      document.head.appendChild(st);
+    }
+  } catch (_) {}
+}
 if (IS_KIDS_MODE && typeof document !== 'undefined') {
   document.documentElement.classList.add('kids-mode');
   if (window !== window.parent) document.documentElement.classList.add('kids-embedded');
@@ -33,7 +43,7 @@ if (IS_KIDS_MODE && typeof document !== 'undefined') {
     const kl = document.createElement('link');
     kl.id = 'dbr-kids-css';
     kl.rel = 'stylesheet';
-    kl.href = 'kids.css?v=20261125_162525';
+    kl.href = 'kids.css?v=20261221_2';
     document.head.appendChild(kl);
   if (!document.getElementById('dbr-kids-bridge')) {
     const kb = document.createElement('script');
@@ -231,7 +241,7 @@ function getBasePath() {
     return '';
 }
 
-const STATIC_CACHE = '365dbr-static';
+const STATIC_CACHE = 'dbr-data-v1';
 function canonicalCacheUrl(url) {
   try {
     const u = new URL(url, window.location.href);
@@ -700,8 +710,9 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
         if (isPlaying || window.getSelection()?.toString().length > 0) return;
         const el = document.getElementById(`verse-${vid}`);
         if (el) {
+            const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
             window.dispatchEvent(new CustomEvent('scrolllock'));
-            window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 60, behavior: 'smooth' });
+            window.scrollTo({ top: computeVerseScrollTop(el, offset), behavior: 'smooth' });
             window.dispatchEvent(new CustomEvent('verseclicked', { detail: { vid } }));
         }
     };
@@ -773,15 +784,15 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
 
         if (slotName === 'top') {
             bgClass = isActive ? 'bg-stone-900 border-amber-600 shadow-md' : 'bg-stone-50/50 border-stone-100';
-            textClass = slotConfig.isHebrewGreek ? (isHebrew ? 'hebrew text-[16px] md:text-2xl text-right' : 'greek text-base md:text-xl text-left') : 'text-lg md:text-3xl font-serif italic';
+            textClass = slotConfig.isHebrewGreek ? (isHebrew ? 'hebrew text-[16px] md:text-2xl text-right dbr-slot-top-text' : 'greek text-base md:text-xl text-left dbr-slot-top-text') : 'text-lg md:text-3xl font-serif italic leading-tight dbr-slot-top-text';
             colorClass = isActive ? 'text-white' : 'text-stone-500';
         } else if (slotName === 'middle') {
             bgClass = isActive ? 'bg-stone-200 shadow-lg border-stone-800 ring-1 ring-stone-800/50' : 'bg-white/40 border-transparent opacity-80';
-            textClass = 'text-lg md:text-3xl font-serif italic tracking-tighter';
+            textClass = 'text-lg md:text-3xl font-serif italic leading-tight tracking-tighter dbr-slot-middle-text';
             colorClass = isActive ? 'text-stone-900 font-bold' : 'text-stone-500';
         } else if (slotName === 'bottom') {
             bgClass = isActive ? `${focalTheme.bg} shadow-xl ${focalTheme.border} ring-1 ${focalTheme.ring}` : 'bg-white/40 border-transparent opacity-80';
-            textClass = 'text-lg md:text-5xl font-serif font-black leading-[1.1] tracking-tight';
+            textClass = 'text-lg md:text-5xl font-serif font-black leading-[1.1] tracking-tight dbr-slot-bottom-text';
             colorClass = isActive ? 'text-black' : 'text-stone-500';
         }
 
@@ -796,7 +807,7 @@ const VerseGroup = React.memo(({ group, verseMap, dynamicSlots, isActive, isDimm
             : `text-xs md:text-sm font-serif italic mb-0.5 opacity-90 ${colorClass}`;
 
         return (
-            <div className={`px-2 py-1 md:px-3 md:py-1.5 rounded-lg transition-all duration-300 border-b-2 ${bgClass}`}>
+            <div data-slot={slotName} className={`px-2 py-1 md:px-3 md:py-1.5 rounded-lg transition-all duration-300 border-b-2 ${bgClass}`}>
                 <div className="flex justify-between items-center mb-0.5">
                     <span className={`text-[7px] md:text-[10px] font-black uppercase mb-0.5 block ${isActive && slotName !== 'top' ? focalTheme.text : 'text-stone-400'}`}>
                         {typeof slotConfig.label === 'function' ? slotConfig.label(isHebrew) : slotConfig.label}
@@ -1001,13 +1012,15 @@ function ScrollToTop() {
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top"
       title="Scroll to top"
-      className={`fixed bottom-20 right-4 z-40 p-2 rounded-full bg-stone-900/80 text-white shadow-xl transition-all duration-300 hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 print:hidden ${show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}
+      style={{ position: 'absolute', right: '4px', bottom: '4px', zIndex: 10 }}
+      className={`w-6 h-6 flex items-center justify-center rounded-full bg-stone-900/85 text-white shadow transition-opacity duration-200 hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 print:hidden ${show ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
     >
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" style={{ width: '14px', height: '14px', display: 'block' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
       </svg>
     </button>
   );
@@ -1236,9 +1249,15 @@ function App() {
   const [availableTranslations, setAvailableTranslations] = useState([]);
   const [focalTranslation, setFocalTranslation] = useState(IS_KIDS_MODE ? 'web' : (initialPrefs.focal || 'lsb'));
   const [compareTranslation, setCompareTranslation] = useState(initialPrefs.compare || 'kjv');
+  const compareTranslationRef = useRef(compareTranslation);
+  useEffect(() => { compareTranslationRef.current = compareTranslation; }, [compareTranslation]);
+  const flTempFocalActiveRef = useRef(false);
+  const flSavedFocalRef = useRef(null);
 
   // Sync preferences so bible.html and index.html share the same configuration
+  // (Skip writing localStorage while an FL embedded temporary TTS focal override is active)
   useEffect(() => {
+      if (IS_FL_EMBED && flTempFocalActiveRef.current) return;
       if (focalTranslation || compareTranslation) {
           try {
               const saved = JSON.parse(localStorage.getItem(`${LS_PREFIX}biblical_reading_state`) || '{}');
@@ -1257,6 +1276,11 @@ function App() {
   const [playbackVerseId, setPlaybackVerseId] = useState(null);
   const playbackVerseIdRef = useRef(playbackVerseId);
   useEffect(() => { playbackVerseIdRef.current = playbackVerseId; }, [playbackVerseId]);
+  const [flSpeechVerseId, setFlSpeechVerseId] = useState(null);
+  const flSpeechVerseIdRef = useRef(flSpeechVerseId);
+  useEffect(() => { flSpeechVerseIdRef.current = flSpeechVerseId; }, [flSpeechVerseId]);
+  const flWordAnimRef = useRef({ raf: 0, paused: false, elapsedMs: 0, lastTs: 0, words: [], ranges: [], totalMs: 0, activeIdx: -1 });
+  const flPendingWordRef = useRef(null);
   const [activeVerseId, setActiveVerseId] = useState(null);
   const [activeVerseRange, setActiveVerseRange] = useState(null); // { book, chapter, start, end }
   const activeVerseIdRef = useRef(activeVerseId);
@@ -1272,20 +1296,45 @@ function App() {
 
   const scrollVerseIntoReadingView = useCallback((vid) => {
     if (!vid || IS_FL_EMBED) return;
-    const el = document.getElementById(`verse-${vid}`);
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const absoluteTop = window.scrollY + rect.top;
-    let offset = 60;
+    const doScroll = (behavior) => {
+      const el = document.getElementById(`verse-${vid}`);
+      if (!el) return;
+      const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
+      const targetY = computeVerseScrollTop(el, offset);
+      isNavigatingRef.current = true;
+      if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+      navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 900);
+      window.scrollTo({ top: targetY, behavior });
+    };
+    doScroll('smooth');
     if (IS_KIDS_MODE) {
-      const hdr = document.querySelector('header');
-      offset = Math.max(60, (hdr ? hdr.offsetHeight : 56) + 12);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`verse-${vid}`);
+        if (!el) return;
+        const offset = getHeaderClearance(60);
+        const rect = el.getBoundingClientRect();
+        const ftr = document.getElementById('footer') || document.querySelector('footer');
+        const safeBottom = ftr ? ftr.getBoundingClientRect().top : window.innerHeight;
+        if (rect.top < offset - 6 || rect.top > safeBottom - 36) {
+          doScroll('smooth');
+        }
+      });
     }
-    isNavigatingRef.current = true;
-    if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
-    navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 750);
-    window.scrollTo({ top: Math.max(0, absoluteTop - offset), behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    if (IS_FL_EMBED) return undefined;
+    const onOrientationChange = () => {
+      if (!isPhoneLandscape()) return;
+      const vid = playbackVerseIdRef.current || activeVerseIdRef.current;
+      if (!vid) return;
+      setTimeout(() => {
+        if (isPhoneLandscape()) scrollVerseIntoReadingView(vid);
+      }, 150);
+    };
+    window.addEventListener('orientationchange', onOrientationChange);
+    return () => window.removeEventListener('orientationchange', onOrientationChange);
+  }, [scrollVerseIntoReadingView]);
 
   const focalTranslationRef = useRef(focalTranslation);
   useEffect(() => {
@@ -1740,41 +1789,489 @@ function App() {
       return () => window.removeEventListener('dbr:open-browse', onOpen);
   }, []);
 
-  // Same-origin postMessage navigation for embedded Foundations Scripture Reader read-along
+  // Same-origin postMessage navigation & read-along sync for embedded Foundations Scripture Reader
+  const resolveVidInChapter = useCallback((rawVid) => {
+      if (!rawVid || !sortedVids || !sortedVids.length) return rawVid;
+      let cleanTarget = String(rawVid);
+      const parts = cleanTarget.split('.');
+      if (parts.length === 3) {
+          cleanTarget = `${parts[0]}.${parts[1]}.${parseInt(parts[2], 10)}`;
+      }
+      if (sortedVids.includes(cleanTarget)) return cleanTarget;
+      if (verseMap) {
+          for (const vid of sortedVids) {
+              const blk = verseMap[vid];
+              if (!blk) continue;
+              if (blk.displayVid === cleanTarget) return vid;
+              if (focalTranslation && blk[focalTranslation]?.displayVid === cleanTarget) return vid;
+              for (const key in blk) {
+                  if (blk[key]?.displayVid === cleanTarget) return vid;
+              }
+          }
+          if (parts.length === 3) {
+              const targetInt = parseInt(parts[2], 10);
+              for (const vid of sortedVids) {
+                  const blk = verseMap[vid];
+                  const dVid = blk?.displayVid || blk?.[focalTranslation]?.displayVid;
+                  if (dVid && dVid.includes('-')) {
+                      const rParts = dVid.split('-');
+                      if (rParts.length === 2 && rParts[0].includes('.') && rParts[1].includes('.')) {
+                          const sV = parseInt(rParts[0].split('.')[2], 10);
+                          const eV = parseInt(rParts[1].split('.')[2], 10);
+                          if (targetInt >= sV && targetInt <= eV) return vid;
+                      }
+                  }
+              }
+          }
+      }
+      return cleanTarget;
+  }, [sortedVids, verseMap, focalTranslation]);
+
+  const clearFlWordHighlight = useCallback(() => {
+      if (!IS_FL_EMBED) return;
+      const st = flWordAnimRef.current;
+      if (st.raf) {
+          cancelAnimationFrame(st.raf);
+          st.raf = 0;
+      }
+      st.paused = false;
+      st.elapsedMs = 0;
+      st.words = [];
+      st.ranges = [];
+      st.activeIdx = -1;
+      try {
+          if (typeof CSS !== 'undefined' && CSS.highlights) {
+              CSS.highlights.delete('dbr-fl-word');
+          }
+      } catch (_) {}
+  }, []);
+
+  const startFlWordHighlight = useCallback((vid, chunkText, durationSec, resetClock = true) => {
+      if (!IS_FL_EMBED || typeof CSS === 'undefined' || !CSS.highlights || typeof Highlight === 'undefined') return;
+      const st = flWordAnimRef.current;
+      if (st.raf) {
+          cancelAnimationFrame(st.raf);
+          st.raf = 0;
+      }
+      if (!vid || !chunkText) {
+          clearFlWordHighlight();
+          return;
+      }
+      const resolved = resolveVidInChapter(vid);
+      const card = document.getElementById(`verse-${resolved}`);
+      if (!card) return;
+      const container = card.querySelector('[data-slot="bottom"] .dbr-slot-bottom-text') || card.querySelector('[data-slot="bottom"]');
+      if (!container) return;
+
+      const textNodes = [];
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      let node;
+      let fullText = '';
+      while ((node = walker.nextNode())) {
+          const val = node.nodeValue || '';
+          if (!val) continue;
+          textNodes.push({ node, start: fullText.length, end: fullText.length + val.length });
+          fullText += val;
+      }
+      if (!fullText.trim()) return;
+
+      // Locate chunk substring inside verse text (exact or normalized word-anchor match)
+      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      const rawChunkWords = String(chunkText).match(/[A-Za-z0-9\u2019']+(?:-[A-Za-z0-9\u2019']+)*[,.;:!?—–]*/g) || [];
+      if (!rawChunkWords.length) return;
+
+      // Map all word spans in fullText
+      const domWords = [];
+      const wordRe = /[A-Za-z0-9\u2019']+(?:-[A-Za-z0-9\u2019']+)*[,.;:!?—–]*/g;
+      let m;
+      while ((m = wordRe.exec(fullText)) !== null) {
+          domWords.push({ raw: m[0], norm: norm(m[0]), start: m.index, end: m.index + m[0].length });
+      }
+      if (!domWords.length) return;
+
+      const chunkNorms = rawChunkWords.map((w) => norm(w)).filter(Boolean);
+      let matchStart = 0;
+      if (chunkNorms.length > 0 && domWords.length > chunkNorms.length) {
+          let bestScore = -1;
+          const probeLen = Math.min(4, chunkNorms.length);
+          for (let i = 0; i <= domWords.length - probeLen; i++) {
+              let sc = 0;
+              for (let k = 0; k < probeLen; k++) {
+                  if (domWords[i + k].norm === chunkNorms[k]) sc++;
+              }
+              if (sc > bestScore) {
+                  bestScore = sc;
+                  matchStart = i;
+                  if (sc === probeLen) break;
+              }
+          }
+      }
+
+      const sliceEnd = Math.min(domWords.length, matchStart + Math.max(1, rawChunkWords.length));
+      const matched = domWords.slice(matchStart, sliceEnd);
+      if (!matched.length) return;
+
+      const makeRange = (charStart, charEnd) => {
+          let startNode = null, startOff = 0, endNode = null, endOff = 0;
+          for (let i = 0; i < textNodes.length; i++) {
+              const tn = textNodes[i];
+              if (!startNode && charStart >= tn.start && charStart <= tn.end) {
+                  startNode = tn.node;
+                  startOff = charStart - tn.start;
+              }
+              if (charEnd >= tn.start && charEnd <= tn.end) {
+                  endNode = tn.node;
+                  endOff = charEnd - tn.start;
+                  break;
+              }
+          }
+          if (!startNode || !endNode) return null;
+          try {
+              const r = document.createRange();
+              r.setStart(startNode, startOff);
+              r.setEnd(endNode, endOff);
+              return r;
+          } catch (_) {
+              return null;
+          }
+      };
+
+      const weights = matched.map((w) => {
+          const letters = w.raw.replace(/[^A-Za-z0-9]/g, '').length;
+          let wt = Math.max(2.2, letters * 0.95 + 1.2);
+          if (/[.?!]$/.test(w.raw)) wt += 5.5;
+          else if (/[,;:—–]$/.test(w.raw)) wt += 2.8;
+          return wt;
+      });
+      const totalWt = weights.reduce((a, b) => a + b, 0) || 1;
+      const estDurationMs = durationSec && durationSec > 0.15
+          ? durationSec * 1000
+          : Math.max(800, matched.length * 380);
+
+      let acc = 0;
+      const timeline = matched.map((w, idx) => {
+          const startMs = (acc / totalWt) * estDurationMs;
+          acc += weights[idx];
+          const endMs = (acc / totalWt) * estDurationMs;
+          const cleanEnd = w.end - (w.raw.match(/[,.;:!?—–]+$/)?.[0]?.length || 0);
+          return { startMs, endMs, range: makeRange(w.start, Math.max(w.start + 1, cleanEnd)) };
+      });
+
+      st.words = timeline;
+      st.totalMs = estDurationMs;
+      if (resetClock) st.elapsedMs = 0;
+      st.paused = false;
+      st.activeIdx = -1;
+      st.lastTs = performance.now();
+
+      const applyIdx = (idx) => {
+          if (idx === st.activeIdx) return;
+          st.activeIdx = idx;
+          const item = st.words[idx];
+          try {
+              if (item && item.range) {
+                  CSS.highlights.set('dbr-fl-word', new Highlight(item.range));
+              }
+          } catch (_) {}
+      };
+
+      applyIdx(0);
+      const tick = (now) => {
+          if (st.paused) return;
+          st.elapsedMs += Math.max(0, now - st.lastTs);
+          st.lastTs = now;
+          let idx = st.words.length - 1;
+          for (let i = 0; i < st.words.length; i++) {
+              if (st.elapsedMs < st.words[i].endMs) {
+                  idx = i;
+                  break;
+              }
+          }
+          applyIdx(idx);
+          if (st.elapsedMs < st.totalMs + 250) {
+              st.raf = requestAnimationFrame(tick);
+          } else {
+              st.raf = 0;
+          }
+      };
+      st.raf = requestAnimationFrame(tick);
+  }, [resolveVidInChapter, clearFlWordHighlight]);
+
+  const scrollFlEmbeddedVerseIntoView = useCallback((rawVid, behavior = 'smooth') => {
+      if (!IS_FL_EMBED || !rawVid) return;
+      const resolved = resolveVidInChapter(rawVid);
+      const el = document.getElementById(`verse-${resolved}`);
+      if (!el) return;
+      const headerClearance = getHeaderClearance(54);
+      const focalSlot = el.querySelector('[data-slot="bottom"]');
+      const rect = el.getBoundingClientRect();
+      let targetY = Math.max(0, window.scrollY + rect.top - headerClearance - 8);
+      if (focalSlot) {
+          const fRect = focalSlot.getBoundingClientRect();
+          const availH = window.innerHeight - headerClearance - 42;
+          if (rect.height > availH) {
+              targetY = Math.max(0, window.scrollY + fRect.top - headerClearance - 12);
+          }
+      }
+      isNavigatingRef.current = true;
+      if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+      navigationTimeoutRef.current = setTimeout(() => { isNavigatingRef.current = false; }, 900);
+      window.dispatchEvent(new CustomEvent('scrolllock'));
+      window.scrollTo({ top: targetY, behavior });
+  }, [resolveVidInChapter]);
+
+  // Notify Foundations Library parent when embedded reader is ready or focal translation changes
+  useEffect(() => {
+      if (!IS_FL_EMBED || !index) return;
+      try {
+          window.parent.postMessage({
+              type: 'dbr-ready',
+              focal: focalTranslationRef.current || 'lsb',
+              availableTranslations,
+          }, window.location.origin);
+      } catch (_) {}
+  }, [index, availableTranslations]);
+
+  useEffect(() => {
+      if (!IS_FL_EMBED || !focalTranslation || flTempFocalActiveRef.current) return;
+      try {
+          window.parent.postMessage({
+              type: 'dbr-focal-changed',
+              focal: focalTranslation,
+          }, window.location.origin);
+      } catch (_) {}
+  }, [focalTranslation]);
+
+  const applyFlEmbeddedFocal = useCallback((rawFocal, temporary = false) => {
+      if (!IS_FL_EMBED || !rawFocal) return;
+      const nextLower = String(rawFocal).toLowerCase();
+      if (!TRANSLATION_REGISTRY[nextLower] || TRANSLATION_REGISTRY[nextLower].isHebrewGreek) return;
+      const curFocal = focalTranslationRef.current || '';
+      const curCompare = compareTranslationRef.current || '';
+      const curFocalLower = String(curFocal).toLowerCase();
+      const curCompareLower = String(curCompare).toLowerCase();
+      // Match the uppercase key convention of canonical_map.json ('LSB', 'KJV', etc.)
+      const nextKey = nextLower.toUpperCase();
+      if (temporary && !flTempFocalActiveRef.current) {
+          flSavedFocalRef.current = { focal: curFocal, compare: curCompare, compareAutoSwapped: false };
+          flTempFocalActiveRef.current = true;
+      } else if (!temporary) {
+          flTempFocalActiveRef.current = false;
+          flSavedFocalRef.current = null;
+      }
+      if (nextLower !== curFocalLower) {
+          focalTranslationRef.current = nextKey;
+          setFocalTranslation(nextKey);
+          if (nextLower === curCompareLower) {
+              const swapped = (curFocal && curFocalLower !== nextLower)
+                  ? curFocal.toUpperCase()
+                  : (nextLower === 'kjv' ? 'LSB' : 'KJV');
+              compareTranslationRef.current = swapped;
+              setCompareTranslation(swapped);
+              if (flSavedFocalRef.current) {
+                  flSavedFocalRef.current.compareAutoSwapped = true;
+              }
+          }
+      }
+  }, []);
+
+  const handleCompareChange = useCallback((rawCompare, { fromParent = false } = {}) => {
+      if (!rawCompare) return;
+      const nextLower = String(rawCompare).toLowerCase();
+      if (!TRANSLATION_REGISTRY[nextLower] || TRANSLATION_REGISTRY[nextLower].isHebrewGreek) return;
+      const nextKey = nextLower.toUpperCase();
+      if (nextLower === String(focalTranslationRef.current || '').toLowerCase()) return;
+      compareTranslationRef.current = nextKey;
+      setCompareTranslation(nextKey);
+      // Always persist explicit Slot 2 choice (never reverted by temporary FL focal restore)
+      if (flSavedFocalRef.current) {
+          flSavedFocalRef.current.compare = nextKey;
+          flSavedFocalRef.current.compareAutoSwapped = false;
+      }
+      try {
+          const saved = JSON.parse(localStorage.getItem(`${LS_PREFIX}biblical_reading_state`) || '{}');
+          saved.compare = nextKey;
+          localStorage.setItem(`${LS_PREFIX}biblical_reading_state`, JSON.stringify(saved));
+      } catch (_) {}
+      if (IS_FL_EMBED && !fromParent) {
+          try {
+              window.parent.postMessage({ type: 'dbr-compare-changed', compare: nextKey }, window.location.origin);
+          } catch (_) {}
+      }
+  }, []);
+
+  const restoreFlTemporaryFocal = useCallback(() => {
+      if (!IS_FL_EMBED || !flTempFocalActiveRef.current) return;
+      const saved = flSavedFocalRef.current;
+      flTempFocalActiveRef.current = false;
+      flSavedFocalRef.current = null;
+      if (saved) {
+          if (saved.focal && saved.focal !== focalTranslationRef.current) {
+              focalTranslationRef.current = saved.focal;
+              setFocalTranslation(saved.focal);
+          }
+          if (saved.compareAutoSwapped && saved.compare && saved.compare !== compareTranslationRef.current) {
+              compareTranslationRef.current = saved.compare;
+              setCompareTranslation(saved.compare);
+          }
+      }
+  }, []);
+
   useEffect(() => {
       if (!index) return undefined;
       const onMessage = (e) => {
           if (e.origin !== window.location.origin) return;
           const msg = e.data;
-          if (!msg || msg.type !== 'dbr-navigate') return;
+          if (!msg || typeof msg !== 'object') return;
+
+          if (IS_FL_EMBED && msg.type === 'dbr-set-focal') {
+              applyFlEmbeddedFocal(msg.focal, Boolean(msg.temporary));
+              return;
+          }
+
+          if (IS_FL_EMBED && msg.type === 'dbr-set-compare') {
+              handleCompareChange(msg.compare, { fromParent: true });
+              return;
+          }
+
+          if (IS_FL_EMBED && msg.type === 'dbr-fl-speech') {
+              if (msg.stopped) {
+                  flPendingWordRef.current = null;
+                  setFlSpeechVerseId(null);
+                  clearFlWordHighlight();
+                  if (msg.restoreFocal !== false) restoreFlTemporaryFocal();
+                  return;
+              }
+              if (msg.paused) {
+                  const st = flWordAnimRef.current;
+                  st.paused = true;
+                  if (st.raf) {
+                      cancelAnimationFrame(st.raf);
+                      st.raf = 0;
+                  }
+                  return;
+              }
+              if (msg.resumed) {
+                  const st = flWordAnimRef.current;
+                  if (st.paused && st.words.length > 0) {
+                      st.paused = false;
+                      st.lastTs = performance.now();
+                      const tick = (now) => {
+                          if (st.paused) return;
+                          st.elapsedMs += Math.max(0, now - st.lastTs);
+                          st.lastTs = now;
+                          let idx = st.words.length - 1;
+                          for (let i = 0; i < st.words.length; i++) {
+                              if (st.elapsedMs < st.words[i].endMs) { idx = i; break; }
+                          }
+                          if (idx !== st.activeIdx) {
+                              st.activeIdx = idx;
+                              const item = st.words[idx];
+                              try {
+                                  if (item && item.range) CSS.highlights.set('dbr-fl-word', new Highlight(item.range));
+                              } catch (_) {}
+                          }
+                          if (st.elapsedMs < st.totalMs + 250) st.raf = requestAnimationFrame(tick);
+                          else st.raf = 0;
+                      };
+                      st.raf = requestAnimationFrame(tick);
+                  }
+                  return;
+              }
+              if (msg.verseId) {
+                  const resolved = resolveVidInChapter(msg.verseId);
+                  setFlSpeechVerseId(resolved);
+                  setActiveVerseId(resolved);
+                  if (msg.text) {
+                      const card = document.getElementById(`verse-${resolved}`);
+                      if (card) {
+                          flPendingWordRef.current = null;
+                          setTimeout(() => startFlWordHighlight(resolved, msg.text, msg.durationSec || 0, true), 30);
+                      } else {
+                          flPendingWordRef.current = { verseId: msg.verseId, text: msg.text, durationSec: msg.durationSec || 0, sentAt: performance.now() };
+                      }
+                  }
+              } else {
+                  flPendingWordRef.current = null;
+                  setFlSpeechVerseId(null);
+                  clearFlWordHighlight();
+              }
+              return;
+          }
+
+          if (msg.type !== 'dbr-navigate') return;
           const b = String(msg.book || '').toUpperCase();
           const c = String(msg.chapter || '');
           if (!b || !c || !index[b] || !index[b][c]) return;
           setIsBrowseOpen(false);
-          setSelectedBook(b);
-          setSelectedChapter(c);
+
+          if (IS_FL_EMBED && msg.focal) {
+              applyFlEmbeddedFocal(msg.focal, Boolean(msg.temporaryFocal));
+          }
+
+          const sameChapter = b === selectedBookRef.current && c === String(selectedChapterRef.current);
+          if (!sameChapter) {
+              setSelectedBook(b);
+              setSelectedChapter(c);
+          }
+
           if (msg.verse) {
               const rMatch = String(msg.verse).match(/^(\d+)(?:[-–](\d+))?$/);
               const startV = rMatch ? rMatch[1] : String(msg.verse);
               const endV = rMatch && rMatch[2] ? parseInt(rMatch[2], 10) : parseInt(startV, 10);
               const fullVid = `${b}.${c}.${startV}`;
-              setTargetScrollVerse(fullVid);
-              setActiveVerseId(fullVid);
+              const resolved = sameChapter ? resolveVidInChapter(fullVid) : fullVid;
+
+              if (IS_FL_EMBED) {
+                  if (msg.speaking === true) {
+                      setFlSpeechVerseId(resolved);
+                  } else if (msg.speaking === false) {
+                      flPendingWordRef.current = null;
+                      setFlSpeechVerseId(null);
+                      clearFlWordHighlight();
+                  }
+              }
+
+              setActiveVerseId(resolved);
               if (rMatch) {
                   setActiveVerseRange({ book: b, chapter: c, start: parseInt(startV, 10), end: endV });
               } else {
                   setActiveVerseRange(null);
               }
+
+              if (sameChapter && IS_FL_EMBED) {
+                  setTargetScrollVerse(null);
+                  scrollFlEmbeddedVerseIntoView(resolved, 'smooth');
+                  if (msg.speaking && msg.text) {
+                      flPendingWordRef.current = null;
+                      setTimeout(() => startFlWordHighlight(resolved, msg.text, msg.durationSec || 0, true), 30);
+                  }
+              } else {
+                  if (IS_FL_EMBED && msg.speaking && msg.text) {
+                      flPendingWordRef.current = { verseId: fullVid, text: msg.text, durationSec: msg.durationSec || 0, sentAt: performance.now() };
+                  } else {
+                      flPendingWordRef.current = null;
+                  }
+                  setTargetScrollVerse(fullVid);
+              }
           } else {
               const firstVid = `${b}.${c}.1`;
+              if (IS_FL_EMBED && msg.speaking === false) {
+                  flPendingWordRef.current = null;
+                  setFlSpeechVerseId(null);
+                  clearFlWordHighlight();
+              }
               setTargetScrollVerse(firstVid);
               setActiveVerseId(firstVid);
               setActiveVerseRange(null);
           }
       };
       window.addEventListener('message', onMessage);
-      return () => window.removeEventListener('message', onMessage);
-  }, [index]);
+      return () => {
+          window.removeEventListener('message', onMessage);
+          clearFlWordHighlight();
+      };
+  }, [index, resolveVidInChapter, scrollFlEmbeddedVerseIntoView, clearFlWordHighlight, startFlWordHighlight, applyFlEmbeddedFocal, handleCompareChange, restoreFlTemporaryFocal]);
 
 
   // Persistence & URL Sync
@@ -1934,14 +2431,22 @@ function App() {
                             targetY = window.scrollY + rect.top - 80;
                         }
                     } else {
+                          const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
                           const rect = el.getBoundingClientRect();
                           const absoluteTop = window.scrollY + rect.top;
-                          targetY = absoluteTop - 60;
+                          targetY = Math.max(0, absoluteTop - offset);
                       }
 
                       window.dispatchEvent(new CustomEvent('scrolllock'));
                       window.scrollTo({ top: targetY, behavior: 'auto' });
                       setActiveVerseId(resolvedVid);
+                      if (IS_FL_EMBED && flPendingWordRef.current) {
+                          const pending = flPendingWordRef.current;
+                          flPendingWordRef.current = null;
+                          const elapsedSec = Math.max(0, (performance.now() - (pending.sentAt || 0)) / 1000);
+                          const remSec = pending.durationSec > 0 ? Math.max(0.25, pending.durationSec - elapsedSec) : 0;
+                          startFlWordHighlight(resolvedVid, pending.text, remSec, true);
+                      }
                       foundAndScrolled++;
 
                       if (foundAndScrolled < 3) {
@@ -2008,17 +2513,22 @@ function App() {
       setAvailableTranslations(Array.from(keys));
 
       if (keys.size > 0) {
-        let newFocal = focalTranslation;
-        let newCompare = compareTranslation;
+        const keyArr = Array.from(keys);
+        const matchKey = (val) => val ? keyArr.find((k) => k.toLowerCase() === String(val).toLowerCase()) || null : null;
+        let newFocal = matchKey(IS_FL_EMBED ? focalTranslationRef.current : focalTranslation);
+        let newCompare = matchKey(IS_FL_EMBED ? compareTranslationRef.current : compareTranslation);
 
-        if (!newFocal || !keys.has(newFocal)) {
-          newFocal = keys.has('lsb') ? 'lsb' : (keys.has('lsv') ? 'lsv' : Array.from(keys)[0]);
+        if (!newFocal) {
+          newFocal = matchKey('lsb') || matchKey('lsv') || keyArr[0];
           setFocalTranslation(newFocal);
         }
 
-        if (!newCompare || !keys.has(newCompare)) {
-          const availableAlts = Array.from(keys).filter(k => k !== newFocal);
-          newCompare = keys.has('kjv') ? 'kjv' : (availableAlts.length > 0 ? availableAlts[0] : newFocal);
+        if (!newCompare || newCompare.toLowerCase() === newFocal.toLowerCase()) {
+          const availableAlts = keyArr.filter(k => k.toLowerCase() !== newFocal.toLowerCase());
+          const prefCompare = matchKey('kjv');
+          newCompare = (prefCompare && prefCompare.toLowerCase() !== newFocal.toLowerCase())
+            ? prefCompare
+            : (availableAlts.length > 0 ? availableAlts[0] : newFocal);
           setCompareTranslation(newCompare);
         }
       }
@@ -2163,7 +2673,7 @@ function App() {
     };
     window.addEventListener('verseclicked', handleVerseClickedEvent);
 
-    if (playbackStatus === 'playing' || playbackStatus === 'loading' || loading || !verseMap || groupedVids.length === 0 || targetScrollVerse) {
+    if (playbackStatus === 'playing' || playbackStatus === 'loading' || (IS_FL_EMBED && flSpeechVerseId) || loading || !verseMap || groupedVids.length === 0 || targetScrollVerse) {
         return () => window.removeEventListener('verseclicked', handleVerseClickedEvent);
     }
     const isIframe = !IS_KIDS_MODE && window !== window.parent;
@@ -2184,38 +2694,56 @@ function App() {
     // is fully encompassed. We also add a threshold of [0, 0.1] to trigger more reliably when scrolling settles.
     const observerMargin = isIframe ? '200px 0px -40% 0px' : '-15% 0px -70% 0px';
 
-    const observer = new IntersectionObserver((entries) => {
-      if (isScrollLockedRef.current || isNavigatingRef.current) return;
-      // While paused (standalone / Kids mode), keep activeVerseId locked to the paused playback verse until the user actually scrolls (>30px)
-      if (!IS_FL_EMBED && playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
-        if (Math.abs(window.scrollY - pausedScrollYRef.current) <= 30) return;
-        userMovedWhilePausedRef.current = true;
-      }
-      // Check if we are at the absolute bottom of the page first to prevent bounce-back
-      // Use scrollHeight and Math.ceil/floor tolerance for cross-browser sub-pixel accuracy
-      if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
-          return; // Let handleScroll manage the final verse
-      }
+    const observer = IS_KIDS_MODE
+      ? null
+      : new IntersectionObserver((entries) => {
+          if (isScrollLockedRef.current || isNavigatingRef.current) {
+            if (!IS_FL_EMBED && playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+              pausedScrollYRef.current = window.scrollY;
+            }
+            return;
+          }
+          // While paused (standalone / Kids mode), keep activeVerseId locked to the paused playback verse until the user actually scrolls (>30px)
+          if (!IS_FL_EMBED && playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+            if (Math.abs(window.scrollY - pausedScrollYRef.current) <= 30) return;
+            userMovedWhilePausedRef.current = true;
+          }
+          // Check if we are at the absolute bottom of the page first to prevent bounce-back
+          // Use scrollHeight and Math.ceil/floor tolerance for cross-browser sub-pixel accuracy
+          if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
+              return; // Let handleScroll manage the final verse
+          }
 
-      const intersecting = entries.filter(e => e.isIntersecting);
-      if (intersecting.length > 0) {
-        // We set targetY to window.scrollY + rect.top - 80 when programmatic scrolling.
-        // This places the top of the element exactly 80px from the top of the viewport.
-        // The referenceLine must match this behavior to prevent immediate reverting.
-        const referenceLine = isIframe ? 80 : 120;
-        const bestEntry = intersecting.sort((a, b) => Math.abs(a.boundingClientRect.top - referenceLine) - Math.abs(b.boundingClientRect.top - referenceLine))[0];
-        setActiveVerseId(bestEntry.target.id.replace('verse-', ''));
-      }
-    }, { rootMargin: observerMargin, threshold: [0, 0.1] });
+          const intersecting = entries.filter(e => e.isIntersecting);
+          if (intersecting.length > 0) {
+            // We set targetY to window.scrollY + rect.top - 80 when programmatic scrolling.
+            // This places the top of the element exactly 80px from the top of the viewport.
+            // The referenceLine must match this behavior to prevent immediate reverting.
+            const referenceLine = isIframe ? 80 : 120;
+            const bestEntry = intersecting.sort((a, b) => Math.abs(a.boundingClientRect.top - referenceLine) - Math.abs(b.boundingClientRect.top - referenceLine))[0];
+            setActiveVerseId(bestEntry.target.id.replace('verse-', ''));
+          }
+        }, { rootMargin: observerMargin, threshold: [0, 0.1] });
 
-    groupedVids.forEach((group) => {
-      const vid = group[0];
-      const el = document.getElementById(`verse-${vid}`);
-      if (el) observer.observe(el);
-    });
+    if (observer) {
+      groupedVids.forEach((group) => {
+        const vid = group[0];
+        const el = document.getElementById(`verse-${vid}`);
+        if (el) observer.observe(el);
+      });
+    } else if (!activeVerseIdRef.current && groupedVids.length > 0) {
+      const topVid = findTopVisibleVerseId(groupedVids, getHeaderClearance(60));
+      if (topVid) setActiveVerseId(topVid);
+    }
 
+    let kidsScrollRaf = null;
     const handleScroll = () => {
-      if (isScrollLockedRef.current || isNavigatingRef.current) return;
+      if (isScrollLockedRef.current || isNavigatingRef.current) {
+        if (!IS_FL_EMBED && playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
+          pausedScrollYRef.current = window.scrollY;
+        }
+        return;
+      }
       if (!IS_FL_EMBED && playbackStatus === 'paused' && !userMovedWhilePausedRef.current) {
         if (Math.abs(window.scrollY - pausedScrollYRef.current) > 30) {
           userMovedWhilePausedRef.current = true;
@@ -2228,13 +2756,26 @@ function App() {
            const activeEl = document.getElementById(`verse-${activeVerseIdRef.current}`);
            if (activeEl) {
              const rect = activeEl.getBoundingClientRect();
-             if (rect.top >= 40 && rect.bottom <= window.innerHeight) {
+             const topMargin = IS_KIDS_MODE ? getHeaderClearance(60) - 10 : 40;
+             if (rect.top >= topMargin && rect.bottom <= window.innerHeight) {
                return;
              }
            }
          }
          const lastGroup = groupedVids[groupedVids.length - 1];
          if (lastGroup) setActiveVerseId(lastGroup[0]);
+         return;
+      }
+      if (IS_KIDS_MODE) {
+        if (kidsScrollRaf) return;
+        kidsScrollRaf = requestAnimationFrame(() => {
+          kidsScrollRaf = null;
+          if (isScrollLockedRef.current || isNavigatingRef.current) return;
+          const topVid = findTopVisibleVerseId(groupedVids, getHeaderClearance(60));
+          if (topVid && topVid !== activeVerseIdRef.current) {
+            setActiveVerseId(topVid);
+          }
+        });
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -2244,10 +2785,11 @@ function App() {
         window.removeEventListener('scrolllock', handleScrollLock);
         if (scrollLockTimeoutRef.current) clearTimeout(scrollLockTimeoutRef.current);
         if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
-        observer.disconnect();
+        if (observer) observer.disconnect();
+        if (kidsScrollRaf) cancelAnimationFrame(kidsScrollRaf);
         window.removeEventListener('scroll', handleScroll);
     };
-  }, [playbackStatus, loading, verseMap, groupedVids, targetScrollVerse]);
+  }, [playbackStatus, flSpeechVerseId, loading, verseMap, groupedVids, targetScrollVerse]);
 
   // Audio Playback Queue (Shared Device + Self-Hosted Neural TTS)
   const buildChapterSpeechQueue = useCallback((startVid, includeFirstIntro = true) => {
@@ -2391,9 +2933,8 @@ function App() {
           
           const el = document.getElementById(`verse-${nextVid}`);
           if (el) {
-              const rect = el.getBoundingClientRect();
-              const absoluteTop = window.scrollY + rect.top;
-              const targetY = absoluteTop - 60;
+              const offset = IS_KIDS_MODE ? getHeaderClearance(60) : 60;
+              const targetY = computeVerseScrollTop(el, offset);
               window.scrollTo({ top: targetY, behavior: 'smooth' });
           }
       }
@@ -2473,6 +3014,8 @@ function App() {
   // Focal change: previous focal moves to the middle (compare) slot.
   const handleFocalChange = useCallback((newFocal) => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      flTempFocalActiveRef.current = false;
+      flSavedFocalRef.current = null;
       if (!newFocal || newFocal === focalTranslation) {
         setIsFocalOpen(false);
         return;
@@ -2569,10 +3112,10 @@ function App() {
                       <>
                         <div className="fixed inset-0 z-40" onClick={() => setIsCompareOpen(false)}></div>
                         <div className="absolute right-0 top-full mt-1 w-24 bg-white border border-stone-200 shadow-lg rounded-md overflow-hidden z-50">
-                          {availableTranslations.filter(k => k !== focalTranslation).map(key => (
-                            <button key={key} onClick={() => { setCompareTranslation(key); setIsCompareOpen(false); }} className={`w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase hover:bg-stone-100 focus:outline-none focus-visible:bg-stone-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500 ${compareTranslation === key ? 'text-amber-600' : 'text-stone-600'}`}>
+                          {availableTranslations.filter(k => k.toLowerCase() !== String(focalTranslation || '').toLowerCase()).map(key => (
+                            <button key={key} onClick={() => { handleCompareChange(key); setIsCompareOpen(false); }} className={`w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase hover:bg-stone-100 focus:outline-none focus-visible:bg-stone-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500 ${String(compareTranslation || '').toLowerCase() === key.toLowerCase() ? 'text-amber-600' : 'text-stone-600'}`}>
                               <span>{key}</span>
-                              {compareTranslation === key && (
+                              {String(compareTranslation || '').toLowerCase() === key.toLowerCase() && (
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
                                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                                 </svg>
@@ -2649,10 +3192,10 @@ function App() {
                                                 <>
                                                     <div className="fixed inset-0 z-40" onClick={() => setIsCompareOpen(false)}></div>
                                                     <div className="absolute right-0 top-full mt-1 w-24 bg-white border border-stone-200 rounded-lg shadow-lg py-1 z-50">
-                                                        {availableTranslations.filter(k => k !== focalTranslation).map(key => (
-                                                            <button key={key} onClick={() => { setCompareTranslation(key); setIsCompareOpen(false); }} className={`w-full text-left px-3 py-1.5 text-xs transition-colors flex items-center justify-between ${compareTranslation === key ? 'bg-amber-50/80 text-amber-900 font-bold' : 'text-stone-600 hover:bg-stone-50'}`}>
+                                                        {availableTranslations.filter(k => k.toLowerCase() !== String(focalTranslation || '').toLowerCase()).map(key => (
+                                                            <button key={key} onClick={() => { handleCompareChange(key); setIsCompareOpen(false); }} className={`w-full text-left px-3 py-1.5 text-xs transition-colors flex items-center justify-between ${String(compareTranslation || '').toLowerCase() === key.toLowerCase() ? 'bg-amber-50/80 text-amber-900 font-bold' : 'text-stone-600 hover:bg-stone-50'}`}>
                                                                 <span>{key.toUpperCase()}</span>
-                                                                {compareTranslation === key && <span className="text-amber-600 text-[10px]">●</span>}
+                                                                {String(compareTranslation || '').toLowerCase() === key.toLowerCase() && <span className="text-amber-600 text-[10px]">●</span>}
                                                             </button>
                                                         ))}
                                                     </div>
@@ -2693,7 +3236,7 @@ function App() {
                      <div className="flex items-center shrink-0">
                          {playbackStatus !== 'stopped' && (
                            <button onClick={onStopPlayback} aria-label="Stop Playback" aria-keyshortcuts="Escape" title="Stop Playback (Escape)" className="p-1 text-stone-400 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded shrink-0">
-                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" style={{ width: '14px', height: '14px', display: 'block' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
                            </button>
                          )}
                          <button onClick={handleToggle} aria-keyshortcuts="k" title="Toggle Playback (k)" className={`px-2 min-[450px]:px-2.5 py-0.5 rounded-full font-black text-[10px] min-[450px]:text-[11px] leading-tight uppercase tracking-tighter transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-1 ${playbackStatus==='playing'||playbackStatus==='loading'?'bg-amber-600 text-white':'bg-stone-200 text-stone-600'} hover:opacity-90 transition-opacity`}>
@@ -2754,8 +3297,10 @@ function App() {
             groupedVids.map(group => {
                 const [gb, gc, gv] = group[0].split('.');
                 const inRange = activeVerseRange && gb === activeVerseRange.book && gc === activeVerseRange.chapter && parseInt(gv, 10) >= activeVerseRange.start && parseInt(gv, 10) <= activeVerseRange.end;
-                const isSpeechActive = playbackStatus === 'playing' || playbackStatus === 'loading';
-                const isActive = (isSpeechActive && playbackVerseId === group[0]) || (!isSpeechActive && (activeVerseId === group[0] || !!inRange));
+                const resolvedFlSpeech = IS_FL_EMBED && flSpeechVerseId ? resolveVidInChapter(flSpeechVerseId) : null;
+                const isSpeechActive = playbackStatus === 'playing' || playbackStatus === 'loading' || Boolean(resolvedFlSpeech);
+                const activeSpeechVid = resolvedFlSpeech || playbackVerseId;
+                const isActive = (isSpeechActive && activeSpeechVid === group[0]) || (!isSpeechActive && (activeVerseId === group[0] || !!inRange));
                 return (
                 <VerseGroup
                     key={group[0]}
@@ -2763,7 +3308,7 @@ function App() {
                     verseMap={verseMap}
                     dynamicSlots={dynamicSlots}
                     isActive={isActive}
-                    isDimmed={isSpeechActive && playbackVerseId !== group[0]}
+                    isDimmed={isSpeechActive && activeSpeechVid !== group[0]}
                     isPlaying={isSpeechActive}
                     // ⚡ Bolt Optimization: Pass state setter directly instead of inline arrow function
                     // to maintain stable reference and prevent O(N) re-renders of React.memo component
@@ -2825,16 +3370,38 @@ function App() {
           targetVid={bookmarkDialogTarget}
       />
 
-      <footer id="footer" className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#fdfcfb]/95 backdrop-blur border-t border-stone-200 px-3 py-1.5 text-[9px] text-stone-500 text-center font-serif leading-snug print:static">
-        <div className="max-w-7xl mx-auto">
-        {IS_KIDS_MODE ? (
-          <>World English Bible (WEB) is public domain. · &copy; 2025-2026 <a href="https://mt-sin.ai" target="_blank" rel="noopener noreferrer" className="underline">Mt. Sinai LLC</a>.</>
-        ) : (
-          <>The (LSB®) Legacy Standard Bible® is copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing, Inc.{' '}LSV is © Covenant Press (CC BY-SA 4.0). KJV is public domain.</>
-        )}
-        </div>
-      </footer>
-      <ScrollToTop />
+      {(() => {
+        if (!IS_FL_EMBED) {
+          return (
+            <footer id="footer" className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#fdfcfb]/95 backdrop-blur border-t border-stone-200 px-3 py-1.5 text-[9px] text-stone-500 text-center font-serif leading-snug print:static">
+              <div className="max-w-7xl mx-auto" style={{ paddingRight: '2rem', paddingLeft: '2rem' }}>
+              {IS_KIDS_MODE ? (
+                <>World English Bible (WEB) is public domain. · &copy; 2025-2026 <a href="https://mt-sin.ai" target="_blank" rel="noopener noreferrer" className="underline">Mt. Sinai LLC</a>.</>
+              ) : (
+                <>The (LSB®) Legacy Standard Bible® is copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing, Inc.{' '}LSV is © Covenant Press (CC BY-SA 4.0). KJV is public domain.</>
+              )}
+              </div>
+              <ScrollToTop />
+            </footer>
+          );
+        }
+        const activeEmbedKeys = new Set([
+          String(focalTranslation || '').toLowerCase(),
+          String(compareTranslation || '').toLowerCase(),
+        ]);
+        const showLsb = activeEmbedKeys.has('lsb');
+        const showLsv = activeEmbedKeys.has('lsv');
+        if (!showLsb && !showLsv) return null;
+        return (
+          <footer id="footer" className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#fdfcfb]/95 backdrop-blur border-t border-stone-200 px-2 py-1 text-[8px] text-stone-500 text-center font-serif leading-tight print:static">
+            <div className="max-w-7xl mx-auto">
+              {showLsb && <>The (LSB®) Legacy Standard Bible® is copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing, Inc.</>}
+              {showLsb && showLsv && ' '}
+              {showLsv && <>LSV is © Covenant Press (CC BY-SA 4.0).</>}
+            </div>
+          </footer>
+        );
+      })()}
     </div>
   );
 };

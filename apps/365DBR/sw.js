@@ -1,5 +1,6 @@
-const CACHE_NAME = "dbr-v-20261214_191810";
-const DATA_CACHE = "365dbr-static";
+const SHELL_CACHE = "dbr-shell-v-20261222_195410";
+const DATA_CACHE = "dbr-data-v1";
+const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, "mts-tts-v1"]);
 
 const SHELL_ASSETS = [
   "/365DBR/",
@@ -54,7 +55,7 @@ function canonicalHtmlKey(pathname) {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     Promise.all([
-      caches.open(CACHE_NAME).then((cache) =>
+      caches.open(SHELL_CACHE).then((cache) =>
         cache.addAll(SHELL_ASSETS.map((u) => new Request(u, { cache: "reload" })))
       ),
       caches.open(DATA_CACHE).then((dataCache) =>
@@ -79,16 +80,20 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      const oldShellKeys = keys.filter((k) => k.startsWith("dbr-v-") && k !== CACHE_NAME);
-      if (oldShellKeys.length > 0) {
+      const staleDbrKeys = keys.filter(
+        (k) =>
+          !KEEP_CACHES.has(k) &&
+          (k.startsWith("dbr-shell-v-") || k.startsWith("dbr-v-") || k === "365dbr-static")
+      );
+      if (staleDbrKeys.length > 0) {
         const dataCache = await caches.open(DATA_CACHE);
-        for (const oldKey of oldShellKeys) {
+        for (const oldKey of staleDbrKeys) {
           try {
             const oldCache = await caches.open(oldKey);
             const oldReqs = await oldCache.keys();
             for (const oldReq of oldReqs) {
               const u = new URL(oldReq.url);
-              if (u.pathname.startsWith("/365DBR/data/") && u.pathname.endsWith(".json")) {
+              if (u.pathname.startsWith("/365DBR/data/")) {
                 const canonicalUrl = u.origin + u.pathname;
                 const existing = await dataCache.match(canonicalUrl);
                 if (!existing) {
@@ -116,15 +121,30 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Shared self-hosted neural TTS assets (/tts/ in prod, /mtsinai/tts/ in local dev):
-  // Serve immutable vendor/ & voices/ cache-first from 'mts-tts-v1' and JS/manifest network-first with offline fallback.
+  // Large model/WASM binaries (.onnx, .bin, .wasm) are already SHA-256 verified and persisted in 'mts-tts-v1'
+  // directly by mts-tts-worker.js before calling fetch(); bypass Service Worker interception on them so iOS Safari's
+  // ~50 MB Service Worker Jetsam limit and Android Chrome's Response.clone() Mojo pipe never choke 63–325 MB downloads!
   if (url.pathname.startsWith("/tts/") || url.pathname.startsWith("/mtsinai/tts/")) {
-    const isImmutableBinary =
+    if (/\.(onnx|bin|wasm)$/i.test(url.pathname)) {
+      return;
+    }
+    // WebKit on iOS often reports req.destination === "" or "script" on Worker fetches and aborts Worker
+    // startup if a Service Worker wraps the response; always bypass SW for worker scripts while online.
+    if (
+      self.navigator?.onLine !== false &&
+      (req.destination === "worker" ||
+        url.pathname.endsWith("/mts-tts-worker.js") ||
+        url.pathname.endsWith("/kokoro-phonemize.js"))
+    ) {
+      return;
+    }
+    const isImmutableVendorJs =
       url.pathname.includes("/vendor/") || url.pathname.includes("/voices/");
     const canonicalTtsKey = url.origin + url.pathname;
     event.respondWith(
       (async () => {
         const ttsCache = await caches.open("mts-tts-v1");
-        if (isImmutableBinary) {
+        if (isImmutableVendorJs) {
           const cached = await ttsCache.match(canonicalTtsKey);
           if (cached) return cached;
           const live = await fetch(req);
@@ -152,7 +172,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Word study packs (/365DBR/ws/) are online-only; skip CacheStorage to preserve offline quota for Scripture.
+  // Word study packs (/365DBR/ws/) are network-only; bypass SW completely so they are never cached.
   if (url.pathname.startsWith("/365DBR/ws/")) {
     return;
   }
@@ -162,7 +182,7 @@ self.addEventListener("fetch", (event) => {
     const htmlKey = canonicalHtmlKey(url.pathname);
     event.respondWith(
       (async () => {
-        const shellCache = await caches.open(CACHE_NAME);
+        const shellCache = await caches.open(SHELL_CACHE);
         const netPromise = fetch(req).then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -190,8 +210,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Persistent Stale-While-Revalidate in DATA_CACHE ("365dbr-static") for Bible data JSONs
-  if (url.pathname.endsWith(".json") && url.pathname.startsWith("/365DBR/data/")) {
+  // Persistent Stale-While-Revalidate in DATA_CACHE ("dbr-data-v1") ONLY for /365DBR/data/ requests
+  if (url.pathname.startsWith("/365DBR/data/")) {
     const canonicalDataUrl = url.origin + url.pathname;
     const isRevalidateOnly = req.headers.get("x-dbr-revalidate") === "1";
 
@@ -231,11 +251,11 @@ self.addEventListener("fetch", (event) => {
   // Cache-First (matching versioned ?v= assets against precached pathname) for static shell assets
   event.respondWith(
     (async () => {
-      const shellCache = await caches.open(CACHE_NAME);
+      const shellCache = await caches.open(SHELL_CACHE);
       const exactHit = await shellCache.match(req);
       if (exactHit) return exactHit;
 
-      const stamp = CACHE_NAME.replace(/^dbr-v-/, "");
+      const stamp = SHELL_CACHE.replace(/^dbr-shell-v-/, "");
       const vParam = url.searchParams.get("v");
       const isNewerBundle = url.pathname.endsWith(".bundle.js") && vParam && vParam !== stamp;
 

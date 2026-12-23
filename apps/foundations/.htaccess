@@ -8,7 +8,7 @@ RewriteBase /foundations/
 
 # 0. Override Root CSP so 365DBR Iframe ('self') & Print QR Codes Load Cleanly
 <IfModule mod_headers.c>
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://quickchart.io; frame-src 'self'; frame-ancestors 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://quickchart.io; frame-src 'self'; frame-ancestors 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
 </IfModule>
 
 # 0B. Never browser-cache sw.js so PWA updates propagate immediately

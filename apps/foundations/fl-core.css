@@ -50,6 +50,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--fl-topbar-height, 76px) + 14px);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -57,6 +60,7 @@ body {
   padding: 0;
   background-color: var(--bg);
   color: var(--text);
+  overflow-x: clip;
 }
 
 /* Zero width/padding transition on content wrappers so synchronous scroll-lock works in 0ms */
@@ -141,6 +145,11 @@ a:focus-visible,
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  transition: transform 0.25s ease, opacity 0.22s ease;
+}
+
+.fl-bookshelf-scroll {
+  display: contents;
 }
 
 /* Line 1: Platform Brand & Right-Aligned Actions */
@@ -330,7 +339,8 @@ a:focus-visible,
   gap: 12px;
 }
 .fl-support-text {
-  flex: 1 1 420px;
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
   color: var(--muted);
 }
@@ -340,20 +350,27 @@ a:focus-visible,
 #bible-drawer {
   position: fixed;
   top: var(--fl-topbar-height, 76px);
-  right: -500px;
+  right: 0;
+  bottom: 0;
   width: 450px;
-  max-width: 100vw;
-  height: calc(100vh - var(--fl-topbar-height, 76px));
-  height: calc(100dvh - var(--fl-topbar-height, 76px));
+  max-width: 100%;
   background: var(--card);
   box-shadow: -4px 4px 24px rgba(0, 0, 0, 0.14);
   border-left: 1px solid var(--border);
   z-index: 1003;
   display: flex;
   flex-direction: column;
-  transition: right 0.25s ease;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.25s ease, top 0.25s ease, visibility 0s linear 0.25s;
 }
-#bible-drawer.open { right: 0; }
+#bible-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.25s ease, top 0.25s ease, visibility 0s linear 0s;
+}
 
 .drawer-header {
   flex-shrink: 0;
@@ -444,8 +461,36 @@ a:focus-visible,
     padding: 28px 30px;
   }
 }
+@media (max-width: 1200px), (max-height: 500px) {
+  body .fl-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .fl-main,
+  .container {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .fl-chart-card,
+  .fl-calculator-card {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .fl-main svg,
+  .container svg {
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+}
+
 @media (max-width: 900px) {
-  #bible-drawer { width: 100vw; right: -105vw; }
+  #bible-drawer {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    border-left: none;
+  }
 }
 
 /* Hide Long Book Subtitles Below 1400px */
@@ -457,14 +502,39 @@ a:focus-visible,
 }
 
 /* Mobile & Landscape Phone View (<= 1100px OR max-height: 500px):
-   Compact Labels + Fixed Bottom Action Bar So Header Stays Ultra-Thin */
+   Global -1px Font Scale, Compact Labels & Fixed Bottom Action Bar */
 @media (max-width: 1100px), (max-height: 500px) {
+  html { font-size: 15px; }
   .fl-lbl-full { display: none !important; }
   .fl-lbl-short { display: inline !important; }
 
   body { padding-bottom: 56px; }
+  .fl-topbar { font-size: 12px; }
   .fl-topbar-row1 { padding: 5px 12px; gap: 6px 8px; }
-  .fl-topbar-row2 { padding: 4px 12px 5px; gap: 6px 8px; font-size: 12px; }
+  .fl-topbar-row2 {
+    padding: 4px 10px 5px;
+    gap: 6px;
+    font-size: 11px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .fl-hero-meta { font-size: 13px; }
+  .fl-toc-list { font-size: 12.5px; }
+  .fl-bookshelf-scroll {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fl-bookshelf-scroll::-webkit-scrollbar { display: none; }
+  .fl-bookshelf-scroll > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
   .fl-brand-group { gap: 6px; width: 100%; justify-content: space-between; }
 
   .fl-top-actions {
@@ -473,19 +543,27 @@ a:focus-visible,
     left: 0;
     right: 0;
     z-index: 1002;
-    justify-content: space-around;
-    padding: 6px 8px;
-    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 5px 6px;
+    padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px));
     background: var(--bg);
     border-top: 2px solid var(--border);
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
     margin-left: 0;
+    transition: transform 0.25s ease, opacity 0.22s ease;
   }
   .fl-top-actions .fl-btn {
     flex: 1 1 auto;
+    min-width: 0;
     justify-content: center;
-    padding: 5px 8px;
-    font-size: 11.5px;
+    padding: 5px 4px;
+    font-size: clamp(8.5px, 2.65vw, 10.5px);
+    gap: 3px;
+    white-space: nowrap;
+    letter-spacing: 0;
   }
 }
 
@@ -1631,4 +1709,691 @@ aside[data-pid] > .fl-study-trigger {
     padding: 8pt 10pt !important;
   }
 }
+
+/* ==========================================================================
+   Self-Hosted 3-Mode Text-to-Speech (fl-tts.js) — Header Controls,
+   Voice/Translation Popover, Download Cancel Progress & Word Highlighting
+   ========================================================================== */
+.fl-tts-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex-wrap: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.fl-tts-play-btn {
+  background: rgba(255, 248, 235, 0.96);
+  color: #4a301a;
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+.fl-tts-play-btn:hover {
+  background: #ffd166;
+  color: #1e242b;
+}
+.fl-tts-play-btn.is-playing {
+  background: #d97706;
+  color: #fff;
+  border-color: #ffd166;
+  box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.35);
+}
+.fl-tts-play-btn.is-paused {
+  background: #ffd166;
+  color: #1e242b;
+  border-color: #fff;
+}
+
+.fl-tts-stop-btn {
+  background: rgba(158, 42, 43, 0.88);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+.fl-tts-stop-btn:hover {
+  background: #b91c1c;
+}
+.fl-tts-stop-btn[hidden] {
+  display: none !important;
+}
+
+.fl-tts-mode-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  gap: 4px;
+}
+.fl-tts-mode-btn:hover,
+.fl-tts-mode-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: var(--fl-topbar-highlight);
+}
+.fl-tts-caret {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+/* Wider Custom Mode Popover Menu */
+.fl-tts-mode-menu {
+  position: fixed;
+  z-index: 1610;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.fl-tts-mode-menu[hidden] {
+  display: none !important;
+}
+.fl-tts-mode-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 7px 9px;
+  cursor: pointer;
+  color: var(--text);
+}
+.fl-tts-mode-opt:hover {
+  background: var(--accent-bg);
+  border-color: var(--border);
+}
+.fl-tts-mode-opt.is-active {
+  background: rgba(184, 134, 11, 0.14);
+  border-color: var(--gold);
+}
+.fl-tts-mode-opt-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fl-tts-mode-opt-desc {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fl-tts-review-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.fl-tts-review-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fl-tts-review-select {
+  flex: 1 1 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fl-tts-done-toast {
+  background: rgba(38, 84, 48, 0.94);
+  color: #fff;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+/* Unobtrusive 1-Tap Play Button on Section / Chapter / Day / Review Headings */
+.fl-sec-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 8px;
+  width: 22px;
+  height: 22px;
+  padding: 0 0 0 1px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+h2:hover > .fl-sec-play-btn,
+h3:hover > .fl-sec-play-btn,
+h4:hover > .fl-sec-play-btn,
+.fl-sec-play-btn:hover,
+.fl-sec-play-btn:focus-visible {
+  opacity: 1;
+  background: var(--accent-bg);
+  border-color: var(--gold);
+  transform: scale(1.06);
+}
+@media (hover: none), (pointer: coarse) {
+  .fl-sec-play-btn {
+    opacity: 0.72;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.fl-tts-voice-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+.fl-tts-voice-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.fl-tts-voice-badge {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Status, Download Progress & Error Strip inside .fl-topbar */
+.fl-tts-status-bar {
+  background: rgba(20, 16, 12, 0.92);
+  color: #fdfbf7;
+  border-top: 1px solid rgba(255, 209, 102, 0.35);
+  padding: 5px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fl-tts-status-bar[hidden] {
+  display: none !important;
+}
+.fl-tts-now-row,
+.fl-tts-dl-strip,
+.fl-tts-err-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fl-tts-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.fl-tts-kind-book {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f5efe6;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+.fl-tts-kind-scripture {
+  background: #b8860b;
+  color: #fff;
+  border: 1px solid #ffd166;
+}
+.fl-tts-now-detail {
+  font-weight: 600;
+  color: #fff;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fl-tts-mini-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fl-tts-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.fl-tts-dl-text {
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.fl-tts-dl-track {
+  flex: 1 1 80px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  min-width: 60px;
+}
+.fl-tts-dl-box .fl-tts-dl-track {
+  flex: 0 0 7px;
+  width: 100%;
+  height: 7px;
+  min-width: 0;
+}
+.fl-tts-dl-box-top > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fl-tts-dl-fill {
+  height: 100%;
+  background: #ffd166;
+  transition: width 0.15s linear;
+}
+.fl-tts-cancel-btn {
+  background: #b91c1c;
+  color: #fff;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fl-tts-cancel-btn:hover {
+  background: #dc2626;
+}
+.fl-tts-err-banner {
+  background: rgba(153, 27, 27, 0.92);
+  color: #fff;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  padding: 4px 10px;
+  justify-content: space-between;
+}
+.fl-tts-err-actions {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Floating Voice & Bible Translation Picker Popover */
+.fl-tts-picker {
+  position: fixed;
+  z-index: 1600;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fl-tts-picker[hidden] {
+  display: none !important;
+}
+.fl-tts-picker-head {
+  background: var(--fl-topbar-bg);
+  color: var(--fl-topbar-text);
+  border-bottom: 2px solid var(--fl-topbar-border);
+  padding: 8px 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fl-tts-picker-close {
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  padding: 1px 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.fl-tts-picker-body {
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fl-tts-tr-section {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.fl-tts-tr-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.fl-tts-tr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.fl-tts-tr-chip {
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fl-tts-tr-chip.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--gold);
+}
+.fl-tts-dl-box {
+  background: #2c2520;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fl-tts-dl-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.fl-tts-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fl-tts-tier-group {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--bg);
+}
+.fl-tts-tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.fl-tts-tier-hw {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.fl-tts-tier-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 6px;
+}
+.fl-tts-voice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.fl-tts-voice-row.is-selected {
+  background: rgba(184, 134, 11, 0.12);
+}
+.fl-tts-voice-info {
+  min-width: 0;
+  flex: 1;
+}
+.fl-tts-voice-name {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text);
+}
+.fl-tts-voice-meta {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.fl-tts-voice-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.fl-tts-v-act {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.fl-tts-v-del {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 5px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--muted);
+}
+.fl-tts-v-del:hover {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+.fl-tts-picker-foot {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.fl-tts-empty {
+  margin: 4px 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Active Reading Highlights (Zero DOM Mutation via CSS Custom Highlight API + Fallback) */
+::highlight(fl-tts-clause) {
+  background-color: rgba(212, 175, 55, 0.22);
+}
+::highlight(fl-tts-word) {
+  background-color: rgba(255, 209, 102, 0.78);
+  color: #1e242b;
+}
+.fl-tts-speaking {
+  background-color: rgba(212, 175, 55, 0.11);
+  border-radius: 4px;
+  box-shadow: -3px 0 0 var(--gold);
+}
+.fl-tts-ref-active {
+  background-color: rgba(255, 209, 102, 0.58) !important;
+  border-radius: 3px;
+  padding: 0 3px;
+  color: #3d1414 !important;
+  font-weight: 700;
+}
+
+/* Floating Mobile Immersive Pause / Stop Pill (Top Center) */
+.fl-tts-float-pill {
+  position: fixed;
+  top: calc(4px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  z-index: 1006;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(34, 24, 16, 0.9);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(6px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.fl-tts-float-pill[hidden] {
+  display: none !important;
+}
+.fl-tts-float-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.fl-tts-float-pause {
+  background: #d97706;
+  color: #fff;
+  border-color: #ffd166;
+}
+.fl-tts-float-stop {
+  background: #b91c1c;
+  color: #fff;
+  border-color: #fca5a5;
+}
+.fl-tts-float-show {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fdfbf7;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px), (max-height: 500px) {
+  .fl-tts-controls {
+    gap: 4px;
+    flex: 0 0 auto;
+    margin-left: 2px;
+  }
+  .fl-tts-hide-mobile {
+    display: none !important;
+  }
+  .fl-tts-play-btn {
+    padding: 3px 7px;
+    min-width: 28px;
+    justify-content: center;
+  }
+  .fl-tts-mode-btn {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+  .fl-tts-voice-btn {
+    padding: 3px 7px;
+  }
+  .fl-tts-status-bar {
+    padding: 4px 10px;
+    font-size: 10.5px;
+  }
+  .fl-tts-dl-strip {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .fl-tts-dl-text {
+    font-size: 11px;
+    max-width: 115px;
+  }
+  .fl-tts-dl-track {
+    flex: 1 1 50px;
+    min-width: 44px;
+  }
+  .fl-tts-cancel-btn {
+    padding: 2px 7px;
+    font-size: 10.5px;
+    flex-shrink: 0;
+  }
+
+  /* Mobile Immersive Reading/Listening Mode: Auto-Hide Header & Bottom Bar */
+  body.fl-tts-mobile-immersive .fl-topbar {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  body.fl-tts-mobile-immersive .fl-top-actions {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  body.fl-tts-mobile-immersive #bible-drawer {
+    top: 0;
+    bottom: 0;
+  }
+  body.fl-tts-mobile-immersive #drawer-ext {
+    display: none;
+  }
+}
+
+@media print {
+  .fl-tts-controls,
+  .fl-tts-status-bar,
+  .fl-tts-picker,
+  .fl-tts-mode-menu,
+  .fl-tts-float-pill,
+  .fl-sec-play-btn {
+    display: none !important;
+  }
+  .fl-tts-speaking,
+  .fl-tts-ref-active {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
+
 

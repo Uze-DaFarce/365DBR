@@ -14,9 +14,11 @@ export const VoicePicker = React.memo(function VoicePicker({
   ttsError,
   onSelectTierAndVoice,
   onDownloadAndPlay,
+  onCancelDownload,
   onRemoveVoice,
 }) {
   const [showHelp, setShowHelp] = useState(false);
+  const handleCancelDownload = onCancelDownload || downloadState?.cancel;
 
   if (!tiers || tiers.length === 0) return null;
 
@@ -53,17 +55,24 @@ export const VoicePicker = React.memo(function VoicePicker({
           downloadState
             ? 'bg-amber-100 text-amber-700 border-amber-400 animate-pulse'
             : isOpen
-            ? 'bg-stone-800 text-white border-stone-800'
-            : 'bg-stone-100 hover:bg-stone-200 text-stone-600 border-stone-200/80'
+            ? 'bg-stone-900 text-white border-stone-900'
+            : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'
         }`}
+        style={{
+          color: downloadState ? '#b45309' : isOpen ? '#ffffff' : '#292524',
+          backgroundColor: downloadState ? undefined : isOpen ? '#1c1917' : '#f5f5f4',
+          borderColor: downloadState ? undefined : isOpen ? '#1c1917' : '#d6d3d1',
+        }}
       >
         <svg
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
-          className="h-3.5 w-3.5 shrink-0"
+          width="14"
+          height="14"
+          style={{ width: '14px', height: '14px', display: 'block', flexShrink: 0 }}
           fill="none"
           viewBox="0 0 24 24"
-          stroke="currentColor"
+          stroke={downloadState ? '#b45309' : isOpen ? '#ffffff' : '#292524'}
         >
           <path
             strokeLinecap="round"
@@ -80,7 +89,8 @@ export const VoicePicker = React.memo(function VoicePicker({
           <div
             role="dialog"
             aria-label="Select Reading Voice"
-            className="tts-voice-menu absolute right-0 top-full mt-1 w-60 max-w-[90vw] bg-white text-stone-900 border border-stone-200 rounded-lg shadow-xl p-2 z-50 space-y-1.5"
+            className="tts-voice-menu absolute right-0 top-full mt-1 w-64 max-w-[92vw] bg-white text-stone-900 border border-stone-200 rounded-lg shadow-xl p-2 z-50 space-y-1.5"
+            style={{ width: '16rem', maxWidth: '92vw' }}
           >
             <div className="flex items-center justify-between px-1 pb-1 border-b border-stone-100">
               <span className="text-[10px] font-black uppercase tracking-wider text-stone-600">
@@ -94,17 +104,30 @@ export const VoicePicker = React.memo(function VoicePicker({
                 title="Voice info & offline storage"
                 className={`w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center border transition-colors ${
                   showHelp
-                    ? 'bg-stone-800 text-white border-stone-800'
+                    ? 'bg-stone-900 text-white border-stone-900'
                     : 'bg-stone-100 text-stone-500 hover:text-stone-800 border-stone-300'
                 }`}
+                style={{
+                  backgroundColor: showHelp ? '#1c1917' : '#f5f5f4',
+                  color: showHelp ? '#ffffff' : '#57534e',
+                  borderColor: showHelp ? '#1c1917' : '#d6d3d1',
+                }}
               >
                 ?
               </button>
             </div>
 
             {ttsError && (
-              <div className="rounded bg-red-50 border border-red-200 px-2 py-1 text-[10px] text-red-700 leading-tight">
-                {ttsError}
+              <div
+                role="alert"
+                data-tts-error="true"
+                className="rounded bg-red-50 border border-red-200 px-2 py-1.5 text-[10px] text-red-800 leading-snug space-y-1 break-words"
+                style={{ backgroundColor: '#fef2f2', borderColor: '#fecaca', color: '#991b1b', overflowWrap: 'anywhere' }}
+              >
+                <div className="font-semibold">{ttsError}</div>
+                <div className="text-red-700/90" style={{ color: '#b91c1c' }}>
+                  Try Natural or Standard voice. Add ?ttsdebug=1 to the URL to copy diagnostics.
+                </div>
               </div>
             )}
 
@@ -151,14 +174,13 @@ export const VoicePicker = React.memo(function VoicePicker({
                         {tier.isNeural && tier.voices && tier.voices.length > 1 && (
                           <select
                             aria-label={`${tier.label} speaker`}
-                            disabled={!!downloadState}
                             value={currentVoice?.id || ''}
                             onChange={(e) => {
                               const nextVid = e.target.value;
                               const nextObj = tier.voices.find((v) => v.id === nextVid);
                               onDownloadAndPlay(tier.id, nextVid, !!nextObj?.cached);
                             }}
-                            className="min-w-0 flex-1 text-[10px] font-semibold bg-white text-stone-700 border border-stone-200 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-amber-500 truncate disabled:opacity-50"
+                            className="min-w-0 flex-1 text-[10px] font-semibold bg-white text-stone-700 border border-stone-200 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-amber-500 truncate"
                           >
                             {tier.voices.map((v) => (
                               <option key={v.id} value={v.id}>
@@ -174,10 +196,21 @@ export const VoicePicker = React.memo(function VoicePicker({
                         data-tts-cache-status={currentVoice?.cached ? 'cached' : 'uncached'}
                       />
 
-                      {currentVoice?.cached ? (
+                      {isDownloadingThis ? (
                         <button
                           type="button"
-                          disabled={!!downloadState}
+                          data-tts-cancel-download="true"
+                          aria-label="Cancel voice download"
+                          title="Cancel download"
+                          onClick={() => handleCancelDownload?.()}
+                          className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-tight bg-red-600 text-white hover:bg-red-700 transition-colors"
+                          style={{ backgroundColor: '#dc2626', color: '#ffffff' }}
+                        >
+                          {`✕ ${downloadState.percent}%`}
+                        </button>
+                      ) : currentVoice?.cached ? (
+                        <button
+                          type="button"
                           onClick={() => onDownloadAndPlay(tier.id, currentVoice.id, true)}
                           className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tight transition-colors ${
                             isTierSelected
@@ -190,23 +223,23 @@ export const VoicePicker = React.memo(function VoicePicker({
                       ) : (
                         <button
                           type="button"
-                          disabled={!!downloadState}
                           onClick={() => onDownloadAndPlay(tier.id, currentVoice.id, false)}
                           title={`One-time offline download (~${currentVoice?.sizeLabel})`}
-                          className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-tight bg-amber-600 text-white hover:bg-amber-700 disabled:opacity-50 transition-colors"
+                          className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-tight bg-amber-600 text-white hover:bg-amber-700 transition-colors"
                         >
-                          {isDownloadingThis
-                            ? `${downloadState.percent}%`
-                            : `⬇ ${shortSize(currentVoice?.sizeLabel)}`}
+                          {`⬇ ${shortSize(currentVoice?.sizeLabel)}`}
                         </button>
                       )}
                     </div>
 
                     {isDownloadingThis && (
-                      <div className="mt-1 w-full h-1 bg-stone-200 rounded-full overflow-hidden">
+                      <div
+                        className="mt-1 w-full h-1 bg-stone-200 rounded-full overflow-hidden"
+                        style={{ height: '4px', backgroundColor: '#e7e5e4' }}
+                      >
                         <div
                           className="h-full bg-amber-600 transition-all duration-100"
-                          style={{ width: `${downloadState.percent}%` }}
+                          style={{ width: `${downloadState.percent}%`, height: '100%', backgroundColor: '#d97706' }}
                         />
                       </div>
                     )}
@@ -238,6 +271,7 @@ export const VoicePicker = React.memo(function VoicePicker({
                           disabled={!!downloadState}
                           onClick={() => onRemoveVoice(tId, voice.id)}
                           className="text-red-600 hover:underline font-bold ml-2 shrink-0"
+                          style={{ color: '#dc2626' }}
                         >
                           Remove
                         </button>

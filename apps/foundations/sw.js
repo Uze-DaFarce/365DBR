@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fl-v-20261219_201758'; // seed_ns=1797736678559380321
+const CACHE_NAME = 'fl-v-20261223_142203'; // seed_ns=1798060923272831187
 const CORE_ASSETS = [
   '/foundations/index.html',
   '/foundations/what-does-the-bible-say-about-god.html',
@@ -7,14 +7,15 @@ const CORE_ASSETS = [
   '/foundations/what-does-the-bible-say-about-love.html',
   '/foundations/what-does-the-bible-say-about-the-church.html',
   '/foundations/what-does-the-bible-say-about-time.html',
-  '/foundations/fl-core.css?v=7',
+  '/foundations/fl-core.css?v=12',
   '/foundations/fl-god.css',
   '/foundations/fl-education.css',
   '/foundations/fl-government.css',
   '/foundations/fl-love.css',
   '/foundations/fl-church.css',
   '/foundations/fl-time.css',
-  '/foundations/fl-core.js?v=6',
+  '/foundations/fl-core.js?v=8',
+  '/foundations/fl-tts.js?v=9',
   '/foundations/fl-pwa.js',
   '/foundations/manifest.webmanifest',
   '/foundations/icons/icon-192.png',
@@ -42,8 +43,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
 
-  // Explicit 365DBR pass-through
-  if (url.pathname.startsWith('/365DBR/')) return;
+  // Explicit 365DBR & shared self-hosted TTS pass-through (mts-tts-v1 manages its own CacheStorage)
+  if (url.pathname.startsWith('/365DBR/') || url.pathname.startsWith('/tts/') || url.pathname.startsWith('/mtsinai/tts/')) return;
 
   const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/foundations/';
 

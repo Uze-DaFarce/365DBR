@@ -59,7 +59,90 @@ const DEVICE_ONLY_SPEECH_LEXICON = [
   [/\bLeah\b/g, 'Lee-uh'],
   [/\bBoaz\b/g, 'Bow-az'],
   [/\bEli\b/g, 'Ee-lie'],
+  [/\bEsau\b/gi, 'Ee-saw'],
+  [/\bHosea\b/gi, 'Hoh-zay-uh'],
+  [/\bAmos\b/gi, 'Ay-mus'],
+  [/\bAhaz\b/gi, 'Ay-haz'],
+  [/\bAchzib\b/gi, 'Ak-zib'],
+  [/\bprophesying\b/gi, 'prof-eh-sighing'],
+  [/\bprophesied\b/gi, 'prof-eh-sighed'],
+  [/\bprophesies\b/gi, 'prof-eh-sighs'],
+  [/\bprophesy\b/gi, 'prof-eh-sigh'],
+  [/\bSodomites\b/gi, 'Sod-uh-mites'],
+  [/\bSodomite\b/gi, 'Sod-uh-mite'],
+  [/\bSodom\b/gi, 'Sod-um'],
+  [/\bPhilemon\b/gi, 'Fih-lee-mun'],
+  [/\bColossians\b/gi, 'Kuh-losh-unz'],
+  [/\bColossian\b/gi, 'Kuh-losh-un'],
+  [/\bBalaam\b/gi, 'Bay-lum'],
+  [/\bJapheth\b/gi, 'Jay-feth'],
+  [/\bCanaanites\b/gi, 'Kay-nuh-nites'],
+  [/\bCanaanite\b/gi, 'Kay-nuh-nite'],
+  [/\bCanaan\b/gi, 'Kay-nun'],
+  [/\bPhilistines\b/gi, 'Fil-ih-steens'],
+  [/\bPhilistine\b/gi, 'Fil-ih-steen'],
+  [/\bGilgal\b/gi, 'Gil-gal'],
+  [/\bGibeonites\b/gi, 'Gib-ee-uh-nites'],
+  [/\bGibeonite\b/gi, 'Gib-ee-uh-nite'],
+  [/\bGibeon\b/gi, 'Gib-ee-un'],
+  [/\bNehemiah\b/gi, 'Nee-uh-my-uh'],
+  [/\bObadiah\b/gi, 'Oh-buh-die-uh'],
+  [/\bLevites\b/gi, 'Lee-vites'],
+  [/\bLevite\b/gi, 'Lee-vite'],
+  [/\bLevi\b/g, 'Lee-vigh'],
+  [/\bAdonijah\b/gi, 'Ad-oh-nigh-juh'],
+  [/\bHaman\b/gi, 'Hay-mun'],
+  [/\bEcclesiastes\b/gi, 'Ih-klee-zee-as-teez'],
+  [/\bNahum\b/gi, 'Nay-hum'],
+  [/\bZephaniah\b/gi, 'Zef-uh-nigh-uh'],
+  [/\brefiners\b/gi, 'ree-fine-ers'],
+  [/\brefiner\b/gi, 'ree-fine-er'],
 ];
+
+const ONES_WORDS = [
+  '', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+  'seventeen', 'eighteen', 'nineteen',
+];
+const TENS_WORDS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const SCALE_WORDS = ['', 'thousand', 'million', 'billion', 'trillion'];
+
+function underThousandToWords(n) {
+  const parts = [];
+  const hundreds = Math.floor(n / 100);
+  const rem = n % 100;
+  if (hundreds > 0) parts.push(`${ONES_WORDS[hundreds]} hundred`);
+  if (rem >= 20) {
+    const tens = Math.floor(rem / 10);
+    const ones = rem % 10;
+    parts.push(ones > 0 ? `${TENS_WORDS[tens]}-${ONES_WORDS[ones]}` : TENS_WORDS[tens]);
+  } else if (rem > 0) {
+    parts.push(ONES_WORDS[rem]);
+  }
+  return parts.join(' ');
+}
+
+function expandCommaSeparatedNumber(match) {
+  const digits = match.replace(/,/g, '');
+  if (!/^\d+$/.test(digits)) return match;
+  if (digits.length > SCALE_WORDS.length * 3) return digits;
+  const n = Number(digits);
+  if (!Number.isSafeInteger(n)) return digits;
+  if (n === 0) return 'zero';
+  const groups = [];
+  let rem = n;
+  let scaleIdx = 0;
+  while (rem > 0) {
+    const chunk = rem % 1000;
+    if (chunk > 0) {
+      const words = underThousandToWords(chunk);
+      groups.unshift(scaleIdx > 0 ? `${words} ${SCALE_WORDS[scaleIdx]}` : words);
+    }
+    rem = Math.floor(rem / 1000);
+    scaleIdx++;
+  }
+  return groups.join(' ');
+}
 
 // Optional neural-only overrides (populated if audition surfaces any specific neural quirk)
 export const NEURAL_LEXICON_OVERRIDES = [];
@@ -75,8 +158,10 @@ export function resolveTtsBaseUrl() {
   if (
     hostname === 'localhost' ||
     hostname === '127.0.0.1' ||
+    hostname === '0.0.0.0' ||
     hostname === '::1' ||
-    hostname === '[::1]'
+    hostname === '[::1]' ||
+    /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(hostname)
   ) {
     return '/mtsinai/tts/';
   }
@@ -125,7 +210,8 @@ export function sanitizeForSpeech(text, { neural = false } = {}) {
     .replace(/Ē/g, 'E')
     .replace(/ē/g, 'e')
     .replace(/([,;:])?\s*\|\|\s*/g, ', ')
-    .replace(/[\[\]¶]/g, '')
+    .replace(/[\[\]¶*\u2217]/g, '')
+    .replace(/\b\d{1,3}(?:,\d{3})+\b/g, expandCommaSeparatedNumber)
     .replace(/([A-Za-z])[\u2018\u2019']([A-Za-z])/g, "$1'$2")
     .replace(/([A-Za-z])[\u2018\u2019'](?=\s|$|[.,;:!?—–-])/g, '$1')
     .replace(/[\u201C\u201D\u2018\u2019"]/g, '')
@@ -149,17 +235,13 @@ export function sanitizeForSpeech(text, { neural = false } = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Debug mode (?ttsdebug=1 turns on, ?ttsdebug=0 turns off; remembered per device)
+// Debug mode (?ttsdebug=1 in current URL only; never persisted in localStorage)
 // Shows an on-screen log panel so phones can be tested without DevTools.
 // ---------------------------------------------------------------------------
-const TTS_DEBUG_KEY = 'mts.tts.debug';
 export function isTtsDebug() {
   if (typeof window === 'undefined') return false;
   try {
-    const q = new URLSearchParams(window.location.search).get('ttsdebug');
-    if (q === '1') localStorage.setItem(TTS_DEBUG_KEY, '1');
-    if (q === '0') localStorage.removeItem(TTS_DEBUG_KEY);
-    return localStorage.getItem(TTS_DEBUG_KEY) === '1';
+    return new URLSearchParams(window.location.search).get('ttsdebug') === '1';
   } catch (_) {
     return false;
   }
@@ -194,7 +276,7 @@ export function ttsLog(event, data) {
   if (event.startsWith('error')) console.error('[mts-tts]', line);
   else if (debug) console.log('[mts-tts]', line);
   if (!debug || typeof document === 'undefined' || !document.body) return;
-  if (!ttsLogPanel) {
+  if (!ttsLogPanel || !ttsLogPanel.box.isConnected) {
     const box = document.createElement('div');
     box.id = 'mts-tts-debug';
     box.style.cssText =
@@ -202,7 +284,7 @@ export function ttsLog(event, data) {
     const bar = document.createElement('div');
     bar.style.cssText = 'display:flex;gap:6px;margin-bottom:2px;';
     const title = document.createElement('span');
-    title.textContent = 'TTS debug (?ttsdebug=0 to turn off)';
+    title.textContent = 'TTS debug (?ttsdebug=1)';
     title.style.cssText = 'flex:1;color:#fff;';
     const copyBtn = document.createElement('button');
     copyBtn.textContent = 'Copy';
@@ -238,18 +320,21 @@ export function detectWebGPU() {
   webGpuProbePromise = (async () => {
     if (typeof navigator === 'undefined' || !navigator.gpu) return false;
     try {
-      const cached = sessionStorage.getItem('mts.tts.webgpu');
-      if (cached === '1') return true;
-      if (cached === '0') return false;
+      if (sessionStorage.getItem('mts.tts.webgpu') === '1') return true;
     } catch (_) {}
     try {
       const adapter = await navigator.gpu.requestAdapter();
       const ok = !!adapter;
-      try {
-        sessionStorage.setItem('mts.tts.webgpu', ok ? '1' : '0');
-      } catch (_) {}
+      if (ok) {
+        try {
+          sessionStorage.setItem('mts.tts.webgpu', '1');
+        } catch (_) {}
+      } else {
+        webGpuProbePromise = null;
+      }
       return ok;
     } catch (_) {
+      webGpuProbePromise = null;
       return false;
     }
   })();
@@ -267,7 +352,12 @@ export function supportsNeuralTts() {
 
 export function getSavedTierPref() {
   try {
-    return localStorage.getItem(TTS_PREF_TIER_KEY) || null;
+    const saved = localStorage.getItem(TTS_PREF_TIER_KEY) || null;
+    if (saved === 'studio_webgpu' && isMobileDevice()) {
+      localStorage.setItem(TTS_PREF_TIER_KEY, 'natural');
+      return 'natural';
+    }
+    return saved;
   } catch (_) {
     return null;
   }
@@ -275,7 +365,9 @@ export function getSavedTierPref() {
 
 export function setSavedTierPref(tierId) {
   try {
-    if (tierId) localStorage.setItem(TTS_PREF_TIER_KEY, tierId);
+    if (!tierId) return;
+    const normalized = tierId === 'studio_webgpu' && isMobileDevice() ? 'natural' : tierId;
+    localStorage.setItem(TTS_PREF_TIER_KEY, normalized);
   } catch (_) {}
 }
 
@@ -343,7 +435,7 @@ async function checkCachedOnMainThread(baseUrl, manifest, tierId, voiceId) {
   }
 }
 
-const TTS_WORKER_VER = '20261214_4';
+const TTS_WORKER_VER = '20261223_2';
 
 function hashPcmAndRms(pcm) {
   if (!pcm || pcm.length === 0) return { rms: 0, hash: '00000000' };
@@ -389,6 +481,7 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
       cores: navigator.hardwareConcurrency || null,
       memGB: navigator.deviceMemory ?? 'not reported',
       mobile: isMobileDevice(),
+      secure: typeof window !== 'undefined' ? !!window.isSecureContext : false,
       crossOriginIsolated: typeof window !== 'undefined' ? !!window.crossOriginIsolated : false,
       webgpuApi: !!navigator.gpu,
     });
@@ -402,6 +495,7 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
     if (isMobileDevice()) return 1;
     const cores = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 2;
     const mem = typeof navigator !== 'undefined' ? navigator.deviceMemory : undefined; // undefined in Safari/Firefox
+    if (cores >= 8 && (mem === undefined || mem >= 6)) return 3;
     if (cores >= 4 && (mem === undefined || mem >= 4)) return 2;
     return 1;
   }
@@ -429,19 +523,27 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
   }
 
   function spawnWorkerEntry() {
-    const w = new Worker(`${absBase}mts-tts-worker.js?v=${TTS_WORKER_VER}`, { type: 'module' });
+    // Spawn as a Classic Worker (no { type: 'module' }) so iOS Safari / CriOS / GSA WKWebView never
+    // blocks module-worker graph preflight at "spawning" under parent CSP/Trusted-Types headers.
+    const w = new Worker(`${absBase}mts-tts-worker.js?v=${TTS_WORKER_VER}`);
     const entry = {
       worker: w,
       loadedTier: null,
       loadedKey: null,
       sessionReady: false,
+      lastStep: 'spawning',
       busyReqs: new Set(),
       busySynths: new Set(),
     };
     w.addEventListener('error', (errEv) => {
-      const err = new Error(
-        `The voice engine's background process stopped (browser reported: ${errEv?.message || 'no reason given'}).`
-      );
+      const loc =
+        errEv?.filename || errEv?.lineno
+          ? ` at ${String(errEv.filename || '').split('/').pop()}:${errEv.lineno || 0}`
+          : '';
+      const detail = errEv?.message
+        ? `${errEv.message}${loc}`
+        : `worker terminated by browser after step "${entry.lastStep}"${loc} (often mobile OS memory cap)`;
+      const err = new Error(`[runtime] Voice worker stopped (${detail}).`);
       ttsLog('error-worker', err.message);
       for (const sid of Array.from(entry.busySynths)) {
         const s = pendingSynths.get(sid);
@@ -467,6 +569,12 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
     w.addEventListener('message', (event) => {
       const msg = event.data;
       if (!msg || typeof msg !== 'object') return;
+
+      if (msg.type === 'worker-step') {
+        entry.lastStep = msg.step || entry.lastStep;
+        ttsLog(`worker-${msg.step}`, msg.detail);
+        return;
+      }
 
       if (msg.type === 'progress') {
         const cb = progressListeners.get(msg.reqId);
@@ -526,7 +634,9 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
             const s = pendingSynths.get(msg.id);
             pendingSynths.delete(msg.id);
             ttsLog('error-synth', msg.message || 'no message');
-            s.reject(new Error(msg.message || 'Voice generation failed (no details returned).'));
+            s.reject(
+              new Error(msg.message || '[synth] Voice synthesis failed (worker returned no error details).')
+            );
           }
         }
         if (msg.reqId) {
@@ -535,7 +645,10 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
           if (pendingReqs.has(msg.reqId)) {
             const r = pendingReqs.get(msg.reqId);
             pendingReqs.delete(msg.reqId);
-            r.reject(new Error(msg.message || 'TTS worker error'));
+            ttsLog('error-req', msg.message || 'no message');
+            r.reject(
+              new Error(msg.message || '[model-load] Voice worker request failed (worker returned no error details).')
+            );
           }
         }
         dispatchWaitingJobs();
@@ -588,14 +701,9 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
     if (!chosen) {
       chosen = workers.find((e) => e.busyReqs.size === 0 && e.busySynths.size === 0);
     }
-    // 4. Spawn a new parallel worker up to cap (at most 2 cold-compiling simultaneously so item 0+1 finish fast without saturating CacheStorage)
+    // 4. Spawn a new parallel worker up to cap so all pool cores start lookahead synthesis immediately
     if (!chosen && workers.length < cap) {
-      const coldCount = workers.filter(
-        (e) => !e.sessionReady && (e.busySynths.size > 0 || e.busyReqs.size > 0)
-      ).length;
-      if (coldCount < 2) {
-        chosen = spawnWorkerEntry();
-      }
+      chosen = spawnWorkerEntry();
     }
     if (!chosen) return null; // Never double-queue onto a busy worker!
 
@@ -627,7 +735,14 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
             if (typeof caches !== 'undefined') {
               caches
                 .open('mts-tts-v1')
-                .then((c) => c.put(url, res.clone()))
+                .then(async (c) => {
+                  await c.put(url, res.clone());
+                  for (const scriptName of ['mts-tts-worker.js', 'kokoro-phonemize.js']) {
+                    const sUrl = `${absBase}${scriptName}`;
+                    const sRes = await fetch(sUrl, { cache: 'no-cache' });
+                    if (sRes.ok) await c.put(sUrl, sRes);
+                  }
+                })
                 .catch(() => {});
             }
             manifest = await res.json();
@@ -649,7 +764,17 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
       })();
     }
     await manifestPromise;
-    if (probeWebGPU && !webGpuProbePromise) {
+    if (isMobileDevice()) {
+      hasWebGPU = false;
+      return { manifest, hasWebGPU };
+    }
+    let shouldProbe = probeWebGPU || getSavedTierPref() === 'studio_webgpu';
+    if (!shouldProbe && typeof sessionStorage !== 'undefined') {
+      try {
+        shouldProbe = sessionStorage.getItem('mts.tts.webgpu') === '1';
+      } catch (_) {}
+    }
+    if (shouldProbe && !webGpuProbePromise) {
       hasWebGPU = await detectWebGPU();
     } else if (webGpuProbePromise) {
       hasWebGPU = await webGpuProbePromise;
@@ -689,10 +814,18 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
       for (const tierId of ['natural', 'studio_q8', 'studio_webgpu']) {
         const tier = manifest.tiers?.[tierId];
         if (!tier) continue;
-        if (tier.requiresWebGPU && !hasWebGPU) continue;
-        // Studio GPU loads a 325 MB fp32 model. Hidden on phones/tablets until it is verified on a real
-        // device with debug mode (?ttsdebug=1 shows it so it can be tested).
-        if (tier.requiresWebGPU && isMobileDevice() && !isTtsDebug()) continue;
+        // Studio GPU is desktop-only (OOMs / ~3.5 RTF on mobile Android & iOS WebKit).
+        if (tier.requiresWebGPU && (isMobileDevice() || !hasWebGPU)) continue;
+        // Single-thread mobile CPU runs 82M-param Kokoro WASM (studio_q8) at 3.3x–7.3x RTF (6–12s gaps per verse);
+        // hide CPU Studio AI on mobile phones unless ?ttsdebug=1 (phones get Standard, Natural, and Studio GPU on HTTPS).
+        if (
+          tierId === 'studio_q8' &&
+          isMobileDevice() &&
+          !(typeof window !== 'undefined' && window.crossOriginIsolated) &&
+          !isTtsDebug()
+        ) {
+          continue;
+        }
 
         const voices = [];
         for (const [vId, vObj] of Object.entries(tier.voices || {})) {
@@ -753,20 +886,8 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
   async function download(tierId, voiceId, onProgress = null) {
     await init();
     const resolvedVoice = voiceId || manifest?.tiers?.[tierId]?.defaultVoice;
-    const isSameKokoroTier =
-      (tierId === 'studio_q8' || tierId === 'studio_webgpu') &&
-      workers.some((e) => e.loadedTier === tierId && e.sessionReady);
-    // If worker is blocked mid-WASM inference from previous playback, forceKill ONLY if we aren't reusing a warm Kokoro session,
-    // OR if any worker is still running stale synthesis jobs so the user's explicit download never queues behind 3 lookahead verses!
     if (workers.length > 0 && pendingReqs.size === 0) {
-      const anyBusySynth = workers.some((e) => e.busySynths.size > 0);
-      cancelAll(0, {
-        nextTierId: tierId,
-        nextVoiceId: resolvedVoice,
-        forceKill: anyBusySynth && !isSameKokoroTier,
-      });
-      // For Kokoro voice swap while workers are busy: pick an idle warm worker if one exists, otherwise terminate 1 busy worker?
-      // Wait: if ALL warm Kokoro workers are mid-session.run(), sending download to a busy worker waits only for 1 current sentence (~3-5s), NOT queued lookahead (since cancel cleared synthQueue!).
+      cancelAll(0, { nextTierId: tierId, nextVoiceId: resolvedVoice });
     }
     const res = await sendWorkerRequest(
       { type: 'download', tierId, voiceId: resolvedVoice },
@@ -957,6 +1078,10 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
     }
   }
 
+  function cancelDownload() {
+    cancelAll(0, { forceKill: true });
+  }
+
   function dispose() {
     clearWaitingSynthJobs();
     for (const entry of workers) {
@@ -973,6 +1098,7 @@ export function createTtsEngine({ baseUrl = resolveTtsBaseUrl() } = {}) {
     init,
     getTierCatalog,
     download,
+    cancelDownload,
     load,
     remove,
     isCached,
@@ -1065,6 +1191,13 @@ export function createSpeechQueue({
       window.__MTS_TTS_DEBUG__ = {
         status,
         generation,
+        audioContext: audioCtx
+          ? () => ({ state: audioCtx?.state || 'none', currentTime: audioCtx?.currentTime || 0 })
+          : null,
+        getAudioState: () => ({
+          state: audioCtx ? audioCtx.state : 'none',
+          currentTime: audioCtx ? audioCtx.currentTime : 0,
+        }),
         activePlayback: info,
         history: metrics.history,
         transitions: metrics.transitions,
@@ -1075,6 +1208,9 @@ export function createSpeechQueue({
   function setStatus(next) {
     if (status !== next) {
       status = next;
+      if (typeof window !== 'undefined' && window.__MTS_TTS_DEBUG__) {
+        window.__MTS_TTS_DEBUG__.status = next;
+      }
       onStatusChange(next);
     }
   }
@@ -1084,9 +1220,8 @@ export function createSpeechQueue({
       const Ctx = window.AudioContext || window.webkitAudioContext;
       audioCtx = new Ctx();
     }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+    // NEVER call audioCtx.resume() here! Calling resume() unconditionally inside ensureAudioContext()
+    // caused finishing background lookahead workers to un-pause a paused AudioContext 3–5s after Pause!
     return audioCtx;
   }
 
@@ -1099,22 +1234,68 @@ export function createSpeechQueue({
     if (typeof window === 'undefined') return;
     try {
       const ctx = ensureAudioContext();
-      // Play a 1-sample silent buffer synchronously to lock in iOS/Chrome user-gesture activation
-      const silent = ctx.createBuffer(1, 1, 22050);
+      // Play a 1-sample silent buffer at native AudioContext sampleRate to lock in iOS Safari / Chrome user-gesture activation
+      const silent = ctx.createBuffer(1, 1, ctx.sampleRate || 24000);
       const src = ctx.createBufferSource();
       src.buffer = silent;
       src.connect(ctx.destination);
       src.start(0);
+      if (ctx.state !== 'running') {
+        ctx
+          .resume()
+          .then(() => {
+            if (ctx.state !== 'running') ttsLog('audio-ctx-state', ctx.state);
+          })
+          .catch(() => {
+            ttsLog('audio-ctx-state', ctx.state);
+          });
+      }
     } catch (_) {}
   }
 
   /**
-   * Keeps short/medium verses intact as a single prosodic unit, and only splits extra-long
-   * verses (>160 chars) on real major stops (. ? ! ; :) — NEVER on commas!
+   * Keeps short/medium verses intact as a single prosodic unit, splits long multi-sentence
+   * verses on major stops (. ? ! ; :), and sub-splits long clauses on em-dash / conjunctions /
+   * commas so no single neural chunk exceeds ~145 chars (avoiding both CPU head-of-line stalls
+   * and WebGPU >128 MB intermediate buffer errors on slower Kokoro voices).
    */
   function expandItemsForFastNeural(rawItems, startIdx) {
     if (startIdx < 0 || startIdx >= rawItems.length) return rawItems;
     const out = rawItems.slice(0, startIdx);
+    const CLAUSE_SPLIT_RE =
+      /(?<=[—–])\s+|(?<=,)\s+(?=(?:and|but|for|yet|so|nor|which|who|whom|whose|that|when|where|while|because|though|although|if)\b)/i;
+
+    const splitOverlongPiece = (piece, maxLen) => {
+      if (piece.length <= maxLen) return [piece];
+      const byClause = piece.split(CLAUSE_SPLIT_RE).filter(Boolean);
+      const commaPass = [];
+      for (const c of byClause) {
+        if (c.length <= maxLen) {
+          commaPass.push(c);
+        } else {
+          commaPass.push(...c.split(/(?<=,)\s+/).filter(Boolean));
+        }
+      }
+      const finalPieces = [];
+      for (const c of commaPass) {
+        if (c.length <= maxLen) {
+          finalPieces.push(c);
+        } else {
+          const words = c.split(/\s+/);
+          let wAcc = '';
+          for (const w of words) {
+            if (wAcc && wAcc.length + 1 + w.length > maxLen) {
+              finalPieces.push(wAcc);
+              wAcc = w;
+            } else {
+              wAcc = wAcc ? `${wAcc} ${w}` : w;
+            }
+          }
+          if (wAcc) finalPieces.push(wAcc);
+        }
+      }
+      return finalPieces;
+    };
 
     for (let idx = startIdx; idx < rawItems.length; idx++) {
       const item = rawItems[idx];
@@ -1123,24 +1304,45 @@ export function createSpeechQueue({
         continue;
       }
       const txt = String(item.text).replace(/\s+/g, ' ').trim();
-      const threshold = idx === startIdx ? 120 : 165;
-      if (txt.length <= threshold) {
+      const isEarly = idx <= startIdx + 2;
+      const maxChunk = isEarly ? 120 : 145;
+      if (txt.length <= maxChunk) {
         out.push(item);
         continue;
       }
 
-      // Split ONLY on true sentence / major clause stops (. ? ! ; :) while keeping chunks >= targetMin
-      const parts = txt.split(/(?<=[.?!;:])\s+/);
+      // 1. Primary split on sentence / major stops (. ? ! ; :), sub-splitting any overlong segment on clauses/commas
+      const rawStops = txt.split(/(?<=[.?!;:])\s+/).filter(Boolean);
+      const parts = [];
+      for (const seg of rawStops) {
+        parts.push(...splitOverlongPiece(seg, maxChunk));
+      }
       if (parts.length <= 1) {
         out.push(item);
         continue;
       }
       const sentenceChunks = [];
       let acc = '';
-      const targetMin = idx === startIdx ? 55 : 85;
+      const targetMin = isEarly ? 58 : 78;
       for (const p of parts) {
-        const next = acc ? `${acc} ${p}` : p;
-        if (next.length >= targetMin) {
+        if (!acc) {
+          if (p.length >= targetMin) {
+            sentenceChunks.push(p);
+          } else {
+            acc = p;
+          }
+          continue;
+        }
+        const next = `${acc} ${p}`;
+        if (next.length > maxChunk) {
+          sentenceChunks.push(acc);
+          if (p.length >= targetMin) {
+            sentenceChunks.push(p);
+            acc = '';
+          } else {
+            acc = p;
+          }
+        } else if (next.length >= targetMin) {
           sentenceChunks.push(next);
           acc = '';
         } else {
@@ -1148,7 +1350,11 @@ export function createSpeechQueue({
         }
       }
       if (acc) {
-        if (sentenceChunks.length > 0 && acc.length < 40) {
+        if (
+          sentenceChunks.length > 0 &&
+          acc.length < 40 &&
+          sentenceChunks[sentenceChunks.length - 1].length + 1 + acc.length <= maxChunk
+        ) {
           sentenceChunks[sentenceChunks.length - 1] += ` ${acc}`;
         } else {
           sentenceChunks.push(acc);
@@ -1220,14 +1426,21 @@ export function createSpeechQueue({
     let cursor = startIdx;
     const effectiveLookahead = tierId === 'studio_q8' ? Math.max(5, lookahead) : Math.max(3, lookahead);
 
-    // Pre-buffer check: if the starting item is a short Scripture reference intro (isIntro) or <80 chars
-    // on CPU Kokoro, synthesize BOTH item 0 AND item 1 in parallel across 2 cores before pressing play!
-    // That eliminates the 8–10s dead silence right after reading the Scripture reference!
-    const firstItem = items[startIdx];
-    const shouldPrebufferPair =
-      tierId === 'studio_q8' &&
-      startIdx + 1 < items.length &&
-      (firstItem?.isIntro || String(firstItem?.text || '').length < 85);
+    // Pre-buffer check on CPU Kokoro (studio_q8) and mobile WebGPU (studio_webgpu): accumulate >=120 chars
+    // (~8–10s of initial speech runway) before starting playback so WGSL shader warmup or short verse 1 never stalls!
+    let prebufferCount = 1;
+    if (tierId === 'studio_q8' || (tierId === 'studio_webgpu' && isMobileDevice())) {
+      const maxInitialBatch = tierId === 'studio_q8' ? 3 : 2;
+      let charRunway = String(items[startIdx]?.text || '').length;
+      while (
+        charRunway < 120 &&
+        prebufferCount < maxInitialBatch &&
+        startIdx + prebufferCount < items.length
+      ) {
+        charRunway += String(items[startIdx + prebufferCount]?.text || '').length;
+        prebufferCount++;
+      }
+    }
 
     while (gen === generation) {
         if (cursor + effectiveLookahead >= items.length && !nextItemsExhausted && typeof getNextItems === 'function') {
@@ -1257,9 +1470,12 @@ export function createSpeechQueue({
 
         let result;
         try {
-          if (cursor === startIdx && shouldPrebufferPair) {
-            const secondPromise = requestPrefetch(startIdx + 1, gen, tierId, voiceId, 995);
-            [result] = await Promise.all([currentPromise, secondPromise]);
+          if (cursor === startIdx && prebufferCount > 1) {
+            const batch = [currentPromise];
+            for (let b = 1; b < prebufferCount; b++) {
+              batch.push(requestPrefetch(startIdx + b, gen, tierId, voiceId, 1000 - b * 5));
+            }
+            [result] = await Promise.all(batch);
           } else {
             result = await currentPromise;
           }
@@ -1285,14 +1501,36 @@ export function createSpeechQueue({
           onPerformance({ rtf: result.rtf, tierId, voiceId, durationSec: result.durationSec });
         }
 
+        // Wait here BEFORE touching AudioContext if user paused while worker was finishing synthesis
+        while (status === 'paused' && gen === generation) {
+          if (audioCtx && audioCtx.state === 'running') {
+            try {
+              await audioCtx.suspend();
+            } catch (_) {}
+          }
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        if (gen !== generation) return;
+
         const ctx = ensureAudioContext();
-        if (ctx.state === 'suspended' && status !== 'paused') {
+        if (ctx.state !== 'running' && status !== 'paused') {
           try {
             await ctx.resume();
           } catch (_) {}
+          if (status === 'paused' && ctx.state === 'running') {
+            try {
+              await ctx.suspend();
+            } catch (_) {}
+          } else if (ctx.state !== 'running' && status !== 'paused') {
+            ttsLog('audio-ctx-state', ctx.state);
+          }
         }
-        // Wait here if user paused while worker was finishing synthesis
         while (status === 'paused' && gen === generation) {
+          if (audioCtx && audioCtx.state === 'running') {
+            try {
+              await audioCtx.suspend();
+            } catch (_) {}
+          }
           await new Promise((r) => setTimeout(r, 40));
         }
         if (gen !== generation) return;
@@ -1410,14 +1648,18 @@ export function createSpeechQueue({
   // Tier 1 (Browser SpeechSynthesis) fallback runner
   async function playDeviceFrom(startIdx, gen) {
     if (typeof window === 'undefined' || !window.speechSynthesis) {
-      onError(new Error('Browser speechSynthesis unavailable'));
+      onError(
+        new Error('Standard browser speech (window.speechSynthesis) is not available in this browser.')
+      );
       setStatus('stopped');
       return;
     }
     const voice =
       selectUsableEnglishVoice(window.speechSynthesis.getVoices()) || getDeviceVoice();
     if (!voice) {
-      onError(new Error('No natural device voice available'));
+      onError(
+        new Error('No English system voice was provided by this browser for Standard Voice.')
+      );
       setStatus('stopped');
       return;
     }
@@ -1526,13 +1768,13 @@ export function createSpeechQueue({
       setStatus('paused');
       return;
     }
-    // Clear pending pre-start UI timers; remaining scheduled nodes stay frozen with AudioContext.suspend()
+    // Set 'paused' synchronously first so no finishing worker resumes AudioContext, then suspend hardware clock
+    setStatus('paused');
     for (const t of startTimers.values()) clearTimeout(t);
     startTimers.clear();
-    if (audioCtx && audioCtx.state === 'running') {
+    if (audioCtx && audioCtx.state !== 'closed') {
       audioCtx.suspend().catch(() => {});
     }
-    setStatus('paused');
   }
 
   function resume() {
@@ -1549,23 +1791,31 @@ export function createSpeechQueue({
     }
 
     if (audioCtx) {
-      audioCtx.resume().then(() => {
-        // Re-arm start timers for any pre-scheduled future nodes
-        const now = audioCtx.currentTime;
-        for (const [itemIdx, rec] of scheduledNodes.entries()) {
-          if (!rec.started) {
-            const delayMs = Math.max(0, (rec.startAt - now) * 1000);
-            const tm = setTimeout(() => {
-              if (!rec.started && status === 'playing') {
-                rec.started = true;
-                activeIndex = itemIdx;
-                onItemStart(items[itemIdx], itemIdx);
-              }
-            }, delayMs);
-            startTimers.set(itemIdx, tm);
+      audioCtx
+        .resume()
+        .then(() => {
+          if (audioCtx.state !== 'running') {
+            ttsLog('audio-ctx-state', audioCtx.state);
           }
-        }
-      }).catch(() => {});
+          // Re-arm start timers for any pre-scheduled future nodes
+          const now = audioCtx.currentTime;
+          for (const [itemIdx, rec] of scheduledNodes.entries()) {
+            if (!rec.started) {
+              const delayMs = Math.max(0, (rec.startAt - now) * 1000);
+              const tm = setTimeout(() => {
+                if (!rec.started && status === 'playing') {
+                  rec.started = true;
+                  activeIndex = itemIdx;
+                  onItemStart(items[itemIdx], itemIdx);
+                }
+              }, delayMs);
+              startTimers.set(itemIdx, tm);
+            }
+          }
+        })
+        .catch(() => {
+          if (audioCtx) ttsLog('audio-ctx-state', audioCtx.state);
+        });
     }
     setStatus('playing');
   }

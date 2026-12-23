@@ -12,6 +12,7 @@ from playwright.sync_api import Browser, Page, Playwright, sync_playwright
 
 APPS_DIR = Path(__file__).resolve().parents[2]
 DBR_DIR = APPS_DIR / "365DBR"
+SLOW_FP32_DOWNLOAD = False
 
 
 class MonorepoTtsServerHandler(http.server.SimpleHTTPRequestHandler):
@@ -29,12 +30,28 @@ class MonorepoTtsServerHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:
         pass
 
+    def copyfile(self, source, outputfile) -> None:  # type: ignore[no-untyped-def]
+        clean = unquote(urlsplit(self.path).path)
+        try:
+            if SLOW_FP32_DOWNLOAD and clean.endswith(".onnx"):
+                while SLOW_FP32_DOWNLOAD:
+                    chunk = source.read(65536)
+                    if not chunk:
+                        break
+                    outputfile.write(chunk)
+                    outputfile.flush()
+                    time.sleep(0.15)
+                return
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def end_headers(self) -> None:
         clean = unquote(urlsplit(self.path).path)
         if clean.endswith("/mts-tts-worker.js"):
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; base-uri 'none'",
+                "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self'; worker-src 'self'; child-src 'self'; base-uri 'self'",
             )
         self.send_header("X-Content-Type-Options", "nosniff")
         super().end_headers()
@@ -376,21 +393,24 @@ def test_365dbr_behavioral_voice_switching_and_gapless_studio_playback() -> None
                 assert s_cori_2["active"]["pcmHash"] != ryan_hash  # type: ignore[index]
 
                 # Pause / Resume viewport lock check on index.html
-                paused_vid = str(s_cori_2["active"]["vid"])  # type: ignore[index]
                 idx_listen.click()  # Pause
-                page.wait_for_timeout(250)
-                idx_listen.click()  # Resume
-                page.wait_for_timeout(350)
-                rect_idx = page.evaluate(
-                    """(vid) => {
-                      const el = document.getElementById('verse-' + vid);
-                      if (!el) return null;
-                      const r = el.getBoundingClientRect();
-                      return { top: r.top, bottom: r.bottom, vh: window.innerHeight };
-                    }""",
-                    paused_vid,
+                page.wait_for_function(
+                    "() => document.querySelector('header button[aria-keyshortcuts=\"k\"]')?.textContent.trim().toUpperCase() === 'RESUME'",
+                    timeout=5000,
                 )
-                assert rect_idx is not None and rect_idx["bottom"] > 40 and rect_idx["top"] < rect_idx["vh"]
+                page.wait_for_timeout(300)
+                idx_listen.click()  # Resume
+                page.wait_for_function(
+                    """() => {
+                      const vid = window.__MTS_TTS_DEBUG__?.activePlayback?.vid;
+                      if (!vid) return false;
+                      const el = document.getElementById('verse-' + vid);
+                      if (!el) return false;
+                      const r = el.getBoundingClientRect();
+                      return r.bottom > 40 && r.top < window.innerHeight;
+                    }""",
+                    timeout=5000,
+                )
                 page.keyboard.press("Escape")
 
                 # --- 2B. bible.html live & paused voice switching + Kids mode + continuous 5-verse Studio AI gapless check ---
@@ -487,6 +507,39 @@ def test_365dbr_behavioral_voice_switching_and_gapless_studio_playback() -> None
                     f"Detected hardware dead-air audio stall ({max_silence}s > 0.15s) across 22+ verses: {stress['gaps']}"
                 )
 
+                # Regression check for Pause stability during Studio AI background lookahead synthesis:
+                # Clicking Pause must IMMEDIATELY suspend AudioContext AND stay suspended (0.00s clock drift,
+                # 0 newly scheduled nodes) across 3.5+ seconds while lookahead workers finish in-flight synthesis!
+                page.locator('button[aria-keyshortcuts="k"]').click()  # Pause
+                page.wait_for_function(
+                    "() => document.querySelector('button[aria-keyshortcuts=\"k\"]')?.textContent.trim().toUpperCase() === 'RESUME'",
+                    timeout=5000,
+                )
+                page.wait_for_timeout(120)
+                snap_t0 = page.evaluate(
+                    """() => ({
+                      audio: window.__MTS_TTS_DEBUG__?.getAudioState?.(),
+                      tapCount: (window.__WEBAUDIO_TAP__ || []).length,
+                    })"""
+                )
+                assert snap_t0["audio"]["state"] == "suspended", f"Expected suspended AudioContext on pause, got {snap_t0}"
+                page.wait_for_timeout(3500)
+                snap_t1 = page.evaluate(
+                    """() => ({
+                      audio: window.__MTS_TTS_DEBUG__?.getAudioState?.(),
+                      tapCount: (window.__WEBAUDIO_TAP__ || []).length,
+                      btn: document.querySelector('button[aria-keyshortcuts=\"k\"]')?.textContent.trim().toUpperCase(),
+                    })"""
+                )
+                assert snap_t1["btn"] == "RESUME", f"Pause self-resumed UI state: {snap_t1}"
+                assert snap_t1["audio"]["state"] == "suspended", f"Pause self-resumed AudioContext after worker finished: {snap_t1}"
+                assert abs(float(snap_t1["audio"]["currentTime"]) - float(snap_t0["audio"]["currentTime"])) < 0.02, (
+                    f"AudioContext clock advanced while paused: {snap_t0} -> {snap_t1}"
+                )
+                assert snap_t1["tapCount"] == snap_t0["tapCount"], (
+                    f"New AudioBufferSourceNodes scheduled while paused: {snap_t0} -> {snap_t1}"
+                )
+
                 page.keyboard.press("Escape")
 
                 # --- 2D. Preserve IS_KIDS_MODE (?mode=kids) and IS_FL_EMBED (?fullverse=1 in iframe) ---
@@ -497,10 +550,208 @@ def test_365dbr_behavioral_voice_switching_and_gapless_studio_playback() -> None
                 page.wait_for_selector(f"#verse-{str(vec['vid']).replace('.', '\\.')}", timeout=15000)
                 assert page.evaluate("() => document.documentElement.classList.contains('kids-mode')") is True
                 assert page.locator('button[aria-keyshortcuts="k"]').count() == 1
+                ctx.close()
+
+                # 3. Mobile / Phone Emulation (mobile UA + touch + deviceMemory = undefined):
+                #    - studio_q8 (CPU Studio AI) hidden by default on mobile (3.3x–7.3x RTF on 1 mobile core), shown with ?ttsdebug=1
+                #    - studio_webgpu (Studio GPU) SHOWN on mobile whenever WebGPU adapter exists (e.g. HTTPS on S21 / modern iPhone)
+                #    - Slow in-flight voice download shows clickable '✕ %' cancel button and can be cancelled cleanly without trapping UI
+                #    - ?ttsdebug=1 renders #mts-tts-debug with Copy button and logs mobile:true
+                #    - Natural (Piper) downloads & plays non-silent PCM with 1 worker and zero page errors
+                ctx_mobile = browser.new_context(
+                    user_agent=(
+                        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) "
+                        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1"
+                    ),
+                    viewport={"width": 390, "height": 844},
+                    is_mobile=True,
+                    has_touch=True,
+                )
+                ctx_mobile.add_init_script(CHROME_NATURAL_AND_WEBAUDIO_TAP_INIT)
+                ctx_mobile.add_init_script(
+                    """
+                    (() => {
+                      Object.defineProperty(navigator, 'deviceMemory', {
+                        configurable: true,
+                        get: () => undefined,
+                      });
+                      Object.defineProperty(navigator, 'userAgentData', {
+                        configurable: true,
+                        get: () => undefined,
+                      });
+                      Object.defineProperty(navigator, 'maxTouchPoints', {
+                        configurable: true,
+                        get: () => 5,
+                      });
+                      Object.defineProperty(navigator, 'gpu', {
+                        configurable: true,
+                        value: { requestAdapter: async () => ({}) },
+                      });
+                    })();
+                    """
+                )
+                p_mob = ctx_mobile.new_page()
+                p_mob.on(
+                    "request",
+                    lambda req: external_urls.append(req.url)
+                    if not req.url.startswith(base)
+                    and not req.url.startswith("data:")
+                    and req.url != "http://127.0.0.1:8765/health"
+                    and "fonts.googleapis.com" not in req.url
+                    and "fonts.gstatic.com" not in req.url
+                    else None,
+                )
+                p_mob.on("pageerror", lambda err: page_errors.append(str(err)))
+
+                # 3A. Default mobile load (no ?ttsdebug=1): studio_q8 (CPU AI) hidden, studio_webgpu (GPU) & natural shown!
+                p_mob.goto(
+                    f"{base}/365DBR/bible.html?book={vec['book']}&chapter={vec['chapter']}&verse={vec['verse']}",
+                    wait_until="networkidle",
+                )
+                p_mob.wait_for_selector(f"#verse-{str(vec['vid']).replace('.', '\\.')}", timeout=15000)
+                assert p_mob.locator("#mts-tts-debug").count() == 0
+                mob_picker = p_mob.locator('button[aria-label="Voice Quality & Offline Audio Settings"]')
+                mob_picker.click()
+                mob_menu = p_mob.locator(".tts-voice-menu")
+                mob_menu.wait_for(timeout=10000)
+                p_mob.wait_for_selector('.tts-voice-menu [data-tts-tier="studio_webgpu"]', timeout=5000)
+                assert mob_menu.locator('[data-tts-tier="studio_q8"]').count() == 0, (
+                    "studio_q8 (CPU Studio AI) must be hidden by default on mobile phones"
+                )
+                assert mob_menu.locator('[data-tts-tier="natural"]').count() == 1
+                assert "Slow CPU" not in mob_menu.inner_text()
+
+                # Test slow download cancellation ('✕ %' button) without trapping the user!
+                global SLOW_FP32_DOWNLOAD
+                SLOW_FP32_DOWNLOAD = True
+                try:
+                    mob_menu.locator('[data-tts-tier="natural"] button').click()
+                    cancel_btn = mob_menu.locator('[data-tts-cancel-download="true"]')
+                    cancel_btn.wait_for(timeout=10000)
+                    # Ensure other tier buttons are NOT disabled while a voice is downloading!
+                    assert mob_menu.locator('[data-tts-tier="device"] button').is_enabled() is True
+                    cancel_btn.click()
+                    p_mob.wait_for_function(
+                        "() => !document.querySelector('[data-tts-cancel-download=\"true\"]')",
+                        timeout=5000,
+                    )
+                    assert mob_menu.locator('[data-tts-error="true"]').count() == 0, (
+                        "User-cancelled download must not display a red error alert"
+                    )
+                finally:
+                    SLOW_FP32_DOWNLOAD = False
+
+                # 3B. Mobile with ?ttsdebug=1: renders #mts-tts-debug + Copy button + logs mobile:true + shows studio_q8 for diagnostics
+                p_mob.goto(
+                    f"{base}/365DBR/bible.html?book={vec['book']}&chapter={vec['chapter']}&verse={vec['verse']}&ttsdebug=1",
+                    wait_until="networkidle",
+                )
+                p_mob.wait_for_selector(f"#verse-{str(vec['vid']).replace('.', '\\.')}", timeout=15000)
+                dbg_panel = p_mob.locator("#mts-tts-debug")
+                dbg_panel.wait_for(timeout=5000)
+                assert dbg_panel.locator("button", has_text="Copy").count() == 1
+                dbg_text = dbg_panel.inner_text()
+                assert '"mobile":true' in dbg_text, f"Expected mobile:true in #mts-tts-debug, got: {dbg_text}"
+
+                mob_picker.click()
+                mob_menu.wait_for(timeout=10000)
+                p_mob.wait_for_selector('.tts-voice-menu [data-tts-tier="studio_q8"]', timeout=5000)
+                p_mob.wait_for_selector('.tts-voice-menu [data-tts-tier="studio_webgpu"]', timeout=5000)
+
+                # 3C. Download & play Natural (Piper) cold on mobile: non-silent PCM, 1 worker cap, zero page errors
+                mob_menu.locator('[data-tts-tier="natural"] button').click()
+                s_mob_piper = _wait_for_active_voice(
+                    p_mob, "natural", "en_GB-cori-medium", 0, timeout_ms=45000
+                )
+                assert s_mob_piper["active"]["sampleRate"] == 22050  # type: ignore[index]
+                assert float(s_mob_piper["active"]["rms"]) > 0.001  # type: ignore[index]
+                mob_logs = p_mob.evaluate("() => window.__MTS_TTS_LOG__ || []")
+                synth_logs = [line for line in mob_logs if " synth " in line]
+                assert len(synth_logs) >= 1, f"Expected synth log lines, got {mob_logs}"
+                assert all('"workers":1' in line for line in synth_logs), (
+                    f"Mobile must strictly cap TTS pool at 1 worker, got: {synth_logs}"
+                )
+                assert any("worker-wasm-mem-cap" in line and '"toPages":16384' in line for line in mob_logs), (
+                    f"Mobile worker must cap ORT 4GB shared WebAssembly.Memory to <=16384 pages (1GB) for iOS Safari/WKWebView: {mob_logs}"
+                )
+                p_mob.keyboard.press("Escape")
+
+                # Verify ?ttsdebug=0 cleanly turns debug mode back off
+                p_mob.goto(
+                    f"{base}/365DBR/bible.html?book={vec['book']}&chapter={vec['chapter']}&verse={vec['verse']}&ttsdebug=0",
+                    wait_until="networkidle",
+                )
+                p_mob.wait_for_selector(f"#verse-{str(vec['vid']).replace('.', '\\.')}", timeout=15000)
+                assert p_mob.locator("#mts-tts-debug").count() == 0
+                ctx_mobile.close()
 
                 assert external_urls == [], f"Unexpected external TTS requests: {external_urls}"
                 assert page_errors == [], f"Unexpected page errors: {page_errors}"
-                ctx.close()
             finally:
                 browser.close()
+
+            # 4. Real WebGPU End-to-End Synthesis Verification (Mobile Android UA + Classic Worker + NCHW + ConvTranspose CPU offload):
+            #    Executes a real 82M-param fp32 WebGPU forward pass so Conv_token_163 shape bugs or Adreno static regressions cannot ship!
+            webgpu_browser = None
+            try:
+                webgpu_browser = p.chromium.launch(
+                    headless=False,
+                    channel="chrome",
+                    args=[
+                        "--headless=new",
+                        "--no-sandbox",
+                        "--enable-unsafe-webgpu",
+                        "--enable-features=Vulkan",
+                        "--ignore-gpu-blocklist",
+                    ],
+                )
+            except Exception:
+                webgpu_browser = None
+
+            if webgpu_browser is not None:
+                try:
+                    ctx_gpu = webgpu_browser.new_context(
+                        user_agent=(
+                            "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 "
+                            "(KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36"
+                        )
+                    )
+                    p_gpu = ctx_gpu.new_page()
+                    p_gpu.on("pageerror", lambda err: page_errors.append(str(err)))
+                    p_gpu.goto(f"{base}/mtsinai/tts/audition.html?ttsdebug=1", wait_until="networkidle")
+                    gpu_res = p_gpu.evaluate(
+                        """async () => {
+                          const adapter = navigator.gpu ? await navigator.gpu.requestAdapter() : null;
+                          if (!adapter) return { skipped: true };
+                          const { engine } = window.__MTS_AUDITION__;
+                          const out = await engine.synthesize('Amen.', {
+                            tierId: 'studio_webgpu',
+                            voiceId: 'bm_george',
+                          });
+                          let mx = 0, sq = 0, zc = 0;
+                          for (let i = 0; i < out.pcm.length; i++) {
+                            const v = out.pcm[i];
+                            const a = Math.abs(v);
+                            if (a > mx) mx = a;
+                            sq += v * v;
+                            if (i > 0 && ((v >= 0 && out.pcm[i - 1] < 0) || (v < 0 && out.pcm[i - 1] >= 0))) zc++;
+                          }
+                          return {
+                            skipped: false,
+                            samples: out.pcm.length,
+                            maxAbs: mx,
+                            rms: Math.sqrt(sq / out.pcm.length),
+                            zcr: zc / out.pcm.length,
+                          };
+                        }"""
+                    )
+                    if not gpu_res.get("skipped"):
+                        assert int(gpu_res["samples"]) > 5000, f"Expected real WebGPU audio samples: {gpu_res}"
+                        assert 0.05 < float(gpu_res["maxAbs"]) < 1.5, f"WebGPU peak out of speech range: {gpu_res}"
+                        assert float(gpu_res["rms"]) > 0.02, f"WebGPU output silent: {gpu_res}"
+                        assert float(gpu_res["zcr"]) < 0.25, f"WebGPU output resembles high-ZCR static: {gpu_res}"
+                    assert page_errors == [], f"Unexpected WebGPU page errors: {page_errors}"
+                    ctx_gpu.close()
+                finally:
+                    webgpu_browser.close()
         httpd.shutdown()

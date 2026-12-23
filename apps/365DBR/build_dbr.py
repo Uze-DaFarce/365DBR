@@ -59,12 +59,12 @@ def update_sw():
     if not sw_p.exists():
         return "sw.js not found"
     sw = sw_p.read_text(encoding="utf-8")
-    sw = re.sub(r'CACHE_NAME\s*=\s*"dbr-v-[^"]+"', f'CACHE_NAME = "dbr-v-{STAMP}"', sw)
+    sw = re.sub(r'SHELL_CACHE\s*=\s*"dbr-shell-v-[^"]+"', f'SHELL_CACHE = "dbr-shell-v-{STAMP}"', sw)
     for asset in ("/365DBR/index.bundle.js", "/365DBR/bible.bundle.js"):
         if asset not in sw and '"/365DBR/bible.html",' in sw:
             sw = sw.replace('"/365DBR/bible.html",', f'"/365DBR/bible.html",\n  "{asset}",', 1)
     sw_p.write_text(sw, encoding="utf-8")
-    return f"dbr-v-{STAMP}"
+    return f"dbr-shell-v-{STAMP}"
 
 
 def main():

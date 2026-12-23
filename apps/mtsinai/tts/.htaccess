@@ -6,7 +6,7 @@ Options -Indexes
 <IfModule mod_mime.c>
   AddType application/wasm .wasm
   AddType application/octet-stream .onnx .bin
-  AddType text/javascript .mjs
+  AddType text/javascript .js .mjs
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -18,6 +18,11 @@ Options -Indexes
 </IfModule>
 
 <IfModule mod_headers.c>
+  # Clear parent /public_html/.htaccess HTML-page CSP (which has worker-src 'none' & require-trusted-types-for 'script')
+  # so WebKit on iOS never rejects TTS worker scripts or imported runtime modules.
+  Header always unset Content-Security-Policy
+  Header unset Content-Security-Policy
+
   # Preserve root Permissions-Policy & basic hardening against MIME sniffing
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
@@ -27,10 +32,12 @@ Options -Indexes
   Header set Access-Control-Allow-Origin "%{TTS_CORS}e" env=TTS_CORS
   Header merge Vary "Origin"
 
-  # Scoped Worker CSP: only the dedicated TTS Web Worker receives 'wasm-unsafe-eval'
-  # so root and sub-app HTML pages keep their strict script-src policies untouched.
+  # Scoped Worker CSP: only the dedicated TTS Web Worker receives 'wasm-unsafe-eval' and 'unsafe-eval'
+  # (required by ONNX Runtime WebGPU Emscripten embind) with WebKit-safe worker-src / child-src fallbacks.
   <Files "mts-tts-worker.js">
-    Header set Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; base-uri 'none'"
+    Header always unset Content-Security-Policy
+    Header unset Content-Security-Policy
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self'; worker-src 'self'; child-src 'self'; base-uri 'self'"
   </Files>
 
   # Local audition harness CSP (allows loading client + worker on localhost / same-origin)

@@ -60,8 +60,132 @@ function expandDecimal(match) {
   return `${a} point ${b.split('').join(' ')}`;
 }
 
+// Accent-aware IPA overrides (string = shared US/UK; { a, b } = US vs UK).
+// Stress marks (ˈ / ˌ) follow eSpeak-NG's pre-vocalic convention (e.g. hˈeɪmən, NOT ˈheɪmən)
+// so Kokoro & Piper never insert a phantom vowel before leading consonants.
+// Verified against Kokoro-82M vocab and Piper phoneme_id_map.
+const PRONUNCIATION_IPA_OVERRIDES = new Map([
+  ['esau', 'ˈiːsɔː'],
+  ["esau's", 'ˈiːsɔːz'],
+  ['hosea', { a: 'hoʊzˈeɪə', b: 'həʊzˈeɪə' }],
+  ["hosea's", { a: 'hoʊzˈeɪəz', b: 'həʊzˈeɪəz' }],
+  ['amos', 'ˈeɪməs'],
+  ["amos's", 'ˈeɪməsɪz'],
+  ['ahaz', 'ˈeɪhæz'],
+  ["ahaz's", 'ˈeɪhæzɪz'],
+  ['achzib', 'ˈækzɪb'],
+  ['prophesy', { a: 'pɹˈɑːfəsˌaɪ', b: 'pɹˈɒfəsˌaɪ' }],
+  ['prophesies', { a: 'pɹˈɑːfəsˌaɪz', b: 'pɹˈɒfəsˌaɪz' }],
+  ['prophesied', { a: 'pɹˈɑːfəsˌaɪd', b: 'pɹˈɒfəsˌaɪd' }],
+  ['prophesying', { a: 'pɹˈɑːfəsˌaɪɪŋ', b: 'pɹˈɒfəsˌaɪɪŋ' }],
+  ['sodom', { a: 'sˈɑːdəm', b: 'sˈɒdəm' }],
+  ["sodom's", { a: 'sˈɑːdəmz', b: 'sˈɒdəmz' }],
+  ['sodomite', { a: 'sˈɑːdəmˌaɪt', b: 'sˈɒdəmˌaɪt' }],
+  ['sodomites', { a: 'sˈɑːdəmˌaɪts', b: 'sˈɒdəmˌaɪts' }],
+  ['philemon', 'fɪlˈiːmən'],
+  ["philemon's", 'fɪlˈiːmənz'],
+  ['colossian', { a: 'kəlˈɑːʃən', b: 'kəlˈɒʃən' }],
+  ['colossians', { a: 'kəlˈɑːʃənz', b: 'kəlˈɒʃənz' }],
+  ['balaam', 'bˈeɪləm'],
+  ["balaam's", 'bˈeɪləmz'],
+  ['japheth', 'dʒˈeɪfəθ'],
+  ["japheth's", 'dʒˈeɪfəθs'],
+  ['canaan', 'kˈeɪnən'],
+  ["canaan's", 'kˈeɪnənz'],
+  ['canaanite', 'kˈeɪnənˌaɪt'],
+  ['canaanites', 'kˈeɪnənˌaɪts'],
+  ['philistine', 'fˈɪlɪstˌiːn'],
+  ["philistine's", 'fˈɪlɪstˌiːnz'],
+  ['philistines', 'fˈɪlɪstˌiːnz'],
+  ['gilgal', 'ɡˈɪlɡæl'],
+  ["gilgal's", 'ɡˈɪlɡælz'],
+  ['gibeon', 'ɡˈɪbiən'],
+  ["gibeon's", 'ɡˈɪbiənz'],
+  ['gibeonite', 'ɡˈɪbiənˌaɪt'],
+  ['gibeonites', 'ɡˈɪbiənˌaɪts'],
+  ['boaz', { a: 'bˈoʊæz', b: 'bˈəʊæz' }],
+  ["boaz's", { a: 'bˈoʊæzɪz', b: 'bˈəʊæzɪz' }],
+  ['nehemiah', 'nˌiːəmˈaɪə'],
+  ["nehemiah's", 'nˌiːəmˈaɪəz'],
+  ['obadiah', { a: 'ˌoʊbədˈaɪə', b: 'ˌəʊbədˈaɪə' }],
+  ["obadiah's", { a: 'ˌoʊbədˈaɪəz', b: 'ˌəʊbədˈaɪəz' }],
+  ['levi', 'lˈiːvaɪ'],
+  ["levi's", 'lˈiːvaɪz'],
+  ['levite', 'lˈiːvaɪt'],
+  ["levite's", 'lˈiːvaɪts'],
+  ['levites', 'lˈiːvaɪts'],
+  ['adonijah', 'ˌædənˈaɪdʒə'],
+  ["adonijah's", 'ˌædənˈaɪdʒəz'],
+  ['haman', 'hˈeɪmən'],
+  ["haman's", 'hˈeɪmənz'],
+  ['ecclesiastes', 'ɪklˌiːziˈæstiːz'],
+  ['nahum', 'nˈeɪhəm'],
+  ["nahum's", 'nˈeɪhəmz'],
+  ['zephaniah', 'zˌɛfənˈaɪə'],
+  ["zephaniah's", 'zˌɛfənˈaɪəz'],
+  ['refiner', { a: 'ɹɪfˈaɪnɚ', b: 'ɹɪfˈaɪnə' }],
+  ["refiner's", { a: 'ɹɪfˈaɪnɚz', b: 'ɹɪfˈaɪnəz' }],
+  ['refiners', { a: 'ɹɪfˈaɪnɚz', b: 'ɹɪfˈaɪnəz' }],
+]);
+
+const LIVE_ADJECTIVE_FOLLOW_RE =
+  /^\s*(?:coal|coals|bird|birds|child|son|ox|goat|flesh|animal|animals|beast|beasts|creature|creatures|fish|lamb|sheep|plant|plants|tree|trees|stream|streams|streaming|broadcast|broadcasts|show|shows|event|events|music|video|audio|feed|feeds|chat|audience|wire|wires|fire|ammo|ammunition|round|rounds|session|sessions|class|classes|q&a|recording|recordings|performance|performances|hebrew|greek|interlinear|demo|preview|site|server|stage|tv|radio|coverage|debate|debates|call|calls|on\s+air|from)\b/i;
+
+const SEPARATE_ADJ_PRECEDE_RE =
+  /\b(?:a|an|the|this|that|these|those|two|three|four|five|six|seven|eight|nine|ten|\d+|many|several|multiple|distinct|totally|completely|entirely|wholly|mutually|strictly|of|in|into|as|with|from|for|on|under|by|is|are|was|were|be|been|being|remain|remains|remained|stay|stays|stayed|keep|kept|stand|stands|stood|set)\s*$/i;
+
+const SEPARATE_VERB_PRECEDE_RE =
+  /\b(?:to|will|shall|would|could|should|can|cannot|can't|may|might|must|do|does|did|don't|doesn't|didn't|not|never|ever|immediately|cleanly|clearly|sharply|falsely|permanently|rightly|properly|we|they|you|i)\s*$/i;
+
+const SEPARATE_VERB_FOLLOW_RE =
+  /^\s*(?:us|them|me|you|him|her|it|ourselves|themselves|his|my|our|your|their|the|good|evil|light|darkness|real|true|false|parents|children|sheep|church|state|from|out)\b/i;
+
+/**
+ * Context-aware IPA disambiguator for common English homographs ('live', 'separate')
+ * where eSpeak-NG frequently picks the wrong sense in biblical and teaching prose.
+ */
+export function resolveContextualHomographIpa(word, beforeText, afterText) {
+  const key = String(word || '').toLowerCase();
+  if (key === 'live') {
+    const before = String(beforeText || '');
+    const after = String(afterText || '');
+    if (LIVE_ADJECTIVE_FOLLOW_RE.test(after) || /\bthe\s*$/i.test(before) && /^\s*one\b/i.test(after)) {
+      return 'lˈaɪv';
+    }
+    return 'lˈɪv';
+  }
+  if (key === 'separate') {
+    const before = String(beforeText || '');
+    const after = String(afterText || '');
+    if (/\b(?:is|are|was|were|be|been|being)\s+not\s*$/i.test(before)) return 'sˈɛpəɹət';
+    if (SEPARATE_VERB_PRECEDE_RE.test(before)) return 'sˈɛpəɹˌeɪt';
+    if (SEPARATE_ADJ_PRECEDE_RE.test(before)) return 'sˈɛpəɹət';
+    if (SEPARATE_VERB_FOLLOW_RE.test(after)) return 'sˈɛpəɹˌeɪt';
+    return 'sˈɛpəɹət';
+  }
+  return null;
+}
+
+const PRONUNCIATION_OVERRIDE_RE = new RegExp(
+  `\\b(${Array.from(PRONUNCIATION_IPA_OVERRIDES.keys())
+    .concat(['live', 'separate'])
+    .sort((a, b) => b.length - a.length)
+    .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['\\u2018\\u2019]"))
+    .join('|')})\\b`,
+  'gi'
+);
+
+function resolveOverrideIpa(key, voiceId) {
+  const entry = PRONUNCIATION_IPA_OVERRIDES.get(key);
+  if (!entry) return null;
+  if (typeof entry === 'string') return entry;
+  const isBritish = voiceId === 'en' || /^en[-_]gb/i.test(String(voiceId || ''));
+  return isBritish ? entry.b || entry.a : entry.a || entry.b;
+}
+
 export function normalizeKokoroText(raw) {
   return String(raw || '')
+    .replace(/[*\u2217]/g, '')
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/«/g, '\u201C')
     .replace(/»/g, '\u201D')
@@ -108,7 +232,7 @@ export function splitAroundPunctuation(text) {
   return segments;
 }
 
-async function safePhonemize(phonemizeFn, chunk, voiceId) {
+async function rawPhonemize(phonemizeFn, chunk, voiceId) {
   const trimmed = chunk.trim();
   if (!trimmed) return '';
   const candidates = [voiceId];
@@ -129,6 +253,42 @@ async function safePhonemize(phonemizeFn, chunk, voiceId) {
     }
   }
   throw lastErr || new Error('Phonemization failed');
+}
+
+async function safePhonemize(phonemizeFn, chunk, voiceId) {
+  const trimmed = chunk.trim();
+  if (!trimmed) return '';
+  PRONUNCIATION_OVERRIDE_RE.lastIndex = 0;
+  if (!PRONUNCIATION_OVERRIDE_RE.test(trimmed)) {
+    return rawPhonemize(phonemizeFn, trimmed, voiceId);
+  }
+  PRONUNCIATION_OVERRIDE_RE.lastIndex = 0;
+  const out = [];
+  let cursor = 0;
+  for (const m of trimmed.matchAll(PRONUNCIATION_OVERRIDE_RE)) {
+    if (cursor < m.index) {
+      const pre = trimmed.slice(cursor, m.index).trim();
+      if (pre) {
+        let preIpa = await rawPhonemize(phonemizeFn, pre, voiceId);
+        // Prevent eSpeak from reading trailing indefinite article "a" as letter "A" (ˈeɪ) when split before an override
+        if (/(?:^|\s)a$/i.test(pre)) {
+          preIpa = preIpa.replace(/(?:^| )ˈ?eɪ$/, (tok) => (tok.startsWith(' ') ? ' ɐ' : 'ɐ'));
+        }
+        out.push(preIpa);
+      }
+    }
+    const key = m[0].toLowerCase().replace(/[\u2018\u2019]/g, "'");
+    const ipa =
+      resolveOverrideIpa(key, voiceId) ||
+      resolveContextualHomographIpa(key, trimmed.slice(0, m.index), trimmed.slice(m.index + m[0].length));
+    out.push(ipa || (await rawPhonemize(phonemizeFn, m[0], voiceId)));
+    cursor = m.index + m[0].length;
+  }
+  if (cursor < trimmed.length) {
+    const tail = trimmed.slice(cursor).trim();
+    if (tail) out.push(await rawPhonemize(phonemizeFn, tail, voiceId));
+  }
+  return out.filter(Boolean).join(' ');
 }
 
 /**
@@ -175,7 +335,14 @@ export async function kokoroPhonemize(phonemizeFn, text, accentCode = 'a') {
  * present in Piper's phoneme_id_map (commas, periods, semicolons, colons, ?, !).
  */
 export async function piperPhonemize(phonemizeFn, text, espeakVoice = 'en-us') {
-  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  const clean = String(text || '')
+    .replace(/[*\u2217]/g, '')
+    .replace(/(?<=\d),(?=\d)/g, '')
+    .replace(/(?<=\d)\s*[—–-]\s*(?=\d)/g, ' to ')
+    .replace(/([A-Za-z0-9)\]"'\u2019\u201D])\s*—\s*(?=[A-Za-z0-9(\["'\u2018\u201C])/g, '$1, ')
+    .replace(/,\s*,+/g, ',')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!clean) return '';
   const segments = splitAroundPunctuation(clean);
   const parts = [];

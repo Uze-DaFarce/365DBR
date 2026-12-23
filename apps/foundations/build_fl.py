@@ -1380,7 +1380,7 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
   <link rel="stylesheet" href="/foundations/fl-education.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -1476,7 +1476,7 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
     </iframe>
   </aside>
 
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -1867,7 +1867,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7">
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12">
   <link rel="stylesheet" href="/foundations/fl-god.css">
 </head>
 <body data-fl-book="god" data-fl-unit-label="Day" data-fl-units="{total_days}">
@@ -1958,7 +1958,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     </iframe>
   </aside>
 
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -2428,7 +2428,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
   <link rel="stylesheet" href="/foundations/fl-government.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -2526,7 +2526,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
     </iframe>
   </aside>
 
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -2999,7 +2999,7 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
   <link rel="stylesheet" href="/foundations/fl-love.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -3097,7 +3097,7 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     </iframe>
   </aside>
 
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -3574,7 +3574,7 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
   <link rel="stylesheet" href="/foundations/fl-church.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -3672,7 +3672,7 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     </iframe>
   </aside>
 
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -4141,7 +4141,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
   <link rel="stylesheet" href="/foundations/fl-time.css" />
   <script type="application/ld+json">
 {json.dumps(schema_ld, indent=2)}
@@ -4239,7 +4239,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
     </iframe>
   </aside>
 
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -4290,7 +4290,7 @@ RewriteBase /foundations/
 
 # 0. Override Root CSP so 365DBR Iframe ('self') & Print QR Codes Load Cleanly
 <IfModule mod_headers.c>
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://quickchart.io; frame-src 'self'; frame-ancestors 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://quickchart.io; frame-src 'self'; frame-ancestors 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
 </IfModule>
 
 # 0B. Never browser-cache sw.js so PWA updates propagate immediately
@@ -4357,7 +4357,7 @@ def make_case_router_html(book_statuses: dict | None = None) -> str:
   <meta charset="UTF-8" />
   <title>Routing | Foundations Library (Mt. Sinai LLC)</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=7" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
 </head>
 <body data-fl-case-router="true" style="font-family: Georgia, serif; padding: 40px;">
   <h2>Mt. Sinai LLC — Foundations Library</h2>
@@ -4365,7 +4365,7 @@ def make_case_router_html(book_statuses: dict | None = None) -> str:
   <ul>
 {li_block}
   </ul>
-  <script src="/foundations/fl-core.js?v=6"></script>
+  <script src="/foundations/fl-core.js?v=8"></script>
 </body>
 </html>
 """
@@ -4657,6 +4657,8 @@ def sync_hub_index(dry_run: bool = False, book_statuses: dict | None = None):
         new_grid = f"{grid_open}\n{cards_joined}\n    </div>\n\n    "
         hub_content = hub_content[:g_idx] + new_grid + hub_content[backup_idx:]
 
+    hub_content = re.sub(r"/foundations/fl-core\.css\?v=\d+", "/foundations/fl-core.css?v=12", hub_content)
+    hub_content = re.sub(r"/foundations/fl-core\.js\?v=\d+", "/foundations/fl-core.js?v=8", hub_content)
     hub_content = inject_pwa_tags(sync_support_footer_in_html(hub_content))
     write_if_changed(HUB_INDEX_PATH, hub_content, dry_run=dry_run)
 
@@ -4674,11 +4676,17 @@ PWA_HEAD_TAGS = """  <meta name="theme-color" content="#7a2020" />
   <link rel="apple-touch-icon" sizes="180x180" href="/foundations/icons/apple-touch-icon.png" />"""
 
 PWA_SCRIPT_TAG = '  <script src="/foundations/fl-pwa.js"></script>'
+TTS_SCRIPT_TAG = '  <script type="module" src="/foundations/fl-tts.js?v=9"></script>'
 
 def inject_pwa_tags(html_text: str) -> str:
-    """Idempotently injects PWA manifest, icons, and CSP-safe SW loader into HTML."""
+    """Idempotently injects PWA manifest, icons, CSP-safe SW loader, and book TTS module into HTML."""
     if 'rel="manifest"' not in html_text and "</head>" in html_text:
         html_text = html_text.replace("</head>", PWA_HEAD_TAGS + "\n</head>", 1)
+    if 'data-fl-book="' in html_text and "</body>" in html_text:
+        if '/foundations/fl-tts.js' in html_text:
+            html_text = re.sub(r"/foundations/fl-tts\.js(?:\?v=\d+)?", "/foundations/fl-tts.js?v=9", html_text)
+        else:
+            html_text = html_text.replace("</body>", TTS_SCRIPT_TAG + "\n</body>", 1)
     if '/foundations/fl-pwa.js' not in html_text and "</body>" in html_text:
         html_text = html_text.replace("</body>", PWA_SCRIPT_TAG + "\n</body>", 1)
     return html_text
@@ -4724,10 +4732,11 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     core_assets_list = (
         ["/foundations/index.html"]
         + published_html_assets
-        + ["/foundations/fl-core.css?v=7"]
+        + ["/foundations/fl-core.css?v=12"]
         + published_css_assets
         + [
-            "/foundations/fl-core.js?v=6",
+            "/foundations/fl-core.js?v=8",
+            "/foundations/fl-tts.js?v=9",
             "/foundations/fl-pwa.js",
             "/foundations/manifest.webmanifest",
             "/foundations/icons/icon-192.png",
@@ -4765,8 +4774,8 @@ self.addEventListener('fetch', (event) => {{
   if (event.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
 
-  // Explicit 365DBR pass-through
-  if (url.pathname.startsWith('/365DBR/')) return;
+  // Explicit 365DBR & shared self-hosted TTS pass-through (mts-tts-v1 manages its own CacheStorage)
+  if (url.pathname.startsWith('/365DBR/') || url.pathname.startsWith('/tts/') || url.pathname.startsWith('/mtsinai/tts/')) return;
 
   const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/foundations/';
 

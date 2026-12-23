@@ -4,11 +4,13 @@ import {
   createTtsEngine,
   getSavedTierPref,
   getSavedVoicePref,
+  isMobileDevice,
   resolveTtsBaseUrl,
   selectUsableEnglishVoice,
   setSavedTierPref,
   setSavedVoicePref,
   supportsNeuralTts,
+  ttsLog,
 } from '../../mtsinai/tts/mts-tts.js';
 
 /**
@@ -47,7 +49,9 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
   }, [playbackStatus]);
 
   const [isPickerOpen, setIsPickerOpen] = useState(false);
-  const [downloadState, setDownloadState] = useState(null); // { tierId, voiceId, percent }
+  const [downloadState, setDownloadState] = useState(null); // { tierId, voiceId, percent, cancel }
+  const downloadStateRef = useRef(null);
+  const downloadSeqRef = useRef(0);
   const [lastRtf, setLastRtf] = useState(0);
   const [ttsError, setTtsError] = useState(null);
 
@@ -70,7 +74,9 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
   if (!queueRef.current && !disabled && typeof window !== 'undefined') {
     queueRef.current = createSpeechQueue({
       engine: engineRef.current,
-      getTier: () => tierIdRef.current || (usableDeviceVoiceRef.current ? 'device' : 'studio_q8'),
+      getTier: () =>
+        tierIdRef.current ||
+        (isMobileDevice() ? 'natural' : usableDeviceVoiceRef.current ? 'device' : 'natural'),
       getVoice: (t) => voiceByTierRef.current[t] || getSavedVoicePref(t, null),
       getDeviceVoice: () => usableDeviceVoiceRef.current,
       getNextItems: (lastItem) =>
@@ -95,8 +101,10 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
         onPlaybackEndRef.current?.();
       },
       onError: (err) => {
-        if (err?.message && err.message !== 'cancelled') {
-          setTtsError(err.message);
+        const msg = typeof err === 'string' ? err : err?.message || String(err || '');
+        if (msg && msg !== 'cancelled') {
+          ttsLog('ui-error', msg);
+          setTtsError(msg);
         }
       },
     });
@@ -131,16 +139,34 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
     setVoiceByTier(nextVoices);
 
     setTierId((current) => {
-      const saved = current || getSavedTierPref();
+      const mobile = isMobileDevice();
+      const rawSaved = current || getSavedTierPref();
+      const saved = mobile && rawSaved === 'studio_webgpu' ? 'natural' : rawSaved;
+      if (mobile && rawSaved === 'studio_webgpu') {
+        setSavedTierPref('natural');
+      }
       if (saved && list.some((t) => t.id === saved)) return saved;
-      // Prefer an already-cached neural tier if present
+      if (mobile) {
+        return (
+          list.find((t) => t.id === 'natural')?.id ||
+          list.find((t) => t.id === 'device')?.id ||
+          list[0]?.id ||
+          ''
+        );
+      }
+      // Prefer an already-cached neural tier if present on desktop
       const cachedNeural =
         list.find((t) => t.id === 'studio_webgpu' && t.cached) ||
         list.find((t) => t.id === 'studio_q8' && t.cached) ||
         list.find((t) => t.id === 'natural' && t.cached);
       if (cachedNeural) return cachedNeural.id;
       if (list.some((t) => t.id === 'device')) return 'device';
-      return list.find((t) => t.id === 'studio_q8')?.id || list[0]?.id || '';
+      return (
+        list.find((t) => t.id === 'studio_q8')?.id ||
+        list.find((t) => t.id === 'natural')?.id ||
+        list[0]?.id ||
+        ''
+      );
     });
 
     return list;
@@ -200,7 +226,21 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
 
   const canListen = Boolean(usableDeviceVoice || (supportsNeuralTts() && tiers.length > 0));
 
-  const selectTierAndVoice = useCallback((nextTierId, nextVoiceId) => {
+  const cancelDownload = useCallback(() => {
+    downloadSeqRef.current += 1;
+    downloadStateRef.current = null;
+    setDownloadState(null);
+    ttsLog('download-cancel');
+    engineRef.current?.cancelDownload?.();
+  }, []);
+
+  const selectTierAndVoice = useCallback((nextTierId, nextVoiceId, { keepDownload = false } = {}) => {
+    if (!keepDownload && downloadStateRef.current) {
+      downloadSeqRef.current += 1;
+      downloadStateRef.current = null;
+      setDownloadState(null);
+      engineRef.current?.cancelDownload?.();
+    }
     const prevTier = tierIdRef.current;
     const prevVoice = prevTier ? voiceByTierRef.current[prevTier] : null;
     const isChangingVoice =
@@ -227,31 +267,52 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
       if (!engineRef.current) return false;
       // Synchronously unlock Web Audio on user gesture before multi-second download await
       queueRef.current?.unlockAudio?.();
+      // Abort any previous slow/stuck download before starting a new one
+      if (downloadStateRef.current) {
+        engineRef.current.cancelDownload?.();
+      }
       // Stop any playing or paused buffers from the previous voice before downloading the new one
       if (playbackStatusRef.current !== 'stopped') {
         queueRef.current?.stop();
       }
-      selectTierAndVoice(targetTierId, targetVoiceId);
+      const mySeq = ++downloadSeqRef.current;
+      selectTierAndVoice(targetTierId, targetVoiceId, { keepDownload: true });
       setTtsError(null);
-      setDownloadState({ tierId: targetTierId, voiceId: targetVoiceId, percent: 0 });
+      const initial = { tierId: targetTierId, voiceId: targetVoiceId, percent: 0, cancel: cancelDownload };
+      downloadStateRef.current = initial;
+      setDownloadState(initial);
       try {
         await engineRef.current.download(targetTierId, targetVoiceId, (pr) => {
-          setDownloadState({
+          if (downloadSeqRef.current !== mySeq) return;
+          const next = {
             tierId: targetTierId,
             voiceId: targetVoiceId,
             percent: pr.percent ?? 0,
-          });
+            cancel: cancelDownload,
+          };
+          downloadStateRef.current = next;
+          setDownloadState(next);
         });
+        if (downloadSeqRef.current !== mySeq) return false;
         await refreshCatalog();
         return true;
       } catch (err) {
-        setTtsError(err?.message || 'Voice download failed');
+        if (downloadSeqRef.current !== mySeq) return false;
+        const msg =
+          typeof err === 'string' ? err : err?.message || String(err || '[download] Voice download failed.');
+        if (msg !== 'cancelled') {
+          ttsLog('ui-error', msg);
+          setTtsError(msg);
+        }
         return false;
       } finally {
-        setDownloadState(null);
+        if (downloadSeqRef.current === mySeq) {
+          downloadStateRef.current = null;
+          setDownloadState(null);
+        }
       }
     },
-    [refreshCatalog, selectTierAndVoice]
+    [cancelDownload, refreshCatalog, selectTierAndVoice]
   );
 
   const removeVoice = useCallback(
@@ -270,10 +331,11 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
     [refreshCatalog]
   );
 
-  // Background warm-load of already-cached neural voice 900ms after mount (only when idle!)
+  // Background warm-load of already-cached neural voice 900ms after mount (desktop only; never auto-boot worker on mobile!)
   useEffect(() => {
     if (
       disabled ||
+      isMobileDevice() ||
       downloadState ||
       playbackStatus !== 'stopped' ||
       !activeTierObj?.isNeural ||
@@ -325,6 +387,7 @@ export function useVoiceEngine({ onVerseStart, onPlaybackEnd, getNextItems = nul
     ttsError,
     selectTierAndVoice,
     downloadVoice,
+    cancelDownload,
     removeVoice,
     playItems,
     pause,
