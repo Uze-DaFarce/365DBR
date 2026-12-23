@@ -1,9 +1,11 @@
 /**
  * sw.js — Delivery Zoomed Offline Shell Service Worker
- * Uses Network-First with Cache Fallback so online users always get fresh updates,
- * while rural/offline dead zones still load the full app shell and queued stops.
+ * STATUS: EPIC FAILED / MOTHBALLED / DANGEROUS — DO NOT USE OR DEVELOP.
+ * Kept strictly prefix-scoped ("delivery-zoomed-") so accidental loads can NEVER
+ * delete other mt-sin.ai caches (365DBR dbr-data-v1, mts-tts-v1, Foundations, etc.).
  */
-const CACHE_NAME = "delivery-zoomed-shell-v20";
+const CACHE_NAME = "delivery-zoomed-shell-v21";
+const CACHE_PREFIX = "delivery-zoomed-";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -31,7 +33,11 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
+            .map((k) => caches.delete(k))
+        )
       )
       .then(() => self.clients.claim())
   );
