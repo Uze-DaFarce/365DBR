@@ -52,8 +52,8 @@ def check_static_and_csp():
         assert f'data-fl-book="{key}"' in txt, f"{path.name} missing data-fl-book={key}"
         assert "/foundations/fl-core.css?v=12" in txt, f"{path.name} missing fl-core.css?v=12"
         assert "/foundations/fl-core.js?v=8" in txt, f"{path.name} missing fl-core.js?v=8"
-        assert '<script type="module" src="/foundations/fl-tts.js?v=9"></script>' in txt, (
-            f"{path.name} missing programmatic fl-tts.js?v=9 module tag"
+        assert '<script type="module" src="/foundations/fl-tts.js?v=10"></script>' in txt, (
+            f"{path.name} missing programmatic fl-tts.js?v=10 module tag"
         )
 
     hub_txt = (FL_DIR / "index.html").read_text(encoding="utf-8")
@@ -66,7 +66,8 @@ def check_static_and_csp():
     assert "worker-src 'self'" in htaccess, ".htaccess missing worker-src 'self'"
 
     sw = (FL_DIR / "sw.js").read_text(encoding="utf-8")
-    assert "'/foundations/fl-tts.js?v=9'" in sw, "sw.js missing fl-tts.js?v=9 in CORE_ASSETS"
+    assert "'/foundations/fl-tts.js?v=10'" in sw, "sw.js missing fl-tts.js?v=10 in CORE_ASSETS"
+    assert "cache: 'no-cache'" in sw, "sw.js missing no-cache on HTML fetch"
     assert "url.pathname.startsWith('/tts/')" in sw, "sw.js missing /tts/ pass-through"
     assert "url.pathname.startsWith('/mtsinai/tts/')" in sw, "sw.js missing /mtsinai/tts/ pass-through"
 
@@ -339,9 +340,13 @@ def run_browser_verification(rng: random.Random):
                     if (tv1.includes('~') || /\\bvs\\.?\\b/i.test(tv1) || !tv1.includes('Worldly Lie versus Biblical Authority') || !tv1.includes('a roughly 6,000-year') || !tv1.includes('(about 1,656 years)') || !tv1.includes('soft versus hard')) {
                         throw new Error('Bad tilde/vs normalization: ' + tv1);
                     }
-                    const p1 = normalizeProseForSpeech('Part I, Part II, Part III, Part IV, Lab #5, Front #2, #SolaScriptura, and they meant it for evil—ra\\'ah (רָעָה)—even though God meant it for good.');
-                    if (!p1.includes('Part One, Part Two, Part Three, Part Four') || !p1.includes('Lab number 5, Front number 2') || !p1.includes('#SolaScriptura') || !p1.includes("evil, ra'ah, even")) {
+                    const p1 = normalizeProseForSpeech('Part I, Part II, Part III, Part IV, Labs #1–#4, Lab #5, Front #2, #SolaScriptura, and they meant it for evil—ra\\'ah (רָעָה)—even though God meant it for good.');
+                    if (!p1.includes('Part One, Part Two, Part Three, Part Four') || !p1.includes('Labs numbers 1 to 4') || !p1.includes('Lab number 5, Front number 2') || !p1.includes('#SolaScriptura') || !p1.includes("evil, ra'ah, even")) {
                         throw new Error('Bad Part/#N/em-dash normalization: ' + p1);
+                    }
+                    const u1 = normalizeProseForSpeech('Our free web platform (https://mt-sin.ai/365DBR/), offering daily readings and translation (https://lsbible.org/daily-reading-plan/). For permission to reuse, visit https://lsbible.org.');
+                    if (/https?:|www\\./i.test(u1) || u1.includes('()') || !u1.includes('Our free web platform, offering daily readings')) {
+                        throw new Error('URL leaked or malformed in prose audio: ' + u1);
                     }
                     const kp = await import('/mtsinai/tts/kokoro-phonemize.js?v=20261223_2');
                     if (kp.resolveContextualHomographIpa('live', 'to ', ' in') !== 'lˈɪv'
@@ -590,7 +595,10 @@ def run_browser_verification(rng: random.Random):
                         const clickLeaks = [...bothPlan, ...bookPlan]
                             .filter((s) => s.kind === "prose" && /\\b(?:click|tap)\\s+any\\s+(?:verse\\s+link|scripture\\s+reference)/i.test(s.text))
                             .map((s) => s.text.slice(0, 80));
-                        return { vw, sw, tbW: Math.round(tb.width), tbH: Math.round(tb.height), rootFs, footH: Math.round(footRect.height), footTopSpread, clickLeaks };
+                        const urlLeaks = [...bothPlan, ...bookPlan]
+                            .filter((s) => s.kind === "prose" && /https?:\\/\\/|\\bwww\\./i.test(s.text))
+                            .map((s) => s.text.slice(0, 80));
+                        return { vw, sw, tbW: Math.round(tb.width), tbH: Math.round(tb.height), rootFs, footH: Math.round(footRect.height), footTopSpread, clickLeaks, urlLeaks };
                     }"""
                 )
                 assert m_metrics["vw"] == 360 and m_metrics["sw"] <= 360, f"Mobile overflow on {bk_key}: {m_metrics}"
@@ -599,6 +607,7 @@ def run_browser_verification(rng: random.Random):
                 assert m_metrics["rootFs"] == 15.0, f"Expected mobile -1px root font size (15px) on {bk_key}: {m_metrics}"
                 assert m_metrics["footTopSpread"] <= 2 and m_metrics["footH"] <= 46, f"Mobile bottom footer wrapped to multiple lines on {bk_key}: {m_metrics}"
                 assert not m_metrics["clickLeaks"], f"Click-any-verse instruction leaked on {bk_key}: {m_metrics['clickLeaks']}"
+                assert not m_metrics["urlLeaks"], f"Raw URL leaked into spoken plan on {bk_key}: {m_metrics['urlLeaks']}"
 
             # Pick a dynamically seeded book for interactive mobile checks
             dyn_m_key, dyn_m_path = rng.choice(BOOK_HTMLS)

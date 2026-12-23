@@ -4676,7 +4676,7 @@ PWA_HEAD_TAGS = """  <meta name="theme-color" content="#7a2020" />
   <link rel="apple-touch-icon" sizes="180x180" href="/foundations/icons/apple-touch-icon.png" />"""
 
 PWA_SCRIPT_TAG = '  <script src="/foundations/fl-pwa.js"></script>'
-TTS_SCRIPT_TAG = '  <script type="module" src="/foundations/fl-tts.js?v=9"></script>'
+TTS_SCRIPT_TAG = '  <script type="module" src="/foundations/fl-tts.js?v=10"></script>'
 
 def inject_pwa_tags(html_text: str) -> str:
     """Idempotently injects PWA manifest, icons, CSP-safe SW loader, and book TTS module into HTML."""
@@ -4684,7 +4684,7 @@ def inject_pwa_tags(html_text: str) -> str:
         html_text = html_text.replace("</head>", PWA_HEAD_TAGS + "\n</head>", 1)
     if 'data-fl-book="' in html_text and "</body>" in html_text:
         if '/foundations/fl-tts.js' in html_text:
-            html_text = re.sub(r"/foundations/fl-tts\.js(?:\?v=\d+)?", "/foundations/fl-tts.js?v=9", html_text)
+            html_text = re.sub(r"/foundations/fl-tts\.js(?:\?v=\d+)?", "/foundations/fl-tts.js?v=10", html_text)
         else:
             html_text = html_text.replace("</body>", TTS_SCRIPT_TAG + "\n</body>", 1)
     if '/foundations/fl-pwa.js' not in html_text and "</body>" in html_text:
@@ -4736,7 +4736,7 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
         + published_css_assets
         + [
             "/foundations/fl-core.js?v=8",
-            "/foundations/fl-tts.js?v=9",
+            "/foundations/fl-tts.js?v=10",
             "/foundations/fl-pwa.js",
             "/foundations/manifest.webmanifest",
             "/foundations/icons/icon-192.png",
@@ -4781,7 +4781,7 @@ self.addEventListener('fetch', (event) => {{
 
   if (isHtml) {{
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, {{ cache: 'no-cache' }})
         .then((res) => {{
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));

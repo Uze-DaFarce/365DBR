@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fl-v-20261223_142203'; // seed_ns=1798060923272831187
+const CACHE_NAME = 'fl-v-20261223_160248'; // seed_ns=1798066968661116728
 const CORE_ASSETS = [
   '/foundations/index.html',
   '/foundations/what-does-the-bible-say-about-god.html',
@@ -15,7 +15,7 @@ const CORE_ASSETS = [
   '/foundations/fl-church.css',
   '/foundations/fl-time.css',
   '/foundations/fl-core.js?v=8',
-  '/foundations/fl-tts.js?v=9',
+  '/foundations/fl-tts.js?v=10',
   '/foundations/fl-pwa.js',
   '/foundations/manifest.webmanifest',
   '/foundations/icons/icon-192.png',
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
 
   if (isHtml) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));

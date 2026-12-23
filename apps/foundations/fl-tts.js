@@ -83,6 +83,8 @@ const SKIP_ELEMENT_SELECTOR = [
   ".fl-print-blank-line",
   ".fl-print-check-box",
   ".fl-calc-print-line",
+  ".fl-social-link",
+  "#ch-8-sec-5",
   "svg",
   "button",
   "input",
@@ -554,10 +556,19 @@ export function normalizeProseForSpeech(text) {
     return isPsa ? `${lead}Psalm ${ch}` : `${lead}${bk} chapter ${ch}`;
   });
 
-  // 5. Expand #N -> number N (leaving #Word hashtags alone), Part Roman numerals (Part I -> Part One),
-  //    general numeric ranges (K–12, Chapters 1–4, Points 1–5, 12,000–14,000),
-  //    tilde approximations (~1,656 -> about 1,656; a ~6,000-year -> a roughly 6,000-year), vs. -> versus,
-  //    and add a natural brief pause at em-dashes (e.g., "evil—ra'ah—even" -> "evil, ra'ah, even")
+  // 5. Strip raw web URLs & dangling link glue (never read "h t t p s colon slash slash..." aloud),
+  //    expand #1–#4 -> numbers 1 to 4, #N -> number N (leaving #Word hashtags alone),
+  //    Part Roman numerals (Part I -> Part One), general numeric ranges, tilde approximations,
+  //    vs. -> versus, and add a natural brief pause at em-dashes
+  s = s.replace(/\bFor\s+permission\s+to\s+reuse,\s+visit\s+(?:https?:\/\/|www\.)[^\s)\]>,"']+\.?\s*/gi, "");
+  s = s.replace(/\s*\(\s*(?:https?:\/\/|www\.)[^\s)\]>,"']+\s*\)/gi, "");
+  s = s.replace(/\b(?:https?:\/\/|www\.)[^\s)\]>,"']+/gi, "");
+  // Clean up orphan connectors left behind when a URL or .fl-social-link handle is skipped
+  s = s.replace(/\(\s*(?:&|and|or|\||,|;|:|\s)*\s*\)/gi, "");
+  s = s.replace(/\s*(?:&|and|\|)\s*(?=\))/gi, "");
+  s = s.replace(/\(\s*(?:&|and|\|)\s*/gi, "(");
+  s = s.replace(/\s*\|\s*/g, ", ");
+  s = s.replace(/(^|[\s(\[—–-])#(\d+)\s*[–—-]\s*#(\d+)\b/g, "$1numbers $2 to $3");
   s = s.replace(/(^|[\s(\[—–-])#(\d+)\b/g, "$1number $2");
   const PART_ROMAN_MAP = {
     I: "One", II: "Two", III: "Three", IV: "Four", V: "Five",
