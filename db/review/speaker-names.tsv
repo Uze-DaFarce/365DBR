@@ -8641,7 +8641,7 @@ MAT.12.48	4	said	Meter	explicit	explicit Meter (in the clause) at MAT.12.48	ε�
 MAT.12.48	6	saying		not-quotation	not a new quotation; the one who said is the person being answered	εἰπόντι	αὐτῷ, Τίς ἐστιν ἡ μήτηρ μου; Καὶ τίνες
 MAT.12.49	10	said	Meter	explicit	explicit Meter (in the clause) at MAT.12.49	εἶπεν,	Ἰδού, ἡ μήτηρ μου καὶ οἱ ἀδελφοί μου.
 MAT.13.3	2	spoke	Jesus	named	Rowley English check 2026-12-19: Jesus speaking in parables	ἐλάλησεν	αὐτοῖς πολλὰ ἐν παραβολαῖς, λέγων, Ἰδού, ἐξῆλθεν ὁ
-MAT.13.3	7	saying	Ochlos	carried	carried Ochlos (in the clause) at MAT.13.2	λέγων,	Ἰδού, ἐξῆλθεν ὁ σπείρων τοῦ σπείρειν.
+MAT.13.3	7	saying	Jesus	named	named Jesus in this verse (continuing resolved w2 ἐλάλησεν); saying continues that speaker. This word has no subject noun.	λέγων,	Ἰδού, ἐξῆλθεν ὁ σπείρων τοῦ σπείρειν.
 MAT.13.10	5	said	the disciples	explicit	explicit the disciples (before the speech word) at MAT.13.10	εἶπον	αὐτῷ, Διὰ τί ἐν παραβολαῖς λαλεῖς αὐτοῖς;
 MAT.13.10	11	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλεῖς	αὐτοῖς;
 MAT.13.11	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς ὅτι Ὑμῖν δέδοται γνῶναι τὰ μυστήρια
@@ -8778,9 +8778,9 @@ MAT.18.18	2	said	Telones	carried	carried Telones (in the clause) at MAT.18.17	λ
 MAT.18.19	2	said	Telones	carried	carried Telones (in the clause) at MAT.18.17	λέγω	ὑμῖν ὅτι ἐὰν δύο ὑμῶν συμφωνήσωσιν ἐπὶ τῆς
 MAT.18.22	1	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.18.22	Λέγει	αὐτῷ ὁ Ἰησοῦς, Οὐ λέγω σοι ἕως ἑπτάκις,
 MAT.18.22	6	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.18.22	λέγω	σοι ἕως ἑπτάκις, ἀλλ᾿ ἕως ἑβδομηκοντάκις ἑπτά.
-MAT.18.26	7	saying	Doulos	carried	carried Doulos (in the clause) at MAT.18.26	λέγων,	Κύριε, μακροθύμησον ἐπ᾿ ἐμοί, καὶ πάντα σοι ἀποδώσω.
-MAT.18.28	20	saying	Doulos	carried	carried Doulos (in the clause) at MAT.18.28	λέγων,	Ἀπόδος μοι ὅ τι ὀφείλεις.
-MAT.18.29	12	saying	Sundoulos	carried	carried Sundoulos (in the clause) at MAT.18.29	λέγων,	Μακροθύμησον ἐπ᾿ ἐμοί, καὶ πάντα ἀποδώσω σοι.
+MAT.18.26	7	saying	the servant	explicit	explicit the servant (before the speech word) at MAT.18.26; ὁ δοῦλος is the nominative subject of προσεκύνει ... λέγων.	λέγων,	Κύριε, μακροθύμησον ἐπ᾿ ἐμοί, καὶ πάντα σοι ἀποδώσω.
+MAT.18.28	20	saying	that servant	explicit	explicit that servant (before the speech word) at MAT.18.28; ὁ δοῦλος ἐκεῖνος is the nominative subject of ἔπνιγε, λέγων.	λέγων,	Ἀπόδος μοι ὅ τι ὀφείλεις.
+MAT.18.29	12	saying	his fellow servant	explicit	explicit his fellow servant (before the speech word) at MAT.18.29; ὁ σύνδουλος αὐτοῦ is the nominative subject of παρεκάλει ... λέγων.	λέγων,	Μακροθύμησον ἐπ᾿ ἐμοί, καὶ πάντα ἀποδώσω σοι.
 MAT.18.32	7	said	Lord	explicit	explicit Lord (in the clause) at MAT.18.32	λέγει	αὐτῷ, Δοῦλε πονηρέ, πᾶσαν τὴν ὀφειλὴν ἐκείνην ἀφῆκά
 MAT.19.3	9	saying	the Pharisees	explicit	explicit the Pharisees (before the speech word) at MAT.19.3	λέγοντες	αὐτῷ, Εἰ ἔξεστιν ἀνθρώπῳ ἀπολῦσαι τὴν γυναῖκα αὐτοῦ
 MAT.19.4	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pharisees	ἀποκριθεὶς	εἶπεν αὐτοῖς, Οὐκ ἀνέγνωτε ὅτι ὁ ποιήσας ἀπ᾿
@@ -8934,12 +8934,12 @@ MAT.24.47	2	said	Lord	carried	carried Lord (in the clause) at MAT.24.46	λέγω
 MAT.24.48	3	said	Doulos	explicit	explicit Doulos (in the clause) at MAT.24.48	εἴπῃ	ὁ κακὸς δοῦλος ἐκεῖνος ἐν τῇ καρδίᾳ αὐτοῦ,
 MAT.25.8	6	said	Aggelos	carried	carried Aggelos (in the clause) at MAT.24.36	εἶπον,	Δότε ἡμῖν ἐκ τοῦ ἐλαίου ὑμῶν, ὅτι αἱ
 MAT.25.9	1	answered	the prudent ones	explicit	explicit the prudent ones (after the speech word) at MAT.25.9	Ἀπεκρίθησαν	δὲ αἱ φρόνιμοι, λέγουσαι, Μήποτε οὐκ ἀρκέσῃ ἡμῖν
-MAT.25.9	5	saying	Lampas	carried	carried Lampas (in the clause) at MAT.25.8	λέγουσαι,	Μήποτε οὐκ ἀρκέσῃ ἡμῖν καὶ ὑμῖν· πορεύεσθε δὲ
-MAT.25.11	8	saying	Parthenos	carried	carried Parthenos (in the clause) at MAT.25.11	λέγουσαι,	Κύριε, Κύριε, ἄνοιξον ἡμῖν.
+MAT.25.9	5	saying	the prudent ones	explicit	explicit the prudent ones (before the speech word) at MAT.25.9; αἱ φρόνιμοι is the nominative subject of Ἀπεκρίθησαν ... λέγουσαι, matching w1.	λέγουσαι,	Μήποτε οὐκ ἀρκέσῃ ἡμῖν καὶ ὑμῖν· πορεύεσθε δὲ
+MAT.25.11	8	saying	the other virgins	explicit	explicit the other virgins (before the speech word) at MAT.25.11; αἱ λοιπαὶ παρθένοι is the nominative subject of ἔρχονται ... λέγουσαι.	λέγουσαι,	Κύριε, Κύριε, ἄνοιξον ἡμῖν.
 MAT.25.12	3	answered	the bridegroom	named	Rowley English check 2026-12-10: parable speaker; bridegroom	ἀποκριθεὶς	εἶπεν, Ἀμὴν λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς.
 MAT.25.12	4	said	Numphios	carried	carried Numphios (in the clause) at MAT.25.10	εἶπεν,	Ἀμὴν λέγω ὑμῖν, οὐκ οἶδα ὑμᾶς.
 MAT.25.12	6	said	Numphios	carried	carried Numphios (in the clause) at MAT.25.10	λέγω	ὑμῖν, οὐκ οἶδα ὑμᾶς.
-MAT.25.20	12	saying	Lord	carried	carried Lord (in the clause) at MAT.25.19	λέγων,	Κύριε, πέντε τάλαντά μοι παρέδωκας· ἴδε, ἄλλα πέντε
+MAT.25.20	12	saying	the one who had received the five talents	explicit	explicit the one who had received the five talents (before the speech word) at MAT.25.20; ὁ τὰ πέντε τάλαντα λαβὼν is the nominative subject of προσήνεγκεν ... λέγων, matching MAT.25.24.	λέγων,	Κύριε, πέντε τάλαντά μοι παρέδωκας· ἴδε, ἄλλα πέντε
 MAT.25.21	1	said	Lord	explicit	explicit Lord (in the clause) at MAT.25.21	Ἔφη	δὲ αὐτῷ ὁ κύριος αὐτοῦ, Εὖ, δοῦλε ἀγαθὲ
 MAT.25.22	9	said	Lord	carried	carried Lord (in the clause) at MAT.25.21	εἶπε,	Κύριε, δύο τάλαντά μοι παρέδωκας· ἴδε, ἄλλα δύο
 MAT.25.23	1	said	Lord	explicit	explicit Lord (in the clause) at MAT.25.23	Ἔφη	αὐτῷ ὁ κύριος αὐτοῦ, Εὖ, δοῦλε ἀγαθὲ καὶ
@@ -8948,15 +8948,15 @@ MAT.25.26	1	answered	Lord	explicit	explicit Lord (in the clause) at MAT.25.26	�
 MAT.25.26	6	said	Lord	explicit	explicit Lord (in the clause) at MAT.25.26	εἶπεν	αὐτῷ, Πονηρὲ δοῦλε καὶ ὀκνηρέ, ᾔδεις ὅτι θερίζω
 MAT.25.34	2	said	Basileus	explicit	explicit Basileus (in the clause) at MAT.25.34	ἐρεῖ	ὁ βασιλεὺς τοῖς ἐκ δεξιῶν αὐτοῦ, Δεῦτε, οἱ
 MAT.25.37	2	answered	the righteous	explicit	explicit the righteous (after the speech word) at MAT.25.37	ἀποκριθήσονται	αὐτῷ οἱ δίκαιοι, λέγοντες, Κύριε, πότε σὲ εἴδομεν
-MAT.25.37	6	saying	Aggelos	carried	carried Aggelos (in the clause) at MAT.25.31	λέγοντες,	Κύριε, πότε σὲ εἴδομεν πεινῶντα, καὶ ἐθρέψαμεν; Ἢ
+MAT.25.37	6	saying	the righteous	explicit	explicit the righteous (before the speech word) at MAT.25.37; οἱ δίκαιοι is the nominative subject of ἀποκριθήσονται ... λέγοντες, matching w2.	λέγοντες,	Κύριε, πότε σὲ εἴδομεν πεινῶντα, καὶ ἐθρέψαμεν; Ἢ
 MAT.25.40	2	answered	Basileus	explicit	explicit Basileus (in the clause) at MAT.25.40	ἀποκριθεὶς	ὁ βασιλεὺς ἐρεῖ αὐτοῖς, Ἀμὴν λέγω ὑμῖν, ἐφ᾿
 MAT.25.40	5	said	Basileus	explicit	explicit Basileus (in the clause) at MAT.25.40	ἐρεῖ	αὐτοῖς, Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον ἐποιήσατε ἑνὶ
 MAT.25.40	8	said	Basileus	explicit	explicit Basileus (in the clause) at MAT.25.40	λέγω	ὑμῖν, ἐφ᾿ ὅσον ἐποιήσατε ἑνὶ τούτων τῶν ἀδελφῶν
 MAT.25.41	2	said	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	ἐρεῖ	καὶ τοῖς ἐξ εὐωνύμων, Πορεύεσθε ἀπ᾿ ἐμοῦ, οἱ
 MAT.25.44	2	answered	those on His left	named	Rowley English check 2026-12-10: answering the King	ἀποκριθήσονται	αὐτῷ καὶ αὐτοί, λέγοντες, Κύριε, πότε σὲ εἴδομεν
-MAT.25.44	6	saying	Aggelos	carried	carried Aggelos (in the clause) at MAT.25.31	λέγοντες,	Κύριε, πότε σὲ εἴδομεν πεινῶντα, ἢ διψῶντα, ἢ
+MAT.25.44	6	saying	those on His left	named	named those on His left in this verse (continuing resolved w2 ἀποκριθήσονται); saying continues that speaker. This word has no subject noun.	λέγοντες,	Κύριε, πότε σὲ εἴδομεν πεινῶντα, ἢ διψῶντα, ἢ
 MAT.25.45	2	answered	the King	named	Rowley English check 2026-12-10: answering those on His left	ἀποκριθήσεται	αὐτοῖς, λέγων, Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον οὐκ
-MAT.25.45	4	saying	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	λέγων,	Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον οὐκ ἐποιήσατε ἑνὶ
+MAT.25.45	4	saying	the King	named	named the King in this verse (continuing resolved w2 ἀποκριθήσεται); saying continues that speaker. This word has no subject noun.	λέγων,	Ἀμὴν λέγω ὑμῖν, ἐφ᾿ ὅσον οὐκ ἐποιήσατε ἑνὶ
 MAT.25.45	6	said	Basileus	carried	carried Basileus (in the clause) at MAT.25.40	λέγω	ὑμῖν, ἐφ᾿ ὅσον οὐκ ἐποιήσατε ἑνὶ τούτων τῶν
 MAT.26.1	11	said	Jesus	explicit	explicit Jesus (in the clause) at MAT.26.1	εἶπε	τοῖς μαθηταῖς αὐτοῦ,
 MAT.26.3	19	saying		not-quotation	the name Caiaphas, not a speaker	λεγομένου	Καϊάφα,
@@ -9533,7 +9533,7 @@ LUK.4.24	4	said	Prophetes	explicit	explicit Prophetes (in the clause) at LUK.4.2
 LUK.4.25	4	said	Chera	explicit	explicit Chera (in the clause) at LUK.4.25	λέγω	ὑμῖν, πολλαὶ χῆραι ἦσαν ἐν ταῖς ἡμέραις Ἠλίου
 LUK.4.34	1	saying	a man having a spirit of an unclean demon	named	named a man having a spirit of an unclean demon from LUK.4.33; he cried out, saying, What have we to do with you, Jesus of Nazareth. This verb has no subject noun	λέγων,	Ἔα, τί ἡμῖν καὶ σοί, Ἰησοῦ Ναζαρηνέ; Ἦλθες
 LUK.4.35	6	saying	Jesus	explicit	explicit Jesus (before the speech word) at LUK.4.35	λέγων,	Φιμώθητι, καὶ ἔξελθε ἐξ αὐτοῦ. Καὶ ῥίψαν αὐτὸν
-LUK.4.36	10	saying	Telones	carried	carried Telones (in the clause) at LUK.3.12	λέγοντες,	Τίς ὁ λόγος οὗτος, ὅτι ἐν ἐξουσίᾳ καὶ
+LUK.4.36	10	saying	all	named	named all in the clause just before in this verse (ἐγένετο θάμβος ἐπὶ πάντας); saying continues that speaker, matching LUK.7.16. This word has no subject noun.	λέγοντες,	Τίς ὁ λόγος οὗτος, ὅτι ἐν ἐξουσίᾳ καὶ
 LUK.4.41	7	cried	demons	explicit	explicit demons (before the speech word) at LUK.4.41. Demons came out crying and saying, You are the Christ, the Son of God.	κράζοντα	καὶ λέγοντα ὅτι Σὺ εἶ ὁ Χριστὸς ὁ
 LUK.4.41	9	saying	demons	explicit	explicit demons (in the clause) at LUK.4.41	λέγοντα	ὅτι Σὺ εἶ ὁ Χριστὸς ὁ υἱὸς τοῦ
 LUK.4.41	24	saying		not-quotation	not a quotation; he did not allow them to speak	λαλεῖν,	ὅτι ᾔδεισαν τὸν Χριστὸν αὐτὸν εἶναι.
@@ -9556,7 +9556,7 @@ LUK.5.23	4	saying	Amartia	explicit	explicit Amartia (in the clause) at LUK.5.23	
 LUK.5.23	11	saying	Amartia	explicit	explicit Amartia (in the clause) at LUK.5.23	εἰπεῖν,	Ἔγειραι καὶ περιπάτει;
 LUK.5.24	17	said	Jesus	named	named Jesus from LUK.5.12; he said to the paralytic. The Son of Man is inside the sentence	εἶπε	τῷ παραλελυμένῳ — Σοὶ λέγω, ἔγειραι, καὶ ἄρας
 LUK.5.24	22	said	Jesus	named	named Jesus in this verse; continues his speech from w17. This word has no subject noun.	λέγω,	ἔγειραι, καὶ ἄρας τὸ κλινίδιόν σου, πορεύου εἰς
-LUK.5.26	12	saying	Pharisaios	carried	carried Pharisaios (in the clause) at LUK.5.21	λέγοντες	ὅτι Εἴδομεν παράδοξα σήμερον.
+LUK.5.26	12	saying	all	named	named all in the clause just before in this verse (ἔκστασις ἔλαβεν ἅπαντας); saying continues that speaker, matching LUK.7.16. This word has no subject noun.	λέγοντες	ὅτι Εἴδομεν παράδοξα σήμερον.
 LUK.5.27	15	said	Jesus	named	named Jesus from LUK.5.12; he said to Levi, Follow me	εἶπεν	αὐτῷ, Ἀκολούθει μοι.
 LUK.5.30	13	saying	their scribes and the Pharisees	explicit	explicit their scribes and the Pharisees (before the speech word) at LUK.5.30	λέγοντες,	Διὰ τί μετὰ τελωνῶν καὶ ἁμαρτωλῶν ἐσθίετε καὶ
 LUK.5.31	2	answered	Jesus	explicit	explicit Jesus (in the clause) at LUK.5.31	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπε πρὸς αὐτούς, Οὐ χρείαν ἔχουσιν
@@ -9823,13 +9823,13 @@ LUK.14.22	2	said	Doulos	explicit	explicit Doulos (in the clause) at LUK.14.22	ε
 LUK.14.23	2	said	Lord	explicit	explicit Lord (in the clause) at LUK.14.23	εἶπεν	ὁ κύριος πρὸς τὸν δοῦλον, Ἔξελθε εἰς τὰς
 LUK.14.24	1	said	Oikos	carried	carried Oikos (in the clause) at LUK.14.23	Λέγω	γὰρ ὑμῖν ὅτι οὐδεὶς τῶν ἀνδρῶν ἐκείνων τῶν
 LUK.14.25	8	said	Oikos	carried	carried Oikos (in the clause) at LUK.14.23	εἶπε	πρὸς αὐτούς,
-LUK.14.30	1	saying	Ochlos	carried	carried Ochlos (in the clause) at LUK.14.25	λέγοντες,	ὅτι Οὗτος ὁ ἄνθρωπος ἤρξατο οἰκοδομεῖν, καὶ οὐκ
+LUK.14.30	1	saying	all who look on	named	named all who look on in the clause just before (LUK.14.29, πάντες οἱ θεωροῦντες ἄρξωνται ἐμπαίζειν αὐτῷ); LUK.14.29-30 is one clause. This word has no subject noun.	λέγοντες,	ὅτι Οὗτος ὁ ἄνθρωπος ἤρξατο οἰκοδομεῖν, καὶ οὐκ
 LUK.15.2	8	saying	the Pharisees and the scribes	explicit	explicit the Pharisees and the scribes (before the speech word) at LUK.15.2	λέγοντες	ὅτι Οὗτος ἁμαρτωλοὺς προσδέχεται, καὶ συνεσθίει αὐτοῖς.
 LUK.15.3	1	said	Jesus	named	named Jesus from LUK.14.3; he said this parable. Luke 15 does not write the name. The Pharisees and the scribes are addressed, at LUK.15.2. Disciple at LUK.14.33 is inside his speech	Εἶπε	δὲ πρὸς αὐτοὺς τὴν παραβολὴν ταύτην, λέγων,
 LUK.15.3	8	saying	Jesus	named	named Jesus in this verse; saying continues that speaker. This word has no subject noun	λέγων,	
 LUK.15.6	12	saying	a man	named	named a man from LUK.15.4; he calls his friends and neighbors, saying, Rejoice with me, for I found my sheep. This verb has no subject noun	λέγων	αὐτοῖς, Συγχάρητέ μοι, ὅτι εὗρον τὸ πρόβατόν μου
 LUK.15.7	1	said	Chara	explicit	explicit Chara (in the clause) at LUK.15.7	Λέγω	ὑμῖν ὅτι οὕτω χαρὰ ἔσται ἐν τῷ οὐρανῷ
-LUK.15.9	9	saying	Gune	carried	carried Gune (in the clause) at LUK.15.8	λέγουσα,	Συγχάρητέ μοι, ὅτι εὗρον τὴν δραχμὴν ἣν ἀπώλεσα.
+LUK.15.9	9	saying	a woman	named	named a woman in the clause just before (LUK.15.8, τίς γυνή); saying continues that speaker, matching LUK.15.6. This word has no subject noun.	λέγουσα,	Συγχάρητέ μοι, ὅτι εὗρον τὴν δραχμὴν ἣν ἀπώλεσα.
 LUK.15.10	2	said	Chara	explicit	explicit Chara (in the clause) at LUK.15.10	λέγω	ὑμῖν, χαρὰ γίνεται ἐνώπιον τῶν ἀγγέλων τοῦ Θεοῦ
 LUK.15.11	1	said	Jesus	named	named Jesus from LUK.14.3; he said, A certain man had two sons. A certain man is inside the parable. Luke 15 does not write the name. This verb has no subject noun	Εἶπε	δέ, Ἄνθρωπός τις εἶχε δύο υἱούς·
 LUK.15.12	2	said	the younger son	explicit	explicit the younger son (before the speech word) at LUK.15.12; the younger said to his father, Father, give me the share. Father is the address	εἶπεν	ὁ νεώτερος αὐτῶν τῷ πατρί, Πάτερ, δός μοι
@@ -9879,13 +9879,13 @@ LUK.17.23	2	said		not-quotation	no person is named; they will say to you, Look h
 LUK.17.34	1	said	Jesus	named	named Jesus from LUK.17.13; I say to you. The lepers call him Jesus	Λέγω	ὑμῖν, ταύτῃ τῇ νυκτὶ ἔσονται δύο ἐπὶ κλίνης
 LUK.18.1	1	said	Jesus	carried	carried Jesus (after the speech word) at LUK.17.34; he spoke a parable to them	Ἔλεγε	δὲ καὶ παραβολὴν αὐτοῖς πρὸς τὸ δεῖν πάντοτε
 LUK.18.2	1	saying	Jesus	carried	carried Jesus (after the speech word) at LUK.18.1	λέγων,	Κριτής τις ἦν ἔν τινι πόλει, τὸν Θεὸν
-LUK.18.3	12	saying	Chera	carried	carried Chera (in the clause) at LUK.18.3	λέγουσα,	Ἐκδίκησόν με ἀπὸ τοῦ ἀντιδίκου μου.
+LUK.18.3	12	saying	a widow	explicit	explicit a widow (before the speech word) at LUK.18.3; χήρα is the nominative subject of ἦν ... καὶ ἤρχετο ... λέγουσα.	λέγουσα,	Ἐκδίκησόν με ἀπὸ τοῦ ἀντιδίκου μου.
 LUK.18.4	9	said	Krites	carried	carried Krites (in the clause) at LUK.18.2	εἶπεν	ἐν ἑαυτῷ, Εἰ καὶ τὸν Θεὸν οὐ φοβοῦμαι,
 LUK.18.6	1	said	Lord	explicit	explicit Lord (in the clause) at LUK.18.6	Εἶπε	δὲ ὁ Κύριος, Ἀκούσατε τί ὁ κριτὴς τῆς
 LUK.18.6	11	said	God	explicit	explicit God (in the clause) at LUK.18.7	λέγει.	
 LUK.18.8	1	said	God	carried	carried God (in the clause) at LUK.18.7	Λέγω	ὑμῖν ὅτι ποιήσει τὴν ἐκδίκησιν αὐτῶν ἐν τάχει.
 LUK.18.9	1	said	Jesus	carried	carried Jesus (after the speech word) at LUK.18.1; he spoke this parable	Εἶπε	δὲ καὶ πρός τινας τοὺς πεποιθότας ἐφ᾿ ἑαυτοῖς
-LUK.18.13	21	saying	Telones	carried	carried Telones (in the clause) at LUK.18.13	λέγων,	Ὁ Θεός, ἱλάσθητί μοι τῷ ἁμαρτωλῷ.
+LUK.18.13	21	saying	the tax collector	explicit	explicit the tax collector (before the speech word) at LUK.18.13; ὁ τελώνης is the nominative subject of ἔτυπτεν ... λέγων.	λέγων,	Ὁ Θεός, ἱλάσθητί μοι τῷ ἁμαρτωλῷ.
 LUK.18.14	1	said	Telones	carried	carried Telones (in the clause) at LUK.18.13	Λέγω	ὑμῖν, κατέβη οὗτος δεδικαιωμένος εἰς τὸν οἶκον αὐτοῦ
 LUK.18.16	6	said	Jesus	explicit	explicit Jesus (in the clause) at LUK.18.16	εἶπεν,	Ἄφετε τὰ παιδία ἔρχεσθαι πρός με, καὶ μὴ
 LUK.18.17	2	said	Jesus	named	named Jesus in the clause just before (LUK.18.16); continues his speech. This word has no subject noun.	λέγω	ὑμῖν, ὃς ἐὰν μὴ δέξηται τὴν βασιλείαν τοῦ
@@ -9914,7 +9914,7 @@ LUK.19.9	1	said	Jesus	explicit	explicit Jesus (after the speech word) at LUK.19.
 LUK.19.11	6	said	Jesus	named	named Jesus from LUK.19.9; he added a parable	εἶπε	παραβολήν, διὰ τὸ ἐγγὺς αὐτὸν εἶναι Ἱερουσαλήμ, καὶ
 LUK.19.12	1	said	Jesus	carried	carried Jesus (after the speech word) at LUK.19.11; he said, A certain nobleman went into a far country. A certain man is inside the parable	Εἶπεν	οὖν, Ἄνθρωπός τις εὐγενὴς ἐπορεύθη εἰς χώραν μακράν,
 LUK.19.13	11	said	a certain nobleman	named	named a certain nobleman from LUK.19.12; he called ten servants and said, Trade until I come. This verb has no subject noun	εἶπε	πρὸς αὐτούς, Πραγματεύσασθε ἕως ἔρχομαι.
-LUK.19.14	12	saying	Polites	carried	carried Polites (in the clause) at LUK.19.14	λέγοντες,	Οὐ θέλομεν τοῦτον βασιλεῦσαι ἐφ᾿ ἡμᾶς.
+LUK.19.14	12	saying	his citizens	explicit	explicit his citizens (before the speech word) at LUK.19.14; οἱ πολῖται αὐτοῦ is the nominative subject of ἀπέστειλαν ... λέγοντες.	λέγοντες,	Οὐ θέλομεν τοῦτον βασιλεῦσαι ἐφ᾿ ἡμᾶς.
 LUK.19.15	11	said		not-quotation	not a quotation; he said for those servants to be called. No words of a speech are written	εἶπε	φωνηθῆναι αὐτῷ τοὺς δούλους τούτους, οἷς ἔδωκε τὸ
 LUK.19.16	5	saying	the first	explicit	explicit the first (before the speech word) at LUK.19.16; the first came, saying, Lord, your mina has made ten minas	λέγων,	Κύριε, ἡ μνᾶ σου προσειργάσατο δέκα μνᾶς.
 LUK.19.17	2	said	a certain nobleman	named	named a certain nobleman from LUK.19.12; he said, Well done, good servant. The first is addressed. This verb has no subject noun	εἶπεν	αὐτῷ, Εὖ, ἀγαθὲ δοῦλε· ὅτι ἐν ἐλαχίστῳ πιστὸς
@@ -9954,7 +9954,7 @@ LUK.20.8	4	said	Jesus	explicit	explicit Jesus (in the clause) at LUK.20.8	εἶ�
 LUK.20.8	8	said	Jesus	explicit	explicit Jesus (in the clause) at LUK.20.8	λέγω	ὑμῖν ἐν ποίᾳ ἐξουσίᾳ ταῦτα ποιῶ.
 LUK.20.9	6	saying	Jesus	named	named Jesus in the clause just before; saying continues that speaker. This word has no subject noun.	λέγειν	τὴν παραβολὴν ταύτην· Ἄνθρωπός τις ἐφύτευσεν ἀμπελῶνα, καὶ
 LUK.20.13	1	said	Lord	explicit	explicit Lord (in the clause) at LUK.20.13	Εἶπε	δὲ ὁ κύριος τοῦ ἀμπελῶνος, Τί ποιήσω; Πέμψω
-LUK.20.14	9	saying	Georgos	carried	carried Georgos (in the clause) at LUK.20.14	λέγοντες,	Οὗτός ἐστιν ὁ κληρονόμος· δεῦτε, ἀποκτείνωμεν αὐτόν, ἵνα
+LUK.20.14	9	saying	the farmers	explicit	explicit the farmers (before the speech word) at LUK.20.14; οἱ γεωργοὶ is the nominative subject of διελογίζοντο ... λέγοντες.	λέγοντες,	Οὗτός ἐστιν ὁ κληρονόμος· δεῦτε, ἀποκτείνωμεν αὐτόν, ἵνα
 LUK.20.16	14	said	Georgos	carried	carried Georgos (in the clause) at LUK.20.14	εἶπον,	Μὴ γένοιτο.
 LUK.20.17	5	said	Lord	carried	carried Lord (in the clause) at LUK.20.15	εἶπε,	Τί οὖν ἐστι τὸ γεγραμμένον τοῦτο,Λίθον ὃν ἀπεδοκίμασαν
 LUK.20.21	4	saying	Archiereus	carried	carried Archiereus (in the clause) at LUK.20.19	λέγοντες,	Διδάσκαλε, οἴδαμεν ὅτι ὀρθῶς λέγεις καὶ διδάσκεις· καὶ
