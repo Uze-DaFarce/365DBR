@@ -46,15 +46,15 @@ GEN.3.3	6	said	God	explicit	explicit God (after the speech word) at GEN.3.3	אָ
 GEN.3.4	1	said	serpent	explicit	explicit serpent (after the speech word) at GEN.3.4	וַיֹּ֥אמֶר	הַנָּחָ֖שׁ אֶל הָֽאִשָּׁ֑ה לֹֽא מ֖וֹת תְּמֻתֽוּן
 GEN.3.9	1	called	YHWH	explicit	explicit YHWH (after the speech word) at GEN.3.9	וַיִּקְרָ֛א	יְהוָ֥ה אֱלֹהִ֖ים אֶל הָֽאָדָ֑ם וַיֹּ֥אמֶר ל֖/וֹ אַיֶּֽכָּה
 GEN.3.9	6	said	YHWH	named	named YHWH in this verse. This word has no subject noun.	וַיֹּ֥אמֶר	ל֖/וֹ אַיֶּֽכָּה
-GEN.3.10	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.3.9	וַיֹּ֕אמֶר	אֶת קֹלְךָ֥ שָׁמַ֖עְתִּי בַּגָּ֑ן וָאִירָ֛א כִּֽי עֵירֹ֥ם אָנֹ֖כִי
-GEN.3.11	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.3.9	וַיֹּ֕אמֶר	מִ֚י הִגִּ֣יד לְ/ךָ֔ כִּ֥י עֵירֹ֖ם אָ֑תָּה הֲמִן הָעֵ֗ץ
+GEN.3.10	1	said	the man	named	named the man from GEN.3.9; unbroken two-party dialogue replying to YHWH	וַיֹּ֕אמֶר	אֶת קֹלְךָ֥ שָׁמַ֖עְתִּי בַּגָּ֑ן וָאִירָ֛א כִּֽי עֵירֹ֥ם אָנֹ֖כִי
+GEN.3.11	1	said	YHWH	named	named YHWH from GEN.3.9; unbroken two-party dialogue with the man	וַיֹּ֕אמֶר	מִ֚י הִגִּ֣יד לְ/ךָ֔ כִּ֥י עֵירֹ֖ם אָ֑תָּה הֲמִן הָעֵ֗ץ
 GEN.3.11	11	commanded		not-quotation	not a quotation; of which I commanded you not to eat of it. It points back. The words are not quoted on this verb	צִוִּיתִ֛יךָ	לְבִלְתִּ֥י אֲכָל מִמֶּ֖נּוּ אָכָֽלְתָּ
 GEN.3.12	1	said	man	explicit	explicit man (after the speech word) at GEN.3.12	וַיֹּ֖אמֶר	הָֽאָדָ֑ם הָֽאִשָּׁה֙ אֲשֶׁ֣ר נָתַ֣תָּה עִמָּדִ֔י הִ֛וא נָֽתְנָה לִּ֥/י
 GEN.3.13	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.3.13	וַיֹּ֨אמֶר	יְהוָ֧ה אֱלֹהִ֛ים לָאִשָּׁ֖ה מַה זֹּ֣את עָשִׂ֑ית וַתֹּ֙אמֶר֙ הָֽאִשָּׁ֔ה
 GEN.3.13	8	said	woman	explicit	explicit woman (after the speech word) at GEN.3.13	וַתֹּ֙אמֶר֙	הָֽאִשָּׁ֔ה הַנָּחָ֥שׁ הִשִּׁיאַ֖נִי וָאֹכֵֽל
 GEN.3.14	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.3.14	וַיֹּאמֶר֩	יְהֹוָ֨ה אֱלֹהִ֥ים אֶֽל הַנָּחָשׁ֮ כִּ֣י עָשִׂ֣יתָ זֹּאת֒ אָר֤וּר
-GEN.3.16	3	said	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	אָמַ֗ר	הַרְבָּ֤ה אַרְבֶּה֙ עִצְּבוֹנֵ֣ךְ וְהֵֽרֹנֵ֔ךְ בְּעֶ֖צֶב תֵּֽלְדִ֣י בָנִ֑ים וְאֶל
-GEN.3.17	2	said	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	אָמַ֗ר	כִּֽי שָׁמַעְתָּ֮ לְק֣וֹל אִשְׁתֶּךָ֒ וַתֹּ֙אכַל֙ מִן הָעֵ֔ץ אֲשֶׁ֤ר
+GEN.3.16	3	said	YHWH	named	named YHWH from GEN.3.14; unbroken judgment sequence addressing the woman	אָמַ֗ר	הַרְבָּ֤ה אַרְבֶּה֙ עִצְּבוֹנֵ֣ךְ וְהֵֽרֹנֵ֔ךְ בְּעֶ֖צֶב תֵּֽלְדִ֣י בָנִ֑ים וְאֶל
+GEN.3.17	2	said	YHWH	named	named YHWH from GEN.3.14; unbroken judgment sequence addressing Adam	אָמַ֗ר	כִּֽי שָׁמַעְתָּ֮ לְק֣וֹל אִשְׁתֶּךָ֒ וַתֹּ֙אכַל֙ מִן הָעֵ֔ץ אֲשֶׁ֤ר
 GEN.3.17	11	commanded	YHWH	named	Rowley English check 2026-12-10: YHWH speaking	צִוִּיתִ֙יךָ֙	לֵאמֹ֔ר לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙
 GEN.3.17	12	saying	YHWH	carried	carried YHWH (after the speech word) at GEN.3.14	לֵאמֹ֔ר	לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙ תֹּֽאכֲלֶ֔נָּה
 GEN.3.20	1	called	man	explicit	explicit man (after the speech word) at GEN.3.20	וַיִּקְרָ֧א	הָֽאָדָ֛ם שֵׁ֥ם אִשְׁתּ֖וֹ חַוָּ֑ה כִּ֛י הִ֥וא הָֽיְתָ֖ה אֵ֥ם
@@ -64,7 +64,7 @@ GEN.4.6	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.4.6	ו
 GEN.4.8	1	said	Kain	explicit	explicit Kain (after the speech word) at GEN.4.8	וַיֹּ֥אמֶר	קַ֖יִן אֶל הֶ֣בֶל אָחִ֑יו וַֽיְהִי֙ בִּהְיוֹתָ֣ם בַּשָּׂדֶ֔ה וַיָּ֥קָם
 GEN.4.9	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.4.9	וַיֹּ֤אמֶר	יְהוָה֙ אֶל קַ֔יִן אֵ֖י הֶ֣בֶל אָחִ֑יךָ וַיֹּ֙אמֶר֙ לֹ֣א
 GEN.4.9	8	said	Kain	reply	reply of Kain, addressed by YHWH at GEN.4.9; this speech word has no name of its own	וַיֹּ֙אמֶר֙	לֹ֣א יָדַ֔עְתִּי הֲשֹׁמֵ֥ר אָחִ֖י אָנֹֽכִי
-GEN.4.10	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.4.9	וַיֹּ֖אמֶר	מֶ֣ה עָשִׂ֑יתָ ק֚וֹל דְּמֵ֣י אָחִ֔יךָ צֹעֲקִ֥ים אֵלַ֖י מִן
+GEN.4.10	1	said	YHWH	named	named YHWH from GEN.4.9; unbroken two-party dialogue with Kain	וַיֹּ֖אמֶר	מֶ֣ה עָשִׂ֑יתָ ק֚וֹל דְּמֵ֣י אָחִ֔יךָ צֹעֲקִ֥ים אֵלַ֖י מִן
 GEN.4.13	1	said	Kain	explicit	explicit Kain (after the speech word) at GEN.4.13	וַיֹּ֥אמֶר	קַ֖יִן אֶל יְהוָ֑ה גָּד֥וֹל עֲוֺנִ֖י מִנְּשֹֽׂא
 GEN.4.15	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.4.15	וַיֹּ֧אמֶר	ל֣/וֹ יְהוָ֗ה לָכֵן֙ כָּל הֹרֵ֣ג קַ֔יִן שִׁבְעָתַ֖יִם יֻקָּ֑ם
 GEN.4.17	12	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָא֙	שֵׁ֣ם הָעִ֔יר כְּשֵׁ֖ם בְּנ֥וֹ חֲנֽוֹךְ
@@ -103,7 +103,7 @@ GEN.12.1	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.12.1	
 GEN.12.4	4	spoke	YHWH	explicit	explicit YHWH (after the speech word) at GEN.12.4	דִּבֶּ֤ר	אֵלָיו֙ יְהוָ֔ה וַיֵּ֥לֶךְ אִתּ֖וֹ ל֑וֹט וְאַבְרָ֗ם בֶּן חָמֵ֤שׁ
 GEN.12.7	5	said	YHWH	named	named YHWH in this verse. This word has no subject noun.	וַיֹּ֕אמֶר	לְזַ֨רְעֲךָ֔ אֶתֵּ֖ן אֶת הָאָ֣רֶץ הַזֹּ֑את וַיִּ֤בֶן שָׁם֙ מִזְבֵּ֔חַ
 GEN.12.8	18	called		not-quotation	not a quotation; called upon, and no words of a speech are written on this verb.	וַיִּקְרָ֖א	בְּשֵׁ֥ם יְהוָֽה
-GEN.12.11	6	said	Abram	carried	carried Abram (after the speech word) at GEN.12.10	וַיֹּ֙אמֶר֙	אֶל שָׂרַ֣י אִשְׁתּ֔וֹ הִנֵּה נָ֣א יָדַ֔עְתִּי כִּ֛י אִשָּׁ֥ה
+GEN.12.11	6	said	Abram	named	named Abram from GEN.12.10; unbroken narrative subject addressing Sarai his wife	וַיֹּ֙אמֶר֙	אֶל שָׂרַ֣י אִשְׁתּ֔וֹ הִנֵּה נָ֣א יָדַ֔עְתִּי כִּ֛י אִשָּׁ֥ה
 GEN.12.12	6	said	Egyptian	explicit	explicit Egyptian (before the verb) at GEN.12.12	וְאָמְר֖וּ	אִשְׁתּ֣וֹ זֹ֑את וְהָרְג֥וּ אֹתִ֖י וְאֹתָ֥ךְ יְחַיּֽוּ
 GEN.12.13	1	said	Sarai	carried	carried Sarai (after the speech word) at GEN.11.30	אִמְרִי	נָ֖א אֲחֹ֣תִי אָ֑תְּ לְמַ֙עַן֙ יִֽיטַב לִ֣/י בַעֲבוּרֵ֔ךְ וְחָיְתָ֥ה
 GEN.12.18	1	called	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.12.18	וַיִּקְרָ֤א	פַרְעֹה֙ לְאַבְרָ֔ם וַיֹּ֕אמֶר מַה זֹּ֖את עָשִׂ֣יתָ לִּ֑/י לָ֚מָּה
@@ -121,12 +121,12 @@ GEN.15.1	10	saying	YHWH	named	named YHWH in this verse; saying continues that sp
 GEN.15.2	1	said	Abram	explicit	explicit Abram (after the speech word) at GEN.15.2	וַיֹּ֣אמֶר	אַבְרָ֗ם אֲדֹנָ֤י יֱהוִה֙ מַה תִּתֶּן לִ֔/י וְאָנֹכִ֖י הוֹלֵ֣ךְ
 GEN.15.3	1	said	Abram	explicit	explicit Abram (after the speech word) at GEN.15.3	וַיֹּ֣אמֶר	אַבְרָ֔ם הֵ֣ן לִ֔/י לֹ֥א נָתַ֖תָּה זָ֑רַע וְהִנֵּ֥ה בֶן
 GEN.15.4	5	saying	YHWH	named	named YHWH in this verse; the word of YHWH came to him, saying. This word has no subject noun.	לֵאמֹ֔ר	לֹ֥א יִֽירָשְׁךָ֖ זֶ֑ה כִּי אִם֙ אֲשֶׁ֣ר יֵצֵ֣א מִמֵּעֶ֔יךָ
-GEN.15.5	4	said	Abram	carried	carried Abram (after the speech word) at GEN.15.3	וַיֹּ֙אמֶר֙	הַבֶּט נָ֣א הַשָּׁמַ֗יְמָה וּסְפֹר֙ הַכּ֣וֹכָבִ֔ים אִם תּוּכַ֖ל לִסְפֹּ֣ר
-GEN.15.5	14	said	Abram	carried	carried Abram (after the speech word) at GEN.15.3	וַיֹּ֣אמֶר	ל֔/וֹ כֹּ֥ה יִהְיֶ֖ה זַרְעֶֽךָ
+GEN.15.5	4	said	YHWH	named	named YHWH from GEN.15.4; unbroken same-speaker continuation addressing Abram	וַיֹּ֙אמֶר֙	הַבֶּט נָ֣א הַשָּׁמַ֗יְמָה וּסְפֹר֙ הַכּ֣וֹכָבִ֔ים אִם תּוּכַ֖ל לִסְפֹּ֣ר
+GEN.15.5	14	said	YHWH	named	named YHWH from GEN.15.4; same-speaker continuation in GEN.15.5 addressing Abram	וַיֹּ֣אמֶר	ל֔/וֹ כֹּ֥ה יִהְיֶ֖ה זַרְעֶֽךָ
 GEN.15.7	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.15.7	וַיֹּ֖אמֶר	אֵלָ֑יו אֲנִ֣י יְהוָ֗ה אֲשֶׁ֤ר הוֹצֵאתִ֙יךָ֙ מֵא֣וּר כַּשְׂדִּ֔ים לָ֧תֶת
 GEN.15.8	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.15.8	וַיֹּאמַ֑ר	אֲדֹנָ֣י יֱהוִ֔ה בַּמָּ֥ה אֵדַ֖ע כִּ֥י אִֽירָשֶֽׁנָּה
-GEN.15.9	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.15.8	וַיֹּ֣אמֶר	אֵלָ֗יו קְחָ֥ה לִ/י֙ עֶגְלָ֣ה מְשֻׁלֶּ֔שֶׁת וְעֵ֥ז מְשֻׁלֶּ֖שֶׁת וְאַ֣יִל
-GEN.15.13	1	said	sun	carried	carried sun (after the speech word) at GEN.15.12	וַיֹּ֣אמֶר	לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי גֵ֣ר יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙
+GEN.15.9	1	said	YHWH	named	named YHWH from GEN.15.7; unbroken two-party dialogue replying to Abram	וַיֹּ֣אמֶר	אֵלָ֗יו קְחָ֥ה לִ/י֙ עֶגְלָ֣ה מְשֻׁלֶּ֔שֶׁת וְעֵ֥ז מְשֻׁלֶּ֖שֶׁת וְאַ֣יִל
+GEN.15.13	1	said	YHWH	named	named YHWH from GEN.15.7; unbroken two-party covenant encounter addressing Abram	וַיֹּ֣אמֶר	לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי גֵ֣ר יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙
 GEN.15.18	8	saying	YHWH	named	named YHWH in this verse; YHWH made a covenant with Abram, saying. This word has no subject noun.	לֵאמֹ֑ר	לְזַרְעֲךָ֗ נָתַ֙תִּי֙ אֶת הָאָ֣רֶץ הַזֹּ֔את מִנְּהַ֣ר מִצְרַ֔יִם עַד
 GEN.16.2	1	said	Sarai	explicit	explicit Sarai (after the speech word) at GEN.16.2	וַתֹּ֨אמֶר	שָׂרַ֜י אֶל אַבְרָ֗ם הִנֵּה נָ֞א עֲצָרַ֤נִי יְהוָה֙ מִלֶּ֔דֶת
 GEN.16.5	1	said	Sarai	explicit	explicit Sarai (after the speech word) at GEN.16.5	וַתֹּ֨אמֶר	שָׂרַ֣י אֶל אַבְרָם֮ חֲמָסִ֣י עָלֶיךָ֒ אָנֹכִ֗י נָתַ֤תִּי שִׁפְחָתִי֙
@@ -139,7 +139,7 @@ GEN.16.11	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.16.1
 GEN.16.11	9	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וְקָרָ֤את	שְׁמוֹ֙ יִשְׁמָעֵ֔אל כִּֽי שָׁמַ֥ע יְהוָ֖ה אֶל עָנְיֵֽךְ
 GEN.16.13	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֤א	שֵׁם יְהוָה֙ הַדֹּבֵ֣ר אֵלֶ֔יהָ אַתָּ֖ה אֵ֣ל רֳאִ֑י כִּ֣י
 GEN.16.13	4	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	הַדֹּבֵ֣ר	אֵלֶ֔יהָ אַתָּ֖ה אֵ֣ל רֳאִ֑י כִּ֣י אָֽמְרָ֗ה הֲגַ֥ם הֲלֹ֛ם
-GEN.16.13	10	said	Sarai	carried	carried Sarai (after the speech word) at GEN.16.6	אָֽמְרָ֗ה	הֲגַ֥ם הֲלֹ֛ם רָאִ֖יתִי אַחֲרֵ֥י רֹאִֽי
+GEN.16.13	10	said	Hagar	named	named Hagar from GEN.16.8; unbroken wilderness encounter with the angel of YHWH	אָֽמְרָ֗ה	הֲגַ֥ם הֲלֹ֛ם רָאִ֖יתִי אַחֲרֵ֥י רֹאִֽי
 GEN.16.14	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קָרָ֣א	לַבְּאֵ֔ר בְּאֵ֥ר לַחַ֖י רֹאִ֑י הִנֵּ֥ה בֵין קָדֵ֖שׁ וּבֵ֥ין
 GEN.16.15	5	called	Abram	explicit	explicit Abram (after the speech word) at GEN.16.15	וַיִּקְרָ֨א	אַבְרָ֧ם שֶׁם בְּנ֛וֹ אֲשֶׁר יָלְדָ֥ה הָגָ֖ר יִשְׁמָעֵֽאל
 GEN.17.1	12	said	God	explicit	explicit God (after the speech word) at GEN.17.1	וַיֹּ֤אמֶר	אֵלָיו֙ אֲנִי אֵ֣ל שַׁדַּ֔י הִתְהַלֵּ֥ךְ לְפָנַ֖י וֶהְיֵ֥ה תָמִֽים
@@ -156,17 +156,17 @@ GEN.17.19	9	called		not-quotation	not a quotation; the verb names or labels. A n
 GEN.17.22	2	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֣ר	אִתּ֑וֹ וַיַּ֣עַל אֱלֹהִ֔ים מֵעַ֖ל אַבְרָהָֽם
 GEN.17.23	27	spoke	God	explicit	explicit God (after the speech word) at GEN.17.23	דִּבֶּ֥ר	אִתּ֖וֹ אֱלֹהִֽים
 GEN.18.3	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.18.1	וַיֹּאמַ֑ר	אֲדֹנָ֗י אִם נָ֨א מָצָ֤אתִי חֵן֙ בְּעֵינֶ֔יךָ אַל נָ֥א
-GEN.18.5	14	said	Sodom	carried	carried Sodom (after the speech word) at GEN.14.10	וַיֹּ֣אמְר֔וּ	כֵּ֥ן תַּעֲשֶׂ֖ה כַּאֲשֶׁ֥ר דִּבַּֽרְתָּ
+GEN.18.5	14	said	the three men	named	named the three men from GEN.18.2; unbroken hospitality dialogue replying to host	וַיֹּ֣אמְר֔וּ	כֵּ֥ן תַּעֲשֶׂ֖ה כַּאֲשֶׁ֥ר דִּבַּֽרְתָּ
 GEN.18.5	18	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבַּֽרְתָּ	
 GEN.18.6	6	said	Abraham	named	named Abraham in this verse. This word has no subject noun.	וַיֹּ֗אמֶר	מַהֲרִ֞י שְׁלֹ֤שׁ סְאִים֙ קֶ֣מַח סֹ֔לֶת ל֖וּשִׁי וַעֲשִׂ֥י עֻגֽוֹת
-GEN.18.9	1	said	Sodom	carried	carried Sodom (after the speech word) at GEN.14.10	וַיֹּאמְר֣וּ	אֵׄלָׄ֔יׄוׄ אַיֵּ֖ה שָׂרָ֣ה אִשְׁתֶּ֑ךָ וַיֹּ֖אמֶר הִנֵּ֥ה בָאֹֽהֶל
-GEN.18.9	6	said	cattle	carried	carried cattle (after the speech word) at GEN.18.7	וַיֹּ֖אמֶר	הִנֵּ֥ה בָאֹֽהֶל
+GEN.18.9	1	said	the three men	named	named the three men from GEN.18.2; unbroken hospitality scene addressing Abraham	וַיֹּאמְר֣וּ	אֵׄלָׄ֔יׄוׄ אַיֵּ֖ה שָׂרָ֣ה אִשְׁתֶּ֑ךָ וַיֹּ֖אמֶר הִנֵּ֥ה בָאֹֽהֶל
+GEN.18.9	6	said	Abraham	named	named Abraham from GEN.18.7; unbroken dialogue replying to the three men	וַיֹּ֖אמֶר	הִנֵּ֥ה בָאֹֽהֶל
 GEN.18.10	1	said	cattle	carried	carried cattle (after the speech word) at GEN.18.7	וַיֹּ֗אמֶר	שׁ֣וֹב אָשׁ֤וּב אֵלֶ֙יךָ֙ כָּעֵ֣ת חַיָּ֔ה וְהִנֵּה בֵ֖ן לְשָׂרָ֣ה
 GEN.18.12	4	saying	Sarah	named	named Sarah in this verse; Sarah laughed within herself, saying. This word has no subject noun.	לֵאמֹ֑ר	אַחֲרֵ֤י בְלֹתִי֙ הָֽיְתָה לִּ֣/י עֶדְנָ֔ה וַֽאדֹנִ֖י זָקֵֽן
 GEN.18.13	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.18.13	וַיֹּ֥אמֶר	יְהוָ֖ה אֶל אַבְרָהָ֑ם לָ֣מָּה זֶּה֩ צָחֲקָ֨ה שָׂרָ֜ה לֵאמֹ֗ר
 GEN.18.13	9	saying	Sarah	named	Rowley English check 2026-12-10: nested quote; Sarah speaking	לֵאמֹ֗ר	הַאַ֥ף אֻמְנָ֛ם אֵלֵ֖ד וַאֲנִ֥י זָקַֽנְתִּי
-GEN.18.15	3	saying	YHWH	carried	carried YHWH (after the speech word) at GEN.18.13	לֵאמֹ֛ר	לֹ֥א צָחַ֖קְתִּי כִּ֣י יָרֵ֑אָה וַיֹּ֥אמֶר לֹ֖א כִּ֥י צָחָֽקְתְּ
-GEN.18.15	8	said	YHWH	carried	carried YHWH (after the speech word) at GEN.18.13	וַיֹּ֥אמֶר	לֹ֖א כִּ֥י צָחָֽקְתְּ
+GEN.18.15	3	saying	Sarah	named	named Sarah from GEN.18.15; Sarah denied, saying	לֵאמֹ֛ר	לֹ֥א צָחַ֖קְתִּי כִּ֣י יָרֵ֑אָה וַיֹּ֥אמֶר לֹ֖א כִּ֥י צָחָֽקְתְּ
+GEN.18.15	8	said	YHWH	named	named YHWH from GEN.18.13; unbroken exchange answering Sarah's denial in GEN.18.15	וַיֹּ֥אמֶר	לֹ֖א כִּ֥י צָחָֽקְתְּ
 GEN.18.17	2	said	YHWH	explicit	explicit YHWH (before the verb) at GEN.18.17	אָמָ֑ר	הַֽמְכַסֶּ֤ה אֲנִי֙ מֵֽאַבְרָהָ֔ם אֲשֶׁ֖ר אֲנִ֥י עֹשֶֽׂה
 GEN.18.19	5	commanded		not-quotation	not a quotation; that he may command his children and his household after him to keep the way of YHWH. No words of a speech are written	יְצַוֶּ֜ה	אֶת בָּנָ֤יו וְאֶת בֵּיתוֹ֙ אַחֲרָ֔יו וְשָֽׁמְרוּ֙ דֶּ֣רֶךְ יְהוָ֔ה
 GEN.18.19	24	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבֶּ֖ר	עָלָֽיו
@@ -176,27 +176,27 @@ GEN.18.26	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.18.2
 GEN.18.27	1	answered	Abraham	explicit	explicit Abraham (after the speech word) at GEN.18.27	וַיַּ֥עַן	אַבְרָהָ֖ם וַיֹּאמַ֑ר הִנֵּה נָ֤א הוֹאַ֙לְתִּי֙ לְדַבֵּ֣ר אֶל אֲדֹנָ֔י
 GEN.18.27	3	said	Abraham	named	named Abraham in this verse. This word has no subject noun.	וַיֹּאמַ֑ר	הִנֵּה נָ֤א הוֹאַ֙לְתִּי֙ לְדַבֵּ֣ר אֶל אֲדֹנָ֔י וְאָנֹכִ֖י עָפָ֥ר
 GEN.18.27	7	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֣ר	אֶל אֲדֹנָ֔י וְאָנֹכִ֖י עָפָ֥ר וָאֵֽפֶר
-GEN.18.28	11	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּ֙אמֶר֙	לֹ֣א אַשְׁחִ֔ית אִם אֶמְצָ֣א שָׁ֔ם אַרְבָּעִ֖ים וַחֲמִשָּֽׁה
+GEN.18.28	11	said	YHWH	named	named YHWH from GEN.18.26; unbroken two-party dialogue with Abraham	וַיֹּ֙אמֶר֙	לֹ֣א אַשְׁחִ֔ית אִם אֶמְצָ֣א שָׁ֔ם אַרְבָּעִ֖ים וַחֲמִשָּֽׁה
 GEN.18.29	3	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֤ר	אֵלָיו֙ וַיֹּאמַ֔ר אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם אַרְבָּעִ֑ים וַיֹּ֙אמֶר֙ לֹ֣א
-GEN.18.29	5	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּאמַ֔ר	אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם אַרְבָּעִ֑ים וַיֹּ֙אמֶר֙ לֹ֣א אֶֽעֱשֶׂ֔ה בַּעֲב֖וּר
-GEN.18.29	10	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּ֙אמֶר֙	לֹ֣א אֶֽעֱשֶׂ֔ה בַּעֲב֖וּר הָאַרְבָּעִֽים
-GEN.18.30	1	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַ֠יֹּאמֶר	אַל נָ֞א יִ֤חַר לַֽאדֹנָי֙ וַאֲדַבֵּ֔רָה אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם
+GEN.18.29	5	said	Abraham	named	named Abraham from GEN.18.27; unbroken two-party dialogue with YHWH	וַיֹּאמַ֔ר	אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם אַרְבָּעִ֑ים וַיֹּ֙אמֶר֙ לֹ֣א אֶֽעֱשֶׂ֔ה בַּעֲב֖וּר
+GEN.18.29	10	said	YHWH	named	named YHWH from GEN.18.26; unbroken two-party dialogue with Abraham	וַיֹּ֙אמֶר֙	לֹ֣א אֶֽעֱשֶׂ֔ה בַּעֲב֖וּר הָאַרְבָּעִֽים
+GEN.18.30	1	said	Abraham	named	named Abraham from GEN.18.27; unbroken two-party dialogue with YHWH	וַ֠יֹּאמֶר	אַל נָ֞א יִ֤חַר לַֽאדֹנָי֙ וַאֲדַבֵּ֔רָה אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם
 GEN.18.30	6	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַאֲדַבֵּ֔רָה	אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם שְׁלֹשִׁ֑ים וַיֹּ֙אמֶר֙ לֹ֣א אֶֽעֱשֶׂ֔ה אִם
-GEN.18.30	11	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּ֙אמֶר֙	לֹ֣א אֶֽעֱשֶׂ֔ה אִם אֶמְצָ֥א שָׁ֖ם שְׁלֹשִֽׁים
-GEN.18.31	1	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּ֗אמֶר	הִנֵּֽה נָ֤א הוֹאַ֙לְתִּי֙ לְדַבֵּ֣ר אֶל אֲדֹנָ֔י אוּלַ֛י יִמָּצְא֥וּן
+GEN.18.30	11	said	YHWH	named	named YHWH from GEN.18.26; unbroken two-party dialogue with Abraham	וַיֹּ֙אמֶר֙	לֹ֣א אֶֽעֱשֶׂ֔ה אִם אֶמְצָ֥א שָׁ֖ם שְׁלֹשִֽׁים
+GEN.18.31	1	said	Abraham	named	named Abraham from GEN.18.27; unbroken two-party dialogue with YHWH	וַיֹּ֗אמֶר	הִנֵּֽה נָ֤א הוֹאַ֙לְתִּי֙ לְדַבֵּ֣ר אֶל אֲדֹנָ֔י אוּלַ֛י יִמָּצְא֥וּן
 GEN.18.31	5	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֣ר	אֶל אֲדֹנָ֔י אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם עֶשְׂרִ֑ים וַיֹּ֙אמֶר֙ לֹ֣א
-GEN.18.31	12	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּ֙אמֶר֙	לֹ֣א אַשְׁחִ֔ית בַּעֲב֖וּר הָֽעֶשְׂרִֽים
-GEN.18.32	1	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַ֠יֹּאמֶר	אַל נָ֞א יִ֤חַר לַֽאדֹנָי֙ וַאֲדַבְּרָ֣ה אַךְ הַפַּ֔עַם אוּלַ֛י
+GEN.18.31	12	said	YHWH	named	named YHWH from GEN.18.26; unbroken two-party dialogue with Abraham	וַיֹּ֙אמֶר֙	לֹ֣א אַשְׁחִ֔ית בַּעֲב֖וּר הָֽעֶשְׂרִֽים
+GEN.18.32	1	said	Abraham	named	named Abraham from GEN.18.27; unbroken two-party dialogue with YHWH	וַ֠יֹּאמֶר	אַל נָ֞א יִ֤חַר לַֽאדֹנָי֙ וַאֲדַבְּרָ֣ה אַךְ הַפַּ֔עַם אוּלַ֛י
 GEN.18.32	6	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַאֲדַבְּרָ֣ה	אַךְ הַפַּ֔עַם אוּלַ֛י יִמָּצְא֥וּן שָׁ֖ם עֲשָׂרָ֑ה וַיֹּ֙אמֶר֙ לֹ֣א
-GEN.18.32	13	said	Abraham	carried	carried Abraham (after the speech word) at GEN.18.27	וַיֹּ֙אמֶר֙	לֹ֣א אַשְׁחִ֔ית בַּעֲב֖וּר הָעֲשָׂרָֽה
+GEN.18.32	13	said	YHWH	named	named YHWH from GEN.18.26; unbroken two-party dialogue with Abraham	וַיֹּ֙אמֶר֙	לֹ֣א אַשְׁחִ֔ית בַּעֲב֖וּר הָעֲשָׂרָֽה
 GEN.18.33	5	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֖ר	אֶל אַבְרָהָ֑ם וְאַבְרָהָ֖ם שָׁ֥ב לִמְקֹמֽוֹ
-GEN.19.2	1	said	Lot	carried	carried Lot (after the speech word) at GEN.19.1	וַיֹּ֜אמֶר	הִנֶּ֣ה נָּא אֲדֹנַ֗י ס֣וּרוּ נָ֠א אֶל בֵּ֨ית עַבְדְּכֶ֤ם
-GEN.19.2	16	said	messenger	carried	carried messenger (after the speech word) at GEN.19.1	וַיֹּאמְר֣וּ	לֹּ֔א כִּ֥י בָרְח֖וֹב נָלִֽין
+GEN.19.2	1	said	Lot	named	named Lot from GEN.19.1; unbroken narrative subject addressing the two angels	וַיֹּ֜אמֶר	הִנֶּ֣ה נָּא אֲדֹנַ֗י ס֣וּרוּ נָ֠א אֶל בֵּ֨ית עַבְדְּכֶ֤ם
+GEN.19.2	16	said	the two angels	named	named the two angels from GEN.19.1; unbroken two-party dialogue replying to Lot	וַיֹּאמְר֣וּ	לֹּ֔א כִּ֥י בָרְח֖וֹב נָלִֽין
 GEN.19.5	1	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַיִּקְרְא֤וּ	אֶל לוֹט֙ וַיֹּ֣אמְרוּ ל֔/וֹ אַיֵּ֧ה הָאֲנָשִׁ֛ים אֲשֶׁר בָּ֥אוּ
 GEN.19.5	4	said	the men of the city, the men of Sodom	named	named the men of the city, the men of Sodom in the clause just before. This word has no subject noun.	וַיֹּ֣אמְרוּ	ל֔/וֹ אַיֵּ֧ה הָאֲנָשִׁ֛ים אֲשֶׁר בָּ֥אוּ אֵלֶ֖יךָ הַלָּ֑יְלָה הוֹצִיאֵ֣ם
 GEN.19.7	1	said	Lot	named	named Lot in the clause just before. This word has no subject noun.	וַיֹּאמַ֑ר	אַל נָ֥א אַחַ֖י תָּרֵֽעוּ
-GEN.19.9	1	said	Sodom	carried	carried Sodom (before the verb) at GEN.19.4	וַיֹּאמְר֣וּ	גֶּשׁ הָ֗לְאָה וַיֹּֽאמְרוּ֙ הָאֶחָ֤ד בָּֽא לָגוּר֙ וַיִּשְׁפֹּ֣ט שָׁפ֔וֹט
-GEN.19.9	4	said	Sodom	carried	carried Sodom (before the verb) at GEN.19.4	וַיֹּֽאמְרוּ֙	הָאֶחָ֤ד בָּֽא לָגוּר֙ וַיִּשְׁפֹּ֣ט שָׁפ֔וֹט עַתָּ֕ה נָרַ֥ע לְ/ךָ֖
+GEN.19.9	1	said	the men of the city, the men of Sodom	named	named the men of the city, the men of Sodom from GEN.19.4; unbroken two-party dialogue replying to Lot	וַיֹּאמְר֣וּ	גֶּשׁ הָ֗לְאָה וַיֹּֽאמְרוּ֙ הָאֶחָ֤ד בָּֽא לָגוּר֙ וַיִּשְׁפֹּ֣ט שָׁפ֔וֹט
+GEN.19.9	4	said	the men of the city, the men of Sodom	named	named the men of the city, the men of Sodom from GEN.19.4; same-speaker continuation in GEN.19.9	וַיֹּֽאמְרוּ֙	הָאֶחָ֤ד בָּֽא לָגוּר֙ וַיִּשְׁפֹּ֣ט שָׁפ֔וֹט עַתָּ֕ה נָרַ֥ע לְ/ךָ֖
 GEN.19.12	1	said	man	explicit	explicit man (after the speech word) at GEN.19.12	וַיֹּאמְר֨וּ	הָאֲנָשִׁ֜ים אֶל ל֗וֹט עֹ֚ד מִֽי לְ/ךָ֣ פֹ֔ה חָתָן֙
 GEN.19.14	3	spoke	Lot	named	named Lot; Lot went out and spoke to his sons-in-law and said, Up, get out, in GEN.19.14. This word has no subject noun.	וַיְדַבֵּ֣ר	אֶל חֲתָנָ֣יו לֹקְחֵ֣י בְנֹתָ֗יו וַיֹּ֙אמֶר֙ ק֤וּמוּ צְּאוּ֙ מִן
 GEN.19.14	8	said	Lot	named	named Lot in this verse. This word has no subject noun.	וַיֹּ֙אמֶר֙	ק֤וּמוּ צְּאוּ֙ מִן הַמָּק֣וֹם הַזֶּ֔ה כִּֽי מַשְׁחִ֥ית יְהוָ֖ה
@@ -251,7 +251,7 @@ GEN.21.31	3	called		not-quotation	not a quotation; the verb names or labels. A n
 GEN.21.33	5	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּ֨קְרָא	שָׁ֔ם בְּשֵׁ֥ם יְהוָ֖ה אֵ֥ל עוֹלָֽם
 GEN.22.1	9	said	Abraham	explicit	explicit Abraham (after the speech word) at GEN.22.1	וַיֹּ֣אמֶר	אֵלָ֔יו אַבְרָהָ֖ם וַיֹּ֥אמֶר הִנֵּֽנִי
 GEN.22.1	12	said	Abraham	named	named Abraham in this verse. This word has no subject noun.	וַיֹּ֥אמֶר	הִנֵּֽנִי
-GEN.22.2	1	said	Abraham	carried	carried Abraham (after the speech word) at GEN.22.1	וַיֹּ֡אמֶר	קַח נָ֠א אֶת בִּנְךָ֨ אֶת יְחִֽידְךָ֤ אֲשֶׁר אָהַ֙בְתָּ֙
+GEN.22.2	1	said	God	named	named God from GEN.22.1; unbroken two-party dialogue with Abraham	וַיֹּ֡אמֶר	קַח נָ֠א אֶת בִּנְךָ֨ אֶת יְחִֽידְךָ֤ אֲשֶׁר אָהַ֙בְתָּ֙
 GEN.22.2	24	said		not-quotation	not a quotation; of which I shall tell you. No quotation is introduced.	אֹמַ֥ר	אֵלֶֽיךָ
 GEN.22.3	23	said	God	explicit	explicit God (after the speech word) at GEN.22.3	אָֽמַר	ל֥/וֹ הָאֱלֹהִֽים
 GEN.22.5	1	said	Abraham	explicit	explicit Abraham (after the speech word) at GEN.22.5	וַיֹּ֨אמֶר	אַבְרָהָ֜ם אֶל נְעָרָ֗יו שְׁבוּ לָ/כֶ֥ם פֹּה֙ עִֽם הַחֲמ֔וֹר
@@ -264,7 +264,7 @@ GEN.22.9	5	said	God	explicit	explicit God (after the speech word) at GEN.22.9	א
 GEN.22.11	1	called	YHWH	explicit	explicit YHWH (after the speech word) at GEN.22.11	וַיִּקְרָ֨א	אֵלָ֜יו מַלְאַ֤ךְ יְהוָה֙ מִן הַשָּׁמַ֔יִם וַיֹּ֖אמֶר אַבְרָהָ֣ם אַבְרָהָ֑ם
 GEN.22.11	7	said	Abraham	explicit	explicit Abraham (after the speech word) at GEN.22.11	וַיֹּ֖אמֶר	אַבְרָהָ֣ם אַבְרָהָ֑ם וַיֹּ֖אמֶר הִנֵּֽנִי
 GEN.22.11	10	said	Abraham	named	named Abraham in this verse. This word has no subject noun.	וַיֹּ֖אמֶר	הִנֵּֽנִי
-GEN.22.12	1	said	Abraham	carried	carried Abraham (after the speech word) at GEN.22.11	וַיֹּ֗אמֶר	אַל תִּשְׁלַ֤ח יָֽדְךָ֙ אֶל הַנַּ֔עַר וְאַל תַּ֥עַשׂ ל֖/וֹ
+GEN.22.12	1	said	the angel of YHWH	named	named the angel of YHWH from GEN.22.11; unbroken two-party dialogue with Abraham	וַיֹּ֗אמֶר	אַל תִּשְׁלַ֤ח יָֽדְךָ֙ אֶל הַנַּ֔עַר וְאַל תַּ֥עַשׂ ל֖/וֹ
 GEN.22.14	1	called	Abraham	explicit	explicit Abraham (after the speech word) at GEN.22.14	וַיִּקְרָ֧א	אַבְרָהָ֛ם שֵֽׁם הַמָּק֥וֹם הַה֖וּא יְהוָ֣ה יִרְאֶ֑ה אֲשֶׁר֙ יֵאָמֵ֣ר
 GEN.22.14	9	said	day	explicit	explicit day (after the speech word) at GEN.22.14	יֵאָמֵ֣ר	הַיּ֔וֹם בְּהַ֥ר יְהוָ֖ה יֵרָאֶֽה
 GEN.22.15	1	called	YHWH	explicit	explicit YHWH (after the speech word) at GEN.22.15	וַיִּקְרָ֛א	מַלְאַ֥ךְ יְהוָ֖ה אֶל אַבְרָהָ֑ם שֵׁנִ֖ית מִן הַשָּׁמָֽיִם
@@ -293,19 +293,19 @@ GEN.24.12	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.24.1
 GEN.24.14	4	said	YHWH	carried	carried YHWH (after the speech word) at GEN.24.12	אֹמַ֤ר	אֵלֶ֙יהָ֙ הַטִּי נָ֤א כַדֵּךְ֙ וְאֶשְׁתֶּ֔ה וְאָמְרָ֣ה שְׁתֵ֔ה וְגַם
 GEN.24.14	10	said	woman	carried	carried woman (after the speech word) at GEN.24.5	וְאָמְרָ֣ה	שְׁתֵ֔ה וְגַם גְּמַלֶּ֖יךָ אַשְׁקֶ֑ה אֹתָ֤הּ הֹכַ֙חְתָּ֙ לְעַבְדְּךָ֣ לְיִצְחָ֔ק
 GEN.24.15	5	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּר֒	וְהִנֵּ֧ה רִבְקָ֣ה יֹצֵ֗את אֲשֶׁ֤ר יֻלְּדָה֙ לִבְתוּאֵ֣ל בֶּן מִלְכָּ֔ה
-GEN.24.17	4	said	servant	carried	carried servant (after the speech word) at GEN.24.17	וַיֹּ֕אמֶר	הַגְמִיאִ֥ינִי נָ֛א מְעַט מַ֖יִם מִכַּדֵּֽךְ
-GEN.24.18	1	said	woman	carried	carried woman (after the speech word) at GEN.24.5	וַתֹּ֖אמֶר	שְׁתֵ֣ה אֲדֹנִ֑י וַתְּמַהֵ֗ר וַתֹּ֧רֶד כַּדָּ֛הּ עַל יָדָ֖הּ וַתַּשְׁקֵֽהוּ
-GEN.24.19	3	said	woman	carried	carried woman (after the speech word) at GEN.24.5	וַתֹּ֗אמֶר	גַּ֤ם לִגְמַלֶּ֙יךָ֙ אֶשְׁאָ֔ב עַ֥ד אִם כִּלּ֖וּ לִשְׁתֹּֽת
+GEN.24.17	4	said	the servant	named	named the servant from GEN.24.17; the servant ran to meet her and said	וַיֹּ֕אמֶר	הַגְמִיאִ֥ינִי נָ֛א מְעַט מַ֖יִם מִכַּדֵּֽךְ
+GEN.24.18	1	said	Rebekah	named	named Rebekah from GEN.24.15; unbroken two-party dialogue replying to the servant	וַתֹּ֖אמֶר	שְׁתֵ֣ה אֲדֹנִ֑י וַתְּמַהֵ֗ר וַתֹּ֧רֶד כַּדָּ֛הּ עַל יָדָ֖הּ וַתַּשְׁקֵֽהוּ
+GEN.24.19	3	said	Rebekah	named	named Rebekah from GEN.24.15; unbroken narrative subject in dialogue with the servant	וַתֹּ֗אמֶר	גַּ֤ם לִגְמַלֶּ֙יךָ֙ אֶשְׁאָ֔ב עַ֥ד אִם כִּלּ֖וּ לִשְׁתֹּֽת
 GEN.24.23	1	said	the man	named	named the man in the clause just before. This word has no subject noun.	וַיֹּ֙אמֶר֙	בַּת מִ֣י אַ֔תְּ הַגִּ֥ידִי נָ֖א לִ֑/י הֲיֵ֧שׁ בֵּית
 GEN.24.24	1	said	Bethuel	explicit	explicit Bethuel (after the speech word) at GEN.24.24	וַתֹּ֣אמֶר	אֵלָ֔יו בַּת בְּתוּאֵ֖ל אָנֹ֑כִי בֶּן מִלְכָּ֕ה אֲשֶׁ֥ר יָלְדָ֖ה
-GEN.24.25	1	said	Bethuel	carried	carried Bethuel (after the speech word) at GEN.24.24	וַתֹּ֣אמֶר	אֵלָ֔יו גַּם תֶּ֥בֶן גַּם מִסְפּ֖וֹא רַ֣ב עִמָּ֑נוּ גַּם
+GEN.24.25	1	said	Rebekah	named	named Rebekah from GEN.24.15; unbroken two-party dialogue with the man	וַתֹּ֣אמֶר	אֵלָ֔יו גַּם תֶּ֥בֶן גַּם מִסְפּ֖וֹא רַ֣ב עִמָּ֑נוּ גַּם
 GEN.24.27	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.24.27	וַיֹּ֗אמֶר	בָּר֤וּךְ יְהוָה֙ אֱלֹהֵי֙ אֲדֹנִ֣י אַבְרָהָ֔ם אֲ֠שֶׁר לֹֽא עָזַ֥ב
-GEN.24.30	15	saying	Laban	carried	carried Laban (after the speech word) at GEN.24.29	לֵאמֹ֔ר	כֹּֽה דִבֶּ֥ר אֵלַ֖י הָאִ֑ישׁ וַיָּבֹא֙ אֶל הָאִ֔ישׁ וְהִנֵּ֛ה
+GEN.24.30	15	saying	Rebekah	named	named Rebekah from GEN.24.30; Laban heard the words of Rebekah his sister, saying	לֵאמֹ֔ר	כֹּֽה דִבֶּ֥ר אֵלַ֖י הָאִ֑ישׁ וַיָּבֹא֙ אֶל הָאִ֔ישׁ וְהִנֵּ֛ה
 GEN.24.30	17	spoke	man	explicit	explicit man (after the speech word) at GEN.24.30	דִבֶּ֥ר	אֵלַ֖י הָאִ֑ישׁ וַיָּבֹא֙ אֶל הָאִ֔ישׁ וְהִנֵּ֛ה עֹמֵ֥ד עַל
-GEN.24.31	1	said	man	carried	carried man (after the speech word) at GEN.24.30	וַיֹּ֕אמֶר	בּ֖וֹא בְּר֣וּךְ יְהוָ֑ה לָ֤מָּה תַעֲמֹד֙ בַּח֔וּץ וְאָנֹכִי֙ פִּנִּ֣יתִי
-GEN.24.33	4	said	straw	carried	carried straw (after the speech word) at GEN.24.32	וַיֹּ֙אמֶר֙	לֹ֣א אֹכַ֔ל עַ֥ד אִם דִּבַּ֖רְתִּי דְּבָרָ֑י וַיֹּ֖אמֶר דַּבֵּֽר
+GEN.24.31	1	said	Laban	named	named Laban from GEN.24.29; unbroken narrative subject welcoming the man	וַיֹּ֕אמֶר	בּ֖וֹא בְּר֣וּךְ יְהוָ֑ה לָ֤מָּה תַעֲמֹד֙ בַּח֔וּץ וְאָנֹכִי֙ פִּנִּ֣יתִי
+GEN.24.33	4	said	the man	named	named the man from GEN.24.32; unbroken two-party dialogue with Laban	וַיֹּ֙אמֶר֙	לֹ֣א אֹכַ֔ל עַ֥ד אִם דִּבַּ֖רְתִּי דְּבָרָ֑י וַיֹּ֖אמֶר דַּבֵּֽר
 GEN.24.33	9	spoke		not-quotation	not a quotation; the words that were spoken. The words are not quoted on this verb.	דִּבַּ֖רְתִּי	דְּבָרָ֑י וַיֹּ֖אמֶר דַּבֵּֽר
-GEN.24.33	11	said	straw	carried	carried straw (after the speech word) at GEN.24.32	וַיֹּ֖אמֶר	דַּבֵּֽר
+GEN.24.33	11	said	Laban	named	named Laban from GEN.24.29; unbroken two-party dialogue replying to the man	וַיֹּ֖אמֶר	דַּבֵּֽר
 GEN.24.33	12	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דַּבֵּֽר	
 GEN.24.34	1	said	Abraham	explicit	explicit Abraham (after the speech word) at GEN.24.34	וַיֹּאמַ֑ר	עֶ֥בֶד אַבְרָהָ֖ם אָנֹֽכִי
 GEN.24.37	3	saying	my lord	named	named my lord in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹ֑ר	לֹא תִקַּ֤ח אִשָּׁה֙ לִבְנִ֔י מִבְּנוֹת֙ הַֽכְּנַעֲנִ֔י אֲשֶׁ֥ר אָנֹכִ֖י
@@ -323,18 +323,18 @@ GEN.24.50	1	answered	Laban	explicit	explicit Laban (after the speech word) at GE
 GEN.24.50	4	said	Laban and Bethuel	named	named Laban and Bethuel in this verse. This word has no subject noun.	וַיֹּ֣אמְר֔וּ	מֵיְהוָ֖ה יָצָ֣א הַדָּבָ֑ר לֹ֥א נוּכַ֛ל דַּבֵּ֥ר אֵלֶ֖יךָ רַ֥ע
 GEN.24.50	10	spoke		not-quotation	not a quotation; he spoke bad or good. No words of a speech are written on this verb.	דַּבֵּ֥ר	אֵלֶ֖יךָ רַ֥ע אוֹ טֽוֹב
 GEN.24.51	11	spoke	YHWH	explicit	explicit YHWH (after the speech word) at GEN.24.51	דִּבֶּ֥ר	יְהוָֽה
-GEN.24.54	10	said	servant	carried	carried servant (after the speech word) at GEN.24.53	וַיֹּ֖אמֶר	שַׁלְּחֻ֥נִי לַֽאדֹנִֽי
+GEN.24.54	10	said	the servant	named	named the servant from GEN.24.53; unbroken narrative subject asking to return to his master	וַיֹּ֖אמֶר	שַׁלְּחֻ֥נִי לַֽאדֹנִֽי
 GEN.24.55	1	said	her brother and her mother	explicit	explicit her brother and her mother (after the speech word) at GEN.24.55	וַיֹּ֤אמֶר	אָחִ֙יהָ֙ וְאִמָּ֔הּ תֵּשֵׁ֨ב הַנַּעֲרָ֥ אִתָּ֛נוּ יָמִ֖ים א֣וֹ עָשׂ֑וֹר
-GEN.24.56	1	said	servant	carried	carried servant (after the speech word) at GEN.24.53	וַיֹּ֤אמֶר	אֲלֵהֶם֙ אַל תְּאַחֲר֣וּ אֹתִ֔י וַֽיהוָ֖ה הִצְלִ֣יחַ דַּרְכִּ֑י שַׁלְּח֕וּנִי
-GEN.24.57	1	said	man	carried	carried man (after the speech word) at GEN.24.54	וַיֹּאמְר֖וּ	נִקְרָ֣א לַֽנַּעֲרָ֑ וְנִשְׁאֲלָ֖ה אֶת פִּֽיהָ
+GEN.24.56	1	said	the servant	named	named the servant from GEN.24.53; unbroken two-party dialogue replying to her brother and her mother	וַיֹּ֤אמֶר	אֲלֵהֶם֙ אַל תְּאַחֲר֣וּ אֹתִ֔י וַֽיהוָ֖ה הִצְלִ֣יחַ דַּרְכִּ֑י שַׁלְּח֕וּנִי
+GEN.24.57	1	said	her brother and her mother	named	named her brother and her mother from GEN.24.55; unbroken two-party dialogue with the servant	וַיֹּאמְר֖וּ	נִקְרָ֣א לַֽנַּעֲרָ֑ וְנִשְׁאֲלָ֖ה אֶת פִּֽיהָ
 GEN.24.57	2	called		not-quotation	not a quotation; this is a label, or the ones called are not speaking. No speaker is stored.	נִקְרָ֣א	לַֽנַּעֲרָ֑ וְנִשְׁאֲלָ֖ה אֶת פִּֽיהָ
 GEN.24.58	1	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַיִּקְרְא֤וּ	לְרִבְקָה֙ וַיֹּאמְר֣וּ אֵלֶ֔יהָ הֲתֵלְכִ֖י עִם הָאִ֣ישׁ הַזֶּ֑ה וַתֹּ֖אמֶר
-GEN.24.58	3	said	man	carried	carried man (after the speech word) at GEN.24.54	וַיֹּאמְר֣וּ	אֵלֶ֔יהָ הֲתֵלְכִ֖י עִם הָאִ֣ישׁ הַזֶּ֑ה וַתֹּ֖אמֶר אֵלֵֽךְ
+GEN.24.58	3	said	her brother and her mother	named	named her brother and her mother from GEN.24.55; unbroken continuation questioning Rebekah	וַיֹּאמְר֣וּ	אֵלֶ֔יהָ הֲתֵלְכִ֖י עִם הָאִ֣ישׁ הַזֶּ֑ה וַתֹּ֖אמֶר אֵלֵֽךְ
 GEN.24.58	9	said	Rebekah	named	named Rebekah in this verse. This word has no subject noun.	וַתֹּ֖אמֶר	אֵלֵֽךְ
-GEN.24.60	4	said	man	carried	carried man (after the speech word) at GEN.24.54	וַיֹּ֣אמְרוּ	לָ֔/הּ אֲחֹתֵ֕נוּ אַ֥תְּ הֲיִ֖י לְאַלְפֵ֣י רְבָבָ֑ה וְיִירַ֣שׁ זַרְעֵ֔ךְ
+GEN.24.60	4	said	her brother and her mother	named	named her brother and her mother from GEN.24.55; unbroken plural subject chain blessing Rebekah	וַיֹּ֣אמְרוּ	לָ֔/הּ אֲחֹתֵ֕נוּ אַ֥תְּ הֲיִ֖י לְאַלְפֵ֣י רְבָבָ֑ה וְיִירַ֣שׁ זַרְעֵ֔ךְ
 GEN.24.65	1	said	Rebekah	named	named Rebekah in the clause just before. This word has no subject noun.	וַתֹּ֣אמֶר	אֶל הָעֶ֗בֶד מִֽי הָאִ֤ישׁ הַלָּזֶה֙ הַהֹלֵ֤ךְ בַּשָּׂדֶה֙ לִקְרָאתֵ֔נוּ
 GEN.24.65	10	said	servant	explicit	explicit servant (after the speech word) at GEN.24.65	וַיֹּ֥אמֶר	הָעֶ֖בֶד ה֣וּא אֲדֹנִ֑י וַתִּקַּ֥ח הַצָּעִ֖יף וַתִּתְכָּֽס
-GEN.25.22	4	said	Rebekah	carried	carried Rebekah (after the speech word) at GEN.25.21	וַתֹּ֣אמֶר	אִם כֵּ֔ן לָ֥מָּה זֶּ֖ה אָנֹ֑כִי וַתֵּ֖לֶךְ לִדְרֹ֥שׁ אֶת
+GEN.25.22	4	said	Rebekah	named	named Rebekah from GEN.25.21; unbroken narrative subject in GEN.25.21-22	וַתֹּ֣אמֶר	אִם כֵּ֔ן לָ֥מָּה זֶּ֖ה אָנֹ֑כִי וַתֵּ֖לֶךְ לִדְרֹ֥שׁ אֶת
 GEN.25.23	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.25.23	וַיֹּ֨אמֶר	יְהוָ֜ה לָ֗/הּ שְׁנֵ֤י גיים בְּבִטְנֵ֔ךְ וּשְׁנֵ֣י לְאֻמִּ֔ים מִמֵּעַ֖יִךְ
 GEN.25.25	7	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרְא֥וּ	שְׁמ֖וֹ עֵשָֽׂו
 GEN.25.26	9	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֥א	שְׁמ֖וֹ יַעֲקֹ֑ב וְיִצְחָ֛ק בֶּן שִׁשִּׁ֥ים שָׁנָ֖ה בְּלֶ֥דֶת אֹתָֽם
@@ -343,9 +343,9 @@ GEN.25.30	16	called		not-quotation	not a quotation; the verb names or labels. A 
 GEN.25.31	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.25.31	וַיֹּ֖אמֶר	יַעֲקֹ֑ב מִכְרָ֥ה כַיּ֛וֹם אֶת בְּכֹֽרָתְךָ֖ לִֽ/י
 GEN.25.32	1	said	Esau	explicit	explicit Esau (after the speech word) at GEN.25.32	וַיֹּ֣אמֶר	עֵשָׂ֔ו הִנֵּ֛ה אָנֹכִ֥י הוֹלֵ֖ךְ לָמ֑וּת וְלָמָּה זֶּ֥ה לִ֖/י
 GEN.25.33	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.25.33	וַיֹּ֣אמֶר	יַעֲקֹ֗ב הִשָּׁ֤בְעָה לִּ/י֙ כַּיּ֔וֹם וַיִּשָּׁבַ֖ע ל֑/וֹ וַיִּמְכֹּ֥ר אֶת
-GEN.26.2	4	said	YHWH	carried	carried YHWH (after the speech word) at GEN.26.2	וַיֹּ֖אמֶר	אַל תֵּרֵ֣ד מִצְרָ֑יְמָה שְׁכֹ֣ן בָּאָ֔רֶץ אֲשֶׁ֖ר אֹמַ֥ר אֵלֶֽיךָ
+GEN.26.2	4	said	YHWH	named	named YHWH from GEN.26.2; YHWH appeared to him and said	וַיֹּ֖אמֶר	אַל תֵּרֵ֣ד מִצְרָ֑יְמָה שְׁכֹ֣ן בָּאָ֔רֶץ אֲשֶׁ֖ר אֹמַ֥ר אֵלֶֽיךָ
 GEN.26.2	11	said		not-quotation	not a quotation; of which I shall tell you. No quotation is introduced.	אֹמַ֥ר	אֵלֶֽיךָ
-GEN.26.7	5	said	Isaac	carried	carried Isaac (after the speech word) at GEN.26.6	וַיֹּ֖אמֶר	אֲחֹ֣תִי הִ֑וא כִּ֤י יָרֵא֙ לֵאמֹ֣ר אִשְׁתִּ֔י פֶּן יַֽהַרְגֻ֜נִי
+GEN.26.7	5	said	Isaac	named	named Isaac from GEN.26.6; unbroken two-party dialogue replying to the men of the place	וַיֹּ֖אמֶר	אֲחֹ֣תִי הִ֑וא כִּ֤י יָרֵא֙ לֵאמֹ֣ר אִשְׁתִּ֔י פֶּן יַֽהַרְגֻ֜נִי
 GEN.26.7	10	saying		not-quotation	not a quotation; he feared to say, My wife. The words were not spoken; no quotation is introduced.	לֵאמֹ֣ר	אִשְׁתִּ֔י פֶּן יַֽהַרְגֻ֜נִי אַנְשֵׁ֤י הַמָּקוֹם֙ עַל רִבְקָ֔ה כִּֽי
 GEN.26.9	1	called	Abimelech	explicit	explicit Abimelech (after the speech word) at GEN.26.9	וַיִּקְרָ֨א	אֲבִימֶ֜לֶךְ לְיִצְחָ֗ק וַיֹּ֙אמֶר֙ אַ֣ךְ הִנֵּ֤ה אִשְׁתְּךָ֙ הִ֔וא וְאֵ֥יךְ
 GEN.26.9	4	said	Abimelech	named	named Abimelech in this verse. This word has no subject noun.	וַיֹּ֙אמֶר֙	אַ֣ךְ הִנֵּ֤ה אִשְׁתְּךָ֙ הִ֔וא וְאֵ֥יךְ אָמַ֖רְתָּ אֲחֹ֣תִי הִ֑וא
@@ -362,18 +362,18 @@ GEN.26.20	7	saying	the herdsmen of Gerar	named	named the herdsmen of Gerar in th
 GEN.26.20	10	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֤א	שֵֽׁם הַבְּאֵר֙ עֵ֔שֶׂק כִּ֥י הִֽתְעַשְּׂק֖וּ עִמּֽוֹ
 GEN.26.21	7	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֥א	שְׁמָ֖הּ שִׂטְנָֽה
 GEN.26.22	9	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֤א	שְׁמָהּ֙ רְחֹב֔וֹת וַיֹּ֗אמֶר כִּֽי עַתָּ֞ה הִרְחִ֧יב יְהוָ֛ה לָ֖/נוּ
-GEN.26.22	12	said	Isaac	carried	carried Isaac (after the speech word) at GEN.26.18	וַיֹּ֗אמֶר	כִּֽי עַתָּ֞ה הִרְחִ֧יב יְהוָ֛ה לָ֖/נוּ וּפָרִ֥ינוּ בָאָֽרֶץ
+GEN.26.22	12	said	Isaac	named	named Isaac from GEN.26.18; unbroken singular subject naming the wells through GEN.26.20-22	וַיֹּ֗אמֶר	כִּֽי עַתָּ֞ה הִרְחִ֧יב יְהוָ֛ה לָ֖/נוּ וּפָרִ֥ינוּ בָאָֽרֶץ
 GEN.26.24	6	said	Abraham	explicit	explicit Abraham (after the speech word) at GEN.26.24	וַיֹּ֕אמֶר	אָנֹכִ֕י אֱלֹהֵ֖י אַבְרָהָ֣ם אָבִ֑יךָ אַל תִּירָא֙ כִּֽי אִתְּךָ֣
 GEN.26.25	4	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָא֙	בְּשֵׁ֣ם יְהוָ֔ה וַיֶּט שָׁ֖ם אָהֳל֑וֹ וַיִּכְרוּ שָׁ֥ם עַבְדֵי
 GEN.26.27	1	said	Isaac	explicit	explicit Isaac (after the speech word) at GEN.26.27	וַיֹּ֤אמֶר	אֲלֵהֶם֙ יִצְחָ֔ק מַדּ֖וּעַ בָּאתֶ֣ם אֵלָ֑י וְאַתֶּם֙ שְׂנֵאתֶ֣ם אֹתִ֔י
-GEN.26.28	1	said	Isaac	carried	carried Isaac (after the speech word) at GEN.26.25	וַיֹּאמְר֗וּ	רָא֣וֹ רָאִינוּ֮ כִּֽי הָיָ֣ה יְהוָ֣ה עִמָּךְ֒ וַנֹּ֗אמֶר תְּהִ֨י
+GEN.26.28	1	said	Abimelech, Ahuzzath, and Phicol	named	named Abimelech, Ahuzzath, and Phicol from GEN.26.26; unbroken two-party dialogue replying to Isaac	וַיֹּאמְר֗וּ	רָא֣וֹ רָאִינוּ֮ כִּֽי הָיָ֣ה יְהוָ֣ה עִמָּךְ֒ וַנֹּ֗אמֶר תְּהִ֨י
 GEN.26.28	8	said	Isaac	carried	carried Isaac (after the speech word) at GEN.26.25	וַנֹּ֗אמֶר	תְּהִ֨י נָ֥א אָלָ֛ה בֵּינוֹתֵ֖ינוּ בֵּינֵ֣ינוּ וּבֵינֶ֑ךָ וְנִכְרְתָ֥ה בְרִ֖ית
 GEN.26.32	14	said	Isaac's servants	named	named Isaac's servants in this verse. This word has no subject noun.	וַיֹּ֥אמְרוּ	ל֖/וֹ מָצָ֥אנוּ מָֽיִם
 GEN.26.33	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֥א	אֹתָ֖הּ שִׁבְעָ֑ה עַל כֵּ֤ן שֵׁם הָעִיר֙ בְּאֵ֣ר שֶׁ֔בַע
 GEN.27.1	8	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַיִּקְרָ֞א	אֶת עֵשָׂ֣ו בְּנ֣וֹ הַגָּדֹ֗ל וַיֹּ֤אמֶר אֵלָיו֙ בְּנִ֔י וַיֹּ֥אמֶר
 GEN.27.1	13	said	Isaac	named	named Isaac in this verse. This word has no subject noun.	וַיֹּ֤אמֶר	אֵלָיו֙ בְּנִ֔י וַיֹּ֥אמֶר אֵלָ֖יו הִנֵּֽנִי
 GEN.27.1	16	said	Esau	named	named Esau in this verse. This word has no subject noun.	וַיֹּ֥אמֶר	אֵלָ֖יו הִנֵּֽנִי
-GEN.27.2	1	said	Isaac	carried	carried Isaac (after the speech word) at GEN.27.1	וַיֹּ֕אמֶר	הִנֵּה נָ֖א זָקַ֑נְתִּי לֹ֥א יָדַ֖עְתִּי י֥וֹם מוֹתִֽי
+GEN.27.2	1	said	Isaac	named	named Isaac from GEN.27.1; unbroken two-party dialogue with Esau	וַיֹּ֕אמֶר	הִנֵּה נָ֖א זָקַ֑נְתִּי לֹ֥א יָדַ֖עְתִּי י֥וֹם מוֹתִֽי
 GEN.27.5	3	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	בְּדַבֵּ֣ר	יִצְחָ֔ק אֶל עֵשָׂ֖ו בְּנ֑וֹ וַיֵּ֤לֶךְ עֵשָׂו֙ הַשָּׂדֶ֔ה לָצ֥וּד
 GEN.27.6	2	said	Rebekah	explicit	explicit Rebekah (before the verb) at GEN.27.6	אָֽמְרָ֔ה	אֶל יַעֲקֹ֥ב בְּנָ֖הּ לֵאמֹ֑ר הִנֵּ֤ה שָׁמַ֙עְתִּי֙ אֶת אָבִ֔יךָ
 GEN.27.6	6	saying	Rebekah	named	named Rebekah in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	הִנֵּ֤ה שָׁמַ֙עְתִּי֙ אֶת אָבִ֔יךָ מְדַבֵּ֛ר אֶל עֵשָׂ֥ו אָחִ֖יךָ
@@ -382,7 +382,7 @@ GEN.27.6	15	saying	Isaac	named	Rowley English check 2026-12-10: Rebekah quoting 
 GEN.27.8	7	commanded		not-quotation	not a quotation; according to what I command you. The words are in the next verse. No words are written on this verb	מְצַוָּ֥ה	אֹתָֽךְ
 GEN.27.11	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.27.11	וַיֹּ֣אמֶר	יַעֲקֹ֔ב אֶל רִבְקָ֖ה אִמּ֑וֹ הֵ֣ן עֵשָׂ֤ו אָחִי֙ אִ֣ישׁ
 GEN.27.13	1	said	his mother	explicit	explicit his mother (after the speech word) at GEN.27.13	וַתֹּ֤אמֶר	ל/וֹ֙ אִמּ֔וֹ עָלַ֥י קִלְלָתְךָ֖ בְּנִ֑י אַ֛ךְ שְׁמַ֥ע בְּקֹלִ֖י
-GEN.27.18	4	said	Jacob	carried	carried Jacob (after the speech word) at GEN.27.11	וַיֹּ֣אמֶר	אָבִ֑י וַיֹּ֣אמֶר הִנֶּ֔נִּי מִ֥י אַתָּ֖ה בְּנִֽי
+GEN.27.18	4	said	Jacob	named	named Jacob from GEN.27.17; unbroken narrative subject addressing his father	וַיֹּ֣אמֶר	אָבִ֑י וַיֹּ֣אמֶר הִנֶּ֔נִּי מִ֥י אַתָּ֖ה בְּנִֽי
 GEN.27.18	6	said	his father	named	named his father in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	הִנֶּ֔נִּי מִ֥י אַתָּ֖ה בְּנִֽי
 GEN.27.19	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.27.19	וַיֹּ֨אמֶר	יַעֲקֹ֜ב אֶל אָבִ֗יו אָנֹכִי֙ עֵשָׂ֣ו בְּכֹרֶ֔ךָ עָשִׂ֕יתִי כַּאֲשֶׁ֥ר
 GEN.27.19	10	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבַּ֖רְתָּ	אֵלָ֑י קֽוּם נָ֣א שְׁבָ֗ה וְאָכְלָה֙ מִצֵּידִ֔י בַּעֲב֖וּר תְּבָרֲכַ֥נִּי
@@ -391,19 +391,19 @@ GEN.27.20	10	said	his son	named	named his son in this verse. This word has no su
 GEN.27.21	1	said	Isaac	explicit	explicit Isaac (after the speech word) at GEN.27.21	וַיֹּ֤אמֶר	יִצְחָק֙ אֶֽל יַעֲקֹ֔ב גְּשָׁה נָּ֥א וַאֲמֻֽשְׁךָ֖ בְּנִ֑י הַֽאַתָּ֥ה
 GEN.27.22	7	said	voice	explicit	explicit voice (after the speech word) at GEN.27.22	וַיֹּ֗אמֶר	הַקֹּל֙ ק֣וֹל יַעֲקֹ֔ב וְהַיָּדַ֖יִם יְדֵ֥י עֵשָֽׂו
 GEN.27.24	1	said	Esau	explicit	explicit Esau (after the speech word) at GEN.27.24	וַיֹּ֕אמֶר	אַתָּ֥ה זֶ֖ה בְּנִ֣י עֵשָׂ֑ו וַיֹּ֖אמֶר אָֽנִי
-GEN.27.24	6	said	Esau	carried	carried Esau (after the speech word) at GEN.27.24	וַיֹּ֖אמֶר	אָֽנִי
-GEN.27.25	1	said	Esau	carried	carried Esau (after the speech word) at GEN.27.24	וַיֹּ֗אמֶר	הַגִּ֤שָׁה לִּ/י֙ וְאֹֽכְלָה֙ מִצֵּ֣יד בְּנִ֔י לְמַ֥עַן תְּבָֽרֶכְךָ֖ נַפְשִׁ֑י
+GEN.27.24	6	said	Jacob	named	named Jacob from GEN.27.22; unbroken two-party dialogue replying to Isaac	וַיֹּ֖אמֶר	אָֽנִי
+GEN.27.25	1	said	Isaac	named	named Isaac from GEN.27.22; unbroken two-party dialogue with Jacob	וַיֹּ֗אמֶר	הַגִּ֤שָׁה לִּ/י֙ וְאֹֽכְלָה֙ מִצֵּ֣יד בְּנִ֔י לְמַ֥עַן תְּבָֽרֶכְךָ֖ נַפְשִׁ֑י
 GEN.27.26	1	said	Isaac	explicit	explicit Isaac (after the speech word) at GEN.27.26	וַיֹּ֥אמֶר	אֵלָ֖יו יִצְחָ֣ק אָבִ֑יו גְּשָׁה נָּ֥א וּשְׁקָה לִּ֖/י בְּנִֽי
-GEN.27.27	9	said	Isaac	carried	carried Isaac (after the speech word) at GEN.27.26	וַיֹּ֗אמֶר	רְאֵה֙ רֵ֣יחַ בְּנִ֔י כְּרֵ֣יחַ שָׂדֶ֔ה אֲשֶׁ֥ר בֵּרֲכ֖וֹ יְהוָֽה
+GEN.27.27	9	said	Isaac	named	named Isaac from GEN.27.26; unbroken two-party blessing scene with Jacob	וַיֹּ֗אמֶר	רְאֵה֙ רֵ֣יחַ בְּנִ֔י כְּרֵ֣יחַ שָׂדֶ֔ה אֲשֶׁ֥ר בֵּרֲכ֖וֹ יְהוָֽה
 GEN.27.31	7	said	Esau	named	named Esau in the clause just before. This word has no subject noun.	וַיֹּ֣אמֶר	לְאָבִ֗יו יָקֻ֤ם אָבִי֙ וְיֹאכַל֙ מִצֵּ֣יד בְּנ֔וֹ בַּעֲב֖וּר תְּבָרֲכַ֥נִּי
 GEN.27.32	1	said	Isaac	explicit	explicit Isaac (after the speech word) at GEN.27.32	וַיֹּ֥אמֶר	ל֛/וֹ יִצְחָ֥ק אָבִ֖יו מִי אָ֑תָּה וַיֹּ֕אמֶר אֲנִ֛י בִּנְךָ֥
 GEN.27.32	7	said	Esau	explicit	explicit Esau (after the speech word) at GEN.27.32	וַיֹּ֕אמֶר	אֲנִ֛י בִּנְךָ֥ בְכֹֽרְךָ֖ עֵשָֽׂו
 GEN.27.33	7	said	Isaac	named	named Isaac in this verse. This word has no subject noun.	וַיֹּ֡אמֶר	מִֽי אֵפ֡וֹא ה֣וּא הַצָּֽד צַיִד֩ וַיָּ֨בֵא לִ֜/י וָאֹכַ֥ל
 GEN.27.34	12	said	Esau	named	named Esau in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	לְאָבִ֔יו בָּרֲכֵ֥נִי גַם אָ֖נִי אָבִֽי
-GEN.27.35	1	said	Isaac	carried	carried Isaac (after the speech word) at GEN.27.33	וַיֹּ֕אמֶר	בָּ֥א אָחִ֖יךָ בְּמִרְמָ֑ה וַיִּקַּ֖ח בִּרְכָתֶֽךָ
-GEN.27.36	1	said	Isaac	carried	carried Isaac (after the speech word) at GEN.27.33	וַיֹּ֡אמֶר	הֲכִי֩ קָרָ֨א שְׁמ֜וֹ יַעֲקֹ֗ב וַֽיַּעְקְבֵ֙נִי֙ זֶ֣ה פַעֲמַ֔יִם אֶת
+GEN.27.35	1	said	Isaac	named	named Isaac from GEN.27.33; unbroken two-party dialogue replying to Esau	וַיֹּ֕אמֶר	בָּ֥א אָחִ֖יךָ בְּמִרְמָ֑ה וַיִּקַּ֖ח בִּרְכָתֶֽךָ
+GEN.27.36	1	said	Esau	named	named Esau from GEN.27.34; unbroken two-party dialogue replying to Isaac	וַיֹּ֡אמֶר	הֲכִי֩ קָרָ֨א שְׁמ֜וֹ יַעֲקֹ֗ב וַֽיַּעְקְבֵ֙נִי֙ זֶ֣ה פַעֲמַ֔יִם אֶת
 GEN.27.36	3	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרָ֨א	שְׁמ֜וֹ יַעֲקֹ֗ב וַֽיַּעְקְבֵ֙נִי֙ זֶ֣ה פַעֲמַ֔יִם אֶת בְּכֹרָתִ֣י לָקָ֔ח
-GEN.27.36	16	said	Isaac	carried	carried Isaac (after the speech word) at GEN.27.33	וַיֹּאמַ֕ר	הֲלֹא אָצַ֥לְתָּ לִּ֖/י בְּרָכָֽה
+GEN.27.36	16	said	Esau	named	named Esau from GEN.27.34; same-speaker continuation addressing Isaac in GEN.27.36	וַיֹּאמַ֕ר	הֲלֹא אָצַ֥לְתָּ לִּ֖/י בְּרָכָֽה
 GEN.27.37	1	answered	Isaac	explicit	explicit Isaac (after the speech word) at GEN.27.37	וַיַּ֨עַן	יִצְחָ֜ק וַיֹּ֣אמֶר לְעֵשָׂ֗ו הֵ֣ן גְּבִ֞יר שַׂמְתִּ֥יו לָ/ךְ֙ וְאֶת
 GEN.27.37	3	said	Isaac	named	named Isaac in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	לְעֵשָׂ֗ו הֵ֣ן גְּבִ֞יר שַׂמְתִּ֥יו לָ/ךְ֙ וְאֶת כָּל אֶחָ֗יו
 GEN.27.38	1	said	Esau	explicit	explicit Esau (after the speech word) at GEN.27.38	וַיֹּ֨אמֶר	עֵשָׂ֜ו אֶל אָבִ֗יו הַֽבְרָכָ֨ה אַחַ֤ת הִֽוא לְ/ךָ֙ אָבִ֔י
@@ -426,11 +426,11 @@ GEN.28.19	1	called		not-quotation	not a quotation; the verb names or labels. A n
 GEN.28.20	4	saying	Jacob	named	named Jacob in this verse; Jacob vowed a vow, saying. This word has no subject noun.	לֵאמֹ֑ר	אִם יִהְיֶ֨ה אֱלֹהִ֜ים עִמָּדִ֗י וּשְׁמָרַ֙נִי֙ בַּדֶּ֤רֶךְ הַזֶּה֙ אֲשֶׁ֣ר
 GEN.29.4	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.29.4	וַיֹּ֤אמֶר	לָ/הֶם֙ יַעֲקֹ֔ב אַחַ֖י מֵאַ֣יִן אַתֶּ֑ם וַיֹּ֣אמְר֔וּ מֵחָרָ֖ן אֲנָֽחְנוּ
 GEN.29.4	7	said	flock	carried	carried flock (before the verb) at GEN.29.3	וַיֹּ֣אמְר֔וּ	מֵחָרָ֖ן אֲנָֽחְנוּ
-GEN.29.5	1	said	Jacob	carried	carried Jacob (after the speech word) at GEN.29.4	וַיֹּ֣אמֶר	לָ/הֶ֔ם הַיְדַעְתֶּ֖ם אֶת לָבָ֣ן בֶּן נָח֑וֹר וַיֹּאמְר֖וּ יָדָֽעְנוּ
+GEN.29.5	1	said	Jacob	named	named Jacob from GEN.29.4; unbroken singular speaker in two-party dialogue at the well	וַיֹּ֣אמֶר	לָ/הֶ֔ם הַיְדַעְתֶּ֖ם אֶת לָבָ֣ן בֶּן נָח֑וֹר וַיֹּאמְר֖וּ יָדָֽעְנוּ
 GEN.29.5	8	said	flock	carried	carried flock (before the verb) at GEN.29.3	וַיֹּאמְר֖וּ	יָדָֽעְנוּ
 GEN.29.6	1	said	peace	explicit	explicit peace (after the speech word) at GEN.29.6	וַיֹּ֥אמֶר	לָ/הֶ֖ם הֲשָׁל֣וֹם ל֑/וֹ וַיֹּאמְר֣וּ שָׁל֔וֹם וְהִנֵּה֙ רָחֵ֣ל בִּתּ֔וֹ
 GEN.29.6	5	said	flock	carried	carried flock (before the verb) at GEN.29.3	וַיֹּאמְר֣וּ	שָׁל֔וֹם וְהִנֵּה֙ רָחֵ֣ל בִּתּ֔וֹ בָּאָ֖ה עִם הַצֹּֽאן
-GEN.29.7	1	said	peace	carried	carried peace (after the speech word) at GEN.29.6	וַיֹּ֗אמֶר	הֵ֥ן עוֹד֙ הַיּ֣וֹם גָּד֔וֹל לֹא עֵ֖ת הֵאָסֵ֣ף הַמִּקְנֶ֑ה
+GEN.29.7	1	said	Jacob	named	named Jacob from GEN.29.4; unbroken singular speaker in two-party dialogue at the well	וַיֹּ֗אמֶר	הֵ֥ן עוֹד֙ הַיּ֣וֹם גָּד֔וֹל לֹא עֵ֖ת הֵאָסֵ֣ף הַמִּקְנֶ֑ה
 GEN.29.8	1	said	flock	carried	carried flock (before the verb) at GEN.29.3	וַיֹּאמְרוּ֮	לֹ֣א נוּכַל֒ עַ֣ד אֲשֶׁ֤ר יֵאָֽסְפוּ֙ כָּל הָ֣עֲדָרִ֔ים וְגָֽלֲלוּ֙
 GEN.29.9	2	spoke		not-quotation	not a quotation; while he was speaking. No words of a speech are written on this verb.	מְדַבֵּ֣ר	עִמָּ֑ם וְרָחֵ֣ל בָּ֗אָה עִם הַצֹּאן֙ אֲשֶׁ֣ר לְאָבִ֔יהָ כִּ֥י
 GEN.29.14	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.29.14	וַיֹּ֤אמֶר	ל/וֹ֙ לָבָ֔ן אַ֛ךְ עַצְמִ֥י וּבְשָׂרִ֖י אָ֑תָּה וַיֵּ֥שֶׁב עִמּ֖וֹ
@@ -438,19 +438,19 @@ GEN.29.15	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.29
 GEN.29.18	5	said	Jacob	named	named Jacob in this verse. This word has no subject noun.	וַיֹּ֗אמֶר	אֶֽעֱבָדְךָ֙ שֶׁ֣בַע שָׁנִ֔ים בְּרָחֵ֥ל בִּתְּךָ֖ הַקְּטַנָּֽה
 GEN.29.19	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.29.19	וַיֹּ֣אמֶר	לָבָ֗ן ט֚וֹב תִּתִּ֣י אֹתָ֣הּ לָ֔/ךְ מִתִּתִּ֥י אֹתָ֖הּ לְאִ֣ישׁ
 GEN.29.21	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.29.21	וַיֹּ֨אמֶר	יַעֲקֹ֤ב אֶל לָבָן֙ הָבָ֣ה אֶת אִשְׁתִּ֔י כִּ֥י מָלְא֖וּ
-GEN.29.25	6	said	Laban	carried	carried Laban (after the speech word) at GEN.29.24	וַיֹּ֣אמֶר	אֶל לָבָ֗ן מַה זֹּאת֙ עָשִׂ֣יתָ לִּ֔/י הֲלֹ֤א בְרָחֵל֙
+GEN.29.25	6	said	Jacob	named	named Jacob from GEN.29.21; unbroken narrative subject confronting Laban	וַיֹּ֣אמֶר	אֶל לָבָ֗ן מַה זֹּאת֙ עָשִׂ֣יתָ לִּ֔/י הֲלֹ֤א בְרָחֵל֙
 GEN.29.26	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.29.26	וַיֹּ֣אמֶר	לָבָ֔ן לֹא יֵעָשֶׂ֥ה כֵ֖ן בִּמְקוֹמֵ֑נוּ לָתֵ֥ת הַצְּעִירָ֖ה לִפְנֵ֥י
 GEN.29.32	5	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֥א	שְׁמ֖וֹ רְאוּבֵ֑ן כִּ֣י אָֽמְרָ֗ה כִּֽי רָאָ֤ה יְהוָה֙ בְּעָנְיִ֔י
 GEN.29.32	9	said	Reuben	explicit	explicit Reuben (before the verb) at GEN.29.32	אָֽמְרָ֗ה	כִּֽי רָאָ֤ה יְהוָה֙ בְּעָנְיִ֔י כִּ֥י עַתָּ֖ה יֶאֱהָבַ֥נִי אִישִֽׁי
-GEN.29.33	5	said	Reuben	carried	carried Reuben (before the verb) at GEN.29.32	וַתֹּ֗אמֶר	כִּֽי שָׁמַ֤ע יְהוָה֙ כִּֽי שְׂנוּאָ֣ה אָנֹ֔כִי וַיִּתֶּן לִ֖/י
+GEN.29.33	5	said	Leah	named	named Leah from GEN.29.32; unbroken childbirth sequence in GEN.29.32-34	וַתֹּ֗אמֶר	כִּֽי שָׁמַ֤ע יְהוָה֙ כִּֽי שְׂנוּאָ֣ה אָנֹ֔כִי וַיִּתֶּן לִ֖/י
 GEN.29.33	17	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֥א	שְׁמ֖וֹ שִׁמְעֽוֹן
-GEN.29.34	5	said	Reuben	carried	carried Reuben (before the verb) at GEN.29.32	וַתֹּ֗אמֶר	עַתָּ֤ה הַפַּ֙עַם֙ יִלָּוֶ֤ה אִישִׁי֙ אֵלַ֔י כִּֽי יָלַ֥דְתִּי ל֖/וֹ
+GEN.29.34	5	said	Leah	named	named Leah from GEN.29.32; unbroken childbirth sequence in GEN.29.32-34	וַתֹּ֗אמֶר	עַתָּ֤ה הַפַּ֙עַם֙ יִלָּוֶ֤ה אִישִׁי֙ אֵלַ֔י כִּֽי יָלַ֥דְתִּי ל֖/וֹ
 GEN.29.34	18	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרָֽא	שְׁמ֖וֹ לֵוִֽי
 GEN.29.35	5	said	beat	explicit	explicit beat (after the speech word) at GEN.29.35	וַתֹּ֙אמֶר֙	הַפַּ֙עַם֙ אוֹדֶ֣ה אֶת יְהוָ֔ה עַל כֵּ֛ן קָרְאָ֥ה שְׁמ֖וֹ
 GEN.29.35	12	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרְאָ֥ה	שְׁמ֖וֹ יְהוּדָ֑ה וַֽתַּעֲמֹ֖ד מִלֶּֽדֶת
 GEN.30.1	10	said	Rachel	named	named Rachel in this verse. This word has no subject noun.	וַתֹּ֤אמֶר	אֶֽל יַעֲקֹב֙ הָֽבָה לִּ֣/י בָנִ֔ים וְאִם אַ֖יִן מֵתָ֥ה
 GEN.30.2	5	said	God	explicit	explicit God (after the speech word) at GEN.30.2	וַיֹּ֗אמֶר	הֲתַ֤חַת אֱלֹהִים֙ אָנֹ֔כִי אֲשֶׁר מָנַ֥ע מִמֵּ֖ךְ פְּרִי בָֽטֶן
-GEN.30.3	1	said	Rachel	carried	carried Rachel (after the speech word) at GEN.30.1	וַתֹּ֕אמֶר	הִנֵּ֛ה אֲמָתִ֥י בִלְהָ֖ה בֹּ֣א אֵלֶ֑יהָ וְתֵלֵד֙ עַל בִּרְכַּ֔י
+GEN.30.3	1	said	Rachel	named	named Rachel from GEN.30.1; unbroken two-party dialogue replying to Jacob	וַתֹּ֕אמֶר	הִנֵּ֛ה אֲמָתִ֥י בִלְהָ֖ה בֹּ֣א אֵלֶ֑יהָ וְתֵלֵד֙ עַל בִּרְכַּ֔י
 GEN.30.6	1	said	Rachel	explicit	explicit Rachel (after the speech word) at GEN.30.6	וַתֹּ֤אמֶר	רָחֵל֙ דָּנַ֣נִּי אֱלֹהִ֔ים וְגַם֙ שָׁמַ֣ע בְּקֹלִ֔י וַיִּתֶּן לִ֖/י
 GEN.30.6	13	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרְאָ֥ה	שְׁמ֖וֹ דָּֽן
 GEN.30.8	1	said	Rachel	explicit	explicit Rachel (after the speech word) at GEN.30.8	וַתֹּ֣אמֶר	רָחֵ֗ל נַפְתּוּלֵ֨י אֱלֹהִ֧ים נִפְתַּ֛לְתִּי עִם אֲחֹתִ֖י גַּם יָכֹ֑לְתִּי
@@ -470,12 +470,12 @@ GEN.30.20	16	called		not-quotation	not a quotation; the verb names or labels. A 
 GEN.30.21	4	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֥א	אֶת שְׁמָ֖הּ דִּינָֽה
 GEN.30.23	4	said	Rachel	named	named Rachel in the clause just before. This word has no subject noun.	וַתֹּ֕אמֶר	אָסַ֥ף אֱלֹהִ֖ים אֶת חֶרְפָּתִֽי
 GEN.30.24	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֧א	אֶת שְׁמ֛וֹ יוֹסֵ֖ף לֵאמֹ֑ר יֹסֵ֧ף יְהוָ֛ה לִ֖/י בֵּ֥ן
-GEN.30.24	5	saying	God	carried	carried God (after the speech word) at GEN.30.23	לֵאמֹ֑ר	יֹסֵ֧ף יְהוָ֛ה לִ֖/י בֵּ֥ן אַחֵֽר
+GEN.30.24	5	saying	Rachel	named	named Rachel from GEN.30.22; unbroken childbirth continuation from GEN.30.23	לֵאמֹ֑ר	יֹסֵ֧ף יְהוָ֛ה לִ֖/י בֵּ֥ן אַחֵֽר
 GEN.30.25	7	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.30.25	וַיֹּ֤אמֶר	יַעֲקֹב֙ אֶל לָבָ֔ן שַׁלְּחֵ֙נִי֙ וְאֵ֣לְכָ֔ה אֶל מְקוֹמִ֖י וּלְאַרְצִֽי
 GEN.30.27	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.30.27	וַיֹּ֤אמֶר	אֵלָיו֙ לָבָ֔ן אִם נָ֛א מָצָ֥אתִי חֵ֖ן בְּעֵינֶ֑יךָ נִחַ֕שְׁתִּי
 GEN.30.28	1	said	Laban	named	named Laban in the clause just before. This word has no subject noun.	וַיֹּאמַ֑ר	נָקְבָ֧ה שְׂכָרְךָ֛ עָלַ֖י וְאֶתֵּֽנָה
-GEN.30.29	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.30.27	וַיֹּ֣אמֶר	אֵלָ֔יו אַתָּ֣ה יָדַ֔עְתָּ אֵ֖ת אֲשֶׁ֣ר עֲבַדְתִּ֑יךָ וְאֵ֛ת אֲשֶׁר
-GEN.30.31	1	said	YHWH	carried	carried YHWH (after the speech word) at GEN.30.30	וַיֹּ֖אמֶר	מָ֣ה אֶתֶּן לָ֑/ךְ וַיֹּ֤אמֶר יַעֲקֹב֙ לֹא תִתֶּן לִ֣/י
+GEN.30.29	1	said	Jacob	named	named Jacob from GEN.30.25; unbroken two-party dialogue replying to Laban	וַיֹּ֣אמֶר	אֵלָ֔יו אַתָּ֣ה יָדַ֔עְתָּ אֵ֖ת אֲשֶׁ֣ר עֲבַדְתִּ֑יךָ וְאֵ֛ת אֲשֶׁר
+GEN.30.31	1	said	Laban	named	named Laban from GEN.30.27; unbroken two-party dialogue with Jacob	וַיֹּ֖אמֶר	מָ֣ה אֶתֶּן לָ֑/ךְ וַיֹּ֤אמֶר יַעֲקֹב֙ לֹא תִתֶּן לִ֣/י
 GEN.30.31	5	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.30.31	וַיֹּ֤אמֶר	יַעֲקֹב֙ לֹא תִתֶּן לִ֣/י מְא֔וּמָה אִם תַּֽעֲשֶׂה לִּ/י֙
 GEN.30.33	1	answered		not-quotation	not a quotation; the verb answers for or against, as a witness. It does not introduce a quotation	וְעָֽנְתָה	בִּ֤/י צִדְקָתִי֙ בְּי֣וֹם מָחָ֔ר כִּֽי תָב֥וֹא עַל שְׂכָרִ֖י
 GEN.30.34	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.30.34	וַיֹּ֥אמֶר	לָבָ֖ן הֵ֑ן ל֖וּ יְהִ֥י כִדְבָרֶֽךָ
@@ -500,7 +500,7 @@ GEN.31.29	15	spoke		not-quotation	not a quotation; while he was speaking. No wor
 GEN.31.31	1	answered	Jacob	explicit	explicit Jacob (after the speech word) at GEN.31.31	וַיַּ֥עַן	יַעֲקֹ֖ב וַיֹּ֣אמֶר לְלָבָ֑ן כִּ֣י יָרֵ֔אתִי כִּ֣י אָמַ֔רְתִּי פֶּן
 GEN.31.31	3	said	Jacob	named	named Jacob in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	לְלָבָ֑ן כִּ֣י יָרֵ֔אתִי כִּ֣י אָמַ֔רְתִּי פֶּן תִּגְזֹ֥ל אֶת
 GEN.31.31	8	said	Jacob	carried	carried Jacob (after the speech word) at GEN.31.31	אָמַ֔רְתִּי	פֶּן תִּגְזֹ֥ל אֶת בְּנוֹתֶ֖יךָ מֵעִמִּֽי
-GEN.31.35	1	said	Rachel	carried	carried Rachel (before the verb) at GEN.31.34	וַתֹּ֣אמֶר	אֶל אָבִ֗יהָ אַל יִ֙חַר֙ בְּעֵינֵ֣י אֲדֹנִ֔י כִּ֣י ל֤וֹא
+GEN.31.35	1	said	Rachel	named	named Rachel from GEN.31.34; unbroken narrative scene addressing her father Laban	וַתֹּ֣אמֶר	אֶל אָבִ֗יהָ אַל יִ֙חַר֙ בְּעֵינֵ֣י אֲדֹנִ֔י כִּ֣י ל֤וֹא
 GEN.31.36	5	answered	Jacob	explicit	explicit Jacob (after the speech word) at GEN.31.36	וַיַּ֤עַן	יַעֲקֹב֙ וַיֹּ֣אמֶר לְלָבָ֔ן מַה פִּשְׁעִי֙ מַ֣ה חַטָּאתִ֔י כִּ֥י
 GEN.31.36	7	said	Jacob	named	named Jacob in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	לְלָבָ֔ן מַה פִּשְׁעִי֙ מַ֣ה חַטָּאתִ֔י כִּ֥י דָלַ֖קְתָּ אַחֲרָֽי
 GEN.31.43	1	answered	Laban	explicit	explicit Laban (after the speech word) at GEN.31.43	וַיַּ֨עַן	לָבָ֜ן וַיֹּ֣אמֶר אֶֽל יַעֲקֹ֗ב הַבָּנ֨וֹת בְּנֹתַ֜י וְהַבָּנִ֤ים בָּנַי֙
@@ -510,13 +510,13 @@ GEN.31.47	1	called	Laban	explicit	explicit Laban (after the speech word) at GEN.
 GEN.31.47	7	called	Galeed	explicit	explicit Galeed (after the speech word) at GEN.31.47	קָ֥רָא	ל֖/וֹ גַּלְעֵֽד
 GEN.31.48	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.31.48	וַיֹּ֣אמֶר	לָבָ֔ן הַגַּ֨ל הַזֶּ֥ה עֵ֛ד בֵּינִ֥י וּבֵינְךָ֖ הַיּ֑וֹם עַל
 GEN.31.48	11	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרָֽא	שְׁמ֖וֹ גַּלְעֵֽד
-GEN.31.49	3	said	Laban	carried	carried Laban (after the speech word) at GEN.31.48	אָמַ֔ר	יִ֥צֶף יְהוָ֖ה בֵּינִ֣י וּבֵינֶ֑ךָ כִּ֥י נִסָּתֵ֖ר אִ֥ישׁ מֵרֵעֵֽהוּ
+GEN.31.49	3	said	Laban	named	named Laban from GEN.31.48; unbroken same-speaker continuation in GEN.31.48-50	אָמַ֔ר	יִ֥צֶף יְהוָ֖ה בֵּינִ֣י וּבֵינֶ֑ךָ כִּ֥י נִסָּתֵ֖ר אִ֥ישׁ מֵרֵעֵֽהוּ
 GEN.31.51	1	said	Laban	explicit	explicit Laban (after the speech word) at GEN.31.51	וַיֹּ֥אמֶר	לָבָ֖ן לְיַעֲקֹ֑ב הִנֵּ֣ה הַגַּ֣ל הַזֶּ֗ה וְהִנֵּה֙ הַמַצֵּבָ֔ה אֲשֶׁ֥ר
 GEN.31.54	5	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַיִּקְרָ֥א	לְאֶחָ֖יו לֶאֱכָל לָ֑חֶם וַיֹּ֣אכְלוּ לֶ֔חֶם וַיָּלִ֖ינוּ בָּהָֽר
 GEN.32.2	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.32.2	וַיֹּ֤אמֶר	יַעֲקֹב֙ כַּאֲשֶׁ֣ר רָאָ֔ם מַחֲנֵ֥ה אֱלֹהִ֖ים זֶ֑ה וַיִּקְרָ֛א שֵֽׁם
 GEN.32.2	8	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֛א	שֵֽׁם הַמָּק֥וֹם הַה֖וּא מַֽחֲנָֽיִם
 GEN.32.4	1	commanded	Jacob	named	named Jacob; Jacob sent messengers, from GEN.32.3, and he commanded them saying	וַיְצַ֤ו	אֹתָם֙ לֵאמֹ֔ר כֹּ֣ה תֹאמְר֔וּן לַֽאדֹנִ֖י לְעֵשָׂ֑ו כֹּ֤ה אָמַר֙
-GEN.32.4	3	saying	Jacob	carried	carried Jacob (after the speech word) at GEN.32.3	לֵאמֹ֔ר	כֹּ֣ה תֹאמְר֔וּן לַֽאדֹנִ֖י לְעֵשָׂ֑ו כֹּ֤ה אָמַר֙ עַבְדְּךָ֣ יַעֲקֹ֔ב
+GEN.32.4	3	saying	Jacob	named	named Jacob from GEN.32.3; saying continues w1 commanded in GEN.32.4	לֵאמֹ֔ר	כֹּ֣ה תֹאמְר֔וּן לַֽאדֹנִ֖י לְעֵשָׂ֑ו כֹּ֤ה אָמַר֙ עַבְדְּךָ֣ יַעֲקֹ֔ב
 GEN.32.4	5	said	God	carried	carried God (after the speech word) at GEN.32.1	תֹאמְר֔וּן	לַֽאדֹנִ֖י לְעֵשָׂ֑ו כֹּ֤ה אָמַר֙ עַבְדְּךָ֣ יַעֲקֹ֔ב עִם לָבָ֣ן
 GEN.32.4	9	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.32.4	אָמַר֙	עַבְדְּךָ֣ יַעֲקֹ֔ב עִם לָבָ֣ן גַּ֔רְתִּי וָאֵחַ֖ר עַד עָֽתָּה
 GEN.32.6	5	saying	the messengers	named	named the messengers in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹ֑ר	בָּ֤אנוּ אֶל אָחִ֙יךָ֙ אֶל עֵשָׂ֔ו וְגַם֙ הֹלֵ֣ךְ לִקְרָֽאתְךָ֔
@@ -524,16 +524,16 @@ GEN.32.8	1	said	Jacob	named	named Jacob in the clause just before. This word has
 GEN.32.9	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.32.9	וַיֹּאמֶר֮	יַעֲקֹב֒ אֱלֹהֵי֙ אָבִ֣י אַבְרָהָ֔ם וֵאלֹהֵ֖י אָבִ֣י יִצְחָ֑ק יְהוָ֞ה
 GEN.32.9	10	said	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	הָאֹמֵ֣ר	אֵלַ֗י שׁ֧וּב לְאַרְצְךָ֛ וּלְמוֹלַדְתְּךָ֖ וְאֵיטִ֥יבָה עִמָּֽךְ
 GEN.32.12	2	said	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	אָמַ֔רְתָּ	הֵיטֵ֥ב אֵיטִ֖יב עִמָּ֑ךְ וְשַׂמְתִּ֤י אֶֽת זַרְעֲךָ֙ כְּח֣וֹל הַיָּ֔ם
-GEN.32.16	7	said	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	וַ֤יֹּאמֶר	אֶל עֲבָדָיו֙ עִבְר֣וּ לְפָנַ֔י וְרֶ֣וַח תָּשִׂ֔ימוּ בֵּ֥ין עֵ֖דֶר
+GEN.32.16	7	said	Jacob	named	named Jacob from GEN.32.9; unbroken narrative subject instructing his servants	וַ֤יֹּאמֶר	אֶל עֲבָדָיו֙ עִבְר֣וּ לְפָנַ֔י וְרֶ֣וַח תָּשִׂ֔ימוּ בֵּ֥ין עֵ֖דֶר
 GEN.32.17	1	commanded	Jacob	named	Rowley English check 2026-12-10: Jacob commanding first servant	וַיְצַ֥ו	אֶת הָרִאשׁ֖וֹן לֵאמֹ֑ר כִּ֣י יִֽפְגָּשְׁךָ֞ עֵשָׂ֣ו אָחִ֗י וִשְׁאֵֽלְךָ֙
-GEN.32.17	4	saying	Jacob	carried	carried Jacob (after the speech word) at GEN.32.9	לֵאמֹ֑ר	כִּ֣י יִֽפְגָּשְׁךָ֞ עֵשָׂ֣ו אָחִ֗י וִשְׁאֵֽלְךָ֙ לֵאמֹ֔ר לְמִי אַ֙תָּה֙
+GEN.32.17	4	saying	Jacob	named	named Jacob from GEN.32.9; saying continues w1 commanded in GEN.32.17	לֵאמֹ֑ר	כִּ֣י יִֽפְגָּשְׁךָ֞ עֵשָׂ֣ו אָחִ֗י וִשְׁאֵֽלְךָ֙ לֵאמֹ֔ר לְמִי אַ֙תָּה֙
 GEN.32.17	10	saying	Esau	carried	carried Esau (after the speech word) at GEN.32.17	לֵאמֹ֔ר	לְמִי אַ֙תָּה֙ וְאָ֣נָה תֵלֵ֔ךְ וּלְמִ֖י אֵ֥לֶּה לְפָנֶֽיךָ
 GEN.32.18	1	said	Esau	carried	carried Esau (after the speech word) at GEN.32.17	וְאָֽמַרְתָּ֙	לְעַבְדְּךָ֣ לְיַעֲקֹ֔ב מִנְחָ֥ה הִוא֙ שְׁלוּחָ֔ה לַֽאדֹנִ֖י לְעֵשָׂ֑ו וְהִנֵּ֥ה
 GEN.32.19	1	commanded	Jacob	named	Rowley English check 2026-12-10: Jacob commanding second and third	וַיְצַ֞ו	גַּ֣ם אֶת הַשֵּׁנִ֗י גַּ֚ם אֶת הַשְּׁלִישִׁ֔י גַּ֚ם אֶת
-GEN.32.19	14	saying	Esau	carried	carried Esau (after the speech word) at GEN.32.17	לֵאמֹ֑ר	כַּדָּבָ֤ר הַזֶּה֙ תְּדַבְּר֣וּן אֶל עֵשָׂ֔ו בְּמֹצַאֲכֶ֖ם אֹתֽוֹ
+GEN.32.19	14	saying	Jacob	named	named Jacob from GEN.32.9; saying continues w1 commanded in GEN.32.19	לֵאמֹ֑ר	כַּדָּבָ֤ר הַזֶּה֙ תְּדַבְּר֣וּן אֶל עֵשָׂ֔ו בְּמֹצַאֲכֶ֖ם אֹתֽוֹ
 GEN.32.19	17	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	תְּדַבְּר֣וּן	אֶל עֵשָׂ֔ו בְּמֹצַאֲכֶ֖ם אֹתֽוֹ
 GEN.32.20	1	said	messenger	carried	carried messenger (after the speech word) at GEN.32.6	וַאֲמַרְתֶּ֕ם	גַּ֗ם הִנֵּ֛ה עַבְדְּךָ֥ יַעֲקֹ֖ב אַחֲרֵ֑ינוּ כִּֽי אָמַ֞ר אֲכַפְּרָ֣ה
-GEN.32.20	8	said	Esau	carried	carried Esau (after the speech word) at GEN.32.17	אָמַ֞ר	אֲכַפְּרָ֣ה פָנָ֗יו בַּמִּנְחָה֙ הַהֹלֶ֣כֶת לְפָנָ֔י וְאַחֲרֵי כֵן֙ אֶרְאֶ֣ה
+GEN.32.20	8	said	Jacob	named	named Jacob from GEN.32.9; unbroken narrative subject explaining his plan to appease Esau	אָמַ֞ר	אֲכַפְּרָ֣ה פָנָ֗יו בַּמִּנְחָה֙ הַהֹלֶ֣כֶת לְפָנָ֔י וְאַחֲרֵי כֵן֙ אֶרְאֶ֣ה
 GEN.32.26	1	said	the man	named	named the man from GEN.32.24; the written word is a man. This verb has no subject noun. He says let me go, for the dawn has risen	וַיֹּ֣אמֶר	שַׁלְּחֵ֔נִי כִּ֥י עָלָ֖ה הַשָּׁ֑חַר וַיֹּ֙אמֶר֙ לֹ֣א אֲשַֽׁלֵּחֲךָ֔ כִּ֖י
 GEN.32.26	6	said	Jacob	named	named Jacob from GEN.32.25; he says I will not let you go. Dawn is a noun inside the previous speech	וַיֹּ֙אמֶר֙	לֹ֣א אֲשַֽׁלֵּחֲךָ֔ כִּ֖י אִם בֵּרַכְתָּֽנִי
 GEN.32.27	1	said	the man	named	named the man from GEN.32.24; the written word is a man. He asks Jacob's name. This verb has no subject noun	וַיֹּ֥אמֶר	אֵלָ֖יו מַה שְּׁמֶ֑ךָ וַיֹּ֖אמֶר יַעֲקֹֽב
@@ -543,16 +543,16 @@ GEN.32.28	4	said		not-quotation	not a quotation; Jacob is the name being changed
 GEN.32.29	3	said	Jacob	explicit	explicit Jacob (before the verb) at GEN.32.29	וַיֹּ֙אמֶר֙	הַגִּֽידָה נָּ֣א שְׁמֶ֔ךָ וַיֹּ֕אמֶר לָ֥מָּה זֶּ֖ה תִּשְׁאַ֣ל לִשְׁמִ֑י
 GEN.32.29	7	said	the man	named	named the man from GEN.32.24; he answers Jacob. This verb has no subject noun	וַיֹּ֕אמֶר	לָ֥מָּה זֶּ֖ה תִּשְׁאַ֣ל לִשְׁמִ֑י וַיְבָ֥רֶךְ אֹת֖וֹ שָֽׁם
 GEN.32.30	1	called	Jacob	explicit	explicit Jacob (after the speech word) at GEN.32.30	וַיִּקְרָ֧א	יַעֲקֹ֛ב שֵׁ֥ם הַמָּק֖וֹם פְּנִיאֵ֑ל כִּֽי רָאִ֤יתִי אֱלֹהִים֙ פָּנִ֣ים
-GEN.33.5	9	said	Esau	carried	carried Esau (after the speech word) at GEN.33.4	וַיֹּ֖אמֶר	מִי אֵ֣לֶּה לָּ֑/ךְ וַיֹּאמַ֕ר הַיְלָדִ֕ים אֲשֶׁר חָנַ֥ן אֱלֹהִ֖ים
-GEN.33.5	13	said	Esau	carried	carried Esau (after the speech word) at GEN.33.4	וַיֹּאמַ֕ר	הַיְלָדִ֕ים אֲשֶׁר חָנַ֥ן אֱלֹהִ֖ים אֶת עַבְדֶּֽךָ
-GEN.33.8	1	said	Joseph	carried	carried Joseph (after the speech word) at GEN.33.7	וַיֹּ֕אמֶר	מִ֥י לְ/ךָ֛ כָּל הַמַּחֲנֶ֥ה הַזֶּ֖ה אֲשֶׁ֣ר פָּגָ֑שְׁתִּי וַיֹּ֕אמֶר
-GEN.33.8	9	said	Joseph	carried	carried Joseph (after the speech word) at GEN.33.7	וַיֹּ֕אמֶר	לִמְצֹא חֵ֖ן בְּעֵינֵ֥י אֲדֹנִֽי
+GEN.33.5	9	said	Esau	named	named Esau from GEN.33.4; unbroken two-party dialogue asking Jacob about his family	וַיֹּ֖אמֶר	מִי אֵ֣לֶּה לָּ֑/ךְ וַיֹּאמַ֕ר הַיְלָדִ֕ים אֲשֶׁר חָנַ֥ן אֱלֹהִ֖ים
+GEN.33.5	13	said	Jacob	named	named Jacob from GEN.33.1; unbroken two-party dialogue replying to Esau	וַיֹּאמַ֕ר	הַיְלָדִ֕ים אֲשֶׁר חָנַ֥ן אֱלֹהִ֖ים אֶת עַבְדֶּֽךָ
+GEN.33.8	1	said	Esau	named	named Esau from GEN.33.4; unbroken two-party dialogue with Jacob	וַיֹּ֕אמֶר	מִ֥י לְ/ךָ֛ כָּל הַמַּחֲנֶ֥ה הַזֶּ֖ה אֲשֶׁ֣ר פָּגָ֑שְׁתִּי וַיֹּ֕אמֶר
+GEN.33.8	9	said	Jacob	named	named Jacob from GEN.33.1; unbroken two-party dialogue replying to Esau	וַיֹּ֕אמֶר	לִמְצֹא חֵ֖ן בְּעֵינֵ֥י אֲדֹנִֽי
 GEN.33.9	1	said	Esau	explicit	explicit Esau (after the speech word) at GEN.33.9	וַיֹּ֥אמֶר	עֵשָׂ֖ו יֶשׁ לִ֣/י רָ֑ב אָחִ֕י יְהִ֥י לְ/ךָ֖ אֲשֶׁר
 GEN.33.10	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.33.10	וַיֹּ֣אמֶר	יַעֲקֹ֗ב אַל נָא֙ אִם נָ֨א מָצָ֤אתִי חֵן֙ בְּעֵינֶ֔יךָ
-GEN.33.12	1	said	Jacob	carried	carried Jacob (after the speech word) at GEN.33.10	וַיֹּ֖אמֶר	נִסְעָ֣ה וְנֵלֵ֑כָה וְאֵלְכָ֖ה לְנֶגְדֶּֽךָ
-GEN.33.13	1	said	Jacob	carried	carried Jacob (after the speech word) at GEN.33.10	וַיֹּ֣אמֶר	אֵלָ֗יו אֲדֹנִ֤י יֹדֵ֙עַ֙ כִּֽי הַיְלָדִ֣ים רַכִּ֔ים וְהַצֹּ֥אן וְהַבָּקָ֖ר
+GEN.33.12	1	said	Esau	named	named Esau from GEN.33.9; unbroken two-party dialogue with Jacob	וַיֹּ֖אמֶר	נִסְעָ֣ה וְנֵלֵ֑כָה וְאֵלְכָ֖ה לְנֶגְדֶּֽךָ
+GEN.33.13	1	said	Jacob	named	named Jacob from GEN.33.10; unbroken two-party dialogue replying to Esau	וַיֹּ֣אמֶר	אֵלָ֗יו אֲדֹנִ֤י יֹדֵ֙עַ֙ כִּֽי הַיְלָדִ֣ים רַכִּ֔ים וְהַצֹּ֥אן וְהַבָּקָ֖ר
 GEN.33.15	1	said	Esau	explicit	explicit Esau (after the speech word) at GEN.33.15	וַיֹּ֣אמֶר	עֵשָׂ֔ו אַצִּֽיגָה נָּ֣א עִמְּךָ֔ מִן הָעָ֖ם אֲשֶׁ֣ר אִתִּ֑י
-GEN.33.15	10	said	Esau	carried	carried Esau (after the speech word) at GEN.33.15	וַיֹּ֙אמֶר֙	לָ֣מָּה זֶּ֔ה אֶמְצָא חֵ֖ן בְּעֵינֵ֥י אֲדֹנִֽי
+GEN.33.15	10	said	Jacob	named	named Jacob from GEN.33.10; unbroken two-party dialogue replying to Esau	וַיֹּ֙אמֶר֙	לָ֣מָּה זֶּ֔ה אֶמְצָא חֵ֖ן בְּעֵינֵ֥י אֲדֹנִֽי
 GEN.33.17	12	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרָ֥א	שֵׁם הַמָּק֖וֹם סֻכּֽוֹת
 GEN.33.20	4	called	God	explicit	explicit God (after the speech word) at GEN.33.20	וַיִּ֨קְרָא	ל֔/וֹ אֵ֖ל אֱלֹהֵ֥י יִשְׂרָאֵֽל
 GEN.34.3	9	spoke		not-quotation	not a quotation; he spoke to the heart. No words of a speech are written on this verb.	וַיְדַבֵּ֖ר	עַל לֵ֥ב הַֽנַּעֲרָֽ
@@ -570,7 +570,7 @@ GEN.34.14	1	said	the sons of Jacob	named	named the sons of Jacob in the clause j
 GEN.34.20	8	spoke	Hamor and Shechem his son	named	named Hamor and Shechem his son; they came to the gate of their city and spoke to the men of their city, saying, in GEN.34.20. This word has no subject noun.	וַֽיְדַבְּר֛וּ	אֶל אַנְשֵׁ֥י עִירָ֖ם לֵאמֹֽר
 GEN.34.20	12	saying	Hamor and Shechem his son	named	named Hamor and Shechem his son in this verse; they spoke to the men of their city, saying (continues w8). This word has no subject noun.	לֵאמֹֽר	
 GEN.34.30	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.34.30	וַיֹּ֨אמֶר	יַעֲקֹ֜ב אֶל שִׁמְע֣וֹן וְאֶל לֵוִי֮ עֲכַרְתֶּ֣ם אֹתִי֒ לְהַבְאִישֵׁ֙נִי֙
-GEN.34.31	1	said	Jacob	carried	carried Jacob (before the verb) at GEN.34.27	וַיֹּאמְר֑וּ	הַכְזוֹנָ֕ה יַעֲשֶׂ֖ה אֶת אֲחוֹתֵֽנוּ
+GEN.34.31	1	said	Simeon and Levi	named	named Simeon and Levi from GEN.34.30; unbroken two-party dialogue replying to Jacob	וַיֹּאמְר֑וּ	הַכְזוֹנָ֕ה יַעֲשֶׂ֖ה אֶת אֲחוֹתֵֽנוּ
 GEN.35.1	1	said	God	explicit	explicit God (after the speech word) at GEN.35.1	וַיֹּ֤אמֶר	אֱלֹהִים֙ אֶֽל יַעֲקֹ֔ב ק֛וּם עֲלֵ֥ה בֵֽית אֵ֖ל וְשֶׁב
 GEN.35.2	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.35.2	וַיֹּ֤אמֶר	יַעֲקֹב֙ אֶל בֵּית֔וֹ וְאֶ֖ל כָּל אֲשֶׁ֣ר עִמּ֑וֹ הָסִ֜רוּ
 GEN.35.3	9	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	הָעֹנֶ֤ה	אֹתִי֙ בְּי֣וֹם צָֽרָתִ֔י וַיְהִי֙ עִמָּדִ֔י בַּדֶּ֖רֶךְ אֲשֶׁ֥ר הָלָֽכְתִּי
@@ -590,24 +590,24 @@ GEN.35.18	11	called	Benjamin	explicit	explicit Benjamin (after the speech word) 
 GEN.37.4	13	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דַּבְּר֥וֹ	לְשָׁלֹֽם
 GEN.37.6	1	said	Joseph	named	named Joseph in the clause just before. This word has no subject noun.	וַיֹּ֖אמֶר	אֲלֵיהֶ֑ם שִׁמְעוּ נָ֕א הַחֲל֥וֹם הַזֶּ֖ה אֲשֶׁ֥ר חָלָֽמְתִּי
 GEN.37.8	1	said	his brothers	explicit	explicit his brothers (after the speech word) at GEN.37.8	וַיֹּ֤אמְרוּ	ל/וֹ֙ אֶחָ֔יו הֲמָלֹ֤ךְ תִּמְלֹךְ֙ עָלֵ֔ינוּ אִם מָשׁ֥וֹל תִּמְשֹׁ֖ל
-GEN.37.9	8	said	dream	carried	carried dream (after the speech word) at GEN.37.9	וַיֹּ֗אמֶר	הִנֵּ֨ה חָלַ֤מְתִּֽי חֲלוֹם֙ ע֔וֹד וְהִנֵּ֧ה הַשֶּׁ֣מֶשׁ וְהַיָּרֵ֗חַ וְאַחַ֤ד
+GEN.37.9	8	said	Joseph	named	named Joseph from GEN.37.5; unbroken narrative subject recounting his second dream	וַיֹּ֗אמֶר	הִנֵּ֨ה חָלַ֤מְתִּֽי חֲלוֹם֙ ע֔וֹד וְהִנֵּ֧ה הַשֶּׁ֣מֶשׁ וְהַיָּרֵ֗חַ וְאַחַ֤ד
 GEN.37.10	9	said	his father	named	named his father in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	ל֔/וֹ מָ֛ה הַחֲל֥וֹם הַזֶּ֖ה אֲשֶׁ֣ר חָלָ֑מְתָּ הֲב֣וֹא נָב֗וֹא
 GEN.37.13	1	said	Israel	explicit	explicit Israel (after the speech word) at GEN.37.13	וַיֹּ֨אמֶר	יִשְׂרָאֵ֜ל אֶל יוֹסֵ֗ף הֲל֤וֹא אַחֶ֙יךָ֙ רֹעִ֣ים בִּשְׁכֶ֔ם לְכָ֖ה
 GEN.37.13	12	said	Joseph	reply	reply of Joseph, addressed by Israel at GEN.37.13; this speech word has no name of its own	וַיֹּ֥אמֶר	ל֖/וֹ הִנֵּֽנִי
-GEN.37.14	1	said	Israel	carried	carried Israel (after the speech word) at GEN.37.13	וַיֹּ֣אמֶר	ל֗/וֹ לֶךְ נָ֨א רְאֵ֜ה אֶת שְׁל֤וֹם אַחֶ֙יךָ֙ וְאֶת
+GEN.37.14	1	said	Israel	named	named Israel from GEN.37.13; unbroken two-party dialogue with Joseph	וַיֹּ֣אמֶר	ל֗/וֹ לֶךְ נָ֨א רְאֵ֜ה אֶת שְׁל֤וֹם אַחֶ֙יךָ֙ וְאֶת
 GEN.37.15	8	saying	the man	named	named the man in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹ֖ר	מַה תְּבַקֵּֽשׁ
-GEN.37.16	1	said	man	carried	carried man (after the speech word) at GEN.37.15	וַיֹּ֕אמֶר	אֶת אַחַ֖י אָנֹכִ֣י מְבַקֵּ֑שׁ הַגִּֽידָה נָּ֣א לִ֔/י אֵיפֹ֖ה
+GEN.37.16	1	said	Joseph	named	named Joseph from GEN.37.13; unbroken two-party dialogue replying to the man	וַיֹּ֕אמֶר	אֶת אַחַ֖י אָנֹכִ֣י מְבַקֵּ֑שׁ הַגִּֽידָה נָּ֣א לִ֔/י אֵיפֹ֖ה
 GEN.37.17	1	said	man	explicit	explicit man (after the speech word) at GEN.37.17	וַיֹּ֤אמֶר	הָאִישׁ֙ נָסְע֣וּ מִזֶּ֔ה כִּ֤י שָׁמַ֙עְתִּי֙ אֹֽמְרִ֔ים נֵלְכָ֖ה דֹּתָ֑יְנָה
 GEN.37.17	7	said	man	carried	carried man (after the speech word) at GEN.37.17	אֹֽמְרִ֔ים	נֵלְכָ֖ה דֹּתָ֑יְנָה וַיֵּ֤לֶךְ יוֹסֵף֙ אַחַ֣ר אֶחָ֔יו וַיִּמְצָאֵ֖ם בְּדֹתָֽן
-GEN.37.19	1	said	Lotan	carried	carried Lotan (after the speech word) at GEN.36.22	וַיֹּאמְר֖וּ	אִ֣ישׁ אֶל אָחִ֑יו הִנֵּ֗ה בַּ֛עַל הַחֲלֹמ֥וֹת הַלָּזֶ֖ה בָּֽא
+GEN.37.19	1	said	Joseph's brothers	named	named Joseph's brothers from GEN.37.17; unbroken plural subject conspiring against Joseph	וַיֹּאמְר֖וּ	אִ֣ישׁ אֶל אָחִ֑יו הִנֵּ֗ה בַּ֛עַל הַחֲלֹמ֥וֹת הַלָּזֶ֖ה בָּֽא
 GEN.37.20	7	said	Lotan	carried	carried Lotan (after the speech word) at GEN.36.22	וְאָמַ֕רְנוּ	חַיָּ֥ה רָעָ֖ה אֲכָלָ֑תְהוּ וְנִרְאֶ֕ה מַה יִּהְי֖וּ חֲלֹמֹתָֽיו
 GEN.37.21	5	said	Reuben	named	named Reuben in this verse. This word has no subject noun.	וַיֹּ֕אמֶר	לֹ֥א נַכֶּ֖נּוּ נָֽפֶשׁ
 GEN.37.22	1	said	Reuben	explicit	explicit Reuben (after the speech word) at GEN.37.22	וַיֹּ֨אמֶר	אֲלֵהֶ֣ם רְאוּבֵן֮ אַל תִּשְׁפְּכוּ דָם֒ הַשְׁלִ֣יכוּ אֹת֗וֹ אֶל
 GEN.37.26	1	said	Judah	explicit	explicit Judah (after the speech word) at GEN.37.26	וַיֹּ֥אמֶר	יְהוּדָ֖ה אֶל אֶחָ֑יו מַה בֶּ֗צַע כִּ֤י נַהֲרֹג֙ אֶת
 GEN.37.30	4	said	youth	explicit	explicit youth (after the speech word) at GEN.37.30	וַיֹּאמַ֑ר	הַיֶּ֣לֶד אֵינֶ֔נּוּ וַאֲנִ֖י אָ֥נָה אֲנִי בָֽא
-GEN.37.32	8	said	man	carried	carried man (after the speech word) at GEN.37.28	וַיֹּאמְר֖וּ	זֹ֣את מָצָ֑אנוּ הַכֶּר נָ֗א הַכְּתֹ֧נֶת בִּנְךָ֛ הִ֖וא אִם
-GEN.37.33	2	said	youth	carried	carried youth (after the speech word) at GEN.37.30	וַיֹּ֙אמֶר֙	כְּתֹ֣נֶת בְּנִ֔י חַיָּ֥ה רָעָ֖ה אֲכָלָ֑תְהוּ טָרֹ֥ף טֹרַ֖ף יוֹסֵֽף
-GEN.37.35	9	said	sackcloth	carried	carried sackcloth (after the speech word) at GEN.37.34	וַיֹּ֕אמֶר	כִּֽי אֵרֵ֧ד אֶל בְּנִ֛י אָבֵ֖ל שְׁאֹ֑לָה וַיֵּ֥בְךְּ אֹת֖וֹ
+GEN.37.32	8	said	Joseph's brothers	named	named Joseph's brothers from GEN.37.17; unbroken plural subject presenting Joseph's robe to their father	וַיֹּאמְר֖וּ	זֹ֣את מָצָ֑אנוּ הַכֶּר נָ֗א הַכְּתֹ֧נֶת בִּנְךָ֛ הִ֖וא אִם
+GEN.37.33	2	said	their father	named	named their father from GEN.37.32; unbroken dialogue reacting to Joseph's brothers	וַיֹּ֙אמֶר֙	כְּתֹ֣נֶת בְּנִ֔י חַיָּ֥ה רָעָ֖ה אֲכָלָ֑תְהוּ טָרֹ֥ף טֹרַ֖ף יוֹסֵֽף
+GEN.37.35	9	said	Jacob	named	named Jacob from GEN.37.34; unbroken narrative subject refusing comfort	וַיֹּ֕אמֶר	כִּֽי אֵרֵ֧ד אֶל בְּנִ֛י אָבֵ֖ל שְׁאֹ֑לָה וַיֵּ֥בְךְּ אֹת֖וֹ
 GEN.38.3	4	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֥א	אֶת שְׁמ֖וֹ עֵֽר
 GEN.38.4	5	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֥א	אֶת שְׁמ֖וֹ אוֹנָֽן
 GEN.38.5	5	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַתִּקְרָ֥א	אֶת שְׁמ֖וֹ שֵׁלָ֑ה וְהָיָ֥ה בִכְזִ֖יב בְּלִדְתָּ֥הּ אֹתֽוֹ
@@ -616,41 +616,41 @@ GEN.38.11	1	said	Judah	explicit	explicit Judah (after the speech word) at GEN.38
 GEN.38.11	14	said	Judah	named	named Judah in this verse. This word has no subject noun.	אָמַ֔ר	פֶּן יָמ֥וּת גַּם ה֖וּא כְּאֶחָ֑יו וַתֵּ֣לֶךְ תָּמָ֔ר וַתֵּ֖שֶׁב
 GEN.38.13	3	saying	Hirah	carried	carried Hirah (after the speech word) at GEN.38.12	לֵאמֹ֑ר	הִנֵּ֥ה חָמִ֛יךְ עֹלֶ֥ה תִמְנָ֖תָה לָגֹ֥ז צֹאנֽוֹ
 GEN.38.16	5	said	Judah	named	named Judah in the clause just before. This word has no subject noun.	וַיֹּ֙אמֶר֙	הָֽבָה נָּא֙ אָב֣וֹא אֵלַ֔יִךְ כִּ֚י לֹ֣א יָדַ֔ע כִּ֥י
-GEN.38.16	16	said	Shua	carried	carried Shua (after the speech word) at GEN.38.12	וַתֹּ֙אמֶר֙	מַה תִּתֶּן לִּ֔/י כִּ֥י תָב֖וֹא אֵלָֽי
-GEN.38.17	1	said	Judah	carried	carried Judah (after the speech word) at GEN.38.15	וַיֹּ֕אמֶר	אָנֹכִ֛י אֲשַׁלַּ֥ח גְּדִֽי עִזִּ֖ים מִן הַצֹּ֑אן וַתֹּ֕אמֶר אִם
-GEN.38.17	8	said	Shua	carried	carried Shua (after the speech word) at GEN.38.12	וַתֹּ֕אמֶר	אִם תִּתֵּ֥ן עֵרָב֖וֹן עַ֥ד שָׁלְחֶֽךָ
-GEN.38.18	1	said	Judah	carried	carried Judah (after the speech word) at GEN.38.15	וַיֹּ֗אמֶר	מָ֣ה הָֽעֵרָבוֹן֮ אֲשֶׁ֣ר אֶתֶּן לָּ/ךְ֒ וַתֹּ֗אמֶר חֹתָֽמְךָ֙ וּפְתִילֶ֔ךָ
-GEN.38.18	7	said	Shua	carried	carried Shua (after the speech word) at GEN.38.12	וַתֹּ֗אמֶר	חֹתָֽמְךָ֙ וּפְתִילֶ֔ךָ וּמַטְּךָ֖ אֲשֶׁ֣ר בְּיָדֶ֑ךָ וַיִּתֶּן לָּ֛/הּ וַיָּבֹ֥א
-GEN.38.21	5	saying	Judah	carried	carried Judah (after the speech word) at GEN.38.20	לֵאמֹ֔ר	אַיֵּ֧ה הַקְּדֵשָׁ֛ה הִ֥וא בָעֵינַ֖יִם עַל הַדָּ֑רֶךְ וַיֹּ֣אמְר֔וּ לֹא
+GEN.38.16	16	said	Tamar	named	named Tamar from GEN.38.13; unbroken two-party dialogue replying to Judah	וַתֹּ֙אמֶר֙	מַה תִּתֶּן לִּ֔/י כִּ֥י תָב֖וֹא אֵלָֽי
+GEN.38.17	1	said	Judah	named	named Judah from GEN.38.15; unbroken two-party dialogue with Tamar	וַיֹּ֕אמֶר	אָנֹכִ֛י אֲשַׁלַּ֥ח גְּדִֽי עִזִּ֖ים מִן הַצֹּ֑אן וַתֹּ֕אמֶר אִם
+GEN.38.17	8	said	Tamar	named	named Tamar from GEN.38.13; unbroken two-party dialogue replying to Judah	וַתֹּ֕אמֶר	אִם תִּתֵּ֥ן עֵרָב֖וֹן עַ֥ד שָׁלְחֶֽךָ
+GEN.38.18	1	said	Judah	named	named Judah from GEN.38.15; unbroken two-party dialogue with Tamar	וַיֹּ֗אמֶר	מָ֣ה הָֽעֵרָבוֹן֮ אֲשֶׁ֣ר אֶתֶּן לָּ/ךְ֒ וַתֹּ֗אמֶר חֹתָֽמְךָ֙ וּפְתִילֶ֔ךָ
+GEN.38.18	7	said	Tamar	named	named Tamar from GEN.38.13; unbroken two-party dialogue replying to Judah	וַתֹּ֗אמֶר	חֹתָֽמְךָ֙ וּפְתִילֶ֔ךָ וּמַטְּךָ֖ אֲשֶׁ֣ר בְּיָדֶ֑ךָ וַיִּתֶּן לָּ֛/הּ וַיָּבֹ֥א
+GEN.38.21	5	saying	Hirah	named	named Hirah from GEN.38.12 (his friend the Adullamite in GEN.38.20); unbroken narrative subject asking the men of her place	לֵאמֹ֔ר	אַיֵּ֧ה הַקְּדֵשָׁ֛ה הִ֥וא בָעֵינַ֖יִם עַל הַדָּ֑רֶךְ וַיֹּ֣אמְר֔וּ לֹא
 GEN.38.21	12	said	the men of her place	named	named the men of her place in this verse. This word has no subject noun.	וַיֹּ֣אמְר֔וּ	לֹא הָיְתָ֥ה בָזֶ֖ה קְדֵשָֽׁה
-GEN.38.22	4	said	Judah	carried	carried Judah (after the speech word) at GEN.38.20	וַיֹּ֖אמֶר	לֹ֣א מְצָאתִ֑יהָ וְגַ֨ם אַנְשֵׁ֤י הַמָּקוֹם֙ אָֽמְר֔וּ לֹא הָיְתָ֥ה
+GEN.38.22	4	said	Hirah	named	named Hirah from GEN.38.12 (his friend the Adullamite in GEN.38.20); unbroken narrative subject reporting to Judah	וַיֹּ֖אמֶר	לֹ֣א מְצָאתִ֑יהָ וְגַ֨ם אַנְשֵׁ֤י הַמָּקוֹם֙ אָֽמְר֔וּ לֹא הָיְתָ֥ה
 GEN.38.22	10	said	the men of the place	explicit	explicit the men of the place (before the speech word) at GEN.38.22	אָֽמְר֔וּ	לֹא הָיְתָ֥ה בָזֶ֖ה קְדֵשָֽׁה
 GEN.38.23	1	said	Judah	explicit	explicit Judah (after the speech word) at GEN.38.23	וַיֹּ֤אמֶר	יְהוּדָה֙ תִּֽקַּֽח לָ֔/הּ פֶּ֖ן נִהְיֶ֣ה לָב֑וּז הִנֵּ֤ה שָׁלַ֙חְתִּי֙
 GEN.38.24	6	saying	Judah	carried	carried Judah (after the speech word) at GEN.38.23	לֵֽאמֹר֙	זָֽנְתָה֙ תָּמָ֣ר כַּלָּתֶ֔ךָ וְגַ֛ם הִנֵּ֥ה הָרָ֖ה לִזְנוּנִ֑ים וַיֹּ֣אמֶר
 GEN.38.24	14	said	Judah	explicit	explicit Judah (after the speech word) at GEN.38.24	וַיֹּ֣אמֶר	יְהוּדָ֔ה הוֹצִיא֖וּהָ וְתִשָּׂרֵֽף
-GEN.38.25	7	saying	Judah	carried	carried Judah (after the speech word) at GEN.38.24	לֵאמֹ֔ר	לְאִישׁ֙ אֲשֶׁר אֵ֣לֶּה לּ֔/וֹ אָנֹכִ֖י הָרָ֑ה וַתֹּ֙אמֶר֙ הַכֶּר
-GEN.38.25	14	said	Tamar	carried	carried Tamar (after the speech word) at GEN.38.24	וַתֹּ֙אמֶר֙	הַכֶּר נָ֔א לְמִ֞י הַחֹתֶ֧מֶת וְהַפְּתִילִ֛ים וְהַמַּטֶּ֖ה הָאֵֽלֶּה
+GEN.38.25	7	saying	Tamar	named	named Tamar from GEN.38.24; unbroken narrative subject sending word to her father-in-law	לֵאמֹ֔ר	לְאִישׁ֙ אֲשֶׁר אֵ֣לֶּה לּ֔/וֹ אָנֹכִ֖י הָרָ֑ה וַתֹּ֙אמֶר֙ הַכֶּר
+GEN.38.25	14	said	Tamar	named	named Tamar from GEN.38.24; same-speaker continuation in GEN.38.25	וַתֹּ֙אמֶר֙	הַכֶּר נָ֔א לְמִ֞י הַחֹתֶ֧מֶת וְהַפְּתִילִ֛ים וְהַמַּטֶּ֖ה הָאֵֽלֶּה
 GEN.38.26	3	said	Judah	named	named Judah in this verse. This word has no subject noun.	וַיֹּ֙אמֶר֙	צָֽדְקָ֣ה מִמֶּ֔נִּי כִּֽי עַל כֵּ֥ן לֹא נְתַתִּ֖יהָ לְשֵׁלָ֣ה
 GEN.38.28	11	saying	the midwife	named	named the midwife in this verse; the midwife tied a scarlet thread on his hand, saying. This word has no subject noun.	לֵאמֹ֔ר	זֶ֖ה יָצָ֥א רִאשֹׁנָֽה
 GEN.38.29	7	said	Tamar	carried	carried Tamar (after the speech word) at GEN.38.24	וַתֹּ֕אמֶר	מַה פָּרַ֖צְתָּ עָלֶ֣יךָ פָּ֑רֶץ וַיִּקְרָ֥א שְׁמ֖וֹ פָּֽרֶץ
 GEN.38.29	12	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֥א	שְׁמ֖וֹ פָּֽרֶץ
 GEN.38.30	8	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקְרָ֥א	שְׁמ֖וֹ זָֽרַח
 GEN.39.7	12	said	woman	explicit	explicit woman (in the clause) at GEN.39.7	וַתֹּ֖אמֶר	שִׁכְבָ֥ה עִמִּֽי
-GEN.39.8	2	said	Joseph	carried	carried Joseph (after the speech word) at GEN.39.6	וַיֹּ֙אמֶר֙	אֶל אֵ֣שֶׁת אֲדֹנָ֔יו הֵ֣ן אֲדֹנִ֔י לֹא יָדַ֥ע אִתִּ֖י
+GEN.39.8	2	said	Joseph	named	named Joseph from GEN.39.7; unbroken two-party dialogue replying to his master's wife	וַיֹּ֙אמֶר֙	אֶל אֵ֣שֶׁת אֲדֹנָ֔יו הֵ֣ן אֲדֹנִ֔י לֹא יָדַ֥ע אִתִּ֖י
 GEN.39.10	2	spoke		not-quotation	not a quotation; as he spoke. It points back. No words are quoted on this verb.	כְּדַבְּרָ֥הּ	אֶל יוֹסֵ֖ף י֣וֹם י֑וֹם וְלֹא שָׁמַ֥ע אֵלֶ֛יהָ לִשְׁכַּ֥ב
-GEN.39.12	3	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.39.6	לֵאמֹ֖ר	שִׁכְבָ֣ה עִמִּ֑י וַיַּעֲזֹ֤ב בִּגְדוֹ֙ בְּיָדָ֔הּ וַיָּ֖נָס וַיֵּצֵ֥א הַחֽוּצָה
+GEN.39.12	3	saying	Potiphar's wife	named	named Potiphar's wife from GEN.39.7 (his master's wife; Potiphar at GEN.39.1); unbroken scene with Joseph	לֵאמֹ֖ר	שִׁכְבָ֣ה עִמִּ֑י וַיַּעֲזֹ֤ב בִּגְדוֹ֙ בְּיָדָ֔הּ וַיָּ֖נָס וַיֵּצֵ֥א הַחֽוּצָה
 GEN.39.14	1	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַתִּקְרָ֞א	לְאַנְשֵׁ֣י בֵיתָ֗הּ וַתֹּ֤אמֶר לָ/הֶם֙ לֵאמֹ֔ר רְא֗וּ הֵ֥בִיא לָ֛/נוּ
-GEN.39.14	4	said	woman	carried	carried woman (in the clause) at GEN.39.7	וַתֹּ֤אמֶר	לָ/הֶם֙ לֵאמֹ֔ר רְא֗וּ הֵ֥בִיא לָ֛/נוּ אִ֥ישׁ עִבְרִ֖י לְצַ֣חֶק
-GEN.39.14	6	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.39.6	לֵאמֹ֔ר	רְא֗וּ הֵ֥בִיא לָ֛/נוּ אִ֥ישׁ עִבְרִ֖י לְצַ֣חֶק בָּ֑/נוּ בָּ֤א
+GEN.39.14	4	said	Potiphar's wife	named	named Potiphar's wife from GEN.39.7; unbroken narrative subject addressing the men of her household	וַתֹּ֤אמֶר	לָ/הֶם֙ לֵאמֹ֔ר רְא֗וּ הֵ֥בִיא לָ֛/נוּ אִ֥ישׁ עִבְרִ֖י לְצַ֣חֶק
+GEN.39.14	6	saying	Potiphar's wife	named	named Potiphar's wife from GEN.39.7; saying continues w4 said in GEN.39.14	לֵאמֹ֔ר	רְא֗וּ הֵ֥בִיא לָ֛/נוּ אִ֥ישׁ עִבְרִ֖י לְצַ֣חֶק בָּ֑/נוּ בָּ֤א
 GEN.39.14	18	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וָאֶקְרָ֖א	בְּק֥וֹל גָּדֽוֹל
 GEN.39.15	6	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וָאֶקְרָ֑א	וַיַּעֲזֹ֤ב בִּגְדוֹ֙ אֶצְלִ֔י וַיָּ֖נָס וַיֵּצֵ֥א הַחֽוּצָה
 GEN.39.17	1	spoke	Potiphar's wife	named	Rowley English check 2026-12-19: Potiphar's wife speaking	וַתְּדַבֵּ֣ר	אֵלָ֔יו כַּדְּבָרִ֥ים הָאֵ֖לֶּה לֵאמֹ֑ר בָּֽא אֵלַ֞י הָעֶ֧בֶד הָֽעִבְרִ֛י
-GEN.39.17	5	saying	man	carried	carried man (after the speech word) at GEN.39.14	לֵאמֹ֑ר	בָּֽא אֵלַ֞י הָעֶ֧בֶד הָֽעִבְרִ֛י אֲשֶׁר הֵבֵ֥אתָ לָּ֖/נוּ לְצַ֥חֶק
+GEN.39.17	5	saying	Potiphar's wife	named	named Potiphar's wife from GEN.39.7; saying continues w1 spoke in GEN.39.17	לֵאמֹ֑ר	בָּֽא אֵלַ֞י הָעֶ֧בֶד הָֽעִבְרִ֛י אֲשֶׁר הֵבֵ֥אתָ לָּ֖/נוּ לְצַ֥חֶק
 GEN.39.18	4	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וָאֶקְרָ֑א	וַיַּעֲזֹ֥ב בִּגְד֛וֹ אֶצְלִ֖י וַיָּ֥נָס הַחֽוּצָה
 GEN.39.19	8	spoke	woman	explicit	explicit woman (in the clause) at GEN.39.19	דִּבְּרָ֤ה	אֵלָיו֙ לֵאמֹ֔ר כַּדְּבָרִ֣ים הָאֵ֔לֶּה עָ֥שָׂהּ לִ֖/י עַבְדֶּ֑ךָ וַיִּ֖חַר
 GEN.39.19	10	saying	woman	named	named woman in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֔ר	כַּדְּבָרִ֣ים הָאֵ֔לֶּה עָ֥שָׂהּ לִ֖/י עַבְדֶּ֑ךָ וַיִּ֖חַר אַפּֽוֹ
 GEN.40.7	10	saying	Joseph	named	named Joseph from GEN.40.6 (immediately preceding clause); he asked Pharaoh's officials, saying. This word has no subject noun.	לֵאמֹ֑ר	מַדּ֛וּעַ פְּנֵיכֶ֥ם רָעִ֖ים הַיּֽוֹם
-GEN.40.8	1	said	day	carried	carried day (after the speech word) at GEN.40.4	וַיֹּאמְר֣וּ	אֵלָ֔יו חֲל֣וֹם חָלַ֔מְנוּ וּפֹתֵ֖ר אֵ֣ין אֹת֑וֹ וַיֹּ֨אמֶר אֲלֵהֶ֜ם
+GEN.40.8	1	said	Pharaoh's officers	named	named Pharaoh's officers from GEN.40.7; unbroken two-party dialogue replying to Joseph	וַיֹּאמְר֣וּ	אֵלָ֔יו חֲל֣וֹם חָלַ֔מְנוּ וּפֹתֵ֖ר אֵ֣ין אֹת֑וֹ וַיֹּ֨אמֶר אֲלֵהֶ֜ם
 GEN.40.8	8	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.40.8	וַיֹּ֨אמֶר	אֲלֵהֶ֜ם יוֹסֵ֗ף הֲל֤וֹא לֵֽאלֹהִים֙ פִּתְרֹנִ֔ים סַפְּרוּ נָ֖א לִֽ/י
 GEN.40.9	7	said	the chief butler	named	named the chief butler in this verse. This word has no subject noun.	וַיֹּ֣אמֶר	ל֔/וֹ בַּחֲלוֹמִ֕י וְהִנֵּה גֶ֖פֶן לְפָנָֽי
 GEN.40.12	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.40.12	וַיֹּ֤אמֶר	ל/וֹ֙ יוֹסֵ֔ף זֶ֖ה פִּתְרֹנ֑וֹ שְׁלֹ֙שֶׁת֙ הַשָּׂ֣רִגִ֔ים שְׁלֹ֥שֶׁת יָמִ֖ים
@@ -688,14 +688,14 @@ GEN.42.7	8	spoke	Joseph	named	named Joseph; Joseph saw his brothers and spoke ro
 GEN.42.7	11	said	Joseph	named	named Joseph in this verse. This word has no subject noun.	וַיֹּ֤אמֶר	אֲלֵהֶם֙ מֵאַ֣יִן בָּאתֶ֔ם וַיֹּ֣אמְר֔וּ מֵאֶ֥רֶץ כְּנַ֖עַן לִשְׁבָּר אֹֽכֶל
 GEN.42.7	15	said	his brothers	named	named his brothers in this verse. This word has no subject noun.	וַיֹּ֣אמְר֔וּ	מֵאֶ֥רֶץ כְּנַ֖עַן לִשְׁבָּר אֹֽכֶל
 GEN.42.9	8	said	Joseph	named	named Joseph in this verse. This word has no subject noun.	וַיֹּ֤אמֶר	אֲלֵהֶם֙ מְרַגְּלִ֣ים אַתֶּ֔ם לִרְא֛וֹת אֶת עֶרְוַ֥ת הָאָ֖רֶץ בָּאתֶֽם
-GEN.42.10	1	said	face	carried	carried face (after the speech word) at GEN.42.6	וַיֹּאמְר֥וּ	אֵלָ֖יו לֹ֣א אֲדֹנִ֑י וַעֲבָדֶ֥יךָ בָּ֖אוּ לִשְׁבָּר אֹֽכֶל
-GEN.42.12	1	said	Joseph	carried	carried Joseph (after the speech word) at GEN.42.9	וַיֹּ֖אמֶר	אֲלֵהֶ֑ם לֹ֕א כִּֽי עֶרְוַ֥ת הָאָ֖רֶץ בָּאתֶ֥ם לִרְאֽוֹת
-GEN.42.13	1	said	face	carried	carried face (after the speech word) at GEN.42.6	וַיֹּאמְר֗וּ	שְׁנֵ֣ים עָשָׂר֩ עֲבָדֶ֨יךָ אַחִ֧ים אֲנַ֛חְנוּ בְּנֵ֥י אִישׁ אֶחָ֖ד
+GEN.42.10	1	said	Joseph's brothers	named	named Joseph's brothers from GEN.42.6; unbroken two-party dialogue replying to Joseph	וַיֹּאמְר֥וּ	אֵלָ֖יו לֹ֣א אֲדֹנִ֑י וַעֲבָדֶ֥יךָ בָּ֖אוּ לִשְׁבָּר אֹֽכֶל
+GEN.42.12	1	said	Joseph	named	named Joseph from GEN.42.9; unbroken two-party dialogue with Joseph's brothers	וַיֹּ֖אמֶר	אֲלֵהֶ֑ם לֹ֕א כִּֽי עֶרְוַ֥ת הָאָ֖רֶץ בָּאתֶ֥ם לִרְאֽוֹת
+GEN.42.13	1	said	Joseph's brothers	named	named Joseph's brothers from GEN.42.6; unbroken two-party dialogue replying to Joseph	וַיֹּאמְר֗וּ	שְׁנֵ֣ים עָשָׂר֩ עֲבָדֶ֨יךָ אַחִ֧ים אֲנַ֛חְנוּ בְּנֵ֥י אִישׁ אֶחָ֖ד
 GEN.42.14	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.42.14	וַיֹּ֥אמֶר	אֲלֵהֶ֖ם יוֹסֵ֑ף ה֗וּא אֲשֶׁ֨ר דִּבַּ֧רְתִּי אֲלֵכֶ֛ם לֵאמֹ֖ר מְרַגְּלִ֥ים
 GEN.42.14	6	spoke	Joseph	named	named Joseph; Joseph said, I spoke to you, saying, You are spies, in GEN.42.14. This word has no subject noun.	דִּבַּ֧רְתִּי	אֲלֵכֶ֛ם לֵאמֹ֖ר מְרַגְּלִ֥ים אַתֶּֽם
 GEN.42.14	8	saying	Joseph	named	named Joseph in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֖ר	מְרַגְּלִ֥ים אַתֶּֽם
 GEN.42.18	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.42.18	וַיֹּ֨אמֶר	אֲלֵהֶ֤ם יוֹסֵף֙ בַּיּ֣וֹם הַשְּׁלִישִׁ֔י זֹ֥את עֲשׂ֖וּ וִֽחְי֑וּ אֶת
-GEN.42.21	1	said	face	carried	carried face (after the speech word) at GEN.42.6	וַיֹּאמְר֞וּ	אִ֣ישׁ אֶל אָחִ֗יו אֲבָל֮ אֲשֵׁמִ֣ים אֲנַחְנוּ֮ עַל אָחִינוּ֒
+GEN.42.21	1	said	Joseph's brothers	named	named Joseph's brothers from GEN.42.6; unbroken plural group addressed by Joseph in GEN.42.18-20	וַיֹּאמְר֞וּ	אִ֣ישׁ אֶל אָחִ֗יו אֲבָל֮ אֲשֵׁמִ֣ים אֲנַחְנוּ֮ עַל אָחִינוּ֒
 GEN.42.22	1	answered	Reuben	explicit	explicit Reuben (after the speech word) at GEN.42.22	וַיַּעַן֩	רְאוּבֵ֨ן אֹתָ֜ם לֵאמֹ֗ר הֲלוֹא֩ אָמַ֨רְתִּי אֲלֵיכֶ֧ם לֵאמֹ֛ר אַל
 GEN.42.22	4	saying	Reuben	named	named Reuben in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֗ר	הֲלוֹא֩ אָמַ֨רְתִּי אֲלֵיכֶ֧ם לֵאמֹ֛ר אַל תֶּחֶטְא֥וּ בַיֶּ֖לֶד וְלֹ֣א
 GEN.42.22	6	said	Reuben	carried	carried Reuben (after the speech word) at GEN.42.22	אָמַ֨רְתִּי	אֲלֵיכֶ֧ם לֵאמֹ֛ר אַל תֶּחֶטְא֥וּ בַיֶּ֖לֶד וְלֹ֣א שְׁמַעְתֶּ֑ם וְגַם
@@ -703,15 +703,15 @@ GEN.42.22	8	saying	Reuben	named	named Reuben in this verse; saying continues tha
 GEN.42.24	6	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַיְדַבֵּ֣ר	אֲלֵהֶ֔ם וַיִּקַּ֤ח מֵֽאִתָּם֙ אֶת שִׁמְע֔וֹן וַיֶּאֱסֹ֥ר אֹת֖וֹ לְעֵינֵיהֶֽם
 GEN.42.25	1	commanded	Joseph	explicit	explicit Joseph (after the speech word) at GEN.42.25	וַיְצַ֣ו	יוֹסֵ֗ף וַיְמַלְא֣וּ אֶת כְּלֵיהֶם֮ בָּר֒ וּלְהָשִׁ֤יב כַּסְפֵּיהֶם֙ אִ֣ישׁ
 GEN.42.28	1	said	the one	named	named the one in the clause just before. This word has no subject noun.	וַיֹּ֤אמֶר	אֶל אֶחָיו֙ הוּשַׁ֣ב כַּסְפִּ֔י וְגַ֖ם הִנֵּ֣ה בְאַמְתַּחְתִּ֑י וַיֵּצֵ֣א
-GEN.42.28	15	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.42.25	לֵאמֹ֔ר	מַה זֹּ֛את עָשָׂ֥ה אֱלֹהִ֖ים לָֽ/נוּ
-GEN.42.29	13	saying	God	carried	carried God (after the speech word) at GEN.42.28	לֵאמֹֽר	
+GEN.42.28	15	saying	Joseph's brothers	named	named Joseph's brothers from GEN.42.6; unbroken plural subject speaking to one another in GEN.42.28	לֵאמֹ֔ר	מַה זֹּ֛את עָשָׂ֥ה אֱלֹהִ֖ים לָֽ/נוּ
+GEN.42.29	13	saying	Joseph's brothers	named	named Joseph's brothers from GEN.42.6; unbroken plural subject reporting to Jacob their father	לֵאמֹֽר	
 GEN.42.30	1	spoke	man	explicit	explicit man (after the speech word) at GEN.42.30	דִּ֠בֶּר	הָאִ֨ישׁ אֲדֹנֵ֥י הָאָ֛רֶץ אִתָּ֖נוּ קָשׁ֑וֹת וַיִּתֵּ֣ן אֹתָ֔נוּ כִּֽמְרַגְּלִ֖ים
 GEN.42.31	1	said	Joseph	carried	carried Joseph (after the speech word) at GEN.42.23	וַנֹּ֥אמֶר	אֵלָ֖יו כֵּנִ֣ים אֲנָ֑חְנוּ לֹ֥א הָיִ֖ינוּ מְרַגְּלִֽים
 GEN.42.33	1	said	man	explicit	explicit man (after the speech word) at GEN.42.33	וַיֹּ֣אמֶר	אֵלֵ֗ינוּ הָאִישׁ֙ אֲדֹנֵ֣י הָאָ֔רֶץ בְּזֹ֣את אֵדַ֔ע כִּ֥י כֵנִ֖ים
 GEN.42.36	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.42.36	וַיֹּ֤אמֶר	אֲלֵהֶם֙ יַעֲקֹ֣ב אֲבִיהֶ֔ם אֹתִ֖י שִׁכַּלְתֶּ֑ם יוֹסֵ֤ף אֵינֶ֙נּוּ֙ וְשִׁמְע֣וֹן
 GEN.42.37	1	said	Reuben	explicit	explicit Reuben (after the speech word) at GEN.42.37	וַיֹּ֤אמֶר	רְאוּבֵן֙ אֶל אָבִ֣יו לֵאמֹ֔ר אֶת שְׁנֵ֤י בָנַי֙ תָּמִ֔ית
 GEN.42.37	5	saying	Reuben	named	named Reuben in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֔ר	אֶת שְׁנֵ֤י בָנַי֙ תָּמִ֔ית אִם לֹ֥א אֲבִיאֶ֖נּוּ אֵלֶ֑יךָ
-GEN.42.38	1	said	Reuben	carried	carried Reuben (after the speech word) at GEN.42.37	וַיֹּ֕אמֶר	לֹֽא יֵרֵ֥ד בְּנִ֖י עִמָּכֶ֑ם כִּֽי אָחִ֨יו מֵ֜ת וְה֧וּא
+GEN.42.38	1	said	Jacob	named	named Jacob from GEN.42.36; unbroken two-party dialogue replying to Reuben	וַיֹּ֕אמֶר	לֹֽא יֵרֵ֥ד בְּנִ֖י עִמָּכֶ֑ם כִּֽי אָחִ֨יו מֵ֜ת וְה֧וּא
 GEN.43.2	10	said	their father	explicit	explicit their father (after the speech word) at GEN.43.2	וַיֹּ֤אמֶר	אֲלֵיהֶם֙ אֲבִיהֶ֔ם שֻׁ֖בוּ שִׁבְרוּ לָ֥/נוּ מְעַט אֹֽכֶל
 GEN.43.3	1	said	Judah	explicit	explicit Judah (after the speech word) at GEN.43.3	וַיֹּ֧אמֶר	אֵלָ֛יו יְהוּדָ֖ה לֵאמֹ֑ר הָעֵ֣ד הֵעִד֩ בָּ֨/נוּ הָאִ֤ישׁ לֵאמֹר֙
 GEN.43.3	4	saying	Judah	named	named Judah in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	הָעֵ֣ד הֵעִד֩ בָּ֨/נוּ הָאִ֤ישׁ לֵאמֹר֙ לֹֽא תִרְא֣וּ פָנַ֔י
@@ -727,30 +727,30 @@ GEN.43.16	6	said	Joseph	named	named Joseph in this verse. This word has no subje
 GEN.43.17	4	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.43.17	אָמַ֣ר	יוֹסֵ֑ף וַיָּבֵ֥א הָאִ֛ישׁ אֶת הָאֲנָשִׁ֖ים בֵּ֥יתָה יוֹסֵֽף
 GEN.43.18	7	said	the men	named	named the men in this verse. This word has no subject noun.	וַיֹּאמְר֗וּ	עַל דְּבַ֤ר הַכֶּ֙סֶף֙ הַשָּׁ֤ב בְּאַמְתְּחֹתֵ֙ינוּ֙ בַּתְּחִלָּ֔ה אֲנַ֖חְנוּ מֽוּבָאִ֑ים
 GEN.43.19	8	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַיְדַבְּר֥וּ	אֵלָ֖יו פֶּ֥תַח הַבָּֽיִת
-GEN.43.20	1	said	Joseph	carried	carried Joseph (after the speech word) at GEN.43.18	וַיֹּאמְר֖וּ	בִּ֣י אֲדֹנִ֑י יָרֹ֥ד יָרַ֛דְנוּ בַּתְּחִלָּ֖ה לִשְׁבָּר אֹֽכֶל
+GEN.43.20	1	said	the men	named	named the men from GEN.43.18; unbroken plural subject speaking to Joseph's steward	וַיֹּאמְר֖וּ	בִּ֣י אֲדֹנִ֑י יָרֹ֥ד יָרַ֛דְנוּ בַּתְּחִלָּ֖ה לִשְׁבָּר אֹֽכֶל
 GEN.43.23	1	said	peace	explicit	explicit peace (after the speech word) at GEN.43.23	וַיֹּאמֶר֩	שָׁל֨וֹם לָ/כֶ֜ם אַל תִּירָ֗אוּ אֱלֹ֨הֵיכֶ֜ם וֵֽאלֹהֵ֤י אֲבִיכֶם֙ נָתַ֨ן
 GEN.43.27	4	said	peace	explicit	explicit peace (after the speech word) at GEN.43.27	וַיֹּ֗אמֶר	הֲשָׁל֛וֹם אֲבִיכֶ֥ם הַזָּקֵ֖ן אֲשֶׁ֣ר אֲמַרְתֶּ֑ם הַעוֹדֶ֖נּוּ חָֽי
-GEN.43.27	9	said	food	carried	carried food (after the speech word) at GEN.43.25	אֲמַרְתֶּ֑ם	הַעוֹדֶ֖נּוּ חָֽי
-GEN.43.28	1	said	food	carried	carried food (after the speech word) at GEN.43.25	וַיֹּאמְר֗וּ	שָׁל֛וֹם לְעַבְדְּךָ֥ לְאָבִ֖ינוּ עוֹדֶ֣נּוּ חָ֑י וַֽיִּקְּד֖וּ וישתחו
-GEN.43.29	9	said	peace	carried	carried peace (after the speech word) at GEN.43.27	וַיֹּ֗אמֶר	הֲזֶה֙ אֲחִיכֶ֣ם הַקָּטֹ֔ן אֲשֶׁ֥ר אֲמַרְתֶּ֖ם אֵלָ֑י וַיֹּאמַ֕ר אֱלֹהִ֥ים
+GEN.43.27	9	said		not-quotation	not a quotation; the old man of whom you spoke. No quotation is introduced	אֲמַרְתֶּ֑ם	הַעוֹדֶ֖נּוּ חָֽי
+GEN.43.28	1	said	the men	named	named the men from GEN.43.24; unbroken two-party dialogue replying to Joseph	וַיֹּאמְר֗וּ	שָׁל֛וֹם לְעַבְדְּךָ֥ לְאָבִ֖ינוּ עוֹדֶ֣נּוּ חָ֑י וַֽיִּקְּד֖וּ וישתחו
+GEN.43.29	9	said	Joseph	named	named Joseph from GEN.43.26; unbroken two-party dialogue with the men	וַיֹּ֗אמֶר	הֲזֶה֙ אֲחִיכֶ֣ם הַקָּטֹ֔ן אֲשֶׁ֥ר אֲמַרְתֶּ֖ם אֵלָ֑י וַיֹּאמַ֕ר אֱלֹהִ֥ים
 GEN.43.29	14	said		not-quotation	not a quotation; of whom you spoke to me. No quotation is introduced.	אֲמַרְתֶּ֖ם	אֵלָ֑י וַיֹּאמַ֕ר אֱלֹהִ֥ים יָחְנְךָ֖ בְּנִֽי
 GEN.43.29	16	said	God	explicit	explicit God (after the speech word) at GEN.43.29	וַיֹּאמַ֕ר	אֱלֹהִ֥ים יָחְנְךָ֖ בְּנִֽי
-GEN.43.31	5	said	Joseph	carried	carried Joseph (after the speech word) at GEN.43.30	וַיֹּ֖אמֶר	שִׂ֥ימוּ לָֽחֶם
+GEN.43.31	5	said	Joseph	named	named Joseph from GEN.43.30; unbroken narrative subject returning to serve the meal	וַיֹּ֖אמֶר	שִׂ֥ימוּ לָֽחֶם
 GEN.44.1	1	commanded	Joseph	named	Rowley English check 2026-12-10: Joseph commanding steward	וַיְצַ֞ו	אֶת אֲשֶׁ֣ר עַל בֵּיתוֹ֮ לֵאמֹר֒ מַלֵּ֞א אֶת אַמְתְּחֹ֤ת
-GEN.44.1	6	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.43.30	לֵאמֹר֒	מַלֵּ֞א אֶת אַמְתְּחֹ֤ת הָֽאֲנָשִׁים֙ אֹ֔כֶל כַּאֲשֶׁ֥ר יוּכְל֖וּן שְׂאֵ֑ת
+GEN.44.1	6	saying	Joseph	named	named Joseph from GEN.44.1 w1; saying continues w1 commanded in GEN.44.1	לֵאמֹר֒	מַלֵּ֞א אֶת אַמְתְּחֹ֤ת הָֽאֲנָשִׁים֙ אֹ֔כֶל כַּאֲשֶׁ֥ר יוּכְל֖וּן שְׂאֵ֑ת
 GEN.44.2	16	spoke	morning	explicit	explicit morning (after the speech word) at GEN.44.3	דִּבֵּֽר	
 GEN.44.4	8	said	Joseph	explicit	explicit Joseph (before the verb) at GEN.44.4	אָמַר֙	לַֽאֲשֶׁ֣ר עַל בֵּית֔וֹ ק֥וּם רְדֹ֖ף אַחֲרֵ֣י הָֽאֲנָשִׁ֑ים וְהִשַּׂגְתָּם֙
 GEN.44.4	17	said	Joseph	carried	carried Joseph (before the verb) at GEN.44.4	וְאָמַרְתָּ֣	אֲלֵהֶ֔ם לָ֛מָּה שִׁלַּמְתֶּ֥ם רָעָ֖ה תַּ֥חַת טוֹבָֽה
 GEN.44.6	2	spoke		not-quotation	not a quotation; the words that were spoken. The words are not quoted on this verb.	וַיְדַבֵּ֣ר	אֲלֵהֶ֔ם אֶת הַדְּבָרִ֖ים הָאֵֽלֶּה
-GEN.44.7	1	said	man	carried	carried man (after the speech word) at GEN.43.33	וַיֹּאמְר֣וּ	אֵלָ֔יו לָ֚מָּה יְדַבֵּ֣ר אֲדֹנִ֔י כַּדְּבָרִ֖ים הָאֵ֑לֶּה חָלִ֙ילָה֙ לַעֲבָדֶ֔יךָ
+GEN.44.7	1	said	the men	named	named the men from GEN.44.4; unbroken two-party dialogue replying to Joseph's steward	וַיֹּאמְר֣וּ	אֵלָ֔יו לָ֚מָּה יְדַבֵּ֣ר אֲדֹנִ֔י כַּדְּבָרִ֖ים הָאֵ֑לֶּה חָלִ֙ילָה֙ לַעֲבָדֶ֔יךָ
 GEN.44.7	4	spoke		not-quotation	not a quotation; the words that were spoken. The words are not quoted on this verb.	יְדַבֵּ֣ר	אֲדֹנִ֔י כַּדְּבָרִ֖ים הָאֵ֑לֶּה חָלִ֙ילָה֙ לַעֲבָדֶ֔יךָ מֵעֲשׂ֖וֹת כַּדָּבָ֥ר הַזֶּֽה
-GEN.44.10	1	said	Joseph	carried	carried Joseph (after the speech word) at GEN.43.30	וַיֹּ֕אמֶר	גַּם עַתָּ֥ה כְדִבְרֵיכֶ֖ם כֶּן ה֑וּא אֲשֶׁ֨ר יִמָּצֵ֤א אִתּוֹ֙
+GEN.44.10	1	said	Joseph's steward	named	named Joseph's steward from GEN.44.4 (the one over his house); unbroken two-party dialogue replying to the men	וַיֹּ֕אמֶר	גַּם עַתָּ֥ה כְדִבְרֵיכֶ֖ם כֶּן ה֑וּא אֲשֶׁ֨ר יִמָּצֵ֤א אִתּוֹ֙
 GEN.44.15	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.44.15	וַיֹּ֤אמֶר	לָ/הֶם֙ יוֹסֵ֔ף מָֽה הַמַּעֲשֶׂ֥ה הַזֶּ֖ה אֲשֶׁ֣ר עֲשִׂיתֶ֑ם הֲל֣וֹא
 GEN.44.16	1	said	Judah	explicit	explicit Judah (after the speech word) at GEN.44.16	וַיֹּ֣אמֶר	יְהוּדָ֗ה מַה נֹּאמַר֙ לַֽאדֹנִ֔י מַה נְּדַבֵּ֖ר וּמַה נִּצְטַדָּ֑ק
 GEN.44.16	4	said		not-quotation	not a quotation; what shall we say. No quotation is introduced.	נֹּאמַר֙	לַֽאדֹנִ֔י מַה נְּדַבֵּ֖ר וּמַה נִּצְטַדָּ֑ק הָאֱלֹהִ֗ים מָצָא֙ אֶת
 GEN.44.16	7	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	נְּדַבֵּ֖ר	וּמַה נִּצְטַדָּ֑ק הָאֱלֹהִ֗ים מָצָא֙ אֶת עֲוֺ֣ן עֲבָדֶ֔יךָ הִנֶּנּ֤וּ
-GEN.44.17	1	said	God	carried	carried God (before the verb) at GEN.44.16	וַיֹּ֕אמֶר	חָלִ֣ילָה לִּ֔/י מֵעֲשׂ֖וֹת זֹ֑את הָאִ֡ישׁ אֲשֶׁר֩ נִמְצָ֨א הַגָּבִ֜יעַ
-GEN.44.18	4	said	Judah	carried	carried Judah (after the speech word) at GEN.44.18	וַיֹּאמֶר֮	בִּ֣י אֲדֹנִי֒ יְדַבֶּר נָ֨א עַבְדְּךָ֤ דָבָר֙ בְּאָזְנֵ֣י אֲדֹנִ֔י
+GEN.44.17	1	said	Joseph	named	named Joseph from GEN.44.15; unbroken two-party dialogue replying to Judah	וַיֹּ֕אמֶר	חָלִ֣ילָה לִּ֔/י מֵעֲשׂ֖וֹת זֹ֑את הָאִ֡ישׁ אֲשֶׁר֩ נִמְצָ֨א הַגָּבִ֜יעַ
+GEN.44.18	4	said	Judah	named	named Judah from GEN.44.18; Judah drew near to him and said	וַיֹּאמֶר֮	בִּ֣י אֲדֹנִי֒ יְדַבֶּר נָ֨א עַבְדְּךָ֤ דָבָר֙ בְּאָזְנֵ֣י אֲדֹנִ֔י
 GEN.44.18	7	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יְדַבֶּר	נָ֨א עַבְדְּךָ֤ דָבָר֙ בְּאָזְנֵ֣י אֲדֹנִ֔י וְאַל יִ֥חַר אַפְּךָ֖
 GEN.44.19	5	saying	my lord	named	named my lord in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹ֑ר	הֲיֵשׁ לָ/כֶ֥ם אָ֖ב אוֹ אָֽח
 GEN.44.20	1	said	man	carried	carried man (after the speech word) at GEN.43.33	וַנֹּ֙אמֶר֙	אֶל אֲדֹנִ֔י יֶשׁ לָ֨/נוּ֙ אָ֣ב זָקֵ֔ן וְיֶ֥לֶד זְקֻנִ֖ים
@@ -775,8 +775,8 @@ GEN.45.16	5	saying	Pharaoh	carried	carried Pharaoh (after the speech word) at GE
 GEN.45.17	1	said	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.45.17	וַיֹּ֤אמֶר	פַּרְעֹה֙ אֶל יוֹסֵ֔ף אֱמֹ֥ר אֶל אַחֶ֖יךָ זֹ֣את עֲשׂ֑וּ
 GEN.45.17	5	said	Pharaoh	carried	carried Pharaoh (after the speech word) at GEN.45.17	אֱמֹ֥ר	אֶל אַחֶ֖יךָ זֹ֣את עֲשׂ֑וּ טַֽעֲנוּ֙ אֶת בְּעִ֣ירְכֶ֔ם וּלְכוּ
 GEN.45.19	2	commanded		not-quotation	not a quotation; you are commanded, Do this: take wagons. The speech is already open. This verb does not open a quotation	צֻוֵּ֖יתָה	זֹ֣את עֲשׂ֑וּ קְחוּ לָ/כֶם֩ מֵאֶ֨רֶץ מִצְרַ֜יִם עֲגָל֗וֹת לְטַפְּכֶם֙
-GEN.45.24	5	said	silver	carried	carried silver (after the speech word) at GEN.45.22	וַיֹּ֣אמֶר	אֲלֵהֶ֔ם אַֽל תִּרְגְּז֖וּ בַּדָּֽרֶךְ
-GEN.45.26	3	saying	silver	carried	carried silver (after the speech word) at GEN.45.22	לֵאמֹ֗ר	ע֚וֹד יוֹסֵ֣ף חַ֔י וְכִֽי ה֥וּא מֹשֵׁ֖ל בְּכָל אֶ֣רֶץ
+GEN.45.24	5	said	Joseph	named	named Joseph from GEN.45.21; unbroken narrative subject sending his brothers away	וַיֹּ֣אמֶר	אֲלֵהֶ֔ם אַֽל תִּרְגְּז֖וּ בַּדָּֽרֶךְ
+GEN.45.26	3	saying	Joseph's brothers	named	named Joseph's brothers from GEN.45.24 (his brothers); unbroken plural subject reporting to Jacob their father	לֵאמֹ֗ר	ע֚וֹד יוֹסֵ֣ף חַ֔י וְכִֽי ה֥וּא מֹשֵׁ֖ל בְּכָל אֶ֣רֶץ
 GEN.45.27	1	spoke		not-quotation	not a quotation; the words that were spoken. The words are not quoted on this verb.	וַיְדַבְּר֣וּ	אֵלָ֗יו אֵ֣ת כָּל דִּבְרֵ֤י יוֹסֵף֙ אֲשֶׁ֣ר דִּבֶּ֣ר אֲלֵהֶ֔ם
 GEN.45.27	8	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבֶּ֣ר	אֲלֵהֶ֔ם וַיַּרְא֙ אֶת הָ֣עֲגָל֔וֹת אֲשֶׁר שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את
 GEN.45.28	1	said	Israel	explicit	explicit Israel (after the speech word) at GEN.45.28	וַיֹּ֙אמֶר֙	יִשְׂרָאֵ֔ל רַ֛ב עוֹד יוֹסֵ֥ף בְּנִ֖י חָ֑י אֵֽלְכָ֥ה וְאֶרְאֶ֖נּוּ
@@ -801,13 +801,13 @@ GEN.47.9	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.47.
 GEN.47.11	17	commanded	Pharaoh	explicit	explicit Pharaoh (after the speech word) at GEN.47.11	צִוָּ֥ה	פַרְעֹֽה
 GEN.47.15	12	saying	all Egypt	named	named all Egypt in this verse; all Egypt came to Joseph, saying. This word has no subject noun.	לֵאמֹר֙	הָֽבָה לָּ֣/נוּ לֶ֔חֶם וְלָ֥מָּה נָמ֖וּת נֶגְדֶּ֑ךָ כִּ֥י אָפֵ֖ס
 GEN.47.16	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.47.16	וַיֹּ֤אמֶר	יוֹסֵף֙ הָב֣וּ מִקְנֵיכֶ֔ם וְאֶתְּנָ֥ה לָ/כֶ֖ם בְּמִקְנֵיכֶ֑ם אִם אָפֵ֖ס
-GEN.47.18	8	said	Egyptian	carried	carried Egyptian (after the speech word) at GEN.47.15	וַיֹּ֤אמְרוּ	ל/וֹ֙ לֹֽא נְכַחֵ֣ד מֵֽאֲדֹנִ֔י כִּ֚י אִם תַּ֣ם הַכֶּ֔סֶף
+GEN.47.18	8	said	all Egypt	named	named all Egypt from GEN.47.15; unbroken plural group returning to Joseph in the second year	וַיֹּ֤אמְרוּ	ל/וֹ֙ לֹֽא נְכַחֵ֣ד מֵֽאֲדֹנִ֔י כִּ֚י אִם תַּ֣ם הַכֶּ֔סֶף
 GEN.47.23	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.47.23	וַיֹּ֤אמֶר	יוֹסֵף֙ אֶל הָעָ֔ם הֵן֩ קָנִ֨יתִי אֶתְכֶ֥ם הַיּ֛וֹם וְאֶת
-GEN.47.25	1	said	Pharaoh	carried	carried Pharaoh (before the verb) at GEN.47.22	וַיֹּאמְר֖וּ	הֶחֱיִתָ֑נוּ נִמְצָא חֵן֙ בְּעֵינֵ֣י אֲדֹנִ֔י וְהָיִ֥ינוּ עֲבָדִ֖ים לְפַרְעֹֽה
+GEN.47.25	1	said	the people	named	named the people from GEN.47.23; unbroken two-party dialogue replying to Joseph	וַיֹּאמְר֖וּ	הֶחֱיִתָ֑נוּ נִמְצָא חֵן֙ בְּעֵינֵ֣י אֲדֹנִ֔י וְהָיִ֥ינוּ עֲבָדִ֖ים לְפַרְעֹֽה
 GEN.47.29	5	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַיִּקְרָ֣א	לִבְנ֣וֹ לְיוֹסֵ֗ף וַיֹּ֤אמֶר ל/וֹ֙ אִם נָ֨א מָצָ֤אתִי חֵן֙
 GEN.47.29	8	said	Israel	named	named Israel in this verse. This word has no subject noun.	וַיֹּ֤אמֶר	ל/וֹ֙ אִם נָ֨א מָצָ֤אתִי חֵן֙ בְּעֵינֶ֔יךָ שִֽׂים נָ֥א
-GEN.47.30	8	said	Jacob	carried	carried Jacob (after the speech word) at GEN.47.28	וַיֹּאמַ֕ר	אָנֹכִ֖י אֶֽעֱשֶׂ֥ה כִדְבָרֶֽךָ
-GEN.47.31	1	said	Jacob	carried	carried Jacob (after the speech word) at GEN.47.28	וַיֹּ֗אמֶר	הִשָּֽׁבְעָה֙ לִ֔/י וַיִּשָּׁבַ֖ע ל֑/וֹ וַיִּשְׁתַּ֥חוּ יִשְׂרָאֵ֖ל עַל רֹ֥אשׁ
+GEN.47.30	8	said	Joseph	named	named Joseph from GEN.47.29; unbroken two-party dialogue replying to Israel	וַיֹּאמַ֕ר	אָנֹכִ֖י אֶֽעֱשֶׂ֥ה כִדְבָרֶֽךָ
+GEN.47.31	1	said	Israel	named	named Israel from GEN.47.29; unbroken two-party dialogue with Joseph	וַיֹּ֗אמֶר	הִשָּֽׁבְעָה֙ לִ֔/י וַיִּשָּׁבַ֖ע ל֑/וֹ וַיִּשְׁתַּ֥חוּ יִשְׂרָאֵ֖ל עַל רֹ֥אשׁ
 GEN.48.1	5	said	Israel	carried	carried Israel (after the speech word) at GEN.47.31	וַיֹּ֣אמֶר	לְיוֹסֵ֔ף הִנֵּ֥ה אָבִ֖יךָ חֹלֶ֑ה וַיִּקַּ֞ח אֶת שְׁנֵ֤י בָנָיו֙
 GEN.48.2	3	said	Israel	carried	carried Israel (after the speech word) at GEN.47.31	וַיֹּ֕אמֶר	הִנֵּ֛ה בִּנְךָ֥ יוֹסֵ֖ף בָּ֣א אֵלֶ֑יךָ וַיִּתְחַזֵּק֙ יִשְׂרָאֵ֔ל וַיֵּ֖שֶׁב
 GEN.48.3	1	said	Jacob	explicit	explicit Jacob (after the speech word) at GEN.48.3	וַיֹּ֤אמֶר	יַעֲקֹב֙ אֶל יוֹסֵ֔ף אֵ֥ל שַׁדַּ֛י נִרְאָֽה אֵלַ֥י בְּל֖וּז
@@ -821,7 +821,7 @@ GEN.48.15	4	said	God	explicit	explicit God (after the speech word) at GEN.48.15	
 GEN.48.16	9	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וְיִקָּרֵ֤א	בָ/הֶם֙ שְׁמִ֔י וְשֵׁ֥ם אֲבֹתַ֖י אַבְרָהָ֣ם וְיִצְחָ֑ק וְיִדְגּ֥וּ לָרֹ֖ב
 GEN.48.18	1	said	Joseph	explicit	explicit Joseph (after the speech word) at GEN.48.18	וַיֹּ֧אמֶר	יוֹסֵ֛ף אֶל אָבִ֖יו לֹא כֵ֣ן אָבִ֑י כִּי זֶ֣ה
 GEN.48.19	3	said	his father	named	named his father in this verse. This word has no subject noun.	וַיֹּ֙אמֶר֙	יָדַ֤עְתִּֽי בְנִי֙ יָדַ֔עְתִּי גַּם ה֥וּא יִֽהְיֶה לְּעָ֖ם וְגַם
-GEN.48.20	4	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.48.18	לֵאמוֹר֒	בְּ/ךָ֗ יְבָרֵ֤ךְ יִשְׂרָאֵל֙ לֵאמֹ֔ר יְשִֽׂמְךָ֣ אֱלֹהִ֔ים כְּאֶפְרַ֖יִם וְכִמְנַשֶּׁ֑ה
+GEN.48.20	4	saying	Israel	named	named Israel from GEN.48.14 (his father in GEN.48.19); unbroken continuation blessing Ephraim and Manasseh	לֵאמוֹר֒	בְּ/ךָ֗ יְבָרֵ֤ךְ יִשְׂרָאֵל֙ לֵאמֹ֔ר יְשִֽׂמְךָ֣ אֱלֹהִ֔ים כְּאֶפְרַ֖יִם וְכִמְנַשֶּׁ֑ה
 GEN.48.20	8	saying	Israel	named	named Israel in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹ֔ר	יְשִֽׂמְךָ֣ אֱלֹהִ֔ים כְּאֶפְרַ֖יִם וְכִמְנַשֶּׁ֑ה וַיָּ֥שֶׂם אֶת אֶפְרַ֖יִם לִפְנֵ֥י
 GEN.48.21	1	said	Israel	explicit	explicit Israel (after the speech word) at GEN.48.21	וַיֹּ֤אמֶר	יִשְׂרָאֵל֙ אֶל יוֹסֵ֔ף הִנֵּ֥ה אָנֹכִ֖י מֵ֑ת וְהָיָ֤ה אֱלֹהִים֙
 GEN.49.1	1	called	Jacob	explicit	explicit Jacob (after the speech word) at GEN.49.1	וַיִּקְרָ֥א	יַעֲקֹ֖ב אֶל בָּנָ֑יו וַיֹּ֗אמֶר הֵאָֽסְפוּ֙ וְאַגִּ֣ידָה לָ/כֶ֔ם אֵ֛ת
@@ -842,7 +842,7 @@ GEN.50.11	16	called		not-quotation	not a quotation; the verb names or labels. A 
 GEN.50.12	6	commanded		not-quotation	not a quotation; as he commanded them. No words of the command are written	צִוָּֽם	
 GEN.50.15	7	said	Joseph's brothers	named	named Joseph's brothers in this verse. This word has no subject noun.	וַיֹּ֣אמְר֔וּ	ל֥וּ יִשְׂטְמֵ֖נוּ יוֹסֵ֑ף וְהָשֵׁ֤ב יָשִׁיב֙ לָ֔/נוּ אֵ֚ת כָּל
 GEN.50.16	1	commanded	Joseph's brothers	named	named Joseph's brothers; Joseph's brothers saw that their father was dead, from GEN.50.15, and they sent word to Joseph saying	וַיְצַוּ֕וּ	אֶל יוֹסֵ֖ף לֵאמֹ֑ר אָבִ֣יךָ צִוָּ֔ה לִפְנֵ֥י מוֹת֖וֹ לֵאמֹֽר
-GEN.50.16	4	saying	Joseph	carried	carried Joseph (after the speech word) at GEN.50.15	לֵאמֹ֑ר	אָבִ֣יךָ צִוָּ֔ה לִפְנֵ֥י מוֹת֖וֹ לֵאמֹֽר
+GEN.50.16	4	saying	Joseph's brothers	named	named Joseph's brothers from GEN.50.15; saying continues w1 commanded in GEN.50.16	לֵאמֹ֑ר	אָבִ֣יךָ צִוָּ֔ה לִפְנֵ֥י מוֹת֖וֹ לֵאמֹֽר
 GEN.50.16	6	commanded	your father	explicit	explicit your father (before the speech word) at GEN.50.16	צִוָּ֔ה	לִפְנֵ֥י מוֹת֖וֹ לֵאמֹֽר
 GEN.50.16	9	saying	your father	named	named your father in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹֽר	
 GEN.50.17	2	said	Joseph	carried	carried Joseph (after the speech word) at GEN.50.15	תֹאמְר֣וּ	לְיוֹסֵ֗ף אָ֣נָּ֡א שָׂ֣א נָ֠א פֶּ֣שַׁע אַחֶ֤יךָ וְחַטָּאתָם֙ כִּי
