@@ -20,10 +20,10 @@
 -- ([Ps 139:7–10](/365DBR/bible.html?book=PSA&chapter=139&verse=7-10&fullverse=1); [Jer 23:23–24](/365DBR/bible.html?book=JER&chapter=23&verse=23-24&fullverse=1); [Prov 15:3](/365DBR/bible.html?book=PRO&chapter=15&verse=3&fullverse=1); [Acts 17:27–28](/365DBR/bible.html?book=ACT&chapter=17&verse=27-28&fullverse=1); [Matt 28:20](/365DBR/bible.html?book=MAT&chapter=28&verse=20&fullverse=1))
 
 - He is the Trinity (Three-in-One)—one true God who has always existed as three distinct Persons (not three gods, and not one God wearing three masks): Father, Son, and Holy Spirit.
--- ([Deut 6:4](/365DBR/bible.html?book=DEU&chapter=6&verse=4&fullverse=1); [Matt 28:19](/365DBR/bible.html?book=MAT&chapter=28&verse=19&fullverse=1); [2 Cor 13:14](/365DBR/bible.html?book=2CO&chapter=13&verse=14&fullverse=1); [John 1:1](/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1), [John 1:14](/365DBR/bible.html?book=JHN&chapter=1&verse=14&fullverse=1); [Matt 3:16–17](/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1); [Acts 5:3–4](/365DBR/bible.html?book=ACT&chapter=5&verse=3-4&fullverse=1); [Gen 1:26](/365DBR/bible.html?book=GEN&chapter=1&verse=26&fullverse=1); [Isa 48:16](/365DBR/bible.html?book=ISA&chapter=48&verse=16&fullverse=1))
+-- ([Deut 6:4](/365DBR/bible.html?book=DEU&chapter=6&verse=4&fullverse=1); [Matt 28:19](/365DBR/bible.html?book=MAT&chapter=28&verse=19&fullverse=1); [2 Cor 13:14](/365DBR/bible.html?book=2CO&chapter=13&verse=14&fullverse=1); [John 1:1](/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1); [Matt 3:16–17](/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1); [Acts 5:3–4](/365DBR/bible.html?book=ACT&chapter=5&verse=3-4&fullverse=1); [Gen 1:26](/365DBR/bible.html?book=GEN&chapter=1&verse=26&fullverse=1); [Isa 48:16](/365DBR/bible.html?book=ISA&chapter=48&verse=16&fullverse=1))
 
 #### Day 1 Personal & Family Bible Study Review: Knowing the Eternal God & The Trinity
-Open your Bible to **Psalm 90:2**, **Exodus 3:14**, **Deuteronomy 6:4**, and **Matthew 28:19** (or tap the verse links to read in the 365DBR Scripture Reader).
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. How does knowing God is Eternal, Omnipotent (all-powerful), Omniscient (all-knowing), and Omnipresent (everywhere and "everywhen" at once) change how you face today's worries (Points 1–4)?
 _____
 2. How do the Old and New Testaments together show that the Father, Son, and Holy Spirit are the one true God—the Trinity (Point 5)?
@@ -36,7 +36,7 @@ _____
 - God is the Living Word, and the Word is God. Jesus Christ—the Living Word, the very voice through whom the Father spoke the universe into existence—was present at the beginning. Today, He is the only Mediator (go-between) and Advocate (defender) speaking for us before the Father.
 -- ([Ps 33:6](/365DBR/bible.html?book=PSA&chapter=33&verse=6&fullverse=1); [Prov 30:4](/365DBR/bible.html?book=PRO&chapter=30&verse=4&fullverse=1); [John 1:1–3](/365DBR/bible.html?book=JHN&chapter=1&verse=1-3&fullverse=1), [John 1:14](/365DBR/bible.html?book=JHN&chapter=1&verse=14&fullverse=1); [Col 1:15–17](/365DBR/bible.html?book=COL&chapter=1&verse=15-17&fullverse=1); [Heb 1:1–3](/365DBR/bible.html?book=HEB&chapter=1&verse=1-3&fullverse=1); [1 John 2:1](/365DBR/bible.html?book=1JN&chapter=2&verse=1&fullverse=1); [1 Tim 2:5](/365DBR/bible.html?book=1TI&chapter=2&verse=5&fullverse=1); [Rev 19:13](/365DBR/bible.html?book=REV&chapter=19&verse=13&fullverse=1))
 
-- God is Love. Love does not exist apart from its Creator—all true love flows directly from Him, not from blind survival instincts. God created us in liberty, not as robots, because real love can never be forced, faked, or pressured (coerced);it is pure and holy, never rejoices in wrongdoing, and proved itself in action when the Father gave His only begotten Son to die for sinners.
+- God is Love. Love does not exist apart from its Creator—all true love flows directly from Him, not from blind survival instincts. God created us in liberty, not as robots, because real love can never be forced, faked, or pressured (coerced); it is pure and holy, never rejoices in wrongdoing, and proved itself in action when the Father gave His only begotten Son to die for sinners.
 -- ([John 3:16](/365DBR/bible.html?book=JHN&chapter=3&verse=16&fullverse=1); [1 John 4:7–10](/365DBR/bible.html?book=1JN&chapter=4&verse=7-10&fullverse=1), [1 John 4:16](/365DBR/bible.html?book=1JN&chapter=4&verse=16&fullverse=1); [1 Cor 13:6](/365DBR/bible.html?book=1CO&chapter=13&verse=6&fullverse=1); [Rom 5:8](/365DBR/bible.html?book=ROM&chapter=5&verse=8&fullverse=1); [John 17:24](/365DBR/bible.html?book=JHN&chapter=17&verse=24&fullverse=1); [Ex 34:6](/365DBR/bible.html?book=EXO&chapter=34&verse=6&fullverse=1); [Jer 31:3](/365DBR/bible.html?book=JER&chapter=31&verse=3&fullverse=1))
 
 - He created the universe by speaking it into existence. Whatever He speaks literally becomes reality, and because His very nature is Truth, He cannot lie.
@@ -49,7 +49,7 @@ _____
 -- ([Rev 4:11](/365DBR/bible.html?book=REV&chapter=4&verse=11&fullverse=1); [Col 1:16](/365DBR/bible.html?book=COL&chapter=1&verse=16&fullverse=1); [Gen 3:8](/365DBR/bible.html?book=GEN&chapter=3&verse=8&fullverse=1); [Isa 43:7](/365DBR/bible.html?book=ISA&chapter=43&verse=7&fullverse=1); [Eph 1:4–5](/365DBR/bible.html?book=EPH&chapter=1&verse=4-5&fullverse=1); [1 Cor 1:9](/365DBR/bible.html?book=1CO&chapter=1&verse=9&fullverse=1); [1 John 4:19](/365DBR/bible.html?book=1JN&chapter=4&verse=19&fullverse=1))
 
 #### Day 2 Personal & Family Bible Study Review: The Living Word & The God of Love
-Open your Bible to **John 1:1–3, 14**, **John 3:16**, **1 John 4:7–10**, **Genesis 1:1–3**, and **Titus 1:2**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. Why could real, sacrificial love never come from selfish survival instincts alone, and how did God prove His holy love for us in action (Point 7)?
 _____
 2. Because Jesus Christ spoke the universe into being and God is immutable (unchanging) and cannot lie (Points 6, 8–9), why can you trust every promise in Scripture?
@@ -77,7 +77,7 @@ _____
 -- ([Rom 2:15](/365DBR/bible.html?book=ROM&chapter=2&verse=15&fullverse=1); [John 16:8–13](/365DBR/bible.html?book=JHN&chapter=16&verse=8-13&fullverse=1); [1 Cor 3:16](/365DBR/bible.html?book=1CO&chapter=3&verse=16&fullverse=1); [1 Cor 6:19](/365DBR/bible.html?book=1CO&chapter=6&verse=19&fullverse=1); [Eph 4:30](/365DBR/bible.html?book=EPH&chapter=4&verse=30&fullverse=1); [Ps 32:3–4](/365DBR/bible.html?book=PSA&chapter=32&verse=3-4&fullverse=1); [Ps 51:8–12](/365DBR/bible.html?book=PSA&chapter=51&verse=8-12&fullverse=1); [Heb 5:14](/365DBR/bible.html?book=HEB&chapter=5&verse=14&fullverse=1); [1 John 2:20](/365DBR/bible.html?book=1JN&chapter=2&verse=20&fullverse=1), [1 John 2:27](/365DBR/bible.html?book=1JN&chapter=2&verse=27&fullverse=1); [Rom 8:14–16](/365DBR/bible.html?book=ROM&chapter=8&verse=14-16&fullverse=1))
 
 #### Day 3 Personal & Family Bible Study Review: Created in God's Image for His Design
-Open your Bible to **Genesis 1:26–27**, **Psalm 139:13–16**, **Matthew 19:4–6**, and **John 16:8–13**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. What do Points 13–14 teach about when human life begins and who alone defines marriage?
 _____
 2. How does the indwelling Holy Spirit warn our conscience when we pull away from God's Word, and how should we respond to His conviction (Point 15)?
@@ -103,7 +103,7 @@ _____
 -- ([Ps 12:6–7](/365DBR/bible.html?book=PSA&chapter=12&verse=6-7&fullverse=1); [Matt 5:18](/365DBR/bible.html?book=MAT&chapter=5&verse=18&fullverse=1); [2 Tim 3:16](/365DBR/bible.html?book=2TI&chapter=3&verse=16&fullverse=1); [2 Pet 1:20–21](/365DBR/bible.html?book=2PE&chapter=1&verse=20-21&fullverse=1); [Jer 36:2](/365DBR/bible.html?book=JER&chapter=36&verse=2&fullverse=1), [Jer 36:4](/365DBR/bible.html?book=JER&chapter=36&verse=4&fullverse=1); [Ex 24:4](/365DBR/bible.html?book=EXO&chapter=24&verse=4&fullverse=1); [2 Sam 23:2](/365DBR/bible.html?book=2SA&chapter=23&verse=2&fullverse=1))
 
 #### Day 4 Personal & Family Bible Study Review: Humble Stewards Under God's Word
-Open your Bible to **Isaiah 55:8–9**, **Psalm 8:3–8**, **Romans 3:23**, and **2 Timothy 3:16**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. Why is admitting "We are NOT God" and that we are fallible (error-prone) sinners apart from Him the first step to real wisdom (Points 16 & 19)?
 _____
 2. How did human sin affect the earth and animals in the Flood (Point 18), and how did God preserve His God-breathed Word through chosen men (Point 20)?
@@ -122,7 +122,7 @@ _____
 -- ([Deut 29:29](/365DBR/bible.html?book=DEU&chapter=29&verse=29&fullverse=1); [2 Tim 3:16–17](/365DBR/bible.html?book=2TI&chapter=3&verse=16-17&fullverse=1); [2 Pet 1:3](/365DBR/bible.html?book=2PE&chapter=1&verse=3&fullverse=1); [Deut 4:2](/365DBR/bible.html?book=DEU&chapter=4&verse=2&fullverse=1); [Rev 22:18–19](/365DBR/bible.html?book=REV&chapter=22&verse=18-19&fullverse=1); [Prov 30:6](/365DBR/bible.html?book=PRO&chapter=30&verse=6&fullverse=1); [Ps 19:7–9](/365DBR/bible.html?book=PSA&chapter=19&verse=7-9&fullverse=1))
 
 - It was written by Him for us, and it begins at our beginning, as He has always been.
--- ([Rom 15:4](/365DBR/bible.html?book=ROM&chapter=15&verse=4&fullverse=1); [1 Cor 10:11](/365DBR/bible.html?book=1CO&chapter=10&verse=11&fullverse=1); [Gen 1:1](/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1); [John 1:1–2](/365DBR/bible.html?book=JHN&chapter=1&verse=1-2&fullverse=1); [Ps 102:18](/365DBR/bible.html?book=PSA&chapter=102&verse=18&fullverse=1))
+-- ([Rom 15:4](/365DBR/bible.html?book=ROM&chapter=15&verse=4&fullverse=1); [1 Cor 10:11](/365DBR/bible.html?book=1CO&chapter=10&verse=11&fullverse=1); [Gen 1:1](/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1); [1 John 1:1](/365DBR/bible.html?book=1JN&chapter=1&verse=1&fullverse=1); [Ps 102:18](/365DBR/bible.html?book=PSA&chapter=102&verse=18&fullverse=1))
 
 - It can be understood by the simplest child, yet baffle the world's top university scholars; understanding His Word is a matter of the heart (soft and humble vs. hard and proud), not merely brainpower (intellect).
 -- ([Matt 11:25](/365DBR/bible.html?book=MAT&chapter=11&verse=25&fullverse=1); [1 Cor 1:18–23](/365DBR/bible.html?book=1CO&chapter=1&verse=18-23&fullverse=1), [1 Cor 1:25–29](/365DBR/bible.html?book=1CO&chapter=1&verse=25-29&fullverse=1); [1 Cor 2:14](/365DBR/bible.html?book=1CO&chapter=2&verse=14&fullverse=1); [2 Tim 3:15](/365DBR/bible.html?book=2TI&chapter=3&verse=15&fullverse=1); [Heb 3:12–15](/365DBR/bible.html?book=HEB&chapter=3&verse=12-15&fullverse=1); [Prov 3:5–6](/365DBR/bible.html?book=PRO&chapter=3&verse=5-6&fullverse=1); [Ps 119:130](/365DBR/bible.html?book=PSA&chapter=119&verse=130&fullverse=1))
@@ -131,7 +131,7 @@ _____
 -- ([Gen 1:3–5](/365DBR/bible.html?book=GEN&chapter=1&verse=3-5&fullverse=1), [Gen 1:14–19](/365DBR/bible.html?book=GEN&chapter=1&verse=14-19&fullverse=1), [Gen 1:29–31](/365DBR/bible.html?book=GEN&chapter=1&verse=29-31&fullverse=1); [Gen 2:5–6](/365DBR/bible.html?book=GEN&chapter=2&verse=5-6&fullverse=1), [Gen 2:15–17](/365DBR/bible.html?book=GEN&chapter=2&verse=15-17&fullverse=1); [1 Tim 4:4](/365DBR/bible.html?book=1TI&chapter=4&verse=4&fullverse=1); [Col 1:16–17](/365DBR/bible.html?book=COL&chapter=1&verse=16-17&fullverse=1))
 
 #### Day 5 Personal & Family Bible Study Review: The Sufficiency of Scripture & Eden's Harmony
-Open your Bible to **John 17:17**, **2 Timothy 3:15–17**, **1 Corinthians 1:18–23**, and **Genesis 1:29–31**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. Why can a humble child understand the truth of God's Word while a proud scholar is baffled by it (Point 24)?
 _____
 2. What did God's "Very Good" creation look like before the Fall (Point 25), and why does it matter that death and bloodshed were not part of His original creation?
@@ -141,7 +141,7 @@ _____
 ### Day 6: The Fall, Entropy (Breakdown), Uncorrupted (Perfect) DNA & One Human Race (Points 26–30)
 **Trusting God vs. a Lie, The Curse of Decay, Scattering at Babel & One Blood**
 
-- The original sin comes down to one simple choice and its consequence: we trusted a liar over God’s Word. Unrepentant (refusing-to-turn) rejection of God's Word and the Holy Spirit's witness for the lie—calling God a liar and refusing His Son—is the unforgivable sin, while trusting His Word is the truth we must accept to be saved."Apples" (we know it was a unique fruit, not a modern variety), serpents (Satan), blame, trees, and eating can all cause needless confusion if we allow them to distract from that core exercise of our free will—the choice to trust God or trust a lie.
+- The original sin comes down to one simple choice and its consequence: we trusted a liar over God’s Word. Unrepentant (refusing-to-turn) rejection of God's Word and the Holy Spirit's witness for the lie—calling God a liar and refusing His Son—is the unforgivable sin, while trusting His Word is the truth we must accept to be saved. "Apples" (we know it was a unique fruit, not a modern variety), serpents (Satan), blame, trees, and eating can all cause needless confusion if we allow them to distract from that core exercise of our free will—the choice to trust God or trust a lie.
 -- ([Gen 2:17](/365DBR/bible.html?book=GEN&chapter=2&verse=17&fullverse=1); [Gen 3:1–6](/365DBR/bible.html?book=GEN&chapter=3&verse=1-6&fullverse=1); [Rev 12:9](/365DBR/bible.html?book=REV&chapter=12&verse=9&fullverse=1); [2 Cor 11:3](/365DBR/bible.html?book=2CO&chapter=11&verse=3&fullverse=1); [John 8:44](/365DBR/bible.html?book=JHN&chapter=8&verse=44&fullverse=1); [John 3:18–19](/365DBR/bible.html?book=JHN&chapter=3&verse=18-19&fullverse=1), [John 3:36](/365DBR/bible.html?book=JHN&chapter=3&verse=36&fullverse=1); [1 John 5:10](/365DBR/bible.html?book=1JN&chapter=5&verse=10&fullverse=1); [Heb 11:6](/365DBR/bible.html?book=HEB&chapter=11&verse=6&fullverse=1); [Heb 10:29](/365DBR/bible.html?book=HEB&chapter=10&verse=29&fullverse=1); [John 16:8–9](/365DBR/bible.html?book=JHN&chapter=16&verse=8-9&fullverse=1))
 
 - Once we committed the original sin, the consequence took effect: God placed all of creation under the bondage of corruption, decay, and death—introducing pain, sorrow, hard labor, struggle, thorns, and the steady breakdown of all matter, including our bodies and DNA (the universal wearing-down scientists call entropy and the Second Law of Thermodynamics).
@@ -154,10 +154,10 @@ _____
 -- ([Acts 17:26–27](/365DBR/bible.html?book=ACT&chapter=17&verse=26-27&fullverse=1); [Gen 9:18–19](/365DBR/bible.html?book=GEN&chapter=9&verse=18-19&fullverse=1); [Gen 10:32](/365DBR/bible.html?book=GEN&chapter=10&verse=32&fullverse=1); [Gen 11:4–9](/365DBR/bible.html?book=GEN&chapter=11&verse=4-9&fullverse=1); [Deut 32:8](/365DBR/bible.html?book=DEU&chapter=32&verse=8&fullverse=1); [1 Sam 16:7](/365DBR/bible.html?book=1SA&chapter=16&verse=7&fullverse=1); [Zep 3:9](/365DBR/bible.html?book=ZEP&chapter=3&verse=9&fullverse=1); [Gal 3:28](/365DBR/bible.html?book=GAL&chapter=3&verse=28&fullverse=1); [Rev 5:9](/365DBR/bible.html?book=REV&chapter=5&verse=9&fullverse=1); [Rev 7:9](/365DBR/bible.html?book=REV&chapter=7&verse=9&fullverse=1))
 
 - God can make animals talk, but we are not merely talking animals.
--- ([Num 22:28–30](/365DBR/bible.html?book=NUM&chapter=22&verse=28-30&fullverse=1); [2 Pet 2:16](/365DBR/bible.html?book=2PE&chapter=2&verse=16&fullverse=1); [Gen 3:14](/365DBR/bible.html?book=GEN&chapter=3&verse=14&fullverse=1); [Ps 49:12](/365DBR/bible.html?book=PSA&chapter=49&verse=12&fullverse=1), [Ps 49:20](/365DBR/bible.html?book=PSA&chapter=49&verse=20&fullverse=1); [Gen 1:26–27](/365DBR/bible.html?book=GEN&chapter=1&verse=26-27&fullverse=1); [Eccl 3:21](/365DBR/bible.html?book=ECC&chapter=3&verse=21&fullverse=1))
+-- ([Num 22:28–30](/365DBR/bible.html?book=NUM&chapter=22&verse=28-30&fullverse=1); [2 Pet 2:16](/365DBR/bible.html?book=2PE&chapter=2&verse=16&fullverse=1); [Gen 3:14](/365DBR/bible.html?book=GEN&chapter=3&verse=14&fullverse=1); [Ps 49:12](/365DBR/bible.html?book=PSA&chapter=49&verse=12&fullverse=1), [Ps 49:20](/365DBR/bible.html?book=PSA&chapter=49&verse=20&fullverse=1); [Gen 9:6](/365DBR/bible.html?book=GEN&chapter=9&verse=6&fullverse=1); [Eccl 3:21](/365DBR/bible.html?book=ECC&chapter=3&verse=21&fullverse=1))
 
 #### Day 6 Personal & Family Bible Study Review: The Fall, Babel & One Human Race
-Open your Bible to **Genesis 3:1–6**, **Romans 5:12; 8:20–22**, **Genesis 11:4–9**, and **Acts 17:26–27**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. Stripped of distractions, what was the core choice behind the original sin (Point 26), and how did it bring entropy (breakdown) and death upon all creation (Point 27)?
 _____
 2. How do Adam and Eve's uncorrupted DNA and the scattering at the Tower of Babel prove both biblically and scientifically that there is only one human race—"one blood" (Points 28–29)?
@@ -183,7 +183,7 @@ _____
 -- ([Rom 5:6](/365DBR/bible.html?book=ROM&chapter=5&verse=6&fullverse=1), [Rom 5:8](/365DBR/bible.html?book=ROM&chapter=5&verse=8&fullverse=1); [Eph 2:1–5](/365DBR/bible.html?book=EPH&chapter=2&verse=1-5&fullverse=1); [Jonah 2:9](/365DBR/bible.html?book=JON&chapter=2&verse=9&fullverse=1); [Titus 3:4–5](/365DBR/bible.html?book=TIT&chapter=3&verse=4-5&fullverse=1); [Isa 59:16](/365DBR/bible.html?book=ISA&chapter=59&verse=16&fullverse=1); [Gen 22:8](/365DBR/bible.html?book=GEN&chapter=22&verse=8&fullverse=1))
 
 #### Day 7 Personal & Family Bible Study Review: True Science, History & Our Need for a Savior
-Open your Bible to **Genesis 4:17–22**, **Psalm 19:1–2**, **Proverbs 1:7**, **Colossians 1:17; 2:3**, and **Romans 5:6–8**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. How do the drop in lifespans after the Flood, the Law of Moses, and the farming, music, and metalworking skills of early humans refute evolution and confirm genetic devolution (Points 31–32)?
 _____
 2. Why do logic, reason, and observational science require the biblical Creator who upholds the universe by consistent laws (Point 33), and why could humanity never fix its own sin problem (Point 35)?
@@ -211,7 +211,7 @@ _____
 -- ([Isa 65:17](/365DBR/bible.html?book=ISA&chapter=65&verse=17&fullverse=1); [Isa 25:8](/365DBR/bible.html?book=ISA&chapter=25&verse=8&fullverse=1); [Rom 8:21](/365DBR/bible.html?book=ROM&chapter=8&verse=21&fullverse=1); [1 Cor 15:42–44](/365DBR/bible.html?book=1CO&chapter=15&verse=42-44&fullverse=1), [1 Cor 15:51–55](/365DBR/bible.html?book=1CO&chapter=15&verse=51-55&fullverse=1); [Rev 21:1–5](/365DBR/bible.html?book=REV&chapter=21&verse=1-5&fullverse=1); [Rev 22:3](/365DBR/bible.html?book=REV&chapter=22&verse=3&fullverse=1); [Phil 3:20–21](/365DBR/bible.html?book=PHP&chapter=3&verse=20-21&fullverse=1); [Zech 14:11](/365DBR/bible.html?book=ZEC&chapter=14&verse=11&fullverse=1); [Isa 66:22](/365DBR/bible.html?book=ISA&chapter=66&verse=22&fullverse=1); [Dan 12:2](/365DBR/bible.html?book=DAN&chapter=12&verse=2&fullverse=1))
 
 #### Day 8 Personal & Family Bible Study Review: The Gospel Resolution & Eternal Restoration
-Open your Bible to **Isaiah 53:4–6**, **John 1:14**, **1 Corinthians 15:3–4, 21–22**, **Ephesians 2:8–9**, **Romans 10:9–10, 17**, and **Revelation 21:1–5; 22:2–3**.
+Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below.
 1. How did Jesus Christ, as the Last Adam, reverse our original failure in the Garden through His sinless life, dying in our place (substitutionary death) on the cross, and bodily resurrection (Points 36–38)?
 _____
 2. Have you personally chosen to trust God's Word by believing on the Lord Jesus Christ for His free gift of righteousness (Point 39), and what excites you most about His promise to wipe out the curse in the New Heaven and New Earth (Point 40)?

@@ -236,8 +236,8 @@
           "id": "pt-5",
           "short_label": "5: He is the Trinity (Three-in-One)",
           "text": "He is the Trinity (Three-in-One)—one true God who has always existed as three distinct Persons (not three gods, and not one God wearing three masks): Father, Son, and Holy Spirit.",
-          "refs_md": "([Deut 6:4](/365DBR/bible.html?book=DEU&chapter=6&verse=4&fullverse=1); [Matt 28:19](/365DBR/bible.html?book=MAT&chapter=28&verse=19&fullverse=1); [2 Cor 13:14](/365DBR/bible.html?book=2CO&chapter=13&verse=14&fullverse=1); [John 1:1](/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1), [John 1:14](/365DBR/bible.html?book=JHN&chapter=1&verse=14&fullverse=1); [Matt 3:16–17](/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1); [Acts 5:3–4](/365DBR/bible.html?book=ACT&chapter=5&verse=3-4&fullverse=1); [Gen 1:26](/365DBR/bible.html?book=GEN&chapter=1&verse=26&fullverse=1); [Isa 48:16](/365DBR/bible.html?book=ISA&chapter=48&verse=16&fullverse=1))",
-          "refs_html": "(<a href=\"/365DBR/bible.html?book=DEU&chapter=6&verse=4&fullverse=1\">Deut 6:4</a>; <a href=\"/365DBR/bible.html?book=MAT&chapter=28&verse=19&fullverse=1\">Matt 28:19</a>; <a href=\"/365DBR/bible.html?book=2CO&chapter=13&verse=14&fullverse=1\">2 Cor 13:14</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1\">John 1:1</a>, <a href=\"/365DBR/bible.html?book=JHN&chapter=1&verse=14&fullverse=1\">John 1:14</a>; <a href=\"/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1\">Matt 3:16–17</a>; <a href=\"/365DBR/bible.html?book=ACT&chapter=5&verse=3-4&fullverse=1\">Acts 5:3–4</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=1&verse=26&fullverse=1\">Gen 1:26</a>; <a href=\"/365DBR/bible.html?book=ISA&chapter=48&verse=16&fullverse=1\">Isa 48:16</a>)",
+          "refs_md": "([Deut 6:4](/365DBR/bible.html?book=DEU&chapter=6&verse=4&fullverse=1); [Matt 28:19](/365DBR/bible.html?book=MAT&chapter=28&verse=19&fullverse=1); [2 Cor 13:14](/365DBR/bible.html?book=2CO&chapter=13&verse=14&fullverse=1); [John 1:1](/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1); [Matt 3:16–17](/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1); [Acts 5:3–4](/365DBR/bible.html?book=ACT&chapter=5&verse=3-4&fullverse=1); [Gen 1:26](/365DBR/bible.html?book=GEN&chapter=1&verse=26&fullverse=1); [Isa 48:16](/365DBR/bible.html?book=ISA&chapter=48&verse=16&fullverse=1))",
+          "refs_html": "(<a href=\"/365DBR/bible.html?book=DEU&chapter=6&verse=4&fullverse=1\">Deut 6:4</a>; <a href=\"/365DBR/bible.html?book=MAT&chapter=28&verse=19&fullverse=1\">Matt 28:19</a>; <a href=\"/365DBR/bible.html?book=2CO&chapter=13&verse=14&fullverse=1\">2 Cor 13:14</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=1&verse=1&fullverse=1\">John 1:1</a>; <a href=\"/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1\">Matt 3:16–17</a>; <a href=\"/365DBR/bible.html?book=ACT&chapter=5&verse=3-4&fullverse=1\">Acts 5:3–4</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=1&verse=26&fullverse=1\">Gen 1:26</a>; <a href=\"/365DBR/bible.html?book=ISA&chapter=48&verse=16&fullverse=1\">Isa 48:16</a>)",
           "ot_refs": [
             {
               "label": "Deut 6:4",
@@ -272,11 +272,6 @@
               "book": "JHN"
             },
             {
-              "label": "John 1:14",
-              "url": "/365DBR/bible.html?book=JHN&chapter=1&verse=14&fullverse=1",
-              "book": "JHN"
-            },
-            {
               "label": "Matt 3:16–17",
               "url": "/365DBR/bible.html?book=MAT&chapter=3&verse=16-17&fullverse=1",
               "book": "MAT"
@@ -297,7 +292,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **Psalm 90:2**, **Exodus 3:14**, **Deuteronomy 6:4**, and **Matthew 28:19** (or tap the verse links to read in the 365DBR Scripture Reader)."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -386,7 +381,7 @@
           "point_number": 7,
           "id": "pt-7",
           "short_label": "7: God is Love",
-          "text": "God is Love. Love does not exist apart from its Creator—all true love flows directly from Him, not from blind survival instincts. God created us in liberty, not as robots, because real love can never be forced, faked, or pressured (coerced);it is pure and holy, never rejoices in wrongdoing, and proved itself in action when the Father gave His only begotten Son to die for sinners.",
+          "text": "God is Love. Love does not exist apart from its Creator—all true love flows directly from Him, not from blind survival instincts. God created us in liberty, not as robots, because real love can never be forced, faked, or pressured (coerced); it is pure and holy, never rejoices in wrongdoing, and proved itself in action when the Father gave His only begotten Son to die for sinners.",
           "refs_md": "([John 3:16](/365DBR/bible.html?book=JHN&chapter=3&verse=16&fullverse=1); [1 John 4:7–10](/365DBR/bible.html?book=1JN&chapter=4&verse=7-10&fullverse=1), [1 John 4:16](/365DBR/bible.html?book=1JN&chapter=4&verse=16&fullverse=1); [1 Cor 13:6](/365DBR/bible.html?book=1CO&chapter=13&verse=6&fullverse=1); [Rom 5:8](/365DBR/bible.html?book=ROM&chapter=5&verse=8&fullverse=1); [John 17:24](/365DBR/bible.html?book=JHN&chapter=17&verse=24&fullverse=1); [Ex 34:6](/365DBR/bible.html?book=EXO&chapter=34&verse=6&fullverse=1); [Jer 31:3](/365DBR/bible.html?book=JER&chapter=31&verse=3&fullverse=1))",
           "refs_html": "(<a href=\"/365DBR/bible.html?book=JHN&chapter=3&verse=16&fullverse=1\">John 3:16</a>; <a href=\"/365DBR/bible.html?book=1JN&chapter=4&verse=7-10&fullverse=1\">1 John 4:7–10</a>, <a href=\"/365DBR/bible.html?book=1JN&chapter=4&verse=16&fullverse=1\">1 John 4:16</a>; <a href=\"/365DBR/bible.html?book=1CO&chapter=13&verse=6&fullverse=1\">1 Cor 13:6</a>; <a href=\"/365DBR/bible.html?book=ROM&chapter=5&verse=8&fullverse=1\">Rom 5:8</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=17&verse=24&fullverse=1\">John 17:24</a>; <a href=\"/365DBR/bible.html?book=EXO&chapter=34&verse=6&fullverse=1\">Ex 34:6</a>; <a href=\"/365DBR/bible.html?book=JER&chapter=31&verse=3&fullverse=1\">Jer 31:3</a>)",
           "ot_refs": [
@@ -572,7 +567,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **John 1:1–3, 14**, **John 3:16**, **1 John 4:7–10**, **Genesis 1:1–3**, and **Titus 1:2**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -882,7 +877,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **Genesis 1:26–27**, **Psalm 139:13–16**, **Matthew 19:4–6**, and **John 16:8–13**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -1137,7 +1132,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **Isaiah 55:8–9**, **Psalm 8:3–8**, **Romans 3:23**, and **2 Timothy 3:16**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -1255,8 +1250,8 @@
           "id": "pt-23",
           "short_label": "23: It was written by Him for us,…",
           "text": "It was written by Him for us, and it begins at our beginning, as He has always been.",
-          "refs_md": "([Rom 15:4](/365DBR/bible.html?book=ROM&chapter=15&verse=4&fullverse=1); [1 Cor 10:11](/365DBR/bible.html?book=1CO&chapter=10&verse=11&fullverse=1); [Gen 1:1](/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1); [John 1:1–2](/365DBR/bible.html?book=JHN&chapter=1&verse=1-2&fullverse=1); [Ps 102:18](/365DBR/bible.html?book=PSA&chapter=102&verse=18&fullverse=1))",
-          "refs_html": "(<a href=\"/365DBR/bible.html?book=ROM&chapter=15&verse=4&fullverse=1\">Rom 15:4</a>; <a href=\"/365DBR/bible.html?book=1CO&chapter=10&verse=11&fullverse=1\">1 Cor 10:11</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1\">Gen 1:1</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=1&verse=1-2&fullverse=1\">John 1:1–2</a>; <a href=\"/365DBR/bible.html?book=PSA&chapter=102&verse=18&fullverse=1\">Ps 102:18</a>)",
+          "refs_md": "([Rom 15:4](/365DBR/bible.html?book=ROM&chapter=15&verse=4&fullverse=1); [1 Cor 10:11](/365DBR/bible.html?book=1CO&chapter=10&verse=11&fullverse=1); [Gen 1:1](/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1); [1 John 1:1](/365DBR/bible.html?book=1JN&chapter=1&verse=1&fullverse=1); [Ps 102:18](/365DBR/bible.html?book=PSA&chapter=102&verse=18&fullverse=1))",
+          "refs_html": "(<a href=\"/365DBR/bible.html?book=ROM&chapter=15&verse=4&fullverse=1\">Rom 15:4</a>; <a href=\"/365DBR/bible.html?book=1CO&chapter=10&verse=11&fullverse=1\">1 Cor 10:11</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=1&verse=1&fullverse=1\">Gen 1:1</a>; <a href=\"/365DBR/bible.html?book=1JN&chapter=1&verse=1&fullverse=1\">1 John 1:1</a>; <a href=\"/365DBR/bible.html?book=PSA&chapter=102&verse=18&fullverse=1\">Ps 102:18</a>)",
           "ot_refs": [
             {
               "label": "Gen 1:1",
@@ -1281,9 +1276,9 @@
               "book": "1CO"
             },
             {
-              "label": "John 1:1–2",
-              "url": "/365DBR/bible.html?book=JHN&chapter=1&verse=1-2&fullverse=1",
-              "book": "JHN"
+              "label": "1 John 1:1",
+              "url": "/365DBR/bible.html?book=1JN&chapter=1&verse=1&fullverse=1",
+              "book": "1JN"
             }
           ],
           "has_dual_witness": true
@@ -1397,7 +1392,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **John 17:17**, **2 Timothy 3:15–17**, **1 Corinthians 1:18–23**, and **Genesis 1:29–31**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -1428,7 +1423,7 @@
           "point_number": 26,
           "id": "pt-26",
           "short_label": "26: The original sin comes down to one…",
-          "text": "The original sin comes down to one simple choice and its consequence: we trusted a liar over God’s Word. Unrepentant (refusing-to-turn) rejection of God's Word and the Holy Spirit's witness for the lie—calling God a liar and refusing His Son—is the unforgivable sin, while trusting His Word is the truth we must accept to be saved.\"Apples\" (we know it was a unique fruit, not a modern variety), serpents (Satan), blame, trees, and eating can all cause needless confusion if we allow them to distract from that core exercise of our free will—the choice to trust God or trust a lie.",
+          "text": "The original sin comes down to one simple choice and its consequence: we trusted a liar over God’s Word. Unrepentant (refusing-to-turn) rejection of God's Word and the Holy Spirit's witness for the lie—calling God a liar and refusing His Son—is the unforgivable sin, while trusting His Word is the truth we must accept to be saved. \"Apples\" (we know it was a unique fruit, not a modern variety), serpents (Satan), blame, trees, and eating can all cause needless confusion if we allow them to distract from that core exercise of our free will—the choice to trust God or trust a lie.",
           "refs_md": "([Gen 2:17](/365DBR/bible.html?book=GEN&chapter=2&verse=17&fullverse=1); [Gen 3:1–6](/365DBR/bible.html?book=GEN&chapter=3&verse=1-6&fullverse=1); [Rev 12:9](/365DBR/bible.html?book=REV&chapter=12&verse=9&fullverse=1); [2 Cor 11:3](/365DBR/bible.html?book=2CO&chapter=11&verse=3&fullverse=1); [John 8:44](/365DBR/bible.html?book=JHN&chapter=8&verse=44&fullverse=1); [John 3:18–19](/365DBR/bible.html?book=JHN&chapter=3&verse=18-19&fullverse=1), [John 3:36](/365DBR/bible.html?book=JHN&chapter=3&verse=36&fullverse=1); [1 John 5:10](/365DBR/bible.html?book=1JN&chapter=5&verse=10&fullverse=1); [Heb 11:6](/365DBR/bible.html?book=HEB&chapter=11&verse=6&fullverse=1); [Heb 10:29](/365DBR/bible.html?book=HEB&chapter=10&verse=29&fullverse=1); [John 16:8–9](/365DBR/bible.html?book=JHN&chapter=16&verse=8-9&fullverse=1))",
           "refs_html": "(<a href=\"/365DBR/bible.html?book=GEN&chapter=2&verse=17&fullverse=1\">Gen 2:17</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=3&verse=1-6&fullverse=1\">Gen 3:1–6</a>; <a href=\"/365DBR/bible.html?book=REV&chapter=12&verse=9&fullverse=1\">Rev 12:9</a>; <a href=\"/365DBR/bible.html?book=2CO&chapter=11&verse=3&fullverse=1\">2 Cor 11:3</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=8&verse=44&fullverse=1\">John 8:44</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=3&verse=18-19&fullverse=1\">John 3:18–19</a>, <a href=\"/365DBR/bible.html?book=JHN&chapter=3&verse=36&fullverse=1\">John 3:36</a>; <a href=\"/365DBR/bible.html?book=1JN&chapter=5&verse=10&fullverse=1\">1 John 5:10</a>; <a href=\"/365DBR/bible.html?book=HEB&chapter=11&verse=6&fullverse=1\">Heb 11:6</a>; <a href=\"/365DBR/bible.html?book=HEB&chapter=10&verse=29&fullverse=1\">Heb 10:29</a>; <a href=\"/365DBR/bible.html?book=JHN&chapter=16&verse=8-9&fullverse=1\">John 16:8–9</a>)",
           "ot_refs": [
@@ -1641,8 +1636,8 @@
           "id": "pt-30",
           "short_label": "30: God can make animals talk, but we…",
           "text": "God can make animals talk, but we are not merely talking animals.",
-          "refs_md": "([Num 22:28–30](/365DBR/bible.html?book=NUM&chapter=22&verse=28-30&fullverse=1); [2 Pet 2:16](/365DBR/bible.html?book=2PE&chapter=2&verse=16&fullverse=1); [Gen 3:14](/365DBR/bible.html?book=GEN&chapter=3&verse=14&fullverse=1); [Ps 49:12](/365DBR/bible.html?book=PSA&chapter=49&verse=12&fullverse=1), [Ps 49:20](/365DBR/bible.html?book=PSA&chapter=49&verse=20&fullverse=1); [Gen 1:26–27](/365DBR/bible.html?book=GEN&chapter=1&verse=26-27&fullverse=1); [Eccl 3:21](/365DBR/bible.html?book=ECC&chapter=3&verse=21&fullverse=1))",
-          "refs_html": "(<a href=\"/365DBR/bible.html?book=NUM&chapter=22&verse=28-30&fullverse=1\">Num 22:28–30</a>; <a href=\"/365DBR/bible.html?book=2PE&chapter=2&verse=16&fullverse=1\">2 Pet 2:16</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=3&verse=14&fullverse=1\">Gen 3:14</a>; <a href=\"/365DBR/bible.html?book=PSA&chapter=49&verse=12&fullverse=1\">Ps 49:12</a>, <a href=\"/365DBR/bible.html?book=PSA&chapter=49&verse=20&fullverse=1\">Ps 49:20</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=1&verse=26-27&fullverse=1\">Gen 1:26–27</a>; <a href=\"/365DBR/bible.html?book=ECC&chapter=3&verse=21&fullverse=1\">Eccl 3:21</a>)",
+          "refs_md": "([Num 22:28–30](/365DBR/bible.html?book=NUM&chapter=22&verse=28-30&fullverse=1); [2 Pet 2:16](/365DBR/bible.html?book=2PE&chapter=2&verse=16&fullverse=1); [Gen 3:14](/365DBR/bible.html?book=GEN&chapter=3&verse=14&fullverse=1); [Ps 49:12](/365DBR/bible.html?book=PSA&chapter=49&verse=12&fullverse=1), [Ps 49:20](/365DBR/bible.html?book=PSA&chapter=49&verse=20&fullverse=1); [Gen 9:6](/365DBR/bible.html?book=GEN&chapter=9&verse=6&fullverse=1); [Eccl 3:21](/365DBR/bible.html?book=ECC&chapter=3&verse=21&fullverse=1))",
+          "refs_html": "(<a href=\"/365DBR/bible.html?book=NUM&chapter=22&verse=28-30&fullverse=1\">Num 22:28–30</a>; <a href=\"/365DBR/bible.html?book=2PE&chapter=2&verse=16&fullverse=1\">2 Pet 2:16</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=3&verse=14&fullverse=1\">Gen 3:14</a>; <a href=\"/365DBR/bible.html?book=PSA&chapter=49&verse=12&fullverse=1\">Ps 49:12</a>, <a href=\"/365DBR/bible.html?book=PSA&chapter=49&verse=20&fullverse=1\">Ps 49:20</a>; <a href=\"/365DBR/bible.html?book=GEN&chapter=9&verse=6&fullverse=1\">Gen 9:6</a>; <a href=\"/365DBR/bible.html?book=ECC&chapter=3&verse=21&fullverse=1\">Eccl 3:21</a>)",
           "ot_refs": [
             {
               "label": "Num 22:28–30",
@@ -1665,8 +1660,8 @@
               "book": "PSA"
             },
             {
-              "label": "Gen 1:26–27",
-              "url": "/365DBR/bible.html?book=GEN&chapter=1&verse=26-27&fullverse=1",
+              "label": "Gen 9:6",
+              "url": "/365DBR/bible.html?book=GEN&chapter=9&verse=6&fullverse=1",
               "book": "GEN"
             },
             {
@@ -1692,7 +1687,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **Genesis 3:1–6**, **Romans 5:12; 8:20–22**, **Genesis 11:4–9**, and **Acts 17:26–27**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -2032,7 +2027,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **Genesis 4:17–22**, **Psalm 19:1–2**, **Proverbs 1:7**, **Colossians 1:17; 2:3**, and **Romans 5:6–8**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -2357,7 +2352,7 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Open your Bible to **Isaiah 53:4–6**, **John 1:14**, **1 Corinthians 15:3–4, 21–22**, **Ephesians 2:8–9**, **Romans 10:9–10, 17**, and **Revelation 21:1–5; 22:2–3**."
+            "text": "Review the linked Points above in the Scripture Reader, then discuss and record your answers in Study Notes below."
           },
           {
             "type": "review_input",
@@ -2378,5 +2373,5 @@
     }
   ],
   "reader_challenges": [],
-  "generated_at": "2026-12-20T02:03:29.611828Z"
+  "generated_at": "2026-12-24T21:27:43.214600Z"
 }
