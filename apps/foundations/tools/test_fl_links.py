@@ -6,17 +6,23 @@ Location: apps/foundations/tools/test_fl_links.py
 Runs automatically at the end of build_fl.py (unless --skip-tests is passed),
 or standalone:
     python3 tools/test_fl_links.py
-    python3 tools/test_fl_links.py --strict-all
+    python3 tools/test_fl_links.py --self-test
 
-Checks across all 6 Foundations Library books:
+Checks across all built Foundations Library books (including any newly added book):
   1. Broken </a>:\\d+ tails or bogus/out-of-range (book, ch, verse) links.
-  2. Expanded (book, ch, verse) > 3 linked hits per book
-     (STRICT FAIL for Books 1–3; WARNING report for Books 4–6 unless --strict-all).
+  2. Strict expanded (book, ch, verse) <= 3 linked hits per book (default across all books).
   3. Missing-space boundaries ([.!?)"][A-Z]) in raw/*_manuscript.md prose.
   4. Body `> ` blockquotes inside Book 3 (raw/government_manuscript.md).
   5. Adjacent quote + 365DBR link double-reads not covered by fl-tts.js,
-     and raw -LSB©/-ESV© copyright leaks.
+     and raw -LSB©/-ESV© copyright leaks (body-wide, split at actual Attribution heading).
   6. Lab/Review bulk header/intro links duplicating per-question links below them.
+  7. HTML Emphasis Gate: 100% stack-balanced <strong>/<em> tags, zero empty
+     emphasis tags, and zero stray literal `*` or `***` nesting collisions.
+  8. fl-tts.js Quote-Order Gate:
+     - 8a. Hebrew/Greek gloss or prose between a closing quote and its tagged citation.
+     - 8b. Unquoted verse placed before a tagged verse inside the same parentheses after a closing quote.
+     - 8c. Short (<=5 word) untagged phrase in "..." immediately before an untagged link (silent TTS skip risk).
+     - 8d. Separated verbatim quote + tagged link leaving an orphan spoken translation name.
 """
 
 import argparse
@@ -24,7 +30,9 @@ import re
 import sys
 from collections import defaultdict
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
+from typing import Optional
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -114,26 +122,76 @@ BIBLE_VERSE_COUNTS = {
     "REV": [20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21],
 }
 
+# Known books (all strictly enforced at <=3 expanded hits; any newly added
+# what-does-the-bible-say-about-*.html is auto-discovered and strictly gated too).
 BOOKS = [
-    ("bk-1", "Book 1 (God)",        "raw/god_manuscript.md",        "what-does-the-bible-say-about-god.html",        True),
-    ("bk-2", "Book 2 (Education)",  "raw/education_manuscript.md",  "what-does-the-bible-say-about-education.html",  True),
-    ("bk-3", "Book 3 (Government)", "raw/government_manuscript.md", "what-does-the-bible-say-about-government.html", True),
-    ("bk-4", "Book 4 (Love)",       "raw/love_manuscript.md",       "what-does-the-bible-say-about-love.html",       False),
-    ("bk-5", "Book 5 (Church)",     "raw/church_manuscript.md",     "what-does-the-bible-say-about-the-church.html", False),
-    ("bk-6", "Book 6 (Time)",       "raw/time_manuscript.md",       "what-does-the-bible-say-about-time.html",       False),
+    ("bk-1", "Book 1 (God)",        "raw/god_manuscript.md",        "what-does-the-bible-say-about-god.html"),
+    ("bk-2", "Book 2 (Education)",  "raw/education_manuscript.md",  "what-does-the-bible-say-about-education.html"),
+    ("bk-3", "Book 3 (Government)", "raw/government_manuscript.md", "what-does-the-bible-say-about-government.html"),
+    ("bk-4", "Book 4 (Love)",       "raw/love_manuscript.md",       "what-does-the-bible-say-about-love.html"),
+    ("bk-5", "Book 5 (Church)",     "raw/church_manuscript.md",     "what-does-the-bible-say-about-the-church.html"),
+    ("bk-6", "Book 6 (Time)",       "raw/time_manuscript.md",       "what-does-the-bible-say-about-time.html"),
 ]
 
 LINK_RE = re.compile(
     r'<a\b[^>]*href="/365DBR/bible\.html\?book=([A-Z0-9]+)&(?:amp;)?chapter=(\d+)&(?:amp;)?verse=([0-9-]+)&(?:amp;)?fullverse=1"[^>]*>([^<]*)</a>'
 )
 
-# Exact parity with fl-tts.js spoken translation cleanup regexes
+# Exact parity with fl-tts.js spoken translation cleanup & closing-quote detection regexes
 TTS_TAG_DIGIT_RE = re.compile(
     r'(\d)\s*[\-\u2013\u2014]\s*(KJV|WEB|YLT|LSV|LSB|ESV)\s*©?(?=$|[\s),.;:!?\]"\'\u201D])'
 )
 TTS_TAG_LEAD_RE = re.compile(
     r'(^|[\s(\["\'\u201D,;:])[\-\u2013\u2014]\s*(KJV|WEB|YLT|LSV|LSB|ESV)\s*©?(?=$|[\s),.;:!?\]"\'\u201D])'
 )
+CLOSING_QUOTE_BEFORE_LINK_RE = re.compile(
+    r'["\u201D][\s.,;:!?\u2014\u2013\-]*\(?\s*$'
+)
+TRANSLATION_TAG_RE = re.compile(
+    r'[\-\u2013\u2014]\s*(KJV|WEB|YLT|LSV|LSB|ESV)\s*©?(?=$|[\s),.;:!?\]"\'\u201D<])'
+)
+BLOCK_SPLIT_RE = re.compile(
+    r"</?(?:p|li|blockquote|div|section|article|h[1-6]|label|tr|td|th|aside|header|footer)\b[^>]*>",
+    re.I,
+)
+SHORT_UNQUOTED_WORD_LIMIT = 5
+
+
+def discover_books(base_dir: Path = BASE_DIR) -> list[tuple[str, str, Optional[str], str]]:
+    """Return known BOOKS plus any newly built what-does-the-bible-say-about-*.html files."""
+    entries: list[tuple[str, str, Optional[str], str]] = list(BOOKS)
+    known_html = {html_rel for _, _, _, html_rel in entries}
+    next_num = len(entries) + 1
+    for p in sorted(base_dir.glob("what-does-the-bible-say-about-*.html")):
+        if p.name in known_html:
+            continue
+        slug = p.stem.removeprefix("what-does-the-bible-say-about-")
+        candidates = [
+            f"raw/{slug}_manuscript.md",
+            f"raw/{slug.removeprefix('the-')}_manuscript.md",
+            f"raw/{slug.replace('-', '_')}_manuscript.md",
+            f"raw/{slug.removeprefix('the-').replace('-', '_')}_manuscript.md",
+        ]
+        md_rel: Optional[str] = None
+        for cand in candidates:
+            if (base_dir / cand).exists():
+                md_rel = cand
+                break
+        title = slug.replace("-", " ").title()
+        entries.append((f"bk-{next_num}", f"Book {next_num} ({title}) [auto]", md_rel, p.name))
+        next_num += 1
+    return entries
+
+
+def _strip_attribution_section(html_text: str) -> str:
+    """Strip only the end-of-book Scripture & Attribution Notes section (not TOC links or chapter footers)."""
+    m = re.search(
+        r"<h[23]\b[^>]*>\s*Scripture\s*(?:&amp;|&)\s*Attribution\s*Notes\s*</h[23]>",
+        html_text,
+        re.I,
+    )
+    body = html_text[: m.start()] if m else html_text
+    return re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", body, flags=re.S | re.I)
 
 
 def expand_link_verses(book: str, ch_str: str, v_spec: str) -> list[tuple[str, int, int]]:
@@ -276,26 +334,25 @@ def check_tts_double_reads_and_copyright(html_text: str) -> list[str]:
     # 5c. Raw -LSB©/-ESV© copyright leaks:
     #     - Unhandled malformed -LSB©/-ESV© tag that fl-tts.js won't clean, or
     #     - Inline copyright boilerplate ("Lockman Foundation" / "Crossway" / "All rights reserved")
-    #       outside the attribution/footer section.
-    body_without_footer = re.split(
-        r"(?:Scripture\s*(?:&amp;|&)\s*Attribution\s*Notes|<footer\b)",
-        html_text,
-        maxsplit=1,
-        flags=re.I,
-    )[0]
-    for m in re.finditer(r"(?:Lockman Foundation|Crossway Bibles|All rights reserved|Good News Publishers)", body_without_footer, re.I):
+    #       outside the end-of-book Scripture & Attribution Notes section.
+    body_without_attribution = _strip_attribution_section(html_text)
+    for m in re.finditer(
+        r"(?:Lockman Foundation|Crossway Bibles|All rights reserved|Good News Publishers)",
+        body_without_attribution,
+        re.I,
+    ):
         s = max(0, m.start() - 40)
-        e = min(len(body_without_footer), m.end() + 40)
-        errs.append(f"Inline copyright boilerplate leak in body: ...{body_without_footer[s:e].replace(chr(10), ' ')}...")
+        e = min(len(body_without_attribution), m.end() + 40)
+        errs.append(
+            f"Inline copyright boilerplate leak in body: ...{body_without_attribution[s:e].replace(chr(10), ' ')}..."
+        )
 
     # Ensure every -LSB© / -ESV© in rendered text (stripped of HTML tags) is cleanly matched by fl-tts.js rules
-    plain_body = unescape(re.sub(r"<[^>]+>", " ", body_without_footer))
+    plain_body = unescape(re.sub(r"<[^>]+>", " ", body_without_attribution))
     for m in re.finditer(r"[^\s]{0,12}-(?:LSB|ESV)©?[^\s]{0,6}", plain_body):
         tok = m.group(0)
-        # Skip if it's a normal word-hyphen unrelated to LSB/ESV
         if not re.search(r"-(?:LSB|ESV)(?:©|$|[^A-Za-z])", tok):
             continue
-        # Check if fl-tts.js regexes strip it cleanly
         cleaned = TTS_TAG_DIGIT_RE.sub(r"\1, T", tok)
         cleaned = TTS_TAG_LEAD_RE.sub(r"\1T", cleaned)
         if re.search(r"-(?:LSB|ESV)|©", cleaned):
@@ -306,7 +363,6 @@ def check_tts_double_reads_and_copyright(html_text: str) -> list[str]:
 
 def check_lab_header_duplication(html_text: str) -> list[str]:
     errs = []
-    # Find each <section ... class="fl-lab-card...">...</section>
     for m in re.finditer(r'<section\b[^>]*class="[^"]*fl-lab-card[^"]*"[^>]*>(.*?)</section>', html_text, re.S):
         card_html = m.group(1)
         id_m = re.search(r'id="([^"]+)"', m.group(0))
@@ -330,20 +386,430 @@ def check_lab_header_duplication(html_text: str) -> list[str]:
     return errs
 
 
-def run_all_checks(strict_all: bool = False) -> int:
+class _HtmlEmphasisChecker(HTMLParser):
+    BLOCK_TAGS = {
+        "p", "li", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6",
+        "div", "section", "article", "td", "th", "label", "aside", "header", "footer",
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.stack: list[tuple[str, int, bool]] = []  # (tag, line, has_content)
+        self.in_raw: Optional[str] = None
+        self.errs: list[str] = []
+
+    def _mark_content(self) -> None:
+        if self.stack:
+            t, ln, _ = self.stack[-1]
+            self.stack[-1] = (t, ln, True)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        t = tag.lower()
+        if t in ("script", "style"):
+            self.in_raw = t
+            return
+        if self.in_raw:
+            return
+        if t in ("strong", "em"):
+            self._mark_content()
+            self.stack.append((t, self.getpos()[0], False))
+        else:
+            self._mark_content()
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if self.in_raw:
+            if t == self.in_raw:
+                self.in_raw = None
+            return
+        line = self.getpos()[0]
+        if t in ("strong", "em"):
+            if not self.stack:
+                self.errs.append(f"L{line}: stray </{t}> with no matching opening tag")
+            elif self.stack[-1][0] != t:
+                top_tag, top_line, _ = self.stack[-1]
+                self.errs.append(
+                    f"L{line}: misnested </{t}> (expected </{top_tag}> opened at L{top_line} — likely *** collision)"
+                )
+                for idx in range(len(self.stack) - 1, -1, -1):
+                    if self.stack[idx][0] == t:
+                        self.stack.pop(idx)
+                        break
+            else:
+                _, open_line, has_content = self.stack.pop()
+                if not has_content:
+                    self.errs.append(f"L{open_line}: empty <{t}></{t}> tag pair")
+        elif t in self.BLOCK_TAGS and self.stack:
+            unclosed = ", ".join(f"<{tg}>@L{ln}" for tg, ln, _ in self.stack)
+            self.errs.append(f"L{line}: unclosed emphasis tag(s) [{unclosed}] before </{t}>")
+            self.stack.clear()
+
+    def handle_data(self, data: str) -> None:
+        if self.in_raw:
+            return
+        if data.strip():
+            self._mark_content()
+        if "*" in data:
+            line = self.getpos()[0]
+            snippet = " ".join(data.split())[:90]
+            self.errs.append(f"L{line}: stray literal '*' in rendered HTML text -> {snippet!r}")
+
+
+def check_html_emphasis(html_text: str) -> list[str]:
+    """Assert 100% balanced <strong>/<em> tags, zero empty pairs, and zero stray literal '*'."""
+    parser = _HtmlEmphasisChecker()
+    parser.feed(html_text)
+    parser.close()
+    if parser.stack:
+        unclosed = ", ".join(f"<{tg}>@L{ln}" for tg, ln, _ in parser.stack)
+        parser.errs.append(f"EOF: unclosed emphasis tag(s) [{unclosed}]")
+    return parser.errs
+
+
+def _plain(html_fragment: str) -> str:
+    return unescape(re.sub(r"<[^>]+>", "", html_fragment))
+
+
+def _is_valid_comma_continuation(prev_match: re.Match, cur_match: re.Match, between_html: str) -> bool:
+    """True when cur_match is a comma-chained same-chapter digit-only continuation (matches fl-tts.js)."""
+    if not re.fullmatch(r"\s*,\s*", _plain(between_html)):
+        return False
+    b0, c0, _, _ = prev_match.groups()
+    b1, c1, _, lbl1 = cur_match.groups()
+    return b0 == b1 and c0 == c1 and bool(re.fullmatch(r"\d+(?:[–—-]\d+)?", lbl1.strip()))
+
+
+def check_tts_quote_order(html_text: str) -> list[str]:
+    """
+    fl-tts.js Quote-Order Gate across all readable HTML body segments:
+      a) Hebrew/Greek gloss or text between a closing quote and its tagged citation.
+      b) Unquoted verse placed before a tagged verse inside the same parentheses after a closing quote.
+      c) Short (<=5 word) untagged phrase in "..." immediately before an untagged link (silent TTS skip risk).
+      d) Separated verbatim quote + tagged link leaving an orphan spoken translation name.
+    """
+    errs: list[str] = []
+    body = _strip_attribution_section(html_text)
+
+    for seg in BLOCK_SPLIT_RE.split(body):
+        if "/365DBR/bible.html?" not in seg:
+            continue
+
+        links = list(LINK_RE.finditer(seg))
+        if not links:
+            continue
+
+        # Precompute for each link:
+        #   - after_quote[i]: True if fl-tts.js treats link i as immediately after a closing quote
+        #                     (either directly or via comma-chained same-chapter digit-only continuation)
+        #   - has_tag[i]: True if link i (or the tail of its comma-chained continuation) is followed by a translation tag
+        after_quote: list[bool] = [False] * len(links)
+        direct_after_quote: list[bool] = [False] * len(links)
+        has_direct_tag: list[bool] = [False] * len(links)
+        chain_tail_idx: list[int] = list(range(len(links)))
+
+        for i, m in enumerate(links):
+            pre_plain = _plain(seg[: m.start()])
+            if CLOSING_QUOTE_BEFORE_LINK_RE.search(pre_plain):
+                direct_after_quote[i] = True
+                after_quote[i] = True
+            elif i > 0 and after_quote[i - 1] and _is_valid_comma_continuation(
+                links[i - 1], m, seg[links[i - 1].end() : m.start()]
+            ):
+                after_quote[i] = True
+
+            # Check if translation tag immediately follows this link (allowing optional </strong>/</em>/<code>)
+            after_slice = seg[m.end() : m.end() + 80]
+            after_plain = _plain(after_slice)
+            if re.match(r"^\s*" + TRANSLATION_TAG_RE.pattern, after_plain):
+                has_direct_tag[i] = True
+
+        # Propagate chain_tail_idx so Romans 13:1 knows its chain ends at 3-4 (which carries -LSB©)
+        for i in range(len(links) - 2, -1, -1):
+            if _is_valid_comma_continuation(links[i], links[i + 1], seg[links[i].end() : links[i + 1].start()]):
+                chain_tail_idx[i] = chain_tail_idx[i + 1]
+
+        # Track tagged link indices already reported under 8a or 8b to avoid duplicate 8d alerts
+        reported_tagged: set[int] = set()
+
+        # 8a & 8b: Inspect parenthetical groups immediately after a closing quote
+        paren_after_quote_re = re.compile(
+            r'["\u201D](?:</(?:em|strong|span)>)*[\s.,;:!?\u2014\u2013\-]*\('
+        )
+        for pm in paren_after_quote_re.finditer(seg):
+            open_pos = pm.end() - 1
+            # Walk to matching ')' accounting for nested parens like (חֶסֶד)
+            depth = 0
+            close_pos = -1
+            for pos in range(open_pos, len(seg)):
+                ch = seg[pos]
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        close_pos = pos
+                        break
+            if close_pos == -1:
+                continue
+
+            inner_links = [
+                (idx, links[idx])
+                for idx in range(len(links))
+                if open_pos < links[idx].start() and links[idx].end() <= close_pos
+            ]
+            if not inner_links:
+                continue
+
+            tagged_inner = [(idx, lk) for idx, lk in inner_links if has_direct_tag[idx]]
+            if not tagged_inner:
+                continue
+
+            first_idx, first_lk = inner_links[0]
+            between_open_and_first = _plain(seg[open_pos + 1 : first_lk.start()])
+            # 8a: Gloss or prose placed between closing quote + '(' and its tagged citation
+            if between_open_and_first.strip() and not CLOSING_QUOTE_BEFORE_LINK_RE.search(between_open_and_first):
+                first_tagged_idx = tagged_inner[0][0]
+                reported_tagged.add(first_tagged_idx)
+                snippet = _plain(seg[open_pos : min(close_pos + 1, open_pos + 140)])
+                errs.append(
+                    f"Gloss/text between closing quote and tagged citation (breaks fl-tts.js suppression): {snippet!r}"
+                )
+                continue
+
+            # 8b: Unquoted verse placed before a tagged verse inside the same parentheses after a closing quote
+            first_group_tail = chain_tail_idx[first_idx]
+            first_group_tagged = any(has_direct_tag[k] for k in range(first_idx, first_group_tail + 1))
+            if not first_group_tagged:
+                for t_idx, _ in tagged_inner:
+                    if t_idx > first_group_tail:
+                        reported_tagged.add(t_idx)
+                        snippet = _plain(seg[open_pos : min(close_pos + 1, open_pos + 140)])
+                        errs.append(
+                            f"Unquoted verse before tagged verse in same parens after quote: {snippet!r}"
+                        )
+                        break
+
+        # 8c: Short (<=5 word) untagged phrase in "..." sitting immediately before an untagged link
+        for i, m in enumerate(links):
+            if not direct_after_quote[i]:
+                continue
+            tail_idx = chain_tail_idx[i]
+            if any(has_direct_tag[k] for k in range(i, tail_idx + 1)):
+                continue
+            pre_plain = _plain(seg[: m.start()])
+            qm = re.search(
+                r'["\u201C]([^"\u201C\u201D]{1,120})["\u201D][\s.,;:!?\u2014\u2013\-]*\(?\s*$',
+                pre_plain,
+            )
+            if not qm:
+                continue
+            phrase = qm.group(1).strip()
+            word_count = len(re.findall(r"[A-Za-z0-9'\u2019]+", phrase))
+            if 1 <= word_count <= SHORT_UNQUOTED_WORD_LIMIT:
+                errs.append(
+                    f"Short untagged quote {phrase!r} before untagged link {m.group(4)!r} (silent TTS skip risk)"
+                )
+
+        # 8d: Separated verbatim quote + tagged link leaving an orphan spoken translation name
+        for i, m in enumerate(links):
+            if not has_direct_tag[i] or i in reported_tagged:
+                continue
+            if not after_quote[i]:
+                pre_ctx = _plain(seg[max(0, m.start() - 60) : m.start()])
+                post_ctx = _plain(seg[m.start() : min(len(seg), m.end() + 25)])
+                errs.append(
+                    f"Separated tagged link leaves orphan spoken translation name: ...{pre_ctx}{post_ctx}..."
+                )
+
+    return errs
+
+
+def run_self_tests() -> list[str]:
+    """Negative and positive self-tests for every regression gate assertion."""
+    failures: list[str] = []
+
+    def _mk_link(book: str, ch: int, v: str, label: str) -> str:
+        return (
+            f'<a href="/365DBR/bible.html?book={book}&chapter={ch}&verse={v}&fullverse=1" '
+            f'class="fl-scripture-link">{label}</a>'
+        )
+
+    def _expect_fail(name: str, errs: list[str], substr: str = "") -> None:
+        if not errs:
+            failures.append(f"SELF-TEST [{name}]: expected failure, got 0 errors")
+        elif substr and not any(substr.lower() in e.lower() for e in errs):
+            failures.append(f"SELF-TEST [{name}]: expected substring {substr!r}, got {errs}")
+
+    def _expect_pass(name: str, errs: list[str]) -> None:
+        if errs:
+            failures.append(f"SELF-TEST [{name}]: expected pass, got {errs}")
+
+    # 1. Strict verse-hit cap (>3 fails, <=3 passes)
+    lk_pro = _mk_link("PRO", 14, "25", "Proverbs 14:25")
+    _, over_fail = check_verse_hit_cap(f"<p>{lk_pro} {lk_pro} {lk_pro} {lk_pro}</p>", cap=3)
+    _expect_fail("verse-cap >3", [str(x) for x in over_fail], "PRO.14.25")
+    _, over_pass = check_verse_hit_cap(f"<p>{lk_pro} {lk_pro} {lk_pro}</p>", cap=3)
+    _expect_pass("verse-cap ==3", [str(x) for x in over_pass])
+
+    # 2. HTML Emphasis Gate negative + positive tests
+    _expect_fail(
+        "emph misnested *** collision",
+        check_html_emphasis("<p><strong>David (<em>WallBuilders</strong></em>)</p>"),
+        "misnested",
+    )
+    _expect_fail(
+        "emph unclosed before block end",
+        check_html_emphasis("<p><strong>Unclosed bold text</p>"),
+        "unclosed",
+    )
+    _expect_fail(
+        "emph stray closing tag",
+        check_html_emphasis("<p>Plain text</em></p>"),
+        "stray",
+    )
+    _expect_fail(
+        "emph stray literal *",
+        check_html_emphasis("<p>Broken ***markdown*** survived build.</p>"),
+        "literal '*'",
+    )
+    _expect_fail(
+        "emph empty tag pair",
+        check_html_emphasis("<p>Empty <em></em> emphasis.</p>"),
+        "empty",
+    )
+    _expect_pass(
+        "emph balanced nested + script *",
+        check_html_emphasis(
+            "<p><strong><em>The Battle for the Beginning</em></strong></p><script>const x = 6 * 7;</script>"
+        ),
+    )
+
+    # 3a. Gloss placed between closing quote and tagged citation
+    lk_psa = _mk_link("PSA", 136, "1", "Psalm 136:1")
+    _expect_fail(
+        "quote-order 3a gloss before tagged citation",
+        check_tts_quote_order(
+            f'<p>He sang, "His lovingkindness endures forever" (<em>chesed</em> (חֶסֶד); {lk_psa} -KJV).</p>'
+        ),
+        "gloss/text between closing quote",
+    )
+    _expect_pass(
+        "quote-order 3a valid gloss after tagged citation",
+        check_tts_quote_order(
+            f'<p>He sang, "His lovingkindness endures forever" ({lk_psa} -KJV; <em>chesed</em> (חֶסֶד)).</p>'
+        ),
+    )
+
+    # 3b. Unquoted verse placed before tagged verse in same parens after closing quote
+    lk_jos7 = _mk_link("JOS", 1, "7", "Joshua 1:7")
+    lk_jos9 = _mk_link("JOS", 1, "9", "Joshua 1:9")
+    _expect_fail(
+        "quote-order 3b unquoted before tagged in same parens",
+        check_tts_quote_order(f'<p>God commanded, "Be strong and courageous" ({lk_jos7}; {lk_jos9} -LSB©).</p>'),
+        "unquoted verse before tagged verse",
+    )
+    _expect_pass(
+        "quote-order 3b valid tagged before unquoted",
+        check_tts_quote_order(f'<p>God commanded, "Be strong and courageous" ({lk_jos9} -LSB©; {lk_jos7}).</p>'),
+    )
+    lk_rom1 = _mk_link("ROM", 13, "1", "Romans 13:1")
+    lk_rom34 = _mk_link("ROM", 13, "3-4", "3–4")
+    _expect_pass(
+        "quote-order 3b valid comma-chained same-chapter tagged continuation",
+        check_tts_quote_order(f'<p>Paul wrote, "Every person is to be in subjection" ({lk_rom1}, {lk_rom34} -LSB©).</p>'),
+    )
+
+    # 3c. Short non-quote phrase in "..." immediately before untagged link
+    lk_exo = _mk_link("EXO", 22, "5-6", "Exodus 22:5–6")
+    lk_lev = _mk_link("LEV", 19, "33-34", "Leviticus 19:33–34")
+    _expect_fail(
+        "quote-order 3c 1-word scare quote before untagged link",
+        check_tts_quote_order(f'<p>Burn down a shop while calling it a "protest" ({lk_exo}).</p>'),
+        "silent tts skip risk",
+    )
+    _expect_fail(
+        "quote-order 3c 3-word gloss quote before untagged link",
+        check_tts_quote_order(f'<p>Hospitality, literally "love of strangers" ({lk_lev}).</p>'),
+        "silent tts skip risk",
+    )
+    _expect_pass(
+        "quote-order 3c italicized non-quote before untagged link",
+        check_tts_quote_order(f"<p>Burn down a shop while calling it a <em>protest</em> ({lk_exo}).</p>"),
+    )
+    lk_1jn = _mk_link("1JN", 4, "8", "1 John 4:8")
+    _expect_pass(
+        "quote-order 3c tagged short Scripture quote",
+        check_tts_quote_order(f'<p>Yes, <em>"God is love"</em> ({lk_1jn} -KJV).</p>'),
+    )
+
+    # 3d. Separated verbatim quote + tagged link leaving orphan spoken translation name
+    lk_1co = _mk_link("1CO", 15, "58", "1 Corinthians 15:58")
+    lk_rom8 = _mk_link("ROM", 8, "28", "Romans 8:28")
+    _expect_fail(
+        "quote-order 3d prose separating quote and tagged link",
+        check_tts_quote_order(f'<p>Paul wrote, "Be steadfast" as a charge to believers ({lk_1co} -KJV).</p>'),
+        "orphan spoken translation name",
+    )
+    _expect_fail(
+        "quote-order 3d inline tagged link before quote",
+        check_tts_quote_order(f'<p>In {lk_rom8} -ESV©, Paul writes, "All things work together."</p>'),
+        "orphan spoken translation name",
+    )
+    lk_pro24 = _mk_link("PRO", 24, "29", "Proverbs 24:29")
+    _expect_pass(
+        "quote-order 3d valid quote inside parens before tagged link",
+        check_tts_quote_order(
+            f'<p>Scripture forbids payback ("I will do to him as he has done to me," {lk_pro24} -WEB).</p>'
+        ),
+    )
+
+    # 4. Attribution-heading split fix (check 5c must not stop at TOC link or chapter feedback footer)
+    fake_book_leak = (
+        '<aside><a href="#scripture-attribution-notes">Scripture &amp; Attribution Notes</a></aside>'
+        '<section><footer class="fl-chapter-feedback">Feedback</footer>'
+        "<p>Body leak from Lockman Foundation here.</p></section>"
+        "<h2>Scripture &amp; Attribution Notes</h2><p>Lockman Foundation attribution.</p>"
+    )
+    _expect_fail(
+        "copyright leak after TOC link and chapter footer",
+        check_tts_double_reads_and_copyright(fake_book_leak),
+        "boilerplate leak",
+    )
+    fake_book_clean = (
+        '<aside><a href="#scripture-attribution-notes">Scripture &amp; Attribution Notes</a></aside>'
+        '<section><footer class="fl-chapter-feedback">Feedback</footer>'
+        "<p>Clean body prose.</p></section>"
+        "<h2>Scripture &amp; Attribution Notes</h2><p>Lockman Foundation attribution.</p>"
+    )
+    _expect_pass("copyright notice only inside attribution section", check_tts_double_reads_and_copyright(fake_book_clean))
+
+    return failures
+
+
+def run_all_checks(strict_all: bool = True, run_tests: bool = True) -> int:
     total_failures = 0
     total_warnings = 0
     print("[FL Regression Gate — tools/test_fl_links.py]")
 
-    for bid, label, md_rel, html_rel, strict_cap in BOOKS:
-        md_path = BASE_DIR / md_rel
+    if run_tests:
+        st_fails = run_self_tests()
+        if st_fails:
+            print(f"  [FAIL] Gate Self-Tests: {len(st_fails)} failure(s)")
+            for f in st_fails:
+                print(f"         FAIL: {f}")
+            total_failures += len(st_fails)
+        else:
+            print("  [PASS] Gate Self-Tests: all negative & positive assertions passed")
+
+    for bid, label, md_rel, html_rel in discover_books(BASE_DIR):
         html_path = BASE_DIR / html_rel
-        if not html_path.exists() or not md_path.exists():
+        md_path = (BASE_DIR / md_rel) if md_rel else None
+        if not html_path.exists() or (md_path is not None and not md_path.exists()):
             print(f"  [FAIL] {label}: missing source or HTML ({md_rel} / {html_rel})")
             total_failures += 1
             continue
 
-        md_text = md_path.read_text(encoding="utf-8")
+        md_text = md_path.read_text(encoding="utf-8") if md_path is not None else ""
         html_text = html_path.read_text(encoding="utf-8")
 
         book_fails: list[str] = []
@@ -353,24 +819,25 @@ def run_all_checks(strict_all: bool = False) -> int:
         for e in check_broken_and_bogus_links(html_text):
             book_fails.append(f"[link] {e}")
 
-        # 2. Expanded (book, ch, verse) > 3 hits
+        # 2. Expanded (book, ch, verse) > 3 hits (strict by default across all books)
         max_hit, over3 = check_verse_hit_cap(html_text, cap=3)
         if over3:
             summary = ", ".join(f"{ref}({cnt})" for ref, cnt, _ in over3[:8])
             if len(over3) > 8:
                 summary += f" ... (+{len(over3) - 8} more)"
             msg = f"[verse-cap] {len(over3)} expanded verses >3 hits (max={max_hit}): {summary}"
-            if strict_cap or strict_all:
+            if strict_all:
                 book_fails.append(msg)
             else:
                 book_warns.append(msg)
 
         # 3. Missing-space boundaries in raw manuscript
-        for e in check_missing_space_boundaries(md_text):
-            book_fails.append(f"[spacing] {e}")
+        if md_text:
+            for e in check_missing_space_boundaries(md_text):
+                book_fails.append(f"[spacing] {e}")
 
         # 4. Body > blockquotes in Book 3
-        if bid == "bk-3":
+        if bid == "bk-3" and md_text:
             for e in check_book3_body_blockquotes(md_text):
                 book_fails.append(f"[blockquote] {e}")
 
@@ -381,6 +848,14 @@ def run_all_checks(strict_all: bool = False) -> int:
         # 6. Lab/Review bulk header link duplication
         for e in check_lab_header_duplication(html_text):
             book_fails.append(f"[lab-dup] {e}")
+
+        # 7. HTML Emphasis Gate (balanced <strong>/<em>, zero stray literal '*', zero *** collisions)
+        for e in check_html_emphasis(html_text):
+            book_fails.append(f"[emphasis] {e}")
+
+        # 8. fl-tts.js Quote-Order Gate
+        for e in check_tts_quote_order(html_text):
+            book_fails.append(f"[tts-quote-order] {e}")
 
         total_failures += len(book_fails)
         total_warnings += len(book_warns)
@@ -404,9 +879,23 @@ def main() -> None:
     parser.add_argument(
         "--strict-all",
         action="store_true",
-        help="Fail on >3-hit verses in Books 4–6 as well as Books 1–3.",
+        default=True,
+        help="Enforce strict <=3 expanded hits across all books (now the default).",
+    )
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        help="Run only the gate's negative & positive self-tests and exit.",
     )
     args = parser.parse_args()
+    if args.self_test:
+        st_fails = run_self_tests()
+        if st_fails:
+            for f in st_fails:
+                print(f"FAIL: {f}", file=sys.stderr)
+            sys.exit(1)
+        print("[FL Regression Gate Self-Tests PASSED — 0 failures]")
+        sys.exit(0)
     sys.exit(run_all_checks(strict_all=args.strict_all))
 
 
