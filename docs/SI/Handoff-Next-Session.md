@@ -340,44 +340,17 @@ Empty on purpose. Do not fill them. Matthew 7:4, how will you say to your brothe
 
 ## Next session
 
-End of week, 2026-11-29. Read this and the Counts section. Do not rebuild the review file. Do not load it. Do not start the vault or 365DBR. The file stays a review file until Rowley asks for a checked snapshot.
+Tier 1 Lock-Up Complete, 2026-12-26. Read this and the Counts section. Do not rebuild the review file. Do not edit `db/review/speaker-names.tsv` without updating its manifest and passing the gate.
 
-Closed. Do not reopen. The 53. The heading pass. The reply pass. Instructed speech and the five not-spoken rows. Uios, except the two leftovers below. Aner, 45 rows. Anthropos, 115. Mathetes, 85. Ammi, 72. Pater, 55. Do not put those labels back.
-
-Counted from the file on 2026-11-29. A row whose evidence still says "(in the clause)" has the machine's text. It has not been rewritten.
-
-- 2,666 rows still have that machine evidence. 1,052 are basis explicit. 1,614 are basis carried.
-- 1,275 of those 2,666 already store an English name. Jesus 685. Lord 129. God 128. Peter 91. Paul 54. Christ 38. Simon 26. Satan 21. Moses 18. Smaller English names make up the rest. Leave this class closed. A carry of Jesus is often the same speech. Do not treat a YHWH or God carry across a chapter as false without reading the speech.
-- 1,391 of those 2,666 still store a transliterated label. 285 labels. This is the queue. 5,352 carried rows already have rewritten evidence. The 6,966 carried rows are the open set. They are not 6,966 wrong people.
-
-Next label, not started: Ochlos, 55 rows. Do not gloss it from the spelling. Read the Greek subject, then write. One label, then update this section, then stop. If Rowley says to continue in the same sitting, take the next label on this list. Do not skip. Do not combine two labels in one write.
-
-Queue after Ochlos. The number is rows.
-
-- Ioannes 48. Ioudaios 48. Aggelos 47. Pilatos 40. Archiereus 39.
-- Logos 36. Pharisaios 36. Basileus 32. Prophetes 28. Didaskalos 28.
-- Grammateus 25. Presbuteros 22. Adelphos 21.
-- Erodes 17. Nomos 17. Doulos 17. Laos 17. Archon 16. Gune 16.
-- Meter 13. Phone 12. Ophthalmos 12. Esaias 12. Oikos 12. Topos 12. Philippos 12. Desmios 11.
-- Ergates 10. Elias 10. Graphe 10. Apostolos 10. Alektor 10. Martus 10. Phestos 10.
-
-The rest are 9 rows or fewer, down to 1. 285 labels, 1,391 rows. Do not recount unless the file changed. Some spellings are already the right person. Pilatos, Ioannes, Philippos, Elias, Esaias, and Saulos are that kind. The label was often carried onto the wrong verb. Do not bulk-rename them.
-
-Pace. Those closed slices were one label per session because the weekly cap died mid-write, and because the cell was a dictionary word for the wrong person. That class is the 1,391 rows. A session of this size finished 55 to 115 rows. At that size the label queue is on the order of 15 to 25 sessions, and the labels under 10 rows are shorter. It is a finite queue. It is not a pass through all 6,966 carried rows.
-
-Two leftovers stay the label Uios. Do not decide them. The verse does not name the subject.
-
-- Mark 10:49 word 12, "they call the blind man, saying, Take courage." Jesus ordered the call. He is not the one saying those words. The blind man is the one called. No noun is the subject of "saying."
-- Luke 21:7 word 4, "they asked him, saying, Teacher." Jesus is the one addressed. Luke 21:5 writes "some." This verb does not name the askers.
-
-Rowley does not choose these. His English is a check. If it disagrees with the written words, tell him. Nothing is required of him on these two.
-
-Neighbors already seen and not changed: Romans 9:14 word 3 is still Adikia. John 9:20 word 1 is still Goneus. Exodus 20:19 word 1 is still YHWH, and the verse says they said to Moses. Exodus 24:3 word 17 is still word. Deuteronomy 20:5 word 1 is still man. Jeremiah 23:38 word 20 is still prophet. Mark 9:24 word 3 is still Jesus on "crying out." The father of the child cried out. John 6:42 word 2 is still Jesus on "they were saying." Jesus is who they asked about. John 12:23 word 4 is still Ora on "Jesus answered." The hour is what he said had come. John 14:9 word 24 is still Jesus on "you say, Show us the Father." Philip says that at John 14:8. Luke 15:27 word 3 is still Adelphos. The servant says, Your brother has come. Brother is inside. Work one checked cluster at a time. Do not scan-edit the rest. Do not flip every unnamed "and he said." Do not fill an empty speaker cell. Do not store a name the written words do not support. Do not store Jesus on a not-spoken command.
-
-Matthew 20:22 "We are able" is the sons of Zebedee, named from Matthew 20:20. Mark 10:37 "Grant that we may sit" and Mark 10:39 "We are able" are James and John, carried from Mark 10:35, where the names are written. Mark 10:36 "What do you want me to do for you?" is Jesus, named from Mark 10:38. John is one of the two spoken to.
-
-Do not load the vault. Genre, validation queries, the API, Pass 4, and tiers 2–4 stay unbuilt. Before ending that session, replace this START HERE section. Do not leave the next session to rebuild this from the chat.
-
+- **Status:** Pass 2 is complete across all 66 books (`11,506` rows: `5,044` explicit, `1,082` carried, `11` reply, `26` heading, `3,010` named, `4` nested, `2,323` not-quotation, `6` not-spoken, `0` unresolved).
+- **Schema Rules Locked:**
+  - `named` follows unbroken written discourse, including across man-made chapter boundaries.
+  - `nested` (`4` rows: `GEN.18.13` w9, `JER.11.21` w11, `JER.27.16` w19, `JER.29.25` w27) preserves the literal inner speaker while citing the outer speaker in `evidence`.
+- **Fail-Closed Freeze & Manifests:**
+  - `db/review/speaker-names.tsv` pinned by `db/review/speaker-names.sha256` (`5b88327ef6ca1b13...`).
+  - `db/review/carried-freeze-list.tsv` (`1,082` rows) pinned by `db/review/carried-freeze-list.sha256` (`0a60eca29005a392...`).
+  - Run `python3 db/scripts/verify_speaker_tsv.py` before any load or export.
+- **Next Step:** Postgres Tier 1 snapshot ingestion (strictly isolated from demo annotations in `db/query/tier1.py`) + `pg_dump` backup/restore drill, then Tier 2 (`statement_veracity` for `explicitly-refuted` speech).
 ## History below this line. Counts in it are stale.
 
 Speaker names, 2026-11-26, the 53 blanks. All 53 unresolved rows are now filled or marked. 14 are explicit, the subject written on the word (the midwives, her princesses, the women standing by her, his servants, all the people, servants of the king, Sanballat and Tobiah and Geshem, declaration of YHWH, this people, the former prophets, the prophets). 32 are basis named: the person is named in the verse or the clause just before, and the name stops on that word. 7 are not-quotation, with no speaker stored. Unresolved is now 0. Counts: 4,117 explicit, 7,328 carried, 11 reply, 11 heading, 32 named, 7 not-quotation. Carried names are not ready for the vault. The file is still not loaded. Neighbor carried rows were left, including Exodus 2:20 word 1 still Egyptian, Joshua 1:16 "saying" still Joshua, and Psalm 3:4 "I call" still way.
