@@ -95,6 +95,15 @@ const SKIP_ELEMENT_SELECTOR = [
 ].join(",");
 
 const CITATION_GLUE_RE = /^[\s;,:\-–—&./]*(?:(?:cf|see|also|and|or|compare|esp|e\.g|vs|v|vv)\.?\s*)*[\s;,:\-–—&./]*$/i;
+const CLOSING_QUOTE_BEFORE_LINK_RE = /["\u201D][\s.,;:!?\u2014\u2013\-]*\(?\s*$/;
+const SPOKEN_TRANSLATION_TAGS = {
+  KJV: "King James Version",
+  WEB: "World English Bible",
+  YLT: "Young's Literal Translation",
+  LSV: "Literal Standard Version",
+  LSB: "Legacy Standard Bible",
+  ESV: "English Standard Version",
+};
 
 function resolveTtsBaseUrlLocal() {
   if (typeof window === "undefined") return "/tts/";
@@ -515,7 +524,7 @@ export function normalizeProseForSpeech(text) {
   s = s.replace(new RegExp(`\\s*${HG_RUN}\\s*`, "g"), " ");
   // Clean any leftover empty parens or orphan separators after script removal
   s = s.replace(/\(\s*[;,—–\-:/]*\s*\)/g, "");
-  s = s.replace(/\(\s*[;,—–\-:]+\s*/g, "(");
+  s = s.replace(/\(\s*[;,—–\-:]+\s*(?!(?:KJV|WEB|YLT|LSV|LSB|ESV)\b)/g, "(");
   s = s.replace(/\s*[;,—–\-:]+\s*\)/g, ")");
 
   // 3. Expand verse & chapter abbreviations: (vv. 3–4), (v. 5; Genesis 1), ch. 2
@@ -555,6 +564,20 @@ export function normalizeProseForSpeech(text) {
     const isPsa = /^Ps(?:alms?)?$/i.test(bk);
     return isPsa ? `${lead}Psalm ${ch}` : `${lead}${bk} chapter ${ch}`;
   });
+
+  // 4b. Minimal spoken translation attribution for manuscript-quoted tags (strip raw '-' and '©', zero inline copyright boilerplate)
+  //     Collapse redundant attribution-section pairs first so "## Scripture & Attribution Notes" never repeats a name twice.
+  s = s.replace(/\bLegacy Standard Bible\s*\(\s*[\-\u2013\u2014]\s*LSB\s*©?\s*\)/g, "Legacy Standard Bible");
+  s = s.replace(/\bEnglish Standard Version\s*\(\s*[\-\u2013\u2014]\s*ESV\s*©?\s*\)/g, "English Standard Version");
+  s = s.replace(/\(\s*[\-\u2013\u2014]\s*LSV\s*,\s*Literal Standard Version\s*\)/g, "(Literal Standard Version)");
+  s = s.replace(
+    /(\d)\s*[\-\u2013\u2014]\s*(KJV|WEB|YLT|LSV|LSB|ESV)\s*©?(?=$|[\s),.;:!?\]"'\u201D])/g,
+    (_, digit, code) => `${digit}, ${SPOKEN_TRANSLATION_TAGS[code]}`
+  );
+  s = s.replace(
+    /(^|[\s(\["'\u201D,;:])[\-\u2013\u2014]\s*(KJV|WEB|YLT|LSV|LSB|ESV)\s*©?(?=$|[\s),.;:!?\]"'\u201D])/g,
+    (_, lead, code) => `${lead}${SPOKEN_TRANSLATION_TAGS[code]}`
+  );
 
   // 5. Strip raw web URLs & dangling link glue (never read "h t t p s colon slash slash..." aloud),
   //    expand #1–#4 -> numbers 1 to 4, #N -> number N (leaving #Word hashtags alone),
@@ -646,6 +669,7 @@ function collectReadableBlocks(rootEl, { reviewMode = "read" } = {}) {
         ".fl-chapter-subtitle",
         ".fl-challenges-lead",
         "[data-pid]",
+        "blockquote",
         "ul.fl-list > li",
         "ol.fl-list > li",
         ".fl-audit-item .fl-audit-label > span:last-child",
@@ -664,7 +688,7 @@ function collectReadableBlocks(rootEl, { reviewMode = "read" } = {}) {
     filtered.push(el);
   }
   return filtered.filter((el) => {
-    if (el.tagName === "ASIDE") {
+    if (el.tagName === "ASIDE" || el.tagName === "BLOCKQUOTE") {
       const hasChildBlock = filtered.some((other) => other !== el && el.contains(other));
       if (hasChildBlock) return false;
     }
@@ -735,14 +759,19 @@ function tokenizeBlock(blockEl) {
         let closedAt = -1;
         let tailAfterClose = "";
         let validGroup = true;
+        let lastSep = afterOpen;
 
         while (j < merged.length) {
           const t = merged[j];
           if (t.type === "ref-link") {
-            parenLinks.push({ ref: t.ref, linkEl: t.linkEl, label: t.label });
+            parenLinks.push({ ref: t.ref, linkEl: t.linkEl, label: t.label, sepBefore: lastSep });
+            lastSep = "";
             j++;
           } else if (t.type === "refs-group") {
-            parenLinks.push(...t.links);
+            t.links.forEach((lk, idx) => {
+              parenLinks.push({ ...lk, sepBefore: idx === 0 ? lastSep : (lk.sepBefore || "") });
+            });
+            lastSep = "";
             j++;
           } else if (t.type === "text") {
             const closePos = t.text.indexOf(")");
@@ -756,6 +785,7 @@ function tokenizeBlock(blockEl) {
               }
               break;
             } else if (CITATION_GLUE_RE.test(t.text)) {
+              lastSep = t.text;
               j++;
             } else {
               validGroup = false;
@@ -768,8 +798,9 @@ function tokenizeBlock(blockEl) {
         }
 
         if (validGroup && closedAt !== -1 && parenLinks.length > 0) {
+          const afterClosingQuote = CLOSING_QUOTE_BEFORE_LINK_RE.test(cur.text);
           if (beforeParen) normalized.push({ type: "text", text: beforeParen });
-          normalized.push({ type: "refs-group", links: parenLinks });
+          normalized.push({ type: "refs-group", links: parenLinks, afterClosingQuote });
           if (tailAfterClose) {
             merged[closedAt] = { type: "text", text: tailAfterClose };
             i = closedAt;
@@ -971,14 +1002,46 @@ export function buildListeningPlan(mode = "both", rootEl = null, startBlockEl = 
 
       if (tok.type === "refs-group") {
         const wasClickReaderPrompt = ENDS_WITH_CLICK_READER_RE.test(proseBuf);
-        flushProse({ precedesRefs: true });
         if (wasClickReaderPrompt) {
+          flushProse({ precedesRefs: true });
           justEndedCitation = true;
           continue;
         }
+
+        let linksToFetch = tok.links;
+        if (tok.afterClosingQuote || CLOSING_QUOTE_BEFORE_LINK_RE.test(proseBuf)) {
+          // Suppress duplicate Scripture Reader fetch for the link immediately following a closing quote
+          // (plus any comma-chained same-chapter verse continuation like "Romans 13:1, 4").
+          const firstLk = tok.links[0];
+          let suppressedCount = 1;
+          while (suppressedCount < tok.links.length) {
+            const nextLk = tok.links[suppressedCount];
+            if (
+              nextLk.ref.book === firstLk.ref.book &&
+              nextLk.ref.chapter === firstLk.ref.chapter &&
+              /^\s*,\s*$/.test(nextLk.sepBefore || "") &&
+              /^\d+(?:[–—-]\d+)?$/.test(nextLk.label || "")
+            ) {
+              suppressedCount++;
+            } else {
+              break;
+            }
+          }
+          const inlineLabel = tok.links
+            .slice(0, suppressedCount)
+            .map((lk) => lk.label)
+            .join(", ");
+          proseBuf += /\(\s*$/.test(proseBuf) ? `${inlineLabel})` : ` (${inlineLabel})`;
+          linksToFetch = tok.links.slice(suppressedCount);
+          if (!linksToFetch.length) {
+            continue;
+          }
+        }
+
+        flushProse({ precedesRefs: true });
         citationGroupCounter++;
         const gid = `cg-${citationGroupCounter}`;
-        tok.links.forEach((lk, lIdx) => {
+        linksToFetch.forEach((lk, lIdx) => {
           plan.push({
             kind: "scripture-ref",
             id: `ref-${bIdx}-${citationGroupCounter}-${lIdx}`,
@@ -991,7 +1054,7 @@ export function buildListeningPlan(mode = "both", rootEl = null, startBlockEl = 
             unitId,
             unitTitle,
             inReview,
-            prevRefInGroup: lIdx > 0 ? tok.links[lIdx - 1].ref : null,
+            prevRefInGroup: lIdx > 0 ? linksToFetch[lIdx - 1].ref : null,
             spokenInProse: false,
           });
         });
@@ -1000,6 +1063,30 @@ export function buildListeningPlan(mode = "both", rootEl = null, startBlockEl = 
       }
 
       if (tok.type === "ref-link") {
+        // Adjacent closing-quote + link guard: read quoted text + inline reference once, skip Scripture Reader fetch.
+        if (CLOSING_QUOTE_BEFORE_LINK_RE.test(proseBuf)) {
+          const suppressedLabels = [tok.label];
+          let look = tIdx + 1;
+          while (look + 1 < tokens.length && tokens[look].type === "text" && tokens[look + 1].type === "ref-link") {
+            const between = tokens[look].text;
+            const nextTok = tokens[look + 1];
+            if (
+              /^\s*,\s*$/.test(between) &&
+              nextTok.ref.book === tok.ref.book &&
+              nextTok.ref.chapter === tok.ref.chapter &&
+              /^\d+(?:[–—-]\d+)?$/.test(nextTok.label || "")
+            ) {
+              suppressedLabels.push(nextTok.label);
+              look += 2;
+            } else {
+              break;
+            }
+          }
+          proseBuf += suppressedLabels.join(", ");
+          tIdx = look - 1;
+          continue;
+        }
+
         const chainedLinks = [{ ref: tok.ref, linkEl: tok.linkEl, label: tok.label }];
         let look = tIdx + 1;
         while (look + 1 < tokens.length && tokens[look].type === "text" && tokens[look + 1].type === "ref-link") {

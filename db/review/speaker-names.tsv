@@ -9088,11 +9088,11 @@ MRK.1.27	8	saying	all	explicit	explicit all (before the speech word) at MRK.1.27
 MRK.1.30	9	said	Penthera	explicit	explicit Penthera (in the clause) at MRK.1.30	λέγουσιν	αὐτῷ περὶ αὐτῆς·
 MRK.1.34	15	saying		not-quotation	not a quotation; he did not allow the demons to speak. No quotation is introduced.	λαλεῖν	τὰ δαιμόνια, ὅτι ᾔδεισαν αὐτόν.
 MRK.1.37	4	said	Simon and those who were with him	named	named Simon and those who were with him in the clause just before (MRK.1.36); MRK.1.36-37 is one sentence. This word has no subject noun.	λέγουσιν	αὐτῷ ὅτι Πάντες ζητοῦσί σε.
-MRK.1.38	2	said	Simon	carried	carried Simon (in the clause) at MRK.1.36	λέγει	αὐτοῖς, Ἄγωμεν εἰς τὰς ἐχομένας κωμοπόλεις, ἵνα κἀκεῖ
+MRK.1.38	2	said	Jesus	named	named Jesus from MRK.1.25; unbroken two-party dialogue with Simon and those with him	λέγει	αὐτοῖς, Ἄγωμεν εἰς τὰς ἐχομένας κωμοπόλεις, ἵνα κἀκεῖ
 MRK.1.40	12	saying	a leper	explicit	explicit a leper (before the speech word) at MRK.1.40	λέγων	αὐτῷ ὅτι Ἐὰν θέλῃς, δύνασαί με καθαρίσαι.
 MRK.1.41	11	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.1.41	λέγει	αὐτῷ, Θέλω, καθαρίσθητι.
 MRK.1.42	2	saying		not-quotation	not a quotation; when he had said this, the leprosy departed. No new quotation is introduced.	εἰπόντος	αὐτοῦ εὐθέως ἀπῆλθεν ἀπ᾿ αὐτοῦ ἡ λέπρα, καὶ
-MRK.1.44	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.1.41	λέγει	αὐτῷ, Ὅρα μηδενὶ μηδὲν εἴπῃς· ἀλλ᾿ ὕπαγε, σεαυτὸν
+MRK.1.44	2	said	Jesus	named	named Jesus from MRK.1.41; unbroken narrative chain addressing the cleansed leper	λέγει	αὐτῷ, Ὅρα μηδενὶ μηδὲν εἴπῃς· ἀλλ᾿ ὕπαγε, σεαυτὸν
 MRK.1.44	7	said		not-quotation	not a quotation; see that you say nothing to anyone. No quotation is introduced.	εἴπῃς·	ἀλλ᾿ ὕπαγε, σεαυτὸν δεῖξον τῷ ἱερεῖ, καὶ προσένεγκε
 MRK.2.2	14	spoke		not-quotation	not a quotation; he spoke the word. The words are not quoted on this verb.	ἐλάλει	αὐτοῖς τὸν λόγον.
 MRK.2.5	8	said	Amartia	explicit	explicit Amartia (in the clause) at MRK.2.5	λέγει	τῷ παραλυτικῷ, Τέκνον, ἀφέωνταί σοι αἱ ἁμαρτίαι σου.
@@ -9101,16 +9101,16 @@ MRK.2.8	14	said	Jesus	explicit	explicit Jesus (before the speech word) at MRK.2.
 MRK.2.9	4	saying	Amartia	explicit	explicit Amartia (in the clause) at MRK.2.9	εἰπεῖν	τῷ παραλυτικῷ, Ἀφέωνταί σοι αἱ ἁμαρτίαι, ἢ εἰπεῖν,
 MRK.2.9	12	saying	Amartia	explicit	explicit Amartia (in the clause) at MRK.2.9	εἰπεῖν,	Ἔγειραι, καὶ ἆρόν σου τὸν κράββατον, καὶ περιπάτει;
 MRK.2.10	17	said	Jesus	named	named Jesus from MRK.2.8; he says to the paralytic. The Son of Man is inside the sentence	λέγει	τῷ παραλυτικῷ —
-MRK.2.11	2	said	Jesus	carried	carried Jesus (after the speech word) at MRK.2.10; I say to you, Rise	λέγω,	ἔγειραι καὶ ἆρον τὸν κράββατόν σου, καὶ ὕπαγε
+MRK.2.11	2	said	Jesus	named	named Jesus from MRK.2.8; unbroken discourse addressing the paralytic	λέγω,	ἔγειραι καὶ ἆρον τὸν κράββατόν σου, καὶ ὕπαγε
 MRK.2.12	18	saying	all	explicit	explicit all (before the speech word) at MRK.2.12; all were glorifying God, saying, We never saw it like this	λέγοντας	ὅτι Οὐδέποτε οὕτως εἴδομεν.
-MRK.2.14	13	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.2.13	λέγει	αὐτῷ, Ἀκολούθει μοι. Καὶ ἀναστὰς ἠκολούθησεν αὐτῷ.
+MRK.2.14	13	said	Jesus	named	named Jesus from MRK.2.8; unbroken narrative chain calling Levi	λέγει	αὐτῷ, Ἀκολούθει μοι. Καὶ ἀναστὰς ἠκολούθησεν αὐτῷ.
 MRK.2.16	15	said	the scribes and the Pharisees	explicit	explicit the scribes and the Pharisees (before the speech word) at MRK.2.16.	ἔλεγον	τοῖς μαθηταῖς αὐτοῦ, Τί ὅτι μετὰ τῶν τελωνῶν
 MRK.2.17	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.2.17	λέγει	αὐτοῖς, Οὐ χρείαν ἔχουσιν οἱ ἰσχύοντες ἰατροῦ, ἀλλ᾿
 MRK.2.18	14	said		not-quotation	the words are a question, and no person is named as the asker; they come and say, Why do John's disciples fast. John's disciples and the Pharisees are inside the question	λέγουσιν	αὐτῷ, Διὰ τί οἱ μαθηταὶ Ἰωάννου καὶ οἱ
 MRK.2.19	2	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.2.19	εἶπεν	αὐτοῖς ὁ Ἰησοῦς, Μὴ δύνανται οἱ υἱοὶ τοῦ
 MRK.2.24	4	said	Pharisaios	explicit	explicit Pharisaios (in the clause) at MRK.2.24	ἔλεγον	αὐτῷ, Ἴδε, τί ποιοῦσιν ἐν τοῖς σάββασιν ὃ
 MRK.2.25	3	said	David	explicit	explicit David (in the clause) at MRK.2.25	ἔλεγεν	αὐτοῖς, Οὐδέποτε ἀνέγνωτε τί ἐποίησε Δαβίδ, ὅτε χρείαν
-MRK.2.27	2	said	David	carried	carried David (in the clause) at MRK.2.25	ἔλεγεν	αὐτοῖς, Τὸ σάββατον διὰ τὸν ἄνθρωπον ἐγένετο, οὐχ
+MRK.2.27	2	said	Jesus	named	named Jesus from MRK.2.19; unbroken discourse addressing the Pharisees	ἔλεγεν	αὐτοῖς, Τὸ σάββατον διὰ τὸν ἄνθρωπον ἐγένετο, οὐχ
 MRK.3.3	2	said	Jesus	named	named Jesus from MRK.2.19; he says to the man with the withered hand, Rise into the midst. The man is addressed. MRK.2.23 through MRK.3.2 do not write the name	λέγει	τῷ ἀνθρώπῳ τῷ ἐξηραμμένην ἔχοντι τὴν χεῖρα, Ἔγειραι
 MRK.3.4	2	said	Jesus	carried	carried Jesus (after the speech word) at MRK.3.3; he says to them, Is it lawful on the sabbath to do good	λέγει	αὐτοῖς, Ἔξεστι τοῖς σάββασιν ἀγαθοποιῆσαι ἢ κακοποιῆσαι; Ψυχὴν
 MRK.3.5	13	said	Jesus	carried	carried Jesus (after the speech word) at MRK.3.3; he says to the man, Stretch out your hand. The man is addressed	λέγει	τῷ ἀνθρώπῳ, Ἔκτεινον τὴν χεῖρά σου. Καὶ ἐξέτεινε,
@@ -9120,8 +9120,8 @@ MRK.3.11	13	saying	the unclean spirits	named	named the unclean spirits in this v
 MRK.3.21	9	said	those with him	named	named those with him in this verse; they said, He is beside himself	ἔλεγον	γὰρ ὅτι Ἐξέστη.
 MRK.3.22	8	said	the scribes who came down from Jerusalem	explicit	explicit the scribes who came down from Jerusalem (before the speech word) at MRK.3.22.	ἔλεγον	ὅτι Βεελζεβοὺλ ἔχει, καὶ ὅτι Ἐν τῷ ἄρχοντι
 MRK.3.23	6	said	Satan	explicit	explicit Satan (in the clause) at MRK.3.23	ἔλεγεν	αὐτοῖς, Πῶς δύναται Σατανᾶς Σατανᾶν ἐκβάλλειν;
-MRK.3.28	2	said	Satan	carried	carried Satan (in the clause) at MRK.3.26	λέγω	ὑμῖν ὅτι πάντα ἀφεθήσεται τὰ ἁμαρτήματα τοῖς υἱοῖς
-MRK.3.30	2	said	Grammateus	carried	carried Grammateus (in the clause) at MRK.3.22	ἔλεγον,	Πνεῦμα ἀκάθαρτον ἔχει.
+MRK.3.28	2	said	Jesus	named	named Jesus from MRK.3.7; unbroken discourse answering the scribes	λέγω	ὑμῖν ὅτι πάντα ἀφεθήσεται τὰ ἁμαρτήματα τοῖς υἱοῖς
+MRK.3.30	2	said	the scribes who came down from Jerusalem	named	named the scribes who came down from Jerusalem from MRK.3.22; narrator cites their charge	ἔλεγον,	Πνεῦμα ἀκάθαρτον ἔχει.
 MRK.3.32	6	said	Meter	explicit	explicit Meter (in the clause) at MRK.3.32	εἶπον	δὲ αὐτῷ, Ἰδού, ἡ μήτηρ σου καὶ οἱ
 MRK.3.33	2	answered	Meter	explicit	explicit Meter (in the clause) at MRK.3.33	ἀπεκρίθη	αὐτοῖς λέγων, Τίς ἐστιν ἡ μήτηρ μου ἢ
 MRK.3.33	4	saying	Jesus	named	Rowley English check 2026-12-10: Jesus speaking	λέγων,	Τίς ἐστιν ἡ μήτηρ μου ἢ οἱ ἀδελφοί
@@ -9137,10 +9137,10 @@ MRK.4.30	2	said	Therismos	carried	carried Therismos (in the clause) at MRK.4.29	
 MRK.4.33	5	spoke		not-quotation	not a quotation; he spoke the word. The words are not quoted on this verb.	ἐλάλει	αὐτοῖς τὸν λόγον, καθὼς ἠδύναντο ἀκούειν·
 MRK.4.34	5	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλει	αὐτοῖς· κατ᾿ ἰδίαν δὲ τοῖς μαθηταῖς αὐτοῦ ἐπέλυε
 MRK.4.35	2	said	Therismos	carried	carried Therismos (in the clause) at MRK.4.29	λέγει	αὐτοῖς ἐν ἐκείνῃ τῇ ἡμέρᾳ, ὀψίας γενομένης, Διέλθωμεν
-MRK.4.38	15	said	Adelphos	carried	carried Adelphos (in the clause) at MRK.3.34	λέγουσιν	αὐτῷ, Διδάσκαλε, οὐ μέλει σοι ὅτι ἀπολλύμεθα;
+MRK.4.38	15	said	his disciples	named	named his disciples from MRK.4.34; unbroken 3P subject in the boat waking him	λέγουσιν	αὐτῷ, Διδάσκαλε, οὐ μέλει σοι ὅτι ἀπολλύμεθα;
 MRK.4.39	7	said	Therismos	carried	carried Therismos (in the clause) at MRK.4.29	εἶπε	τῇ θαλάσσῃ, Σιώπα, πεφίμωσο. Καὶ ἐκόπασεν ὁ ἄνεμος,
 MRK.4.40	2	said	Anemos	carried	carried Anemos (in the clause) at MRK.4.39	εἶπεν	αὐτοῖς, Τί δειλοί ἐστε οὕτω; Πῶς οὐκ ἔχετε
-MRK.4.41	6	said	Adelphos	carried	carried Adelphos (in the clause) at MRK.3.34	ἔλεγον	πρὸς ἀλλήλους, Τίς ἄρα οὗτός ἐστιν, ὅτι καὶ
+MRK.4.41	6	said	his disciples	named	named his disciples from MRK.4.34; unbroken 3P subject in the boat after the storm is calmed	ἔλεγον	πρὸς ἀλλήλους, Τίς ἄρα οὗτός ἐστιν, ὅτι καὶ
 MRK.5.5	15	cried		not-quotation	not a quotation; he was crying out and cutting himself with stones. No words are written	κράζων	καὶ κατακόπτων ἑαυτὸν λίθοις.
 MRK.5.7	2	cried	a man in an unclean spirit	named	named a man in an unclean spirit from MRK.5.2; he cried with a loud voice. This verb has no subject noun	κράξας	φωνῇ μεγάλῃ εἶπε, Τί ἐμοὶ καὶ σοί, Ἰησοῦ,
 MRK.5.7	5	said	a man in an unclean spirit	named	named a man in an unclean spirit in this verse; continues cried (w2) in MRK.5.7. This word has no subject noun.	εἶπε,	Τί ἐμοὶ καὶ σοί, Ἰησοῦ, υἱὲ τοῦ Θεοῦ
@@ -9150,7 +9150,7 @@ MRK.5.9	9	saying	Legeon	named	named Legeon in this verse; saying continues that 
 MRK.5.12	7	saying	all the demons	explicit	explicit all the demons (before the speech word) at MRK.5.12	λέγοντες,	Πέμψον ἡμᾶς εἰς τοὺς χοίρους, ἵνα εἰς αὐτοὺς
 MRK.5.19	8	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.5.19	λέγει	αὐτῷ, Ὕπαγε εἰς τὸν οἶκόν σου πρὸς τοὺς
 MRK.5.23	5	saying	Jairus	named	named Jairus in the clause just before; saying continues that speaker. This word has no subject noun.	λέγων	ὅτι Τὸ θυγάτριόν μου ἐσχάτως ἔχει· ἵνα ἐλθὼν
-MRK.5.28	1	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.5.24	ἔλεγε	γὰρ ὅτι Κἂν τῶν ἱματίων αὐτοῦ ἅψωμαι, σωθήσομαι.
+MRK.5.28	1	said	a woman with a flow of blood twelve years	named	named a woman with a flow of blood twelve years from MRK.5.25; unbroken singular narrative chain	ἔλεγε	γὰρ ὅτι Κἂν τῶν ἱματίων αὐτοῦ ἅψωμαι, σωθήσομαι.
 MRK.5.30	17	said	Jesus	explicit	explicit Jesus (before the speech word) at MRK.5.30.	ἔλεγε,	Τίς μου ἥψατο τῶν ἱματίων;
 MRK.5.31	2	said	his disciples	explicit	explicit his disciples (after the speech word) at MRK.5.31; you see the crowd	ἔλεγον	αὐτῷ οἱ μαθηταὶ αὐτοῦ, Βλέπεις τὸν ὄχλον συνθλίβοντά
 MRK.5.31	13	said	Jesus	named	named Jesus from MRK.5.30; you say, Who touched me. He said it in that verse. The disciples speak the sentence	λέγεις,	Τίς μου ἥψατο;
@@ -9160,32 +9160,32 @@ MRK.5.35	3	saying		not-quotation	not a quotation; while he was still speaking	λ
 MRK.5.35	8	saying	those from the synagogue ruler	named	named those from the synagogue ruler at MRK.5.35; your daughter is dead. No subject noun. Jairus is named at MRK.5.22. He is not the speaker	λέγοντες	ὅτι Ἡ θυγάτηρ σου ἀπέθανε· τί ἔτι σκύλλεις
 MRK.5.36	8	saying		not-quotation	not a quotation; the word that was spoken. The speech is on the later said.	λαλούμενον	λέγει τῷ ἀρχισυναγώγῳ, Μὴ φοβοῦ· μόνον πίστευε.
 MRK.5.36	9	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.5.36	λέγει	τῷ ἀρχισυναγώγῳ, Μὴ φοβοῦ· μόνον πίστευε.
-MRK.5.39	3	said	Jesus	carried	carried Jesus (in the clause) at MRK.5.36	λέγει	αὐτοῖς, Τί θορυβεῖσθε καὶ κλαίετε; Τὸ παιδίον οὐκ
-MRK.5.41	7	said	Jesus	carried	carried Jesus (in the clause) at MRK.5.36	λέγει	αὐτῇ, Ταλιθά, κοῦμι· ὅ ἐστι μεθερμηνευόμενον, Τὸ κοράσιον,
-MRK.5.41	17	said	Jesus	carried	carried Jesus (in the clause) at MRK.5.36	λέγω,	ἔγειραι.
+MRK.5.39	3	said	Jesus	named	named Jesus from MRK.5.36; unbroken narrative chain upon entering the synagogue ruler's house	λέγει	αὐτοῖς, Τί θορυβεῖσθε καὶ κλαίετε; Τὸ παιδίον οὐκ
+MRK.5.41	7	said	Jesus	named	named Jesus from MRK.5.36; unbroken narrative chain addressing the child	λέγει	αὐτῇ, Ταλιθά, κοῦμι· ὅ ἐστι μεθερμηνευόμενον, Τὸ κοράσιον,
+MRK.5.41	17	said	Jesus	named	named Jesus from MRK.5.36; continues his speech from MRK.5.41 w7 in translation	λέγω,	ἔγειραι.
 MRK.5.43	10	said		not-quotation	not a quotation; he told them to give her something to eat. The words are an infinitive; no quotation is introduced.	εἶπε	δοθῆναι αὐτῇ φαγεῖν.
 MRK.6.2	13	saying	many	explicit	explicit many (before the speech word) at MRK.6.2; from where does this man get these things. The disciples followed at MRK.6.1. They are not this speaker	λέγοντες,	Πόθεν τούτῳ ταῦτα; Καὶ τίς ἡ σοφία ἡ
 MRK.6.4	1	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.6.4	Ἔλεγε	δὲ αὐτοῖς ὁ Ἰησοῦς ὅτι Οὐκ ἔστι προφήτης
-MRK.6.10	2	said	Prophetes	carried	carried Prophetes (in the clause) at MRK.6.4	ἔλεγεν	αὐτοῖς, Ὅπου ἐὰν εἰσέλθητε εἰς οἰκίαν, ἐκεῖ μένετε
-MRK.6.11	24	said	Prophetes	carried	carried Prophetes (in the clause) at MRK.6.4	λέγω	ὑμῖν, ἀνεκτότερον ἔσται Σοδόμοις ἢ Γομόρροις ἐν ἡμέρᾳ
+MRK.6.10	2	said	Jesus	named	named Jesus from MRK.6.4; unbroken narrative chain instructing the twelve	ἔλεγεν	αὐτοῖς, Ὅπου ἐὰν εἰσέλθητε εἰς οἰκίαν, ἐκεῖ μένετε
+MRK.6.11	24	said	Jesus	named	named Jesus from MRK.6.4; unbroken discourse instructing the twelve	λέγω	ὑμῖν, ἀνεκτότερον ἔσται Σοδόμοις ἢ Γομόρροις ἐν ἡμέρᾳ
 MRK.6.14	13	said	Ioannes	explicit	explicit Ioannes (in the clause) at MRK.6.14	ἔλεγεν	ὅτι Ἰωάννης ὁ βαπτίζων ἐκ νεκρῶν ἠγέρθη, καὶ
 MRK.6.15	2	said	Elias	explicit	explicit Elias (in the clause) at MRK.6.15	ἔλεγον	ὅτι Ἠλίας ἐστίν· ἄλλοι δὲ ἔλεγον ὅτι Προφήτης
 MRK.6.15	8	said	Prophetes	explicit	explicit Prophetes (in the clause) at MRK.6.15	ἔλεγον	ὅτι Προφήτης ἐστίν, ἢ ὡς εἷς τῶν προφητῶν.
 MRK.6.16	5	said	Erodes	explicit	explicit Erodes (in the clause) at MRK.6.16	εἶπεν	ὅτι Ὃν ἐγὼ ἀπεκεφάλισα Ἰωάννην, οὗτός ἐστιν· αὐτὸς
 MRK.6.18	1	said	Ioannes	explicit	explicit Ioannes (in the clause) at MRK.6.18	Ἔλεγε	γὰρ ὁ Ἰωάννης τῷ Ἡρῴδῃ ὅτι Οὐκ ἔξεστί
 MRK.6.22	17	said	Basileus	explicit	explicit Basileus (in the clause) at MRK.6.22	εἶπεν	ὁ βασιλεὺς τῷ κορασίῳ, Αἴτησόν με ὃ ἐὰν
-MRK.6.24	4	said	Basileus	carried	carried Basileus (in the clause) at MRK.6.22	εἶπε	τῇ μητρὶ αὐτῆς, Τί αἰτήσομαι; Ἡ δὲ εἶπε,
-MRK.6.24	12	said	Basileus	carried	carried Basileus (in the clause) at MRK.6.22	εἶπε,	Τὴν κεφαλὴν Ἰωάννου τοῦ βαπτιστοῦ.
-MRK.6.25	10	saying	Erodias	carried	carried Erodias (in the clause) at MRK.6.19	λέγουσα,	Θέλω ἵνα μοι δῷς ἐξαυτῆς ἐπὶ πίνακι τὴν
+MRK.6.24	4	said	the daughter of Herodias	named	named the daughter of Herodias from MRK.6.22; feminine singular participle addressing her mother	εἶπε	τῇ μητρὶ αὐτῆς, Τί αἰτήσομαι; Ἡ δὲ εἶπε,
+MRK.6.24	12	said	Herodias	named	named Herodias from MRK.6.22 (addressed as her mother in MRK.6.24); two-party dialogue with her daughter	εἶπε,	Τὴν κεφαλὴν Ἰωάννου τοῦ βαπτιστοῦ.
+MRK.6.25	10	saying	the daughter of Herodias	named	named the daughter of Herodias from MRK.6.22; feminine singular participle returning to the king	λέγουσα,	Θέλω ἵνα μοι δῷς ἐξαυτῆς ἐπὶ πίνακι τὴν
 MRK.6.31	2	said	Jesus	named	named Jesus in the clause just before (MRK.6.30); singular verb εἶπεν with plural αὐτοῖς. This word has no subject noun.	εἶπεν	αὐτοῖς, Δεῦτε ὑμεῖς αὐτοὶ κατ᾿ ἰδίαν εἰς ἔρημον
 MRK.6.35	11	said	Topos	explicit	explicit Topos (in the clause) at MRK.6.35	λέγουσιν	ὅτι Ἔρημός ἐστιν ὁ τόπος, καὶ ἤδη ὥρα
 MRK.6.37	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς, Δότε αὐτοῖς ὑμεῖς φαγεῖν. Καὶ λέγουσιν
-MRK.6.37	4	said	Topos	carried	carried Topos (in the clause) at MRK.6.35	εἶπεν	αὐτοῖς, Δότε αὐτοῖς ὑμεῖς φαγεῖν. Καὶ λέγουσιν αὐτῷ,
+MRK.6.37	4	said	Jesus	named	named Jesus from MRK.6.34; paired with answered (MRK.6.37 w3) in two-party dialogue with his disciples	εἶπεν	αὐτοῖς, Δότε αὐτοῖς ὑμεῖς φαγεῖν. Καὶ λέγουσιν αὐτῷ,
 MRK.6.37	11	said	his disciples	named	named his disciples from MRK.6.35; shall we buy bread. Jesus answered first in this verse. This verb has no subject noun	λέγουσιν	αὐτῷ, Ἀπελθόντες ἀγοράσωμεν διακοσίων δηναρίων ἄρτους, καὶ δῶμεν
-MRK.6.38	3	said	Topos	carried	carried Topos (in the clause) at MRK.6.35	λέγει	αὐτοῖς, Πόσους ἄρτους ἔχετε; Ὑπάγετε καὶ ἴδετε. Καὶ
-MRK.6.38	13	said	his disciples	carried	carried his disciples from MRK.6.37; they say, Five, and two fish. Jesus told them to go and see. This verb has no subject noun	λέγουσι,	Πέντε, καὶ δύο ἰχθύας.
+MRK.6.38	3	said	Jesus	named	named Jesus from MRK.6.34; unbroken two-party dialogue with his disciples	λέγει	αὐτοῖς, Πόσους ἄρτους ἔχετε; Ὑπάγετε καὶ ἴδετε. Καὶ
+MRK.6.38	13	said	his disciples	named	named his disciples from MRK.6.35; 3P verb in unbroken two-party dialogue with Jesus	λέγουσι,	Πέντε, καὶ δύο ἰχθύας.
 MRK.6.50	9	spoke		not-quotation	not a quotation; he spoke with him. No words of a speech are written on this verb.	ἐλάλησε	μετ᾿ αὐτῶν, καὶ λέγει αὐτοῖς, Θαρσεῖτε· ἐγώ εἰμι,
-MRK.6.50	13	said	Anemos	carried	carried Anemos (in the clause) at MRK.6.48	λέγει	αὐτοῖς, Θαρσεῖτε· ἐγώ εἰμι, μὴ φοβεῖσθε.
+MRK.6.50	13	said	Jesus	named	named Jesus from MRK.6.34; unbroken narrative chain addressing his disciples on the sea	λέγει	αὐτοῖς, Θαρσεῖτε· ἐγώ εἰμι, μὴ φοβεῖσθε.
 MRK.7.6	3	answered	Esaias	explicit	explicit Esaias (in the clause) at MRK.7.6	ἀποκριθεὶς	εἶπεν αὐτοῖς ὅτι Καλῶς προεφήτευσεν Ἠσαΐας περὶ ὑμῶν
 MRK.7.6	4	said	Esaias	explicit	explicit Esaias (in the clause) at MRK.7.6	εἶπεν	αὐτοῖς ὅτι Καλῶς προεφήτευσεν Ἠσαΐας περὶ ὑμῶν τῶν
 MRK.7.9	2	said	Laos	carried	carried Laos (in the clause) at MRK.7.6	ἔλεγεν	αὐτοῖς, Καλῶς ἀθετεῖτε τὴν ἐντολὴν τοῦ Θεοῦ, ἵνα
@@ -9198,26 +9198,26 @@ MRK.7.20	1	said	Korban	carried	carried Korban (in the clause) at MRK.7.11	Ἔλ�
 MRK.7.27	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.7.27	εἶπεν	αὐτῇ, Ἄφες πρῶτον χορτασθῆναι τὰ τέκνα· οὐ γὰρ
 MRK.7.28	3	answered	the Syrophoenician woman	named	Rowley English check 2026-12-10: woman answering Jesus	ἀπεκρίθη	καὶ λέγει αὐτῷ, Ναί, Κύριε· καὶ γὰρ τὰ
 MRK.7.28	5	said	the Syrophoenician woman	named	named the Syrophoenician woman in this verse; continues answered (w3) in MRK.7.28. This word has no subject noun.	λέγει	αὐτῷ, Ναί, Κύριε· καὶ γὰρ τὰ κυνάρια ὑποκάτω
-MRK.7.29	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.7.27	εἶπεν	αὐτῇ, Διὰ τοῦτον τὸν λόγον ὕπαγε· ἐξελήλυθε τὸ
-MRK.7.34	8	said	Jesus	carried	carried Jesus (in the clause) at MRK.7.27	λέγει	αὐτῷ, Ἐφφαθά, ὅ ἐστι, Διανοίχθητι.
+MRK.7.29	2	said	Jesus	named	named Jesus from MRK.7.27; unbroken two-party dialogue with the Syrophoenician woman	εἶπεν	αὐτῇ, Διὰ τοῦτον τὸν λόγον ὕπαγε· ἐξελήλυθε τὸ
+MRK.7.34	8	said	Jesus	named	named Jesus from MRK.7.27; unbroken narrative chain healing the deaf man	λέγει	αὐτῷ, Ἐφφαθά, ὅ ἐστι, Διανοίχθητι.
 MRK.7.35	15	spoke	Desmos	explicit	explicit Desmos (in the clause) at MRK.7.35	ἐλάλει	ὀρθῶς.
 MRK.7.36	6	said		not-quotation	not a quotation; he charged them to tell no one. No quotation is introduced.	εἴπωσιν·	ὅσον δὲ αὐτὸς αὐτοῖς διεστέλλετο, μᾶλλον περισσότερον ἐκήρυσσον.
 MRK.7.37	4	saying	Phonos	carried	carried Phonos (in the clause) at MRK.7.21	λέγοντες,	Καλῶς πάντα πεποίηκε· καὶ τοὺς κωφοὺς ποιεῖ ἀκούειν,
 MRK.7.37	16	saying		not-quotation	not a quotation; he makes the mute speak. No quotation is introduced.	λαλεῖν.	
 MRK.8.1	19	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.8.1	λέγει	αὐτοῖς,
 MRK.8.4	2	answered	his disciples	explicit	explicit his disciples (after the speech word) at MRK.8.4	ἀπεκρίθησαν	αὐτῷ οἱ μαθηταὶ αὐτοῦ, Πόθεν τούτους δυνήσεταί τις
-MRK.8.5	9	said	his disciples	carried	carried his disciples from MRK.8.4; they said, Seven. This verb has no subject noun	εἶπον,	Ἑπτά.
+MRK.8.5	9	said	his disciples	named	named his disciples from MRK.8.4; 3P verb in unbroken two-party dialogue with Jesus	εἶπον,	Ἑπτά.
 MRK.8.7	7	said		not-quotation	not a quotation; he told them to set these also before them. The words are an infinitive; no quotation is introduced.	εἶπε	παραθεῖναι καὶ αὐτά.
 MRK.8.12	6	said	Genea	explicit	explicit Genea (in the clause) at MRK.8.12	λέγει,	Τί ἡ γενεὰ αὕτη σημεῖον ἐπιζητεῖ; Ἀμὴν λέγω
-MRK.8.12	14	said	Jesus	carried	carried Jesus (in the clause) at MRK.8.1	λέγω	ὑμῖν, εἰ δοθήσεται τῇ γενεᾷ ταύτῃ σημεῖον.
-MRK.8.15	4	saying	Jesus	carried	carried Jesus (in the clause) at MRK.8.1	λέγων,	Ὁρᾶτε, βλέπετε ἀπὸ τῆς ζύμης τῶν Φαρισαίων καὶ
-MRK.8.16	5	saying	Pharisaios	carried	carried Pharisaios (in the clause) at MRK.8.11	λέγοντες	ὅτι Ἄρτους οὐκ ἔχομεν.
+MRK.8.12	14	said	Jesus	named	named Jesus from MRK.8.1; unbroken discourse answering the Pharisees	λέγω	ὑμῖν, εἰ δοθήσεται τῇ γενεᾷ ταύτῃ σημεῖον.
+MRK.8.15	4	saying	Jesus	named	named Jesus from MRK.8.1; unbroken narrative chain warning his disciples	λέγων,	Ὁρᾶτε, βλέπετε ἀπὸ τῆς ζύμης τῶν Φαρισαίων καὶ
+MRK.8.16	5	saying	his disciples	named	named his disciples from MRK.8.10; 3P participle in unbroken narrative chain in the boat	λέγοντες	ὅτι Ἄρτους οὐκ ἔχομεν.
 MRK.8.17	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.8.17	λέγει	αὐτοῖς, Τί διαλογίζεσθε ὅτι ἄρτους οὐκ ἔχετε; Οὔπω
-MRK.8.19	14	said	Pharisaios	carried	carried Pharisaios (in the clause) at MRK.8.11	Λέγουσιν	αὐτῷ, Δώδεκα.
-MRK.8.20	15	said	Pharisaios	carried	carried Pharisaios (in the clause) at MRK.8.11	εἶπον,	Ἑπτά.
-MRK.8.21	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.8.17	ἔλεγεν	αὐτοῖς, Πῶς οὐ συνίετε;
-MRK.8.24	3	said	Jesus	carried	carried Jesus (in the clause) at MRK.8.17	ἔλεγε,	Βλέπω τοὺς ἀνθρώπους, ὅτι ὡς δένδρα ὁρῶ περιπατοῦντας.
-MRK.8.26	8	saying	Jesus	carried	carried Jesus (in the clause) at MRK.8.17	λέγων,	Μηδὲ εἰς τὴν κώμην εἰσέλθῃς, μηδὲ εἴπῃς τινὶ
+MRK.8.19	14	said	his disciples	named	named his disciples from MRK.8.10; 3P verb in unbroken two-party dialogue with Jesus	Λέγουσιν	αὐτῷ, Δώδεκα.
+MRK.8.20	15	said	his disciples	named	named his disciples from MRK.8.10; 3P verb in unbroken two-party dialogue with Jesus	εἶπον,	Ἑπτά.
+MRK.8.21	2	said	Jesus	named	named Jesus from MRK.8.17; unbroken two-party dialogue with his disciples	ἔλεγεν	αὐτοῖς, Πῶς οὐ συνίετε;
+MRK.8.24	3	said	the blind man	named	named the blind man from MRK.8.23; unbroken two-party dialogue answering Jesus	ἔλεγε,	Βλέπω τοὺς ἀνθρώπους, ὅτι ὡς δένδρα ὁρῶ περιπατοῦντας.
+MRK.8.26	8	saying	Jesus	named	named Jesus from MRK.8.17; unbroken narrative chain instructing the healed blind man	λέγων,	Μηδὲ εἰς τὴν κώμην εἰσέλθῃς, μηδὲ εἴπῃς τινὶ
 MRK.8.26	15	said		not-quotation	not a quotation; nor tell anyone in the village. No quotation is introduced.	εἴπῃς	τινὶ ἐν τῇ κώμῃ.
 MRK.8.27	23	saying	Jesus	explicit	explicit Jesus (before the speech word) at MRK.8.27	λέγων	αὐτοῖς, Τίνα με λέγουσιν οἱ ἄνθρωποι εἶναι;
 MRK.8.27	27	said		not-quotation	not a quotation; who do men say that I am. Men is the subject, and their words are not written here	λέγουσιν	οἱ ἄνθρωποι εἶναι;
@@ -9227,8 +9227,8 @@ MRK.8.29	11	answered	Peter	explicit	explicit Peter (in the clause) at MRK.8.29	�
 MRK.8.29	15	said	Peter	explicit	explicit Peter (in the clause) at MRK.8.29	λέγει	αὐτῷ, Σὺ εἶ ὁ Χριστός.
 MRK.8.30	6	said		not-quotation	not a quotation; he warned them to tell no one about him. They do not say it	λέγωσι	περὶ αὐτοῦ.
 MRK.8.32	5	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλει.	Καὶ προσλαβόμενος αὐτὸν ὁ Πέτρος ἤρξατο ἐπιτιμᾷν αὐτῷ.
-MRK.8.33	12	saying	Christ	carried	carried Christ (in the clause) at MRK.8.29	λέγων,	Ὕπαγε ὀπίσω μου, Σατανᾶ· ὅτι οὐ φρονεῖς τὰ
-MRK.8.34	9	said	Christ	carried	carried Christ (in the clause) at MRK.8.29	εἶπεν	αὐτοῖς, Ὅστις θέλει ὀπίσω μου ἐλθεῖν, ἀπαρνησάσθω ἑαυτόν,
+MRK.8.33	12	saying	Jesus	named	named Jesus from MRK.8.27; unbroken narrative chain rebuking Peter	λέγων,	Ὕπαγε ὀπίσω μου, Σατανᾶ· ὅτι οὐ φρονεῖς τὰ
+MRK.8.34	9	said	Jesus	named	named Jesus from MRK.8.27; unbroken narrative chain addressing the crowd and his disciples	εἶπεν	αὐτοῖς, Ὅστις θέλει ὀπίσω μου ἐλθεῖν, ἀπαρνησάσθω ἑαυτόν,
 MRK.9.1	2	said	Jesus	named	named Jesus from MRK.8.27; he said to them, Truly I say to you	ἔλεγεν	αὐτοῖς, Ἀμὴν λέγω ὑμῖν ὅτι εἰσί τινες τῶν
 MRK.9.1	5	said	Jesus	named	named Jesus in this verse; continues his speech from w2. This word has no subject noun.	λέγω	ὑμῖν ὅτι εἰσί τινες τῶν ὧδε ἑστηκότων, οἵτινες
 MRK.9.5	2	answered	Peter	explicit	explicit Peter (in the clause) at MRK.9.5	ἀποκριθεὶς	ὁ Πέτρος λέγει τῷ Ἰησοῦ, Ῥαββί, καλόν ἐστιν
@@ -9245,24 +9245,24 @@ MRK.9.17	7	said	one from the crowd	explicit	explicit one from the crowd (before 
 MRK.9.18	18	said		not-quotation	not a quotation; I told your disciples to cast it out. Indirect statement; no quotation is introduced.	εἶπον	τοῖς μαθηταῖς σου ἵνα αὐτὸ ἐκβάλωσι, καὶ οὐκ
 MRK.9.19	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering	ἀποκριθεὶς	αὐτῷ λέγει, Ὦ γενεὰ ἄπιστος, ἕως πότε πρὸς
 MRK.9.19	5	said	Jesus	named	named Jesus in this verse; continues answered (w3) in MRK.9.19. This word has no subject noun.	λέγει,	Ὦ γενεὰ ἄπιστος, ἕως πότε πρὸς ὑμᾶς ἔσομαι;
-MRK.9.21	15	said	Chronos	carried	carried Chronos (in the clause) at MRK.9.21	εἶπε,	Παιδιόθεν.
+MRK.9.21	15	said	the father of the child	named	named his father in MRK.9.21 (the father of the child in MRK.9.24); two-party dialogue answering Jesus	εἶπε,	Παιδιόθεν.
 MRK.9.23	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.9.23	εἶπεν	αὐτῷ, Τὸ εἰ δύνασαι πιστεῦσαι, πάντα δυνατὰ τῷ
 MRK.9.24	3	cried	the father of the child	explicit	explicit the father of the child (after the speech word) at MRK.9.24. The father of the child cried out and said, I believe.	κράξας	ὁ πατὴρ τοῦ παιδίου, μετὰ δακρύων ἔλεγε, Πιστεύω,
 MRK.9.24	10	said	the father of the child	explicit	explicit the father of the child at MRK.9.24; he said, I believe, Lord, help my unbelief. Jesus spoke to him at MRK.9.23	ἔλεγε,	Πιστεύω, Κύριε, βοήθει μου τῇ ἀπιστίᾳ.
 MRK.9.25	13	saying	Jesus	explicit	explicit Jesus (before the speech word) at MRK.9.25	λέγων	αὐτῷ, Τὸ πνεῦμα τὸ ἄλαλον καὶ κωφόν, ἐγώ
 MRK.9.26	2	cried		not-quotation	not a quotation; cried out, and no words of a speech are written on this verb.	κράξαν,	καὶ πολλὰ σπαράξαν αὐτόν, ἐξῆλθε· καὶ ἐγένετο ὡσεὶ
 MRK.9.26	14	saying	many	explicit	explicit many (before the speech word) at MRK.9.26	λέγειν	ὅτι ἀπέθανεν.
-MRK.9.29	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.9.27	εἶπεν	αὐτοῖς, Τοῦτο τὸ γένος ἐν οὐδενὶ δύναται ἐξελθεῖν,
+MRK.9.29	2	said	Jesus	named	named Jesus from MRK.9.27; unbroken two-party dialogue answering his disciples	εἶπεν	αὐτοῖς, Τοῦτο τὸ γένος ἐν οὐδενὶ δύναται ἐξελθεῖν,
 MRK.9.31	7	said	Jesus	named	named Jesus from MRK.9.2; he was teaching his disciples and saying. The Son of Man is inside the sentence	ἔλεγεν	αὐτοῖς ὅτι Ὁ υἱὸς τοῦ ἀνθρώπου παραδίδοται εἰς
 MRK.9.35	7	said	Jesus	named	named Jesus from MRK.9.2; he called the twelve and says to them	λέγει	αὐτοῖς, Εἴ τις θέλει πρῶτος εἶναι, ἔσται πάντων
-MRK.9.36	12	said	Diakonos	carried	carried Diakonos (in the clause) at MRK.9.35	εἶπεν	αὐτοῖς·
+MRK.9.36	12	said	Jesus	named	named Jesus from MRK.9.27; unbroken narrative chain teaching the twelve	εἶπεν	αὐτοῖς·
 MRK.9.38	1	answered	Ioannes	explicit	explicit Ioannes (in the clause) at MRK.9.38	Ἀπεκρίθη	δὲ αὐτῷ ὁ Ἰωάννης, λέγων, Διδάσκαλε, εἴδομέν τινα
 MRK.9.38	6	saying	Ioannes	named	named Ioannes in this verse; saying continues that speaker. This word has no subject noun	λέγων,	Διδάσκαλε, εἴδομέν τινα ἐν τῷ ὀνόματί σου ἐκβάλλοντα
 MRK.9.39	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.9.39	εἶπε,	Μὴ κωλύετε αὐτόν· οὐδεὶς γάρ ἐστιν ὃς ποιήσει
-MRK.9.41	16	said	Jesus	carried	carried Jesus (in the clause) at MRK.9.39	λέγω	ὑμῖν, οὐ μὴ ἀπολέσῃ τὸν μισθὸν αὐτοῦ.
+MRK.9.41	16	said	Jesus	named	named Jesus from MRK.9.39; unbroken discourse addressing John and the disciples	λέγω	ὑμῖν, οὐ μὴ ἀπολέσῃ τὸν μισθὸν αὐτοῦ.
 MRK.10.3	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pharisees	ἀποκριθεὶς	εἶπεν αὐτοῖς, Τί ὑμῖν ἐνετείλατο Μωσῆς;
 MRK.10.3	4	said	Jesus	named	named Jesus in this verse; continues answered (w3) in MRK.10.3. This word has no subject noun.	εἶπεν	αὐτοῖς, Τί ὑμῖν ἐνετείλατο Μωσῆς;
-MRK.10.4	3	said	Pharisaios	carried	carried Pharisaios (in the clause) at MRK.10.2	εἶπον,	Μωσῆς ἐπέτρεψε βιβλίον ἀποστασίου γράψαι, καὶ ἀπολῦσαι.
+MRK.10.4	3	said	the Pharisees	named	named the Pharisees from MRK.10.2; 3P verb in unbroken two-party dialogue with Jesus	εἶπον,	Μωσῆς ἐπέτρεψε βιβλίον ἀποστασίου γράψαι, καὶ ἀπολῦσαι.
 MRK.10.5	2	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.5	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπεν αὐτοῖς, Πρὸς τὴν σκληροκαρδίαν ὑμῶν
 MRK.10.5	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.5	εἶπεν	αὐτοῖς, Πρὸς τὴν σκληροκαρδίαν ὑμῶν ἔγραψεν ὑμῖν τὴν
 MRK.10.11	2	said	Jesus	named	named Jesus from MRK.10.5; he says to them, Whoever divorces his wife. The disciples asked him in MRK.10.10. A man in MRK.10.9 is not the speaker	λέγει	αὐτοῖς, Ὃς ἐὰν ἀπολύσῃ τὴν γυναῖκα αὐτοῦ καὶ
@@ -9283,9 +9283,9 @@ MRK.10.29	7	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.29	λέ
 MRK.10.32	27	saying	Jesus	named	named Jesus in this verse; saying continues that speaker. This word has no subject noun.	λέγειν	τὰ μέλλοντα αὐτῷ συμβαίνειν·
 MRK.10.35	10	saying	James and John	explicit	explicit James and John (before the speech word) at MRK.10.35; sons of Zebedee is their relation	λέγοντες,	Διδάσκαλε, θέλομεν ἵνα ὃ ἐὰν αἰτήσωμεν, ποιήσῃς ἡμῖν.
 MRK.10.36	3	said	Jesus	named	named Jesus from MRK.10.38; he said to them, What do you want me to do for you? John is one of the two spoken to	εἶπεν	αὐτοῖς, Τί θέλετε ποιῆσαί με ὑμῖν;
-MRK.10.37	3	said	James and John	carried	carried James and John (after the speech word) at MRK.10.35; they say, Grant that we may sit	εἶπον	αὐτῷ, Δὸς ἡμῖν, ἵνα εἷς ἐκ δεξιῶν σου
+MRK.10.37	3	said	James and John	named	named James and John from MRK.10.35; 3P verb in unbroken two-party dialogue with Jesus	εἶπον	αὐτῷ, Δὸς ἡμῖν, ἵνα εἷς ἐκ δεξιῶν σου
 MRK.10.38	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.38	εἶπεν	αὐτοῖς, Οὐκ οἴδατε τί αἰτεῖσθε. Δύνασθε πιεῖν τὸ
-MRK.10.39	3	said	James and John	carried	carried James and John (after the speech word) at MRK.10.35; they say, We are able	εἶπον	αὐτῷ, Δυνάμεθα. Ὁ δὲ Ἰησοῦς εἶπεν αὐτοῖς, Τὸ
+MRK.10.39	3	said	James and John	named	named James and John from MRK.10.35; 3P verb in unbroken two-party dialogue with Jesus	εἶπον	αὐτῷ, Δυνάμεθα. Ὁ δὲ Ἰησοῦς εἶπεν αὐτοῖς, Τὸ
 MRK.10.39	9	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.39	εἶπεν	αὐτοῖς, Τὸ μὲν ποτήριον ὃ ἐγὼ πίνω πίεσθε,
 MRK.10.42	6	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.10.42	λέγει	αὐτοῖς, Οἴδατε ὅτι οἱ δοκοῦντες ἄρχειν τῶν ἐθνῶν
 MRK.10.47	9	cried	Nazoraios	explicit	explicit Nazoraios (in the clause) at MRK.10.47	κράζειν	καὶ λέγειν, Ὁ υἱὸς Δαβίδ, Ἰησοῦ, ἐλέησόν με.
@@ -9307,7 +9307,7 @@ MRK.11.9	7	cried	those who went ahead and those who followed	explicit	explicit t
 MRK.11.9	8	saying	those who went ahead and those who followed	named	named those who went ahead and those who followed in this verse; saying continues that speaker. This word has no subject noun	λέγοντες,Ὡσαννά·εὐλογημένος	ὁ ἐρχόμενος ἐν ὀνόματι Κυρίου.
 MRK.11.14	2	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.14	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπεν αὐτῇ, Μηκέτι ἐκ σοῦ εἰς
 MRK.11.14	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.14	εἶπεν	αὐτῇ, Μηκέτι ἐκ σοῦ εἰς τὸν αἰῶνα μηδεὶς
-MRK.11.17	3	saying	Jesus	carried	carried Jesus (in the clause) at MRK.11.15	λέγων	αὐτοῖς, Οὐ γέγραπται ὅτι Ὁ οἶκός μου οἶκος
+MRK.11.17	3	saying	Jesus	named	named Jesus from MRK.11.15; unbroken narrative chain teaching in the temple	λέγων	αὐτοῖς, Οὐ γέγραπται ὅτι Ὁ οἶκός μου οἶκος
 MRK.11.21	5	said	Suke	explicit	explicit Suke (in the clause) at MRK.11.21	λέγει	αὐτῷ, Ῥαββί, ἴδε, ἡ συκῆ ἣν κατηράσω ἐξήρανται.
 MRK.11.22	2	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.22	ἀποκριθεὶς	Ἰησοῦς λέγει αὐτοῖς, Ἔχετε πίστιν Θεοῦ.
 MRK.11.22	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.22	λέγει	αὐτοῖς, Ἔχετε πίστιν Θεοῦ.
@@ -9315,19 +9315,19 @@ MRK.11.23	3	said	Jesus	named	named Jesus in the clause just before (MRK.11.22); 
 MRK.11.23	8	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.22	εἴπῃ	τῷ ὄρει τούτῳ, Ἄρθητι, καὶ βλήθητι εἰς τὴν
 MRK.11.23	29	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λέγει	γίνεται· ἔσται αὐτῷ ὃ ἐὰν εἴπῃ.
 MRK.11.23	35	said		not-quotation	not a quotation; whatever he says. No quotation is introduced.	εἴπῃ.	
-MRK.11.24	3	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.22	λέγω	ὑμῖν, Πάντα ὅσα ἂν προσευχόμενοι αἰτεῖσθε, πιστεύετε ὅτι
+MRK.11.24	3	said	Jesus	named	named Jesus from MRK.11.22; unbroken discourse addressing his disciples	λέγω	ὑμῖν, Πάντα ὅσα ἂν προσευχόμενοι αἰτεῖσθε, πιστεύετε ὅτι
 MRK.11.28	2	said	Presbuteros	explicit	explicit Presbuteros (in the clause) at MRK.11.27	λέγουσιν	αὐτῷ, Ἐν ποίᾳ ἐξουσίᾳ ταῦτα ποιεῖς; Καὶ τίς
 MRK.11.29	4	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.29	ἀποκριθεὶς	εἶπεν αὐτοῖς, Ἐπερωτήσω ὑμᾶς κἀγὼ ἕνα λόγον, καὶ
 MRK.11.29	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.29	εἶπεν	αὐτοῖς, Ἐπερωτήσω ὑμᾶς κἀγὼ ἕνα λόγον, καὶ ἀποκρίθητέ
 MRK.11.29	13	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.29	ἀποκρίθητέ	μοι, καὶ ἐρῶ ὑμῖν ἐν ποίᾳ ἐξουσίᾳ ταῦτα
 MRK.11.29	16	said		not-quotation	not a quotation; I will tell you by what authority I do these things. Indirect question; no quotation is introduced.	ἐρῶ	ὑμῖν ἐν ποίᾳ ἐξουσίᾳ ταῦτα ποιῶ.
 MRK.11.30	10	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	Ἀποκρίθητέ	μοι.
-MRK.11.31	5	saying	Presbuteros	carried	carried Presbuteros (in the clause) at MRK.11.27	λέγοντες,	Ἐὰν εἴπωμεν, Ἐξ οὐρανοῦ, ἐρεῖ, Διὰ τί οὖν
+MRK.11.31	5	saying	the chief priests, scribes, and elders	named	named the chief priests, scribes, and elders from MRK.11.27; 3P participle in two-party dialogue with Jesus	λέγοντες,	Ἐὰν εἴπωμεν, Ἐξ οὐρανοῦ, ἐρεῖ, Διὰ τί οὖν
 MRK.11.31	7	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.29	εἴπωμεν,	Ἐξ οὐρανοῦ, ἐρεῖ, Διὰ τί οὖν οὐκ ἐπιστεύσατε
 MRK.11.31	10	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.29	ἐρεῖ,	Διὰ τί οὖν οὐκ ἐπιστεύσατε αὐτῷ;
 MRK.11.32	3	said	Jesus	carried	carried Jesus (in the clause) at MRK.11.29	εἴπωμεν,	Ἐξ ἀνθρώπων, ἐφοβοῦντο τὸν λαόν· ἅπαντες γὰρ εἶχον
 MRK.11.33	2	answered	the chief priests, scribes, and elders	named	Rowley English check 2026-12-10: answering Jesus	ἀποκριθέντες	λέγουσι τῷ Ἰησοῦ, Οὐκ οἴδαμεν. Καὶ ὁ Ἰησοῦς
-MRK.11.33	3	said	Presbuteros	carried	carried Presbuteros (in the clause) at MRK.11.27	λέγουσι	τῷ Ἰησοῦ, Οὐκ οἴδαμεν. Καὶ ὁ Ἰησοῦς ἀποκριθεὶς
+MRK.11.33	3	said	the chief priests, scribes, and elders	named	named the chief priests, scribes, and elders from MRK.11.27; paired with answered (MRK.11.33 w2)	λέγουσι	τῷ Ἰησοῦ, Οὐκ οἴδαμεν. Καὶ ὁ Ἰησοῦς ἀποκριθεὶς
 MRK.11.33	11	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.33	ἀποκριθεὶς	λέγει αὐτοῖς, Οὐδὲ ἐγὼ λέγω ὑμῖν ἐν ποίᾳ
 MRK.11.33	12	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.33	λέγει	αὐτοῖς, Οὐδὲ ἐγὼ λέγω ὑμῖν ἐν ποίᾳ ἐξουσίᾳ
 MRK.11.33	16	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.11.33	λέγω	ὑμῖν ἐν ποίᾳ ἐξουσίᾳ ταῦτα ποιῶ.
@@ -9338,7 +9338,7 @@ MRK.12.12	16	said		not-quotation	not a quotation; he spoke the parable against t
 MRK.12.14	4	said	some of the Pharisees and of the Herodians	named	named some of the Pharisees and of the Herodians in the clause just before (MRK.12.13). This word has no subject noun.	λέγουσιν	αὐτῷ, Διδάσκαλε, οἴδαμεν ὅτι ἀληθὴς εἶ, καὶ οὐ
 MRK.12.15	11	said	Lord	carried	carried Lord (in the clause) at MRK.12.9	εἶπεν	αὐτοῖς, Τί με πειράζετε; Φέρετέ μοι δηνάριον, ἵνα
 MRK.12.16	5	said	Eikon	explicit	explicit Eikon (in the clause) at MRK.12.16	λέγει	αὐτοῖς, Τίνος ἡ εἰκὼν αὕτη καὶ ἡ ἐπιγραφή;
-MRK.12.16	16	said	Georgos	carried	carried Georgos (in the clause) at MRK.12.7	εἶπον	αὐτῷ, Καίσαρος.
+MRK.12.16	16	said	some of the Pharisees and of the Herodians	named	named some of the Pharisees and of the Herodians from MRK.12.13; 3P verb in two-party dialogue with Jesus	εἶπον	αὐτῷ, Καίσαρος.
 MRK.12.17	2	answered	Jesus	explicit	explicit Jesus (in the clause) at MRK.12.17	ἀποκριθεὶς	ὁ Ἰησοῦς εἶπεν αὐτοῖς, Ἀπόδοτε τὰ Καίσαρος Καίσαρι,
 MRK.12.17	5	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.12.17	εἶπεν	αὐτοῖς, Ἀπόδοτε τὰ Καίσαρος Καίσαρι, καὶ τὰ τοῦ
 MRK.12.18	7	said		not-quotation	not a quotation; who say that there is no resurrection. The words are an infinitive; no quotation is introduced.	λέγουσιν	ἀνάστασιν μὴ εἶναι· καὶ ἐπηρώτησαν αὐτόν, λέγοντες,
@@ -9359,7 +9359,7 @@ MRK.12.35	11	said	Grammateus	explicit	explicit Grammateus (in the clause) at MRK
 MRK.12.36	4	said	David	explicit	explicit David (before the speech word) at MRK.12.36	εἶπεν	ἐν τῷ πνεύματι τῷ ἁγίῳ,Εἶπεν ὁ Κύριος τῷ
 MRK.12.36	9	said	Lord	explicit	explicit Lord (in the clause) at MRK.12.36	ἁγίῳ,Εἶπεν	ὁ Κύριος τῷ Κυρίῳ μου,Κάθου ἐκ δεξιῶν μου,ἕως
 MRK.12.37	4	said	David	explicit	explicit David (in the clause) at MRK.12.37	λέγει	αὐτὸν Κύριον· καὶ πόθεν υἱὸς αὐτοῦ ἐστι; Καὶ
-MRK.12.38	2	said	Ochlos	carried	carried Ochlos (in the clause) at MRK.12.37	ἔλεγεν	αὐτοῖς ἐν τῇ διδαχῇ αὐτοῦ, Βλέπετε ἀπὸ τῶν
+MRK.12.38	2	said	Jesus	named	named Jesus from MRK.12.35; unbroken discourse teaching in the temple	ἔλεγεν	αὐτοῖς ἐν τῇ διδαχῇ αὐτοῦ, Βλέπετε ἀπὸ τῶν
 MRK.12.43	6	said	Chera	explicit	explicit Chera (in the clause) at MRK.12.43	λέγει	αὐτοῖς, Ἀμὴν λέγω ὑμῖν ὅτι ἡ χήρα αὕτη
 MRK.12.43	9	said	Chera	explicit	explicit Chera (in the clause) at MRK.12.43	λέγω	ὑμῖν ὅτι ἡ χήρα αὕτη ἡ πτωχὴ πλεῖον
 MRK.13.1	7	said	one of his disciples	explicit	explicit one of his disciples (after the speech word) at MRK.13.1.	λέγει	αὐτῷ εἷς τῶν μαθητῶν αὐτοῦ, Διδάσκαλε, ἴδε, ποταποὶ
@@ -9377,37 +9377,37 @@ MRK.13.14	9	said		not-quotation	not a quotation; spoken by Daniel the prophet. H
 MRK.13.21	6	said	Christ	explicit	explicit Christ (in the clause) at MRK.13.21	εἴπῃ,	Ἰδού, ὧδε ὁ Χριστός, ἢ Ἰδού, ἐκεῖ, μὴ
 MRK.13.30	2	said	Genea	explicit	explicit Genea (in the clause) at MRK.13.30	λέγω	ὑμῖν ὅτι οὐ μὴ παρέλθῃ ἡ γενεὰ αὕτη,
 MRK.13.37	4	said		not-quotation	not a quotation; what I say to you. Relative clause; no quotation is introduced on this verb.	λέγω	πᾶσι λέγω, Γρηγορεῖτε.
-MRK.13.37	6	said	Lord	carried	carried Lord (in the clause) at MRK.13.35	λέγω,	Γρηγορεῖτε.
+MRK.13.37	6	said	Jesus	named	named Jesus from MRK.13.5; unbroken Olivet discourse addressing his disciples	λέγω,	Γρηγορεῖτε.
 MRK.14.2	1	said	the chief priests and the scribes	named	named the chief priests and the scribes in the clause just before (MRK.14.1). This word has no subject noun.	Ἔλεγον	δέ, Μὴ ἐν τῇ ἑορτῇ, μήποτε θόρυβος ἔσται
 MRK.14.4	8	saying	some	explicit	explicit some (before the speech word) at MRK.14.4	λέγοντες,	Εἰς τί ἡ ἀπώλεια αὕτη τοῦ μύρου γέγονεν;
 MRK.14.6	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.6	εἶπεν,	Ἄφετε αὐτήν· τί αὐτῇ κόπους παρέχετε; Καλὸν ἔργον
-MRK.14.9	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.6	λέγω	ὑμῖν, ὅπου ἂν κηρυχθῇ τὸ εὐαγγέλιον τοῦτο εἰς
+MRK.14.9	2	said	Jesus	named	named Jesus from MRK.14.6; unbroken discourse defending the woman in Bethany	λέγω	ὑμῖν, ὅπου ἂν κηρυχθῇ τὸ εὐαγγέλιον τοῦτο εἰς
 MRK.14.9	18	spoke		not-quotation	not a quotation; it will be spoken of in memory of her. No words of a speech are written on this verb.	λαληθήσεται	εἰς μνημόσυνον αὐτῆς.
 MRK.14.12	11	said	his disciples	explicit	explicit his disciples (after the speech word) at MRK.14.12	λέγουσιν	αὐτῷ οἱ μαθηταὶ αὐτοῦ, Ποῦ θέλεις ἀπελθόντες ἑτοιμάσωμεν
-MRK.14.13	8	said	Ioudas	carried	carried Ioudas (in the clause) at MRK.14.10	λέγει	αὐτοῖς, Ὑπάγετε εἰς τὴν πόλιν, καὶ ἀπαντήσει ὑμῖν
+MRK.14.13	8	said	Jesus	named	named Jesus from MRK.14.6; unbroken two-party dialogue answering his disciples	λέγει	αὐτοῖς, Ὑπάγετε εἰς τὴν πόλιν, καὶ ἀπαντήσει ὑμῖν
 MRK.14.14	5	said	Didaskalos	explicit	explicit Didaskalos (in the clause) at MRK.14.14	εἴπατε	τῷ οἰκοδεσπότῃ ὅτι Ὁ διδάσκαλος λέγει, Ποῦ ἐστι
 MRK.14.14	11	said	Didaskalos	explicit	explicit Didaskalos (in the clause) at MRK.14.14	λέγει,	Ποῦ ἐστι τὸ κατάλυμα, ὅπου τὸ Πάσχα μετὰ
 MRK.14.16	14	said		not-quotation	not a quotation; just as he had told them. The words were spoken earlier; no quotation is introduced.	εἶπεν	αὐτοῖς, καὶ ἡτοίμασαν τὸ Πάσχα.
 MRK.14.18	6	said	Jesus	explicit	explicit Jesus (after the speech word) at MRK.14.18.	εἶπεν	ὁ Ἰησοῦς, Ἀμὴν λέγω ὑμῖν ὅτι εἷς ἐξ
 MRK.14.18	10	said	Jesus	named	named Jesus in this verse; continues his speech from w6. This word has no subject noun.	λέγω	ὑμῖν ὅτι εἷς ἐξ ὑμῶν παραδώσει με, ὁ
-MRK.14.19	6	saying	Didaskalos	carried	carried Didaskalos (in the clause) at MRK.14.14	λέγειν	αὐτῷ εἷς καθ᾿ εἷς, Μήτι ἐγώ; Καὶ ἄλλος,
+MRK.14.19	6	saying	the twelve	named	named the twelve from MRK.14.17; 3P subject in unbroken two-party dialogue with Jesus	λέγειν	αὐτῷ εἷς καθ᾿ εἷς, Μήτι ἐγώ; Καὶ ἄλλος,
 MRK.14.20	3	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering disciples	ἀποκριθεὶς	εἶπεν αὐτοῖς, Εἷς ἐκ τῶν δώδεκα, ὁ ἐμβαπτόμενος
 MRK.14.20	4	said	Jesus	named	named Jesus in this verse; continues answered (w3) in MRK.14.20. This word has no subject noun.	εἶπεν	αὐτοῖς, Εἷς ἐκ τῶν δώδεκα, ὁ ἐμβαπτόμενος μετ᾿
 MRK.14.22	14	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.22	εἶπε,	Λάβετε, φάγετε· τοῦτό ἐστι τὸ σῶμά μου.
-MRK.14.24	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.22	εἶπεν	αὐτοῖς, Τοῦτό ἐστι τὸ αἷμά μου, τὸ τῆς
-MRK.14.25	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.22	λέγω	ὑμῖν ὅτι οὐκέτι οὐ μὴ πίω ἐκ τοῦ
+MRK.14.24	2	said	Jesus	named	named Jesus from MRK.14.22; unbroken narrative chain at the Last Supper	εἶπεν	αὐτοῖς, Τοῦτό ἐστι τὸ αἷμά μου, τὸ τῆς
+MRK.14.25	2	said	Jesus	named	named Jesus from MRK.14.22; unbroken discourse at the Last Supper	λέγω	ὑμῖν ὅτι οὐκέτι οὐ μὴ πίω ἐκ τοῦ
 MRK.14.27	2	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.27	λέγει	αὐτοῖς ὁ Ἰησοῦς ὅτι Πάντες σκανδαλισθήσεσθε ἐν ἐμοὶ
 MRK.14.29	4	said	Peter	explicit	explicit Peter (in the clause) at MRK.14.29	ἔφη	αὐτῷ, Καὶ εἰ πάντες σκανδαλισθήσονται, ἀλλ᾿ οὐκ ἐγώ.
 MRK.14.30	2	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.30	λέγει	αὐτῷ ὁ Ἰησοῦς, Ἀμὴν λέγω σοι ὅτι σήμερον
 MRK.14.30	7	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.30	λέγω	σοι ὅτι σήμερον ἐν τῇ νυκτὶ ταύτῃ, πρὶν
 MRK.14.31	4	spoke	Peter	named	Rowley English check 2026-12-19: Peter speaking insistently	ἔλεγε	μᾶλλον, Ἐάν με δέῃ συναποθανεῖν σοι, οὐ μή
 MRK.14.31	19	said	all	explicit	explicit all (before the speech word) at MRK.14.31; likewise they were saying. The words are Peter's in this verse. The twelve are named at MRK.14.17	ἔλεγον.	
-MRK.14.32	10	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.30	λέγει	τοῖς μαθηταῖς αὐτοῦ, Καθίσατε ὧδε, ἕως προσεύξωμαι.
+MRK.14.32	10	said	Jesus	named	named Jesus from MRK.14.30; unbroken narrative chain addressing his disciples in Gethsemane	λέγει	τοῖς μαθηταῖς αὐτοῦ, Καθίσατε ὧδε, ἕως προσεύξωμαι.
 MRK.14.34	2	said	Psuche	explicit	explicit Psuche (in the clause) at MRK.14.34	λέγει	αὐτοῖς, Περίλυπός ἐστιν ἡ ψυχή μου ἕως θανάτου·
-MRK.14.36	2	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.30	ἔλεγεν,	Ἀββᾶ, ὁ πατήρ, πάντα δυνατά σοι. Παρένεγκε τὸ
-MRK.14.37	8	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.30	λέγει	τῷ Πέτρῳ, Σίμων, καθεύδεις; Οὐκ ἴσχυσας μίαν ὥραν
+MRK.14.36	2	said	Jesus	named	named Jesus from MRK.14.30; unbroken narrative chain praying in Gethsemane	ἔλεγεν,	Ἀββᾶ, ὁ πατήρ, πάντα δυνατά σοι. Παρένεγκε τὸ
+MRK.14.37	8	said	Jesus	named	named Jesus from MRK.14.30; unbroken narrative chain addressing Peter in Gethsemane	λέγει	τῷ Πέτρῳ, Σίμων, καθεύδεις; Οὐκ ἴσχυσας μίαν ὥραν
 MRK.14.39	8	saying		not-quotation	not a quotation; saying the same word. No new quotation is introduced.	εἰπών.	
-MRK.14.41	6	said	Jesus	carried	carried Jesus (in the clause) at MRK.14.30	λέγει	αὐτοῖς, Καθεύδετε τὸ λοιπὸν καὶ ἀναπαύεσθε. Ἀπέχει· ἦλθεν
+MRK.14.41	6	said	Jesus	named	named Jesus from MRK.14.30; unbroken narrative chain addressing the disciples in Gethsemane	λέγει	αὐτοῖς, Καθεύδετε τὸ λοιπὸν καὶ ἀναπαύεσθε. Ἀπέχει· ἦλθεν
 MRK.14.43	5	saying		not-quotation	not a quotation; while he was still speaking	λαλοῦντος,	παραγίνεται Ἰούδας, εἷς ὢν τῶν δώδεκα, καὶ μετ᾿
 MRK.14.44	8	saying	he who betrayed him	explicit	explicit he who betrayed him (before the speech word) at MRK.14.44	λέγων,	Ὃν ἂν φιλήσω, αὐτός ἐστι· κρατήσατε αὐτόν, καὶ
 MRK.14.45	6	said	he who betrayed him	named	named he who betrayed him in the clause just before (MRK.14.44). This word has no subject noun.	λέγει,	Ῥαββί, ῥαββί· καὶ κατεφίλησεν αὐτόν.
@@ -9422,14 +9422,14 @@ MRK.14.62	4	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.62	ε�
 MRK.14.63	8	said	Archiereus	explicit	explicit Archiereus (in the clause) at MRK.14.63	λέγει,	Τί ἔτι χρείαν ἔχομεν μαρτύρων;
 MRK.14.65	15	saying	some	explicit	explicit some (before the speech word) at MRK.14.65	λέγειν	αὐτῷ, Προφήτευσον. Καὶ οἱ ὑπηρέται ῥαπίσμασιν αὐτὸν ἔβαλλον.
 MRK.14.67	8	said	one of the servant girls of the high priest	named	named one of the servant girls of the high priest in the clause just before (MRK.14.66); MRK.14.66-67 is one sentence. This word has no subject noun.	λέγει,	Καὶ σὺ μετὰ τοῦ Ναζαρηνοῦ Ἰησοῦ ἦσθα.
-MRK.14.68	4	saying	Archiereus	carried	carried Archiereus (in the clause) at MRK.14.63	λέγων,	Οὐκ οἶδα, οὐδὲ ἐπίσταμαι τί σὺ λέγεις. Καὶ
+MRK.14.68	4	saying	Peter	named	named Peter from MRK.14.67; unbroken two-party dialogue denying to the servant girl	λέγων,	Οὐκ οἶδα, οὐδὲ ἐπίσταμαι τί σὺ λέγεις. Καὶ
 MRK.14.68	11	said		not-quotation	not a quotation; I do not know or understand what you say. No quotation is introduced.	λέγεις.	Καὶ ἐξῆλθεν ἔξω εἰς τὸ προαύλιον· καὶ ἀλέκτωρ
 MRK.14.69	8	saying	Paidiske	explicit	explicit Paidiske (in the clause) at MRK.14.69	λέγειν	τοῖς παρεστηκόσιν ὅτι Οὗτος ἐξ αὐτῶν ἐστίν.
 MRK.14.70	11	said	those who stood by	explicit	explicit those who stood by (before the speech word) at MRK.14.70.	ἔλεγον	τῷ Πέτρῳ, Ἀληθῶς ἐξ αὐτῶν εἶ· καὶ γὰρ
 MRK.14.71	14	said		not-quotation	not a quotation; this man of whom you speak. No quotation is introduced.	λέγετε.	
 MRK.14.72	13	said	Jesus	explicit	explicit Jesus (in the clause) at MRK.14.72	εἶπεν	αὐτῷ ὁ Ἰησοῦς ὅτι Πρὶν ἀλέκτορα φωνῆσαι δίς,
 MRK.15.2	14	answered	Jesus	named	Rowley English check 2026-12-10: Jesus answering Pilate	ἀποκριθεὶς	εἶπεν αὐτῷ, Σὺ λέγεις.
-MRK.15.2	15	said	Basileus	carried	carried Basileus (in the clause) at MRK.15.2	εἶπεν	αὐτῷ, Σὺ λέγεις.
+MRK.15.2	15	said	Jesus	named	named Jesus from MRK.15.1; paired with answered (MRK.15.2 w14) in two-party dialogue with Pilate	εἶπεν	αὐτῷ, Σὺ λέγεις.
 MRK.15.2	16	said		not-quotation	not a quotation; duplicate non-verb alignment token (real speech verb is on another word_order in this verse).	αὐτῷ,	Σὺ λέγεις.
 MRK.15.2	18	said	Archiereus	explicit	explicit Archiereus (in the clause) at MRK.15.3	λέγεις.	
 MRK.15.4	7	saying	Pilate	explicit	explicit Pilate (before the speech word) at MRK.15.4	λέγων,	Οὐκ ἀποκρίνῃ οὐδέν; Ἴδε, πόσα σου καταμαρτυροῦσιν.
@@ -9453,12 +9453,12 @@ MRK.15.35	6	said	some of those standing by	explicit	explicit some of those stand
 MRK.15.36	13	saying	one	explicit	explicit one (before the speech word) at MRK.15.36	λέγων,	Ἄφετε, ἴδωμεν εἰ ἔρχεται Ἠλίας καθελεῖν αὐτόν.
 MRK.15.39	12	cried		not-quotation	not a quotation; cried out, and no words of a speech are written on this verb.	κράξας	ἐξέπνευσεν, εἶπεν, Ἀληθῶς ὁ ἄνθρωπος οὗτος υἱὸς ἦν
 MRK.15.39	14	said	the centurion	explicit	explicit the centurion (before the speech word) at MRK.15.39; he said, Truly this man was the Son of God. This man is inside the speech	εἶπεν,	Ἀληθῶς ὁ ἄνθρωπος οὗτος υἱὸς ἦν Θεοῦ.
-MRK.16.3	2	said	Archiereus	carried	carried Archiereus (in the clause) at MRK.15.31	ἔλεγον	πρὸς ἑαυτάς, Τίς ἀποκυλίσει ἡμῖν τὸν λίθον ἐκ
+MRK.16.3	2	said	Mary Magdalene, Mary the mother of James, and Salome	named	named Mary Magdalene, Mary the mother of James, and Salome from MRK.16.1; unbroken feminine plural subject	ἔλεγον	πρὸς ἑαυτάς, Τίς ἀποκυλίσει ἡμῖν τὸν λίθον ἐκ
 MRK.16.6	3	said	a young man	named	named a young man in the clause just before (MRK.16.5); masculine singular verb with feminine plural αὐταῖς. This word has no subject noun.	λέγει	αὐταῖς, Μὴ ἐκθαμβεῖσθε· Ἰησοῦν ζητεῖτε τὸν Ναζαρηνὸν τὸν
 MRK.16.7	3	said	Topos	carried	carried Topos (in the clause) at MRK.16.6	εἴπατε	τοῖς μαθηταῖς αὐτοῦ καὶ τῷ Πέτρῳ ὅτι Προάγει
 MRK.16.7	20	said		not-quotation	not a quotation; just as he told you. The words were spoken earlier; no quotation is introduced.	εἶπεν	ὑμῖν.
 MRK.16.8	17	said		not-quotation	not a quotation; they said nothing to anyone. No quotation is introduced.	εἶπον,	ἐφοβοῦντο γάρ.
-MRK.16.15	2	said	Tromos	carried	carried Tromos (in the clause) at MRK.16.8	εἶπεν	αὐτοῖς, Πορευθέντες εἰς τὸν κόσμον ἅπαντα, κηρύξατε τὸ
+MRK.16.15	2	said	Jesus	named	named Jesus from MRK.16.6; unbroken post-resurrection narrative chain addressing the eleven	εἶπεν	αὐτοῖς, Πορευθέντες εἰς τὸν κόσμον ἅπαντα, κηρύξατε τὸ
 MRK.16.17	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλήσουσι	καιναῖς·
 MRK.16.19	7	saying		not-quotation	not a quotation; after the Lord had spoken to them, he was taken up. No quotation is introduced.	λαλῆσαι	αὐτοῖς, ἀνελήφθη εἰς τὸν οὐρανόν, καὶ ἐκάθισεν ἐκ
 LUK.1.13	1	said	the angel	explicit	explicit the angel (after the speech word) at LUK.1.13	Εἶπε	δὲ πρὸς αὐτὸν ὁ ἄγγελος, Μὴ φοβοῦ, Ζαχαρία·
@@ -10097,9 +10097,9 @@ LUK.24.46	2	said	Jesus	named	named Jesus from LUK.24.36; unbroken narrative chai
 JHN.1.15	6	cried	John	explicit	explicit John (before the speech word) at JHN.1.15. John cried, saying, This was he of whom I said, He who comes after me.	κέκραγε	λέγων, Οὗτος ἦν ὃν εἶπον, Ὁ ὀπίσω μου
 JHN.1.15	7	saying	John	explicit	explicit John (before the speech word) at JHN.1.15	λέγων,	Οὗτος ἦν ὃν εἶπον, Ὁ ὀπίσω μου ἐρχόμενος
 JHN.1.15	11	said	Ioannes	carried	carried Ioannes (in the clause) at JHN.1.15	εἶπον,	Ὁ ὀπίσω μου ἐρχόμενος ἔμπροσθέν μου γέγονεν· ὅτι
-JHN.1.21	10	said	Elias	carried	carried Elias (in the clause) at JHN.1.21	λέγει,	Οὐκ εἰμί. Ὁ προφήτης εἶ σύ; Καὶ ἀπεκρίθη,
+JHN.1.21	10	said	John	named	named John from JHN.1.19; unbroken two-party dialogue with the priests and Levites	λέγει,	Οὐκ εἰμί. Ὁ προφήτης εἶ σύ; Καὶ ἀπεκρίθη,
 JHN.1.21	18	answered	John	named	Rowley English check 2026-12-10: John the Baptist answering	ἀπεκρίθη,	Οὔ.
-JHN.1.22	1	said	Ioudaios	carried	carried Ioudaios (in the clause) at JHN.1.19	Εἶπον	οὖν αὐτῷ, Τίς εἶ; Ἵνα ἀπόκρισιν δῶμεν τοῖς
+JHN.1.22	1	said	the priests and Levites	named	named priests and Levites from JHN.1.19; 3P verb in unbroken two-party dialogue with John	Εἶπον	οὖν αὐτῷ, Τίς εἶ; Ἵνα ἀπόκρισιν δῶμεν τοῖς
 JHN.1.22	13	said		not-quotation	not a quotation; what do you say about yourself. Question; no quotation is introduced.	λέγεις	περὶ σεαυτοῦ;
 JHN.1.23	1	said	Phone	explicit	explicit Phone (in the clause) at JHN.1.23	Ἔφη,	Ἐγὼ φωνὴ βοῶντος ἐν τῇ ἐρήμῳ, Εὐθύνατε τὴν
 JHN.1.23	13	said	Esaias	explicit	explicit Esaias (in the clause) at JHN.1.23	εἶπεν	Ἠσαΐας ὁ προφήτης.
@@ -10115,7 +10115,7 @@ JHN.1.37	7	saying		not-quotation	not a quotation; they heard him speaking. No qu
 JHN.1.38	9	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.1.38	λέγει	αὐτοῖς, Τί ζητεῖτε; Οἱ δὲ εἶπον αὐτῷ, Ῥαββί
 JHN.1.38	15	said	two of John's disciples	named	named the two disciples from JHN.1.37; they said, Rabbi. JHN.1.35 writes two of John's disciples. Andrew is one, named at JHN.1.40. This verb has no subject noun	εἶπον	αὐτῷ, Ῥαββί — ὃ λέγεται ἑρμηνευόμενον, Διδάσκαλε —
 JHN.1.38	20	said		not-quotation	not a quotation; which means, translated, Teacher. Translation gloss; no quotation is introduced.	λέγεται	ἑρμηνευόμενον, Διδάσκαλε — ποῦ μένεις;
-JHN.1.39	1	said	Jesus	carried	carried Jesus (in the clause) at JHN.1.38	Λέγει	αὐτοῖς, Ἔρχεσθε καὶ ἴδετε. Ἦλθον καὶ εἶδον ποῦ
+JHN.1.39	1	said	Jesus	named	named Jesus from JHN.1.38; unbroken two-party dialogue with two of John's disciples	Λέγει	αὐτοῖς, Ἔρχεσθε καὶ ἴδετε. Ἦλθον καὶ εἶδον ποῦ
 JHN.1.41	10	said	Andrew	named	named Andrew in the clause just before (JHN.1.40); οὗτος resumes Andrew as subject of Εὑρίσκει and λέγει while Simon is the accusative object. This word has no subject noun.	λέγει	αὐτῷ, Εὑρήκαμεν τὸν Μεσσίαν — ὅ ἐστι μεθερμηνευόμενον,
 JHN.1.42	12	said	Simon	explicit	explicit Simon (in the clause) at JHN.1.42	εἶπε,	Σὺ εἶ Σίμων ὁ υἱὸς Ἰωνᾶ· σὺ κληθήσῃ
 JHN.1.45	6	said	Moses	explicit	explicit Moses (in the clause) at JHN.1.45	λέγει	αὐτῷ, Ὃν ἔγραψε Μωσῆς ἐν τῷ νόμῳ καὶ
@@ -10140,7 +10140,7 @@ JHN.2.5	10	said	Meter	explicit	explicit Meter (in the clause) at JHN.2.5	λέγ�
 JHN.2.7	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.2.7	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Γεμίσατε τὰς ὑδρίας ὕδατος. Καὶ
 JHN.2.8	2	said	Jesus	named	named Jesus in the preceding verse (JHN.2.7); singular verb λέγει with plural αὐτοῖς. This word has no subject noun.	λέγει	αὐτοῖς, Ἀντλήσατε νῦν, καὶ φέρετε τῷ ἀρχιτρικλίνῳ. Καὶ
 JHN.2.10	2	said	the master of the feast	named	named the master of the feast from JHN.2.9; he says to the bridegroom, Every man first sets out the good wine. Every man is inside the speech. This verb has no subject noun	λέγει	αὐτῷ, Πᾶς ἄνθρωπος πρῶτον τὸν καλὸν οἶνον τίθησι,
-JHN.2.16	6	said	Jesus	carried	carried Jesus (in the clause) at JHN.2.13	εἶπεν,	Ἄρατε ταῦτα ἐντεῦθεν· μὴ ποιεῖτε τὸν οἶκον τοῦ
+JHN.2.16	6	said	Jesus	named	named Jesus from JHN.2.13; unbroken narrative chain cleansing the temple	εἶπεν,	Ἄρατε ταῦτα ἐντεῦθεν· μὴ ποιεῖτε τὸν οἶκον τοῦ
 JHN.2.18	1	answered	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.2.18	Ἀπεκρίθησαν	οὖν οἱ Ἰουδαῖοι καὶ εἶπον αὐτῷ, Τί σημεῖον
 JHN.2.18	6	said	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.2.18	εἶπον	αὐτῷ, Τί σημεῖον δεικνύεις ἡμῖν, ὅτι ταῦτα ποιεῖς;
 JHN.2.19	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.2.19	Ἀπεκρίθη	ὁ Ἰησοῦς καὶ εἶπεν αὐτοῖς, Λύσατε τὸν ναὸν
@@ -10200,13 +10200,13 @@ JHN.4.27	21	spoke		not-quotation	not a quotation; he spoke with him. No words of
 JHN.4.28	14	said	the woman	explicit	explicit the woman (before the speech word) at JHN.4.28	λέγει	τοῖς ἀνθρώποις,
 JHN.4.29	5	said		not-quotation	not a quotation; a man who told me all that I ever did. Relative clause referring back; no quotation is introduced.	εἶπέ	μοι πάντα ὅσα ἐποίησα· μήτι οὗτός ἐστιν ὁ
 JHN.4.31	9	saying	the disciples	explicit	explicit the disciples (before the speech word) at JHN.4.31; Rabbi, eat	λέγοντες,	Ῥαββί, φάγε.
-JHN.4.32	3	said	Christ	carried	carried Christ (in the clause) at JHN.4.29	εἶπεν	αὐτοῖς, Ἐγὼ βρῶσιν ἔχω φαγεῖν ἣν ὑμεῖς οὐκ
+JHN.4.32	3	said	Jesus	named	named Jesus from JHN.4.26; unbroken two-party dialogue with his disciples	εἶπεν	αὐτοῖς, Ἐγὼ βρῶσιν ἔχω φαγεῖν ἣν ὑμεῖς οὐκ
 JHN.4.33	1	said	the disciples	explicit	explicit the disciples (after the speech word) at JHN.4.33; no one brought him food. No one is inside	Ἔλεγον	οὖν οἱ μαθηταὶ πρὸς ἀλλήλους, Μή τις ἤνεγκεν
 JHN.4.34	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.4.34	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Ἐμὸν βρῶμά ἐστιν, ἵνα ποιῶ
 JHN.4.35	3	said	Therismos	explicit	explicit Therismos (in the clause) at JHN.4.35	λέγετε	ὅτι Ἔτι τετράμηνόν ἐστι, καὶ ὁ θερισμὸς ἔρχεται;
 JHN.4.35	13	said	Jesus	named	named Jesus in the clause just before (JHN.4.34); continues his speech. This word has no subject noun.	λέγω	ὑμῖν, ἐπάρατε τοὺς ὀφθαλμοὺς ὑμῶν, καὶ θεάσασθε τὰς
 JHN.4.39	19	said		not-quotation	not a quotation; he told me all that I ever did. Refers back; no quotation is introduced.	Εἶπέ	μοι πάντα ὅσα ἐποίησα.
-JHN.4.42	4	said	Samareites	carried	carried Samareites (in the clause) at JHN.4.40	ἔλεγον	ὅτι Οὐκέτι διὰ τὴν σὴν λαλιὰν πιστεύομεν· αὐτοὶ
+JHN.4.42	4	said	the Samaritans	named	named the Samaritans from JHN.4.40; unbroken 3P subject addressing the Samaritan woman	ἔλεγον	ὅτι Οὐκέτι διὰ τὴν σὴν λαλιὰν πιστεύομεν· αὐτοὶ
 JHN.4.48	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.4.48	Εἶπεν	οὖν ὁ Ἰησοῦς πρὸς αὐτόν, Ἐὰν μὴ σημεῖα
 JHN.4.49	1	said	the nobleman	explicit	explicit the nobleman (after the speech word) at JHN.4.49	Λέγει	πρὸς αὐτὸν ὁ βασιλικός, Κύριε, κατάβηθι πρὶν ἀποθανεῖν
 JHN.4.50	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.4.50	Λέγει	αὐτῷ ὁ Ἰησοῦς, Πορεύου· ὁ υἱός σου ζῇ.
@@ -10242,13 +10242,13 @@ JHN.6.25	7	said	the crowd	named	named the crowd from JHN.6.24; they found him an
 JHN.6.26	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.26	Ἀπεκρίθη	αὐτοῖς ὁ Ἰησοῦς καὶ εἶπεν, Ἀμὴν ἀμὴν λέγω
 JHN.6.26	6	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.26	εἶπεν,	Ἀμὴν ἀμὴν λέγω ὑμῖν, ζητεῖτέ με, οὐχ ὅτι
 JHN.6.26	9	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.26	λέγω	ὑμῖν, ζητεῖτέ με, οὐχ ὅτι εἴδετε σημεῖα, ἀλλ᾿
-JHN.6.28	1	said	the crowd	carried	carried the crowd from JHN.6.25; what must we do. Jesus answered at JHN.6.26. This verb has no subject noun	Εἶπον	οὖν πρὸς αὐτόν, Τί ποιῶμεν, ἵνα ἐργαζώμεθα τὰ
+JHN.6.28	1	said	the crowd	named	named the crowd from JHN.6.24; 3P verb in unbroken two-party dialogue with Jesus	Εἶπον	οὖν πρὸς αὐτόν, Τί ποιῶμεν, ἵνα ἐργαζώμεθα τὰ
 JHN.6.29	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.29	Ἀπεκρίθη	ὁ Ἰησοῦς καὶ εἶπεν αὐτοῖς, Τοῦτό ἐστι τὸ
 JHN.6.29	5	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.29	εἶπεν	αὐτοῖς, Τοῦτό ἐστι τὸ ἔργον τοῦ Θεοῦ, ἵνα
-JHN.6.30	1	said	the crowd	carried	carried the crowd from JHN.6.28; what sign do you do. Jesus answered at JHN.6.29. This verb has no subject noun	Εἶπον	οὖν αὐτῷ, Τί οὖν ποιεῖς σὺ σημεῖον, ἵνα
+JHN.6.30	1	said	the crowd	named	named the crowd from JHN.6.24; 3P verb in unbroken two-party dialogue with Jesus	Εἶπον	οὖν αὐτῷ, Τί οὖν ποιεῖς σὺ σημεῖον, ἵνα
 JHN.6.32	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.32	Εἶπεν	οὖν αὐτοῖς ὁ Ἰησοῦς, Ἀμὴν ἀμὴν λέγω ὑμῖν,
 JHN.6.32	8	said	Moses	explicit	explicit Moses (in the clause) at JHN.6.32	λέγω	ὑμῖν, οὐ Μωσῆς δέδωκεν ὑμῖν τὸν ἄρτον ἐκ
-JHN.6.34	1	said	the crowd	carried	carried the crowd from JHN.6.30; they said, Lord, always give us this bread. Jesus answered at JHN.6.32. This verb has no subject noun. Our fathers in JHN.6.31 are inside the earlier sentence	Εἶπον	οὖν πρὸς αὐτόν, Κύριε, πάντοτε δὸς ἡμῖν τὸν
+JHN.6.34	1	said	the crowd	named	named the crowd from JHN.6.24; 3P verb in unbroken two-party dialogue with Jesus	Εἶπον	οὖν πρὸς αὐτόν, Κύριε, πάντοτε δὸς ἡμῖν τὸν
 JHN.6.35	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.6.35	Εἶπε	δὲ αὐτοῖς ὁ Ἰησοῦς, Ἐγώ εἰμι ὁ ἄρτος
 JHN.6.36	2	said		not-quotation	not a quotation; I said to you that you have seen me and do not believe. Indirect statement referring back; no quotation is introduced.	εἶπον	ὑμῖν ὅτι καὶ ἑωράκατέ με, καὶ οὐ πιστεύετε.
 JHN.6.41	8	said	Artos	explicit	explicit Artos (in the clause) at JHN.6.41	εἶπεν,	Ἐγώ εἰμι ὁ ἄρτος ὁ καταβὰς ἐκ τοῦ
@@ -10313,7 +10313,7 @@ JHN.8.5	14	said		not-quotation	not a quotation; so what do you say. Question; no
 JHN.8.6	3	said		not-quotation	not a quotation; this they said to test him. Refers back; no quotation is introduced.	ἔλεγον	πειράζοντες αὐτόν, ἵνα ἔχωσι κατηγορεῖν αὐτοῦ. Ὁ δὲ
 JHN.8.7	7	said	Jesus	named	named Jesus in the clause just before (JHN.8.6); singular verb εἶπε with plural αὐτούς. This word has no subject noun.	εἶπε	πρὸς αὐτούς, Ὁ ἀναμάρτητος ὑμῶν, πρῶτος τὸν λίθον
 JHN.8.10	11	said	Gune	explicit	explicit Gune (in the clause) at JHN.8.10	εἶπεν	αὐτῇ, Ἡ γυνή, ποῦ εἰσιν ἐκεῖνοι οἱ κατήγοροί
-JHN.8.11	3	said	Jesus	carried	carried Jesus (in the clause) at JHN.8.10	εἶπεν,	Οὐδείς, Κύριε. Εἶπε δὲ αὐτῇ ὁ Ἰησοῦς, Οὐδὲ
+JHN.8.11	3	said	the woman	named	named the woman from JHN.8.9; feminine singular article in unbroken two-party dialogue with Jesus	εἶπεν,	Οὐδείς, Κύριε. Εἶπε δὲ αὐτῇ ὁ Ἰησοῦς, Οὐδὲ
 JHN.8.11	6	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.11	Εἶπε	δὲ αὐτῇ ὁ Ἰησοῦς, Οὐδὲ ἐγώ σε κατακρίνω·
 JHN.8.12	7	saying	Jesus	explicit	explicit Jesus (before the speech word) at JHN.8.12	λέγων,	Ἐγώ εἰμι τὸ φῶς τοῦ κόσμου· ὁ ἀκολουθῶν
 JHN.8.13	1	said	Pharisaios	explicit	explicit Pharisaios (in the clause) at JHN.8.13	Εἶπον	οὖν αὐτῷ οἱ Φαρισαῖοι, Σὺ περὶ σεαυτοῦ μαρτυρεῖς·
@@ -10325,9 +10325,9 @@ JHN.8.20	4	spoke	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.20	ἐλ
 JHN.8.21	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.21	Εἶπεν	οὖν πάλιν αὐτοῖς ὁ Ἰησοῦς, Ἐγὼ ὑπάγω, καὶ
 JHN.8.22	1	said	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.8.22	Ἔλεγον	οὖν οἱ Ἰουδαῖοι, Μήτι ἀποκτενεῖ ἑαυτόν, ὅτι λέγει,
 JHN.8.22	9	said	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.8.22	λέγει,	Ὅπου ἐγὼ ὑπάγω, ὑμεῖς οὐ δύνασθε ἐλθεῖν;
-JHN.8.23	2	said	Jesus	carried	carried Jesus (in the clause) at JHN.8.21	εἶπεν	αὐτοῖς, Ὑμεῖς ἐκ τῶν κάτω ἐστέ, ἐγὼ ἐκ
+JHN.8.23	2	said	Jesus	named	named Jesus from JHN.8.21; unbroken two-party dialogue with the Jews	εἶπεν	αὐτοῖς, Ὑμεῖς ἐκ τῶν κάτω ἐστέ, ἐγὼ ἐκ
 JHN.8.24	1	said		not-quotation	not a quotation; I told you that you would die in your sins. Indirect statement referring back; no quotation is introduced.	Εἶπον	οὖν ὑμῖν ὅτι ἀποθανεῖσθε ἐν ταῖς ἁμαρτίαις ὑμῶν·
-JHN.8.25	1	said	Ioudaios	carried	carried Ioudaios (in the clause) at JHN.8.22	Ἔλεγον	οὖν αὐτῷ, Σὺ τίς εἶ; Καὶ εἶπεν αὐτοῖς
+JHN.8.25	1	said	the Jews	named	named the Jews from JHN.8.22; 3P verb in unbroken two-party dialogue with Jesus	Ἔλεγον	οὖν αὐτῷ, Σὺ τίς εἶ; Καὶ εἶπεν αὐτοῖς
 JHN.8.25	8	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.25	εἶπεν	αὐτοῖς ὁ Ἰησοῦς, Τὴν ἀρχὴν ὅ τι καὶ
 JHN.8.25	17	spoke	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.25	λαλῶ	ὑμῖν.
 JHN.8.26	5	saying		not-quotation	not a quotation; many things to say and to judge. No quotation is introduced.	λαλεῖν	καὶ κρίνειν· ἀλλ᾿ ὁ πέμψας με ἀληθής ἐστι,
@@ -10346,7 +10346,7 @@ JHN.8.39	1	answered	the Jews who had believed him	named	Rowley English check 202
 JHN.8.39	3	said	the Jews who had believed him	named	named the Jews who had believed him in this verse; continues answered (w1) in JHN.8.39. This word has no subject noun.	εἶπον	αὐτῷ, Ὁ πατὴρ ἡμῶν Ἀβραάμ ἐστι. Λέγει αὐτοῖς
 JHN.8.39	10	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.39	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Εἰ τέκνα τοῦ Ἀβραὰμ ἦτε,
 JHN.8.40	11	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λελάληκα,	ἣν ἤκουσα παρὰ τοῦ Θεοῦ· τοῦτο Ἀβραὰμ οὐκ
-JHN.8.41	8	said	the Jews who had believed him	carried	carried the Jews who had believed him from JHN.8.33; we have one Father, God. God is inside. Jesus speaks between these verses	Εἶπον	οὖν αὐτῷ, Ἡμεῖς ἐκ πορνείας οὐ γεγεννήμεθα· ἕνα
+JHN.8.41	8	said	the Jews who had believed him	named	named the Jews who had believed him from JHN.8.31; 3P verb in unbroken two-party dialogue with Jesus	Εἶπον	οὖν αὐτῷ, Ἡμεῖς ἐκ πορνείας οὐ γεγεννήμεθα· ἕνα
 JHN.8.42	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.42	Εἶπεν	οὖν αὐτοῖς ὁ Ἰησοῦς, Εἰ ὁ Θεὸς πατὴρ
 JHN.8.44	33	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλῇ	τὸ ψεῦδος, ἐκ τῶν ἰδίων λαλεῖ· ὅτι ψεύστης
 JHN.8.44	39	spoke	Pseustes	explicit	explicit Pseustes (in the clause) at JHN.8.44	λαλεῖ·	ὅτι ψεύστης ἐστὶ καὶ ὁ πατὴρ αὐτοῦ.
@@ -10356,7 +10356,7 @@ JHN.8.48	1	answered	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.8
 JHN.8.48	6	said	Samareites	explicit	explicit Samareites (in the clause) at JHN.8.48	εἶπον	αὐτῷ, Οὐ καλῶς λέγομεν ἡμεῖς ὅτι Σαμαρείτης εἶ
 JHN.8.48	10	said	Samareites	explicit	explicit Samareites (in the clause) at JHN.8.48	λέγομεν	ἡμεῖς ὅτι Σαμαρείτης εἶ σύ, καὶ δαιμόνιον ἔχεις;
 JHN.8.49	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.49	Ἀπεκρίθη	Ἰησοῦς, Ἐγὼ δαιμόνιον οὐκ ἔχω, ἀλλὰ τιμῶ τὸν
-JHN.8.51	3	said	Jesus	carried	carried Jesus (in the clause) at JHN.8.49	λέγω	ὑμῖν, ἐάν τις τὸν λόγον τὸν ἐμὸν τηρήσῃ,
+JHN.8.51	3	said	Jesus	named	named Jesus from JHN.8.49; unbroken discourse addressing the Jews	λέγω	ὑμῖν, ἐάν τις τὸν λόγον τὸν ἐμὸν τηρήσῃ,
 JHN.8.52	1	said	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.8.52	Εἶπον	οὖν αὐτῷ οἱ Ἰουδαῖοι, Νῦν ἐγνώκαμεν ὅτι δαιμόνιον
 JHN.8.52	18	said	Prophetes	explicit	explicit Prophetes (in the clause) at JHN.8.52	λέγεις,	Ἐάν τις τὸν λόγον μου τηρήσῃ, οὐ μὴ
 JHN.8.54	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.54	Ἀπεκρίθη	Ἰησοῦς, Ἐὰν ἐγὼ δοξάζω ἐμαυτόν, ἡ δόξα μου
@@ -10368,22 +10368,22 @@ JHN.8.58	7	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.8.58	λέγ
 JHN.9.2	7	saying	his disciples	explicit	explicit his disciples (before the speech word) at JHN.9.2; who sinned, this man or his parents. A man is inside	λέγοντες,	Ῥαββί, τίς ἥμαρτεν, οὗτος ἢ οἱ γονεῖς αὐτοῦ,
 JHN.9.3	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.9.3	Ἀπεκρίθη	ὁ Ἰησοῦς, Οὔτε οὗτος ἥμαρτεν οὔτε οἱ γονεῖς
 JHN.9.6	2	saying		not-quotation	not a quotation; when he had said these things. No new quotation is introduced.	εἰπών,	ἔπτυσε χαμαί, καὶ ἐποίησε πηλὸν ἐκ τοῦ πτύσματος,
-JHN.9.7	2	said	Jesus	carried	carried Jesus (in the clause) at JHN.9.3	εἶπεν	αὐτῷ, Ὕπαγε νίψαι εἰς τὴν κολυμβήθραν τοῦ Σιλωάμ
+JHN.9.7	2	said	Jesus	named	named Jesus from JHN.9.3; unbroken narrative chain instructing the blind man	εἶπεν	αὐτῷ, Ὕπαγε νίψαι εἰς τὴν κολυμβήθραν τοῦ Σιλωάμ
 JHN.9.8	13	said	Geiton	explicit	explicit Geiton (in the clause) at JHN.9.8	ἔλεγον,	Οὐχ οὗτός ἐστιν ὁ καθήμενος καὶ προσαιτῶν;
 JHN.9.9	2	said	others	explicit	explicit others (before the speech word) at JHN.9.9	ἔλεγον	ὅτι Οὗτός ἐστιν· ἄλλοι δὲ ὅτι Ὅμοιος αὐτῷ
-JHN.9.9	13	said	Jesus	carried	carried Jesus (in the clause) at JHN.9.3	ἔλεγεν	ὅτι Ἐγώ εἰμι.
-JHN.9.10	1	said	Geiton	carried	carried Geiton (in the clause) at JHN.9.8	Ἔλεγον	οὖν αὐτῷ, Πῶς ἀνεῴχθησάν σου οἱ ὀφθαλμοί;
+JHN.9.9	13	said	the blind man	named	named the blind man from JHN.9.6 (a man blind from birth in JHN.9.1); singular demonstrative answering the neighbors	ἔλεγεν	ὅτι Ἐγώ εἰμι.
+JHN.9.10	1	said	the neighbors and those who saw him before	named	named the neighbors and those who saw him before from JHN.9.8; 3P verb in two-party dialogue with the blind man	Ἔλεγον	οὖν αὐτῷ, Πῶς ἀνεῴχθησάν σου οἱ ὀφθαλμοί;
 JHN.9.11	1	answered	the blind man	named	named the blind man from JHN.9.6; that one answered. A man called Jesus is inside the speech. The neighbors speak in JHN.9.8. This verb has no subject noun	Ἀπεκρίθη	ἐκεῖνος καὶ εἶπεν, Ἄνθρωπος λεγόμενος Ἰησοῦς πηλὸν ἐποίησε,
 JHN.9.11	4	said	the blind man	named	named the blind man in this verse; continues answered (w1) in JHN.9.11. This word has no subject noun.	εἶπεν,	Ἄνθρωπος λεγόμενος Ἰησοῦς πηλὸν ἐποίησε, καὶ ἐπέχρισέ μου
 JHN.9.11	6	saying		not-quotation	not a quotation; a man called Jesus. Jesus is the name	λεγόμενος	Ἰησοῦς πηλὸν ἐποίησε, καὶ ἐπέχρισέ μου τοὺς ὀφθαλμούς,
 JHN.9.11	16	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.9.11	εἶπέ	μοι, Ὕπαγε εἰς τὴν κολυμβήθραν τοῦ Σιλωάμ, καὶ
-JHN.9.12	1	said	Ophthalmos	carried	carried Ophthalmos (in the clause) at JHN.9.10	Εἶπον	οὖν αὐτῷ, Ποῦ ἐστιν ἐκεῖνος; Λέγει, Οὐκ οἶδα.
+JHN.9.12	1	said	the neighbors and those who saw him before	named	named the neighbors and those who saw him before from JHN.9.8; 3P verb in two-party dialogue with the blind man	Εἶπον	οὖν αὐτῷ, Ποῦ ἐστιν ἐκεῖνος; Λέγει, Οὐκ οἶδα.
 JHN.9.12	2	said		not-quotation	not a quotation; duplicate non-verb alignment token (real speech verb is on another word_order in this verse).	οὖν	αὐτῷ, Ποῦ ἐστιν ἐκεῖνος; Λέγει, Οὐκ οἶδα.
-JHN.9.12	7	said	Jesus	carried	carried Jesus (in the clause) at JHN.9.11	Λέγει,	Οὐκ οἶδα.
-JHN.9.15	12	said	Jesus	carried	carried Jesus (in the clause) at JHN.9.14	εἶπεν	αὐτοῖς, Πηλὸν ἐπέθηκέν ἐπὶ τοὺς ὀφθαλμούς μου, καὶ
+JHN.9.12	7	said	the blind man	named	named the blind man from JHN.9.6; unbroken two-party dialogue answering the neighbors	Λέγει,	Οὐκ οἶδα.
+JHN.9.15	12	said	the man who was blind	named	named the man who was blind from JHN.9.13; unbroken two-party dialogue answering the Pharisees	εἶπεν	αὐτοῖς, Πηλὸν ἐπέθηκέν ἐπὶ τοὺς ὀφθαλμούς μου, καὶ
 JHN.9.16	1	said	some of the Pharisees	explicit	explicit some of the Pharisees (after the speech word) at JHN.9.16	Ἔλεγον	οὖν ἐκ τῶν Φαρισαίων τινές, Οὗτος ὁ ἄνθρωπος
 JHN.9.16	21	said	others	explicit	explicit others (before the speech word) at JHN.9.16; others were saying, How can a sinful man do such signs. A man is inside the speech	ἔλεγον,	Πῶς δύναται ἄνθρωπος ἁμαρτωλὸς τοιαῦτα σημεῖα ποιεῖν; Καὶ
-JHN.9.17	1	said	Pharisaios	carried	carried Pharisaios (in the clause) at JHN.9.15	Λέγουσι	τῷ τυφλῷ πάλιν, Σὺ τί λέγεις περὶ αὐτοῦ,
+JHN.9.17	1	said	the Pharisees	named	named the Pharisees from JHN.9.15; 3P verb resuming their questioning of the blind man	Λέγουσι	τῷ τυφλῷ πάλιν, Σὺ τί λέγεις περὶ αὐτοῦ,
 JHN.9.17	7	said		not-quotation	not a quotation; they say to the blind man, What do you say about him. His answer is the next verb	λέγεις	περὶ αὐτοῦ, ὅτι ἤνοιξέ σου τοὺς ὀφθαλμούς; Ὁ
 JHN.9.17	17	said	Prophetes	explicit	explicit Prophetes (in the clause) at JHN.9.17	εἶπεν	ὅτι Προφήτης ἐστίν.
 JHN.9.19	4	saying	the Jews	named	named the Jews in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες,	Οὗτός ἐστιν ὁ υἱὸς ὑμῶν, ὃν ὑμεῖς λέγετε
@@ -10393,10 +10393,10 @@ JHN.9.20	7	said	his parents	explicit	explicit his parents (before the speech wor
 JHN.9.21	24	spoke	Goneus	explicit	explicit Goneus (in the clause) at JHN.9.22	λαλήσει.	
 JHN.9.22	2	said	Goneus	explicit	explicit Goneus (in the clause) at JHN.9.22	εἶπον	οἱ γονεῖς αὐτοῦ, ὅτι ἐφοβοῦντο τοὺς Ἰουδαίους· ἤδη
 JHN.9.23	6	said	Goneus	explicit	explicit Goneus (in the clause) at JHN.9.23	εἶπον	ὅτι Ἡλικίαν ἔχει, αὐτὸν ἐρωτήσατε.
-JHN.9.24	11	said	Goneus	carried	carried Goneus (in the clause) at JHN.9.23	εἶπον	αὐτῷ, Δὸς δόξαν τῷ Θεῷ· ἡμεῖς οἴδαμεν ὅτι
+JHN.9.24	11	said	the Jews	named	named the Jews from JHN.9.18; 3P verb recalling and addressing the man who was blind	εἶπον	αὐτῷ, Δὸς δόξαν τῷ Θεῷ· ἡμεῖς οἴδαμεν ὅτι
 JHN.9.25	1	answered	the man who was blind	named	named the man who was blind from JHN.9.24; that one answered. This verb has no subject noun	Ἀπεκρίθη	οὖν ἐκεῖνος καὶ εἶπεν, Εἰ ἁμαρτωλός ἐστιν, οὐκ
 JHN.9.25	5	said	the man who was blind	named	named the man who was blind in this verse; continues answered (w1) in JHN.9.25. This word has no subject noun.	εἶπεν,	Εἰ ἁμαρτωλός ἐστιν, οὐκ οἶδα· ἓν οἶδα, ὅτι
-JHN.9.26	1	said	Goneus	carried	carried Goneus (in the clause) at JHN.9.23	Εἶπον	δὲ αὐτῷ πάλιν, Τί ἐποίησέ σοι; Πῶς ἤνοιξέ
+JHN.9.26	1	said	the Jews	named	named the Jews from JHN.9.18; 3P verb in unbroken two-party dialogue with the man who was blind	Εἶπον	δὲ αὐτῷ πάλιν, Τί ἐποίησέ σοι; Πῶς ἤνοιξέ
 JHN.9.27	1	answered	the man who was blind	named	Rowley English check 2026-12-10: answering the Pharisees	Ἀπεκρίθη	αὐτοῖς, Εἶπον ὑμῖν ἤδη, καὶ οὐκ ἠκούσατε. Τί
 JHN.9.27	3	said		not-quotation	not a quotation; I have told you already, and you did not listen. Refers back; no quotation is introduced.	Εἶπον	ὑμῖν ἤδη, καὶ οὐκ ἠκούσατε. Τί πάλιν θέλετε
 JHN.9.28	5	said	the Jews	named	named the Jews from JHN.9.18; they reviled him and said, You are that one's disciple. Disciple is inside. They call him again at JHN.9.24. This verb has no subject noun	εἶπον,	Σὺ εἶ μαθητὴς ἐκείνου· ἡμεῖς δὲ τοῦ Μωσέως
@@ -10410,7 +10410,7 @@ JHN.9.36	1	answered	that one	explicit	explicit that one (after the speech word) 
 JHN.9.36	4	said	that one	explicit	explicit that one (before the speech word) at JHN.9.36; continues answered (w1) with the same subject ἐκεῖνος.	εἶπε,	Τίς ἐστι, Κύριε, ἵνα πιστεύσω εἰς αὐτόν;
 JHN.9.37	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.9.37	Εἶπε	δὲ αὐτῷ ὁ Ἰησοῦς, Καὶ ἑώρακας αὐτόν, καὶ
 JHN.9.37	11	saying		not-quotation	not a quotation; He is the one speaking with you. No new quotation. No speaker is stored.	λαλῶν	μετὰ σοῦ ἐκεῖνός ἐστιν.
-JHN.9.38	3	said	Jesus	carried	carried Jesus (in the clause) at JHN.9.37	ἔφη,	Πιστεύω, Κύριε· καὶ προσεκύνησεν αὐτῷ.
+JHN.9.38	3	said	the man who was blind	named	named the man who was blind from JHN.9.24 (the man in JHN.9.30); unbroken two-party dialogue with Jesus	ἔφη,	Πιστεύω, Κύριε· καὶ προσεκύνησεν αὐτῷ.
 JHN.9.39	2	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.9.39	εἶπεν	ὁ Ἰησοῦς, Εἰς κρίμα ἐγὼ εἰς τὸν κόσμον
 JHN.9.40	12	said	those of the Pharisees who were with him	explicit	explicit those of the Pharisees who were with him (before the speech word) at JHN.9.40; we are not blind too, are we	εἶπον	αὐτῷ, Μὴ καὶ ἡμεῖς τυφλοί ἐσμεν;
 JHN.9.41	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.9.41	Εἶπεν	αὐτοῖς ὁ Ἰησοῦς, Εἰ τυφλοὶ ἦτε, οὐκ ἂν
@@ -10439,7 +10439,7 @@ JHN.10.41	7	said	Ioannes	explicit	explicit Ioannes (in the clause) at JHN.10.41	
 JHN.10.41	17	said	Ioannes	explicit	explicit Ioannes (in the clause) at JHN.10.41	εἶπεν	Ἰωάννης περὶ τούτου, ἀληθῆ ἦν.
 JHN.11.3	7	saying	the sisters	explicit	explicit the sisters (before the speech word) at JHN.11.3	λέγουσαι,	Κύριε, ἴδε ὃν φιλεῖς ἀσθενεῖ.
 JHN.11.4	5	said	Astheneia	explicit	explicit Astheneia (in the clause) at JHN.11.4	εἶπεν,	Αὕτη ἡ ἀσθένεια οὐκ ἔστι πρὸς θάνατον, ἀλλ᾿
-JHN.11.7	4	said	Jesus	carried	carried Jesus (in the clause) at JHN.11.5	λέγει	τοῖς μαθηταῖς, Ἄγωμεν εἰς τὴν Ἰουδαίαν πάλιν.
+JHN.11.7	4	said	Jesus	named	named Jesus from JHN.11.5; unbroken narrative chain addressing his disciples	λέγει	τοῖς μαθηταῖς, Ἄγωμεν εἰς τὴν Ἰουδαίαν πάλιν.
 JHN.11.8	1	said	the disciples	explicit	explicit the disciples (after the speech word) at JHN.11.8	Λέγουσιν	αὐτῷ οἱ μαθηταί, Ῥαββί, νῦν ἐζήτουν σε λιθάσαι
 JHN.11.9	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.11.9	Ἀπεκρίθη	ὁ Ἰησοῦς, Οὐχὶ δώδεκά εἰσιν ὧραι τῆς ἡμέρας;
 JHN.11.11	2	said		not-quotation	not a quotation; these things he said. Refers back; no quotation is introduced.	εἶπε,	καὶ μετὰ τοῦτο λέγει αὐτοῖς, Λάζαρος ὁ φίλος
@@ -10454,9 +10454,9 @@ JHN.11.21	1	said	Martha	explicit	explicit Martha (in the clause) at JHN.11.21	Ε
 JHN.11.23	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.11.23	Λέγει	αὐτῇ ὁ Ἰησοῦς, Ἀναστήσεται ὁ ἀδελφός σου.
 JHN.11.24	1	said	Martha	explicit	explicit Martha (in the clause) at JHN.11.24	Λέγει	αὐτῷ Μάρθα, Οἶδα ὅτι ἀναστήσεται ἐν τῇ ἀναστάσει
 JHN.11.25	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.11.25	Εἶπεν	αὐτῇ ὁ Ἰησοῦς, Ἐγώ εἰμι ἡ ἀνάστασις καὶ
-JHN.11.27	1	said	Jesus	carried	carried Jesus (in the clause) at JHN.11.25	Λέγει	αὐτῷ, Ναί, Κύριε· ἐγὼ πεπίστευκα, ὅτι σὺ εἶ
+JHN.11.27	1	said	Martha	named	named Martha from JHN.11.24; unbroken two-party dialogue answering Jesus	Λέγει	αὐτῷ, Ναί, Κύριε· ἐγὼ πεπίστευκα, ὅτι σὺ εἶ
 JHN.11.28	3	saying		not-quotation	not a quotation; when she had said these things. No new quotation is introduced.	εἰποῦσα	ἀπῆλθε, καὶ ἐφώνησε Μαρίαν τὴν ἀδελφὴν αὐτῆς λάθρᾳ,
-JHN.11.28	12	saying	Zoe	carried	carried Zoe (in the clause) at JHN.11.25	εἰποῦσα,	Ὁ διδάσκαλος πάρεστι καὶ φωνεῖ σε.
+JHN.11.28	12	saying	Martha	named	named Martha from JHN.11.24; feminine singular participle calling her sister Mary	εἰποῦσα,	Ὁ διδάσκαλος πάρεστι καὶ φωνεῖ σε.
 JHN.11.32	17	saying	Mary	explicit	explicit Mary (before the speech word) at JHN.11.32	λέγουσα	αὐτῷ, Κύριε, εἰ ἦς ὧδε, οὐκ ἂν ἀπέθανέ
 JHN.11.34	2	said	Jesus	named	named Jesus in the clause just before (JHN.11.33); JHN.11.33-34a is one sentence with Jesus as sole singular subject of ἐνεβριμήσατο, ἐτάραξεν, and εἶπε. This word has no subject noun.	εἶπε,	Ποῦ τεθείκατε αὐτόν; Λέγουσιν αὐτῷ, Κύριε, ἔρχου καὶ
 JHN.11.34	6	said	Ioudaios	carried	carried Ioudaios (in the clause) at JHN.11.31	Λέγουσιν	αὐτῷ, Κύριε, ἔρχου καὶ ἴδε.
@@ -10519,18 +10519,18 @@ JHN.13.8	13	answered	Jesus	explicit	explicit Jesus (after the speech word) at JH
 JHN.13.9	1	said	Simon	explicit	explicit Simon (in the clause) at JHN.13.9	Λέγει	αὐτῷ Σίμων Πέτρος, Κύριε, μὴ τοὺς πόδας μου
 JHN.13.10	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.13.10	Λέγει	αὐτῷ ὁ Ἰησοῦς, Ὁ λελουμένος οὐ χρείαν ἔχει
 JHN.13.11	8	said	Jesus	named	named Jesus in the preceding verse (JHN.13.10); explains why Jesus said those words. This word has no subject noun.	εἶπεν,	Οὐχὶ πάντες καθαροί ἐστε.
-JHN.13.12	14	said	Jesus	carried	carried Jesus (in the clause) at JHN.13.10	εἶπεν	αὐτοῖς, Γινώσκετε τί πεποίηκα ὑμῖν;
+JHN.13.12	14	said	Jesus	named	named Jesus from JHN.13.10; unbroken narrative chain after washing the disciples' feet	εἶπεν	αὐτοῖς, Γινώσκετε τί πεποίηκα ὑμῖν;
 JHN.13.13	11	said		not-quotation	not a quotation; and you say well, for I am. Refers back; no quotation is introduced.	λέγετε,	εἰμὶ γάρ.
 JHN.13.16	3	said	Doulos	explicit	explicit Doulos (in the clause) at JHN.13.16	λέγω	ὑμῖν, Οὐκ ἔστι δοῦλος μείζων τοῦ κυρίου αὐτοῦ,
 JHN.13.18	5	said		not-quotation	not a quotation; I am not speaking of all of you. No quotation is introduced.	λέγω·	ἐγὼ οἶδα οὓς ἐξελεξάμην· ἀλλ᾿ ἵνα ἡ γραφὴ
 JHN.13.19	3	said		not-quotation	not a quotation; from now on I tell you before it happens, that you may believe. No quotation is introduced.	λέγω	ὑμῖν πρὸ τοῦ γενέσθαι, ἵνα, ὅταν γένηται, πιστεύσητε
-JHN.13.20	3	said	Apostolos	carried	carried Apostolos (in the clause) at JHN.13.16	λέγω	ὑμῖν, Ὁ λαμβάνων ἐάν τινα πέμψω, ἐμὲ λαμβάνει·
+JHN.13.20	3	said	Jesus	named	named Jesus from JHN.13.10; unbroken discourse addressing his disciples	λέγω	ὑμῖν, Ὁ λαμβάνων ἐάν τινα πέμψω, ἐμὲ λαμβάνει·
 JHN.13.21	2	saying		not-quotation	not a quotation; when he had said these things. No new quotation is introduced.	εἰπὼν	ὁ Ἰησοῦς ἐταράχθη τῷ πνεύματι, καὶ ἐμαρτύρησε καὶ
 JHN.13.21	11	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.13.21	εἶπεν,	Ἀμὴν ἀμὴν λέγω ὑμῖν ὅτι εἷς ἐξ ὑμῶν
 JHN.13.21	14	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.13.21	λέγω	ὑμῖν ὅτι εἷς ἐξ ὑμῶν παραδώσει με.
 JHN.13.22	10	said		not-quotation	not a quotation; uncertain of whom he speaks. Indirect question; no quotation is introduced.	λέγει.	
 JHN.13.24	12	said		not-quotation	not a quotation; of whom he speaks. Relative clause; no quotation is introduced.	λέγει.	
-JHN.13.25	9	said	Peter	carried	carried Peter (in the clause) at JHN.13.24	λέγει	αὐτῷ, Κύριε, τίς ἐστιν;
+JHN.13.25	9	said	the disciple whom Jesus loved	named	named one of his disciples whom Jesus loved from JHN.13.23; demonstrative leaning on Jesus's breast	λέγει	αὐτῷ, Κύριε, τίς ἐστιν;
 JHN.13.26	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.13.26	Ἀποκρίνεται	ὁ Ἰησοῦς, Ἐκεῖνός ἐστιν ᾧ ἐγὼ βάψας τὸ
 JHN.13.27	11	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.13.27	Λέγει	οὖν αὐτῷ ὁ Ἰησοῦς, Ὃ ποιεῖς, ποίησον τάχιον.
 JHN.13.28	9	said		not-quotation	not a quotation; why he said this to him. Indirect question referring back; no quotation is introduced.	εἶπεν	αὐτῷ.
@@ -10602,8 +10602,8 @@ JHN.18.1	2	saying		not-quotation	not a quotation; when he had spoken these words
 JHN.18.4	10	said	Jesus	explicit	explicit Jesus (before the speech word) at JHN.18.4	εἶπεν	αὐτοῖς, Τίνα ζητεῖτε;
 JHN.18.5	1	answered	the cohort and the officers	named	named the cohort and the officers from JHN.18.3; they answered, Jesus the Nazarene. No subject noun. Judas brought them and stood with them. He is not the only speaker	Ἀπεκρίθησαν	αὐτῷ, Ἰησοῦν τὸν Ναζωραῖον. Λέγει αὐτοῖς ὁ Ἰησοῦς,
 JHN.18.5	6	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.18.5	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Ἐγώ εἰμι. Εἱστήκει δὲ καὶ
-JHN.18.6	3	said	Ioudas	carried	carried Ioudas (in the clause) at JHN.18.5	εἶπεν	αὐτοῖς ὅτι Ἐγώ εἰμι, ἀπῆλθον εἰς τὰ ὀπίσω,
-JHN.18.7	9	said	the cohort and the officers	carried	carried the cohort and the officers from JHN.18.5; they said, Jesus the Nazarene. Jesus asked again. No subject noun	εἶπον,	Ἰησοῦν τὸν Ναζωραῖον.
+JHN.18.6	3	said	Jesus	named	named Jesus from JHN.18.5; temporal clause directly repeating his words 'I am' from JHN.18.5	εἶπεν	αὐτοῖς ὅτι Ἐγώ εἰμι, ἀπῆλθον εἰς τὰ ὀπίσω,
+JHN.18.7	9	said	the cohort and the officers	named	named the cohort and the officers from JHN.18.3; 3P verb in unbroken two-party dialogue with Jesus	εἶπον,	Ἰησοῦν τὸν Ναζωραῖον.
 JHN.18.8	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.18.8	Ἀπεκρίθη	ὁ Ἰησοῦς, Εἶπον ὑμῖν ὅτι ἐγώ εἰμι· εἰ
 JHN.18.8	4	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.18.8	Εἶπον	ὑμῖν ὅτι ἐγώ εἰμι· εἰ οὖν ἐμὲ ζητεῖτε,
 JHN.18.9	6	said	Logos	explicit	explicit Logos (in the clause) at JHN.18.9	εἶπεν	ὅτι Οὓς δέδωκάς μοι, οὐκ ἀπώλεσα ἐξ αὐτῶν
@@ -10622,7 +10622,7 @@ JHN.18.22	15	answered		not-quotation	not a quotation; the verb does not introduc
 JHN.18.23	1	answered	Jesus	explicit	explicit Jesus (in the clause) at JHN.18.23	Ἀπεκρίθη	αὐτῷ ὁ Ἰησοῦς, Εἰ κακῶς ἐλάλησα, μαρτύρησον περὶ
 JHN.18.23	7	spoke	Jesus	explicit	explicit Jesus (in the clause) at JHN.18.23	ἐλάλησα,	μαρτύρησον περὶ τοῦ κακοῦ· εἰ δὲ καλῶς, τί
 JHN.18.25	8	said	Ioudaios	carried	carried Ioudaios (in the clause) at JHN.18.20	εἶπον	οὖν αὐτῷ, Μὴ καὶ σὺ ἐκ τῶν μαθητῶν
-JHN.18.25	22	said	Peter	carried	carried Peter (in the clause) at JHN.18.25	εἶπεν,	Οὐκ εἰμί.
+JHN.18.25	22	said	Simon Peter	named	named Simon Peter in JHN.18.25; singular demonstrative denying to his questioners	εἶπεν,	Οὐκ εἰμί.
 JHN.18.26	1	said	one of the servants of the high priest	explicit	explicit one of the servants of the high priest (after the speech word) at JHN.18.26	Λέγει	εἷς ἐκ τῶν δούλων τοῦ ἀρχιερέως, συγγενὴς ὢν
 JHN.18.29	8	said	Pilate	explicit	explicit Pilate (before the speech word) at JHN.18.29	εἶπε,	Τίνα κατηγορίαν φέρετε κατὰ τοῦ ἀνθρώπου τούτου;
 JHN.18.30	1	answered	Kakopoios	explicit	explicit Kakopoios (in the clause) at JHN.18.30	Ἀπεκρίθησαν	καὶ εἶπον αὐτῷ, Εἰ μὴ ἦν οὗτος κακοποιός,
@@ -10644,7 +10644,7 @@ JHN.18.38	16	said	Pilate	named	named Pilate in this verse (w1); singular verb λ
 JHN.18.40	5	saying	all	explicit	explicit all (before the speech word) at JHN.18.40	λέγοντες,	Μὴ τοῦτον, ἀλλὰ τὸν Βαραββᾶν· ἦν δὲ ὁ
 JHN.19.3	2	said	the soldiers	named	named the soldiers in the clause just before (JHN.19.2); JHN.19.2-3 is one sentence. This word has no subject noun.	ἔλεγον,	Χαῖρε, ὁ βασιλεὺς τῶν Ἰουδαίων· καὶ ἐδίδουν αὐτῷ
 JHN.19.4	8	said	Pilatos	explicit	explicit Pilatos (in the clause) at JHN.19.4	λέγει	αὐτοῖς, Ἴδε, ἄγω ὑμῖν αὐτὸν ἔξω, ἵνα γνῶτε
-JHN.19.5	15	said	Jesus	carried	carried Jesus (in the clause) at JHN.19.5	λέγει	αὐτοῖς, Ἴδε, ὁ ἄνθρωπος.
+JHN.19.5	15	said	Pilate	named	named Pilate from JHN.19.4; presenting Jesus to the Jews with 'Behold the man' following JHN.19.4	λέγει	αὐτοῖς, Ἴδε, ὁ ἄνθρωπος.
 JHN.19.6	11	saying	the chief priests and the officers	explicit	explicit the chief priests and the officers (before the speech word) at JHN.19.6	λέγοντες,	Σταύρωσον, σταύρωσον. Λέγει αὐτοῖς ὁ Πιλάτος, Λάβετε αὐτὸν
 JHN.19.6	14	said	Pilatos	explicit	explicit Pilatos (in the clause) at JHN.19.6	Λέγει	αὐτοῖς ὁ Πιλάτος, Λάβετε αὐτὸν ὑμεῖς καὶ σταυρώσατε·
 JHN.19.7	1	answered	Ioudaios	explicit	explicit Ioudaios (in the clause) at JHN.19.7	Ἀπεκρίθησαν	αὐτῷ οἱ Ἰουδαῖοι, Ἡμεῖς νόμον ἔχομεν, καὶ κατὰ
@@ -10679,7 +10679,7 @@ JHN.20.15	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.20.15	Λέ
 JHN.20.15	16	said	Kepouros	explicit	explicit Kepouros (in the clause) at JHN.20.15	λέγει	αὐτῷ, Κύριε, εἰ σὺ ἐβάστασας αὐτόν, εἰπέ μοι
 JHN.20.15	23	said	Kepouros	explicit	explicit Kepouros (in the clause) at JHN.20.15	εἰπέ	μοι ποῦ αὐτὸν ἔθηκας, κἀγὼ αὐτὸν ἀρῶ.
 JHN.20.16	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.20.16	Λέγει	αὐτῇ ὁ Ἰησοῦς, Μαρία. Στραφεῖσα ἐκείνη λέγει αὐτῷ,
-JHN.20.16	8	said	Jesus	carried	carried Jesus (in the clause) at JHN.20.16	λέγει	αὐτῷ, Ῥαββουνί — ὃ λέγεται, Διδάσκαλε.
+JHN.20.16	8	said	Mary Magdalene	named	named Mary Magdalene from JHN.20.1 (addressed as Mary in JHN.20.16); feminine singular participle replying to Jesus	λέγει	αὐτῷ, Ῥαββουνί — ὃ λέγεται, Διδάσκαλε.
 JHN.20.16	13	said		not-quotation	not a quotation; which means Teacher. Translation gloss; no quotation is introduced.	λέγεται,	Διδάσκαλε.
 JHN.20.17	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.20.17	Λέγει	αὐτῇ ὁ Ἰησοῦς, Μή μου ἅπτου, οὔπω γὰρ
 JHN.20.17	22	said	Jesus	carried	carried Jesus (in the clause) at JHN.20.17	εἰπὲ	αὐτοῖς, Ἀναβαίνω πρὸς τὸν πατέρα μου καὶ πατέρα
@@ -10691,7 +10691,7 @@ JHN.20.22	3	saying		not-quotation	not a quotation; having said this. The words a
 JHN.20.22	6	said	Jesus	named	named Jesus from JHN.20.21; he says to them, Receive the Holy Spirit. This verb has no subject noun. The Father sent him. The Father is not the speaker	λέγει	αὐτοῖς, Λάβετε πνεῦμα ἅγιον.
 JHN.20.24	8	saying		not-quotation	not a quotation; called is a label. No speaker is stored.	λεγόμενος	Δίδυμος, οὐκ ἦν μετ᾿ αὐτῶν ὅτε ἦλθεν ὁ
 JHN.20.25	1	said	the other disciples	explicit	explicit the other disciples (after the speech word) at JHN.20.25; we have seen the Lord. Thomas is addressed	Ἔλεγον	οὖν αὐτῷ οἱ ἄλλοι μαθηταί, Ἑωράκαμεν τὸν Κύριον.
-JHN.20.25	12	said	Jesus	carried	carried Jesus (in the clause) at JHN.20.24	εἶπεν	αὐτοῖς, Ἐὰν μὴ ἴδω ἐν ταῖς χερσὶν αὐτοῦ
+JHN.20.25	12	said	Thomas	named	named Thomas from JHN.20.24; unbroken two-party dialogue with the other disciples	εἶπεν	αὐτοῖς, Ἐὰν μὴ ἴδω ἐν ταῖς χερσὶν αὐτοῦ
 JHN.20.26	27	said	Eirene	explicit	explicit Eirene (in the clause) at JHN.20.26	εἶπεν,	Εἰρήνη ὑμῖν.
 JHN.20.27	2	said	Jesus	named	named Jesus in the clause just before (JHN.20.26); continues his speech, with Thomas as dative object τῷ Θωμᾷ. This word has no subject noun.	λέγει	τῷ Θωμᾷ, Φέρε τὸν δάκτυλόν σου ὧδε, καὶ
 JHN.20.28	2	answered	Thomas	explicit	explicit Thomas (in the clause) at JHN.20.28	ἀπεκρίθη	ὁ Θωμᾶς, καὶ εἶπεν αὐτῷ, Ὁ Κύριός μου
@@ -10702,31 +10702,31 @@ JHN.21.3	1	said	Simon	explicit	explicit Simon (in the clause) at JHN.21.3	Λέγ
 JHN.21.3	7	said	Thomas called Didymus, Nathanael from Cana of Galilee, the sons of Zebedee, and two others of his disciples	named	named from JHN.21.2; they say to Peter, We are coming with you. Peter spoke first. This verb has no subject noun. James and John are not written	Λέγουσιν	αὐτῷ, Ἐρχόμεθα καὶ ἡμεῖς σὺν σοί. Ἐξῆλθον καὶ
 JHN.21.5	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.5	Λέγει	οὖν αὐτοῖς ὁ Ἰησοῦς, Παιδία, μή τι προσφάγιον
 JHN.21.5	11	answered	Simon Peter, Thomas called Didymus, Nathanael from Cana of Galilee, the sons of Zebedee, and two others of his disciples	named	named from JHN.21.2; they answered him, No. Jesus asked. JHN.21.4 writes the disciples did not know him. This verb has no subject noun	Ἀπεκρίθησαν	αὐτῷ, Οὔ.
-JHN.21.6	3	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.5	εἶπεν	αὐτοῖς, Βάλετε εἰς τὰ δεξιὰ μέρη τοῦ πλοίου
+JHN.21.6	3	said	Jesus	named	named Jesus from JHN.21.5; unbroken two-party dialogue with the disciples	εἶπεν	αὐτοῖς, Βάλετε εἰς τὰ δεξιὰ μέρη τοῦ πλοίου
 JHN.21.7	1	said	the disciple whom Jesus loved	explicit	explicit the disciple whom Jesus loved (after the speech word) at JHN.21.7; he says to Peter, It is the Lord. The name John is not written	Λέγει	οὖν ὁ μαθητὴς ἐκεῖνος ὃν ἠγάπα ὁ Ἰησοῦς
 JHN.21.10	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.10	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Ἐνέγκατε ἀπὸ τῶν ὀψαρίων ὧν
 JHN.21.12	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.12	Λέγει	αὐτοῖς ὁ Ἰησοῦς, Δεῦτε ἀριστήσατε. Οὐδεὶς δὲ ἐτόλμα
 JHN.21.15	4	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.15	λέγει	τῷ Σίμωνι Πέτρῳ ὁ Ἰησοῦς, Σίμων Ἰωνᾶ, ἀγαπᾷς
-JHN.21.15	16	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.15	Λέγει	αὐτῷ, Ναὶ Κύριε· σὺ οἶδας ὅτι φιλῶ σε.
-JHN.21.15	25	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.15	Λέγει	αὐτῷ, Βόσκε τὰ ἀρνία μου.
-JHN.21.16	1	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.15	Λέγει	αὐτῷ πάλιν δεύτερον, Σίμων Ἰωνᾶ, ἀγαπᾷς με; Λέγει
-JHN.21.16	9	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.15	Λέγει	αὐτῷ, Ναὶ Κύριε· σὺ οἶδας ὅτι φιλῶ σε.
-JHN.21.16	18	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.15	Λέγει	αὐτῷ, Ποίμαινε τὰ πρόβατά μου.
-JHN.21.17	1	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.15	Λέγει	αὐτῷ τὸ τρίτον, Σίμων Ἰωνᾶ, φιλεῖς με; Ἐλυπήθη
+JHN.21.15	16	said	Simon Peter	named	named Simon Peter in JHN.21.15; unbroken two-party dialogue answering Jesus	Λέγει	αὐτῷ, Ναὶ Κύριε· σὺ οἶδας ὅτι φιλῶ σε.
+JHN.21.15	25	said	Jesus	named	named Jesus in JHN.21.15; unbroken two-party dialogue with Simon Peter	Λέγει	αὐτῷ, Βόσκε τὰ ἀρνία μου.
+JHN.21.16	1	said	Jesus	named	named Jesus from JHN.21.15; unbroken two-party dialogue with Simon Peter	Λέγει	αὐτῷ πάλιν δεύτερον, Σίμων Ἰωνᾶ, ἀγαπᾷς με; Λέγει
+JHN.21.16	9	said	Simon Peter	named	named Simon Peter from JHN.21.15; unbroken two-party dialogue answering Jesus	Λέγει	αὐτῷ, Ναὶ Κύριε· σὺ οἶδας ὅτι φιλῶ σε.
+JHN.21.16	18	said	Jesus	named	named Jesus from JHN.21.15; unbroken two-party dialogue with Simon Peter	Λέγει	αὐτῷ, Ποίμαινε τὰ πρόβατά μου.
+JHN.21.17	1	said	Jesus	named	named Jesus from JHN.21.15; unbroken two-party dialogue with Simon Peter	Λέγει	αὐτῷ τὸ τρίτον, Σίμων Ἰωνᾶ, φιλεῖς με; Ἐλυπήθη
 JHN.21.17	13	said	Peter	explicit	explicit Peter (in the clause) at JHN.21.17	εἶπεν	αὐτῷ τὸ τρίτον, Φιλεῖς με; Καὶ εἶπεν αὐτῷ,
-JHN.21.17	20	said	Peter	carried	carried Peter (in the clause) at JHN.21.17	εἶπεν	αὐτῷ, Κύριε, σὺ πάντα οἶδας· σὺ γινώσκεις ὅτι
+JHN.21.17	20	said	Peter	named	named Peter in JHN.21.17; unbroken two-party dialogue answering Jesus	εἶπεν	αὐτῷ, Κύριε, σὺ πάντα οἶδας· σὺ γινώσκεις ὅτι
 JHN.21.17	31	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.17	Λέγει	αὐτῷ ὁ Ἰησοῦς, Βόσκε τὰ πρόβατά μου.
 JHN.21.18	3	said	Jesus	named	named Jesus in the clause just before (JHN.21.17); continues his speech. This word has no subject noun.	λέγω	σοι, ὅτε ἦς νεώτερος, ἐζώννυες σεαυτόν, καὶ περιεπάτεις
 JHN.21.19	3	said		not-quotation	not a quotation; this he said, signifying by what death he would glorify God. Refers back; no quotation is introduced.	εἶπε,	σημαίνων ποίῳ θανάτῳ δοξάσει τὸν Θεόν. Καὶ τοῦτο
 JHN.21.19	12	saying		not-quotation	not a quotation; when he had said this. No new quotation is introduced.	εἰπὼν	λέγει αὐτῷ, Ἀκολούθει μοι.
-JHN.21.19	13	said	Jesus	carried	carried Jesus (in the clause) at JHN.21.17	λέγει	αὐτῷ, Ἀκολούθει μοι.
+JHN.21.19	13	said	Jesus	named	named Jesus from JHN.21.17; unbroken narrative chain addressing Peter	λέγει	αὐτῷ, Ἀκολούθει μοι.
 JHN.21.20	24	said	the disciple whom Jesus loved	named	named the disciple whom Jesus loved in the preceding clause of JHN.21.20; relative pronoun ὃς resumes him as subject of ἀνέπεσεν and εἶπε. This word has no subject noun.	εἶπε,	Κύριε, τίς ἐστιν ὁ παραδιδούς σε;
 JHN.21.21	5	said	Peter	explicit	explicit Peter (in the clause) at JHN.21.21	λέγει	τῷ Ἰησοῦ, Κύριε, οὗτος δὲ τί;
 JHN.21.22	1	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.22	Λέγει	αὐτῷ ὁ Ἰησοῦς, Ἐὰν αὐτὸν θέλω μένειν ἕως
 JHN.21.23	17	said	Jesus	explicit	explicit Jesus (in the clause) at JHN.21.23	εἶπεν	αὐτῷ ὁ Ἰησοῦς, ὅτι οὐκ ἀποθνῄσκει· ἀλλ᾿, Ἐὰν
 ACT.1.3	19	saying		not-quotation	not a quotation; speaking the things concerning the kingdom of God. No quotation is introduced.	λέγων	τὰ περὶ τῆς βασιλείας τοῦ Θεοῦ.
 ACT.1.6	7	saying	the apostles	named	named the apostles in ACT.1.2; they were questioning him, saying	λέγοντες,	Κύριε, εἰ ἐν τῷ χρόνῳ τούτῳ ἀποκαθιστάνεις τὴν
-ACT.1.7	1	said	Ioannes	carried	carried Ioannes (in the clause) at ACT.1.5	Εἶπε	δὲ πρὸς αὐτούς, Οὐχ ὑμῶν ἐστι γνῶναι χρόνους
+ACT.1.7	1	said	Jesus	named	named Jesus from ACT.1.1; unbroken two-party dialogue answering the apostles	Εἶπε	δὲ πρὸς αὐτούς, Οὐχ ὑμῶν ἐστι γνῶναι χρόνους
 ACT.1.9	3	saying		not-quotation	not a quotation; having said these things, he was taken up. The words are ACT.1.7 and ACT.1.8. The Father has set the times. He is not the subject of this verb	εἰπών,	βλεπόντων αὐτῶν ἐπήρθη, καὶ νεφέλη ὑπέλαβεν αὐτὸν ἀπὸ
 ACT.1.11	3	said	two men in white clothing	named	named two men in white clothing from ACT.1.10; they said, Men of Galilee. Men of Galilee is the address. This verb has no subject noun	εἶπον,	Ἄνδρες Γαλιλαῖοι, τί ἑστήκατε ἐμβλέποντες εἰς τὸν οὐρανόν;
 ACT.1.15	12	said	Ochlos	explicit	explicit Ochlos (in the clause) at ACT.1.15	εἶπεν	— ἦν τε ὄχλος ὀνομάτων ἐπὶ τὸ αὐτὸ
@@ -10747,7 +10747,7 @@ ACT.2.34	8	said	Lord	explicit	explicit Lord (in the clause) at ACT.2.34	λέγε
 ACT.2.34	10	said	Lord	explicit	explicit Lord (in the clause) at ACT.2.34	αὐτός,Εἶπεν	ὁ Κύριος τῷ Κυρίῳ μου,Κάθου ἐκ δεξιῶν μου,
 ACT.2.37	6	said	Martus	carried	carried Martus (in the clause) at ACT.2.32	εἶπόν	τε πρὸς τὸν Πέτρον καὶ τοὺς λοιποὺς ἀποστόλους,
 ACT.2.38	3	said	Peter	explicit	explicit Peter (in the clause) at ACT.2.38	ἔφη	πρὸς αὐτούς, Μετανοήσατε, καὶ βαπτισθήτω ἕκαστος ὑμῶν ἐπὶ
-ACT.2.40	8	saying	God	carried	carried God (in the clause) at ACT.2.39	λέγων,	Σώθητε ἀπὸ τῆς γενεᾶς τῆς σκολιᾶς ταύτης.
+ACT.2.40	8	saying	Peter	named	named Peter from ACT.2.38; unbroken discourse exhorting the hearers	λέγων,	Σώθητε ἀπὸ τῆς γενεᾶς τῆς σκολιᾶς ταύτης.
 ACT.3.2	21	saying		not-quotation	not a quotation; the gate of the temple called Beautiful. Beautiful is the name	λεγομένην	Ὡραίαν, τοῦ αἰτεῖν ἐλεημοσύνην παρὰ τῶν εἰσπορευομένων εἰς
 ACT.3.4	9	said	Peter	explicit	explicit Peter (before the speech word) at ACT.3.4	εἶπε,	Βλέψον εἰς ἡμᾶς.
 ACT.3.6	1	said	Peter	explicit	explicit Peter (in the clause) at ACT.3.6	Εἶπε	δὲ Πέτρος, Ἀργύριον καὶ χρυσίον οὐχ ὑπάρχει μοι·
@@ -10759,7 +10759,7 @@ ACT.3.24	12	spoke		not-quotation	not a quotation; the verb does not introduce a 
 ACT.3.25	17	saying	God	explicit	explicit God (before the speech word) at ACT.3.25	λέγων	πρὸς Ἀβραάμ, Καὶ τῷ σπέρματί σου ἐνευλογηθήσονται πᾶσαι
 ACT.4.1	1	saying		not-quotation	not a quotation; while they were speaking to the people	Λαλούντων	δὲ αὐτῶν πρὸς τὸν λαόν, ἐπέστησαν αὐτοῖς οἱ
 ACT.4.8	6	said	Peter	explicit	explicit Peter (in the clause) at ACT.4.8	εἶπε	πρὸς αὐτούς, Ἄρχοντες τοῦ λαοῦ καὶ πρεσβύτεροι τοῦ
-ACT.4.16	1	saying	Idiotes	carried	carried Idiotes (in the clause) at ACT.4.13	λέγοντες,	Τί ποιήσομεν τοῖς ἀνθρώποις τούτοις; Ὅτι μὲν γὰρ
+ACT.4.16	1	saying	the council	named	named the council in ACT.4.15 (rulers, elders, scribes, and high priest's assembly from ACT.4.5-6); unbroken 3P participle	λέγοντες,	Τί ποιήσομεν τοῖς ἀνθρώποις τούτοις; Ὅτι μὲν γὰρ
 ACT.4.17	14	saying		not-quotation	not a quotation; that they speak to no one in this name. No quotation is introduced.	λαλεῖν	ἐπὶ τῷ ὀνόματι τούτῳ μηδενὶ ἀνθρώπων.
 ACT.4.19	6	answered	Ioannes	explicit	explicit Ioannes (in the clause) at ACT.4.19	ἀποκριθέντες	πρὸς αὐτοὺς εἶπον, Εἰ δίκαιόν ἐστιν ἐνώπιον τοῦ
 ACT.4.20	10	saying		not-quotation	not a quotation; we cannot but speak. No quotation is introduced.	λαλεῖν.	
@@ -10772,7 +10772,7 @@ ACT.4.32	20	said		not-quotation	not a quotation; no one said that anything was h
 ACT.5.3	1	said	Peter	explicit	explicit Peter (in the clause) at ACT.5.3	Εἶπε	δὲ Πέτρος, Ἀνανία, διὰ τί ἐπλήρωσεν ὁ Σατανᾶς
 ACT.5.8	1	answered	Peter	explicit	explicit Peter (in the clause) at ACT.5.8	Ἀπεκρίθη	δὲ αὐτῇ ὁ Πέτρος, Εἰπέ μοι, εἰ τοσούτου
 ACT.5.8	6	said	Peter	explicit	explicit Peter (in the clause) at ACT.5.8	Εἰπέ	μοι, εἰ τοσούτου τὸ χωρίον ἀπέδοσθε; Ἡ δὲ
-ACT.5.8	15	said	Peter	carried	carried Peter (in the clause) at ACT.5.8	εἶπε,	Ναί, τοσούτου.
+ACT.5.8	15	said	Sapphira	named	named Sapphira from ACT.5.1 (his wife in ACT.5.7); feminine singular article in two-party dialogue with Peter	εἶπε,	Ναί, τοσούτου.
 ACT.5.9	4	said	Peter	explicit	explicit Peter (in the clause) at ACT.5.9	εἶπε	πρὸς αὐτήν, Τί ὅτι συνεφωνήθη ὑμῖν πειράσαι τὸ
 ACT.5.19	15	said	an angel of the Lord	explicit	explicit an angel of the Lord (before the speech word) at ACT.5.19	εἶπε,	
 ACT.5.20	4	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλεῖτε	ἐν τῷ ἱερῷ τῷ λαῷ πάντα τὰ ῥήματα
@@ -10783,7 +10783,7 @@ ACT.5.29	1	answered	Peter	explicit	explicit Peter (in the clause) at ACT.5.29	�
 ACT.5.29	8	said	Apostolos	explicit	explicit Apostolos (in the clause) at ACT.5.29	εἶπον,	Πειθαρχεῖν δεῖ Θεῷ μᾶλλον ἢ ἀνθρώποις.
 ACT.5.35	1	said	Gamaliel	named	named Gamaliel in the clause just before. This word has no subject noun.	Εἶπέ	τε πρὸς αὐτούς, Ἄνδρες Ἰσραηλῖται, προσέχετε ἑαυτοῖς ἐπὶ
 ACT.5.36	8	saying		not-quotation	not a quotation; saying that he was somebody. No words are quoted.	λέγων	εἶναί τινα ἑαυτόν, ᾧ προσεκολλήθη ἀριθμὸς ἀνδρῶν ὡσεὶ
-ACT.5.38	4	said	Galilaios	carried	carried Galilaios (in the clause) at ACT.5.37	λέγω	ὑμῖν, ἀπόστητε ἀπὸ τῶν ἀνθρώπων τούτων, καὶ ἐάσατε
+ACT.5.38	4	said	Gamaliel	named	named Gamaliel from ACT.5.34; unbroken discourse addressing the council	λέγω	ὑμῖν, ἀπόστητε ἀπὸ τῶν ἀνθρώπων τούτων, καὶ ἐάσατε
 ACT.5.40	11	saying		not-quotation	not a quotation; they commanded them not to speak. No quotation is introduced.	λαλεῖν	ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ, καὶ ἀπέλυσαν αὐτούς.
 ACT.6.2	9	said	the twelve	explicit	explicit the twelve (before the speech word) at ACT.6.2	εἶπον,	Οὐκ ἀρεστόν ἐστιν ἡμᾶς, καταλείψαντας τὸν λόγον τοῦ
 ACT.6.9	9	saying		not-quotation	not a quotation; called the synagogue of the Libertines. No speaker is stored.	λεγομένης	Λιβερτίνων, καὶ Κυρηναίων, καὶ Ἀλεξανδρέων, καὶ τῶν ἀπὸ
@@ -10798,7 +10798,7 @@ ACT.7.3	2	said	God	named	named God in the clause just before. This word has no s
 ACT.7.6	1	spoke	God	explicit	explicit God (in the clause) at ACT.7.6	Ἐλάλησε	δὲ οὕτως ὁ Θεός, ὅτι ἔσται τὸ σπέρμα
 ACT.7.7	9	said	God	explicit	explicit God (after the speech word) at ACT.7.7	εἶπεν	ὁ Θεός· καὶ μετὰ ταῦτα ἐξελεύσονται, καὶ λατρεύσουσί
 ACT.7.7	11	said		not-quotation	not a quotation; the word is the name after said. No quotation is introduced.	Θεός·	καὶ μετὰ ταῦτα ἐξελεύσονται, καὶ λατρεύσουσί μοι ἐν
-ACT.7.26	13	saying	God	carried	carried God (in the clause) at ACT.7.25	εἰπών,	Ἄνδρες, ἀδελφοί ἐστε ὑμεῖς· ἵνα τί ἀδικεῖτε ἀλλήλους;
+ACT.7.26	13	saying	Moses	named	named Moses from ACT.7.22; unbroken singular narrative chain urging the two Israelites to peace	εἰπών,	Ἄνδρες, ἀδελφοί ἐστε ὑμεῖς· ἵνα τί ἀδικεῖτε ἀλλήλους;
 ACT.7.27	8	saying	the one who was wronging his neighbor	explicit	explicit the one who was wronging his neighbor (before the speech word) at ACT.7.27	εἰπών,	Τίς σε κατέστησεν ἄρχοντα καὶ δικαστὴν ἐφ᾿ ἡμᾶς;
 ACT.7.33	1	said	Lord	explicit	explicit Lord (in the clause) at ACT.7.33	Εἶπε	δὲ αὐτῷ ὁ Κύριος, Λῦσον τὸ ὑπόδημα τῶν
 ACT.7.35	6	saying	Adelphos	carried	carried Adelphos (in the clause) at ACT.7.26	εἰπόντες,	Τίς σε κατέστησεν ἄρχοντα καὶ δικαστήν; τοῦτον ὁ
@@ -10826,18 +10826,18 @@ ACT.8.26	4	spoke	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.8.26	�
 ACT.8.26	7	saying	Aggelos	named	named Aggelos in this verse; saying continues that speaker. This word has no subject noun	λέγων,	Ἀνάστηθι καὶ πορεύου κατὰ μεσημβρίαν ἐπὶ τὴν ὁδὸν
 ACT.8.29	1	said	the Spirit	explicit	explicit the Spirit (after the speech word) at ACT.8.29	Εἶπε	δὲ τὸ πνεῦμα τῷ Φιλίππῳ, Πρόσελθε καὶ κολλήθητι
 ACT.8.30	12	said	Philippos	explicit	explicit Philippos (in the clause) at ACT.8.30	εἶπεν,	Ἆρά γε γινώσκεις ἃ ἀναγινώσκεις;
-ACT.8.31	3	said	Philippos	carried	carried Philippos (in the clause) at ACT.8.30	εἶπε,	Πῶς γὰρ ἂν δυναίμην, ἐὰν μή τις ὁδηγήσῃ
+ACT.8.31	3	said	the Ethiopian eunuch	named	named an Ethiopian eunuch from ACT.8.27; unbroken two-party dialogue answering Philip	εἶπε,	Πῶς γὰρ ἂν δυναίμην, ἐὰν μή τις ὁδηγήσῃ
 ACT.8.34	1	answered	Eunouchos	explicit	explicit Eunouchos (in the clause) at ACT.8.34	Ἀποκριθεὶς	δὲ ὁ εὐνοῦχος τῷ Φιλίππῳ εἶπε, Δέομαί σου,
 ACT.8.34	7	said	Eunouchos	explicit	explicit Eunouchos (in the clause) at ACT.8.34	εἶπε,	Δέομαί σου, περὶ τίνος ὁ προφήτης λέγει τοῦτο;
 ACT.8.34	14	said	Prophetes	explicit	explicit Prophetes (in the clause) at ACT.8.34	λέγει	τοῦτο; Περὶ ἑαυτοῦ, ἢ περὶ ἑτέρου τινός;
 ACT.8.36	12	said	Eunouchos	explicit	explicit Eunouchos (in the clause) at ACT.8.36	φησιν	ὁ εὐνοῦχος, Ἰδού, ὕδωρ· τί κωλύει με βαπτισθῆναι;
 ACT.8.37	1	said	Philippos	explicit	explicit Philippos (in the clause) at ACT.8.37	Εἶπε	δὲ ὁ Φίλιππος, Εἰ πιστεύεις ἐξ ὅλης τῆς
 ACT.8.37	12	answered	the Ethiopian eunuch	named	Rowley English check 2026-12-10: eunuch answering Philip	Ἀποκριθεὶς	δὲ εἶπε, Πιστεύω τὸν υἱὸν τοῦ Θεοῦ εἶναι
-ACT.8.37	14	said	Philippos	carried	carried Philippos (in the clause) at ACT.8.37	εἶπε,	Πιστεύω τὸν υἱὸν τοῦ Θεοῦ εἶναι τὸν Ἰησοῦν
+ACT.8.37	14	said	the Ethiopian eunuch	named	named the Ethiopian eunuch from ACT.8.27; paired with answered (ACT.8.37 w12) in two-party dialogue with Philip	εἶπε,	Πιστεύω τὸν υἱὸν τοῦ Θεοῦ εἶναι τὸν Ἰησοῦν
 ACT.9.4	8	saying	a voice	explicit	explicit a voice (before the speech word) at ACT.9.4	λέγουσαν	αὐτῷ, Σαούλ, Σαούλ, τί με διώκεις;
-ACT.9.5	1	said	Saulos	carried	carried Saulos (in the clause) at ACT.9.1	Εἶπε	δέ, Τίς εἶ, Κύριε; Ὁ δὲ Κύριος εἶπεν,
+ACT.9.5	1	said	Saul	named	named Saul from ACT.9.1 (addressed in ACT.9.4); unbroken two-party dialogue answering the voice	Εἶπε	δέ, Τίς εἶ, Κύριε; Ὁ δὲ Κύριος εἶπεν,
 ACT.9.5	9	said	Jesus	explicit	explicit Jesus (in the clause) at ACT.9.5	εἶπεν,	Ἐγώ εἰμι Ἰησοῦς ὃν σὺ διώκεις· σκληρόν σοι
-ACT.9.6	5	said	Jesus	carried	carried Jesus (in the clause) at ACT.9.5	εἶπε,	Κύριε, τί με θέλεις ποιῆσαι; Καὶ ὁ Κύριος
+ACT.9.6	5	said	Saul	named	named Saul from ACT.9.1; unbroken two-party dialogue replying to the Lord	εἶπε,	Κύριε, τί με θέλεις ποιῆσαι; Καὶ ὁ Κύριος
 ACT.9.6	23	spoke		not-quotation	not a quotation; it will be told you what you must do. No words of a speech are written on this verb.	λαληθήσεταί	σοι τί σε δεῖ ποιεῖν.
 ACT.9.10	10	said	Ananias	explicit	explicit Ananias (in the clause) at ACT.9.10	εἶπε	πρὸς αὐτὸν ὁ Κύριος ἐν ὁράματι, Ἀνανία. Ὁ
 ACT.9.10	15	said	Lord	explicit	explicit Lord (in the clause) at ACT.9.10	ἐν	ὁράματι, Ἀνανία. Ὁ δὲ εἶπεν, Ἰδοὺ ἐγώ, Κύριε.
@@ -10852,7 +10852,7 @@ ACT.9.34	2	said	Peter	explicit	explicit Peter (in the clause) at ACT.9.34	εἶ�
 ACT.9.36	11	said	Tabitha	explicit	explicit Tabitha (in the clause) at ACT.9.36	λέγεται	Δορκάς· αὕτη ἦν πλήρης ἀγαθῶν ἔργων καὶ ἐλεημοσυνῶν
 ACT.9.40	16	said	Peter	explicit	explicit Peter (before the speech word) at ACT.9.40	εἶπε,	Ταβιθά, ἀνάστηθι. Ἡ δὲ ἤνοιξε τοὺς ὀφθαλμοὺς αὐτῆς·
 ACT.10.3	17	saying	an angel of God	explicit	explicit an angel of God (before the speech word) at ACT.10.3	εἰπόντα	αὐτῷ, Κορνήλιε.
-ACT.10.4	8	said	Ekatontarchos	carried	carried Ekatontarchos (in the clause) at ACT.10.1	εἶπε,	Τί ἐστι, Κύριε; Εἶπε δὲ αὐτῷ, Αἱ προσευχαί
+ACT.10.4	8	said	Cornelius	named	named Cornelius from ACT.10.1 (addressed in ACT.10.3); unbroken two-party dialogue answering the angel of God	εἶπε,	Τί ἐστι, Κύριε; Εἶπε δὲ αὐτῷ, Αἱ προσευχαί
 ACT.10.4	12	said	Proseuche	explicit	explicit Proseuche (in the clause) at ACT.10.4	Εἶπε	δὲ αὐτῷ, Αἱ προσευχαί σου καὶ αἱ ἐλεημοσύναι
 ACT.10.6	13	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλήσει	σοι τί σε δεῖ ποιεῖν.
 ACT.10.7	7	saying		not-quotation	not a quotation; the angel who spoke to Cornelius. No new quotation is introduced.	λαλῶν	τῷ Κορνηλίῳ, φωνήσας δύο τῶν οἰκετῶν αὐτοῦ, καὶ
@@ -10873,23 +10873,23 @@ ACT.10.46	11	answered	Peter	explicit	explicit Peter (in the clause) at ACT.10.46
 ACT.11.3	1	saying	those of the circumcision	named	named those of the circumcision in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες	ὅτι Πρὸς ἄνδρας ἀκροβυστίαν ἔχοντας εἰσῆλθες, καὶ συνέφαγες
 ACT.11.4	8	saying	Peter	explicit	explicit Peter (before the speech word) at ACT.11.4	λέγων,	
 ACT.11.7	4	saying	a voice	explicit	explicit a voice (before the speech word) at ACT.11.7	λεγούσης	μοι, Ἀναστάς, Πέτρε, θῦσον καὶ φάγε.
-ACT.11.8	1	said	Peter	carried	carried Peter (in the clause) at ACT.11.4	Εἶπον	δέ, Μηδαμῶς, Κύριε· ὅτι πᾶν κοινὸν ἢ ἀκάθαρτον
+ACT.11.8	1	said	Peter	named	named Peter from ACT.11.4; 1S verb recounting his two-party dialogue with the voice in ACT.11.7-9	Εἶπον	δέ, Μηδαμῶς, Κύριε· ὅτι πᾶν κοινὸν ἢ ἀκάθαρτον
 ACT.11.9	1	answered	Phone	explicit	explicit Phone (in the clause) at ACT.11.9	Ἀπεκρίθη	δέ μοι φωνὴ ἐκ δευτέρου ἐκ τοῦ οὐρανοῦ,
 ACT.11.12	1	said		not-quotation	not a quotation; the Spirit told me to go with them. The words are an infinitive. No quotation is introduced.	Εἶπε	δέ μοι τὸ πνεῦμα συνελθεῖν αὐτοῖς, μηδὲν διακρινόμενον.
 ACT.11.13	14	saying	the angel	explicit	explicit the angel (before the speech word) at ACT.11.13	εἰπόντα	αὐτῷ, Ἀπόστειλον εἰς Ἰόππην ἄνδρας, καὶ μετάπεμψαι Σίμωνα,
 ACT.11.14	2	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλήσει	ῥήματα πρός σε, ἐν οἷς σωθήσῃ σὺ καὶ
 ACT.11.15	6	saying		not-quotation	not a quotation; as I began to speak. No quotation is introduced.	λαλεῖν,	ἐπέπεσε τὸ πνεῦμα τὸ ἅγιον ἐπ᾿ αὐτούς, ὥσπερ
 ACT.11.16	7	said	Ioannes	explicit	explicit Ioannes (in the clause) at ACT.11.16	ἔλεγεν,	Ἰωάννης μὲν ἐβάπτισεν ὕδατι, ὑμεῖς δὲ βαπτισθήσεσθε ἐν
-ACT.11.18	9	saying	Adelphos	carried	carried Adelphos (in the clause) at ACT.11.12	λέγοντες,	Ἄρα γε καὶ τοῖς ἔθνεσιν ὁ Θεὸς τὴν
+ACT.11.18	9	saying	those of the circumcision	named	named those of the circumcision from ACT.11.2; 3P participle responding after Peter's explanation	λέγοντες,	Ἄρα γε καὶ τοῖς ἔθνεσιν ὁ Θεὸς τὴν
 ACT.11.19	20	saying		not-quotation	not a quotation; speaking the word to no one except Jews. No quotation is introduced.	λαλοῦντες	τὸν λόγον εἰ μὴ μόνον Ἰουδαίοις.
 ACT.11.20	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλουν	πρὸς τοὺς Ἑλληνιστάς, εὐαγγελιζόμενοι τὸν Κύριον Ἰησοῦν.
 ACT.12.7	20	saying	an angel of the Lord	named	named an angel of the Lord in this verse; saying continues that speaker. This word has no subject noun.	λέγων,	Ἀνάστα ἐν τάχει. Καὶ ἐξέπεσον αὐτοῦ αἱ ἁλύσεις
 ACT.12.8	1	said	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.12.8	Εἶπέ	τε ὁ ἄγγελος πρὸς αὐτόν, Περίζωσαι καὶ ὑπόδησαι
 ACT.12.8	17	said	the angel	named	named the angel in this verse. This word has no subject noun.	λέγει	αὐτῷ, Περιβαλοῦ τὸ ἱμάτιόν σου, καὶ ἀκολούθει μοι.
 ACT.12.11	7	said	Lord	explicit	explicit Lord (in the clause) at ACT.12.11	εἶπε,	Νῦν οἶδα ἀληθῶς ὅτι ἐξαπέστειλε Κύριος τὸν ἄγγελον
-ACT.12.15	5	said	Phulakterios	carried	carried Phulakterios (in the clause) at ACT.12.6	εἶπον,	Μαίνῃ. Ἡ δὲ διϊσχυρίζετο οὕτως ἔχειν. Οἱ δ᾿
+ACT.12.15	5	said	many who were gathered praying	named	named many who were gathered together praying from ACT.12.12; 3P verb in two-party dialogue with Rhoda	εἶπον,	Μαίνῃ. Ἡ δὲ διϊσχυρίζετο οὕτως ἔχειν. Οἱ δ᾿
 ACT.12.15	14	said	Aggelos	explicit	explicit Aggelos (in the clause) at ACT.12.15	ἔλεγον,	Ὁ ἄγγελος αὐτοῦ ἐστιν.
-ACT.12.17	17	said	Lord	carried	carried Lord (in the clause) at ACT.12.17	Εἶπε	δέ, Ἀπαγγείλατε Ἰακώβῳ καὶ τοῖς ἀδελφοῖς ταῦτα. Καὶ
+ACT.12.17	17	said	Peter	named	named Peter from ACT.12.16; unbroken narrative chain addressing those in Mary's house	Εἶπε	δέ, Ἀπαγγείλατε Ἰακώβῳ καὶ τοῖς ἀδελφοῖς ταῦτα. Καὶ
 ACT.13.2	8	said	the Holy Spirit	explicit	explicit the Holy Spirit (after the speech word) at ACT.13.2	εἶπε	τὸ πνεῦμα τὸ ἅγιον, Ἀφορίσατε δή μοι τὸν
 ACT.13.10	1	said	Saul, who is also Paul	named	named Saul, who is also Paul in the clause just before. This word has no subject noun.	εἶπεν,	Ὦ πλήρης παντὸς δόλου καὶ πάσης ῥᾳδιουργίας, υἱὲ
 ACT.13.15	15	saying	the rulers of the synagogue	explicit	explicit the rulers of the synagogue (before the speech word) at ACT.13.15	λέγοντες,	Ἄνδρες ἀδελφοί, εἰ ἔστι λόγος ἐν ὑμῖν παρακλήσεως
@@ -10897,7 +10897,7 @@ ACT.13.15	27	said	Paul	explicit	explicit Paul (in the clause) at ACT.13.16	λέ�
 ACT.13.16	8	said	Paul	explicit	explicit Paul (in the clause) at ACT.13.16	εἶπεν,	Ἄνδρες Ἰσραηλῖται, καὶ οἱ φοβούμενοι τὸν Θεόν, ἀκούσατε.
 ACT.13.22	12	said	God	named	named God in the clause just before. This word has no subject noun.	εἶπε	μαρτυρήσας, Εὗρον Δαβὶδ τὸν τοῦ Ἰεσσαί, ἄνδρα κατὰ
 ACT.13.25	8	said	Ioannes	explicit	explicit Ioannes (in the clause) at ACT.13.25	ἔλεγε,	Τίνα με ὑπονοεῖτε εἶναι; Οὐκ εἰμὶ ἐγώ. Ἀλλ᾿
-ACT.13.34	13	said	God	carried	carried God (in the clause) at ACT.13.32	εἴρηκεν	ὅτιΔώσω ὑμῖν τὰ ὅσια Δαβὶδ τὰ πιστά.
+ACT.13.34	13	said	God	named	named God from ACT.13.32 (KJV 13.33); unbroken subject who raised Jesus and spoke Isa 55:3	εἴρηκεν	ὅτιΔώσω ὑμῖν τὰ ὅσια Δαβὶδ τὰ πιστά.
 ACT.13.35	5	said	God	carried	carried God (in the clause) at ACT.13.32	λέγει,Οὐ	δώσεις τὸν ὅσιόν σου ἰδεῖν διαφθοράν·
 ACT.13.40	8	said		not-quotation	not a quotation; that which was spoken in the prophets. No quotation is introduced.	εἰρημένον	ἐν τοῖς προφήταις,
 ACT.13.42	15	spoke		not-quotation	not a quotation; they asked that these words be spoken to them. The words are not quoted on this verb.	λαληθῆναι	αὐτοῖς τὰ ῥήματα ταῦτα.
@@ -10929,8 +10929,8 @@ ACT.16.17	8	saying	a slave girl	named	named a slave girl in this verse; saying c
 ACT.16.18	15	said	Paul	explicit	explicit Paul (in the clause) at ACT.16.18	εἶπε,	Παραγγέλλω σοι ἐν τῷ ὀνόματι Ἰησοῦ Χριστοῦ, ἐξελθεῖν
 ACT.16.20	6	said	her masters	named	named her masters from ACT.16.19; they said, These men trouble our city. These men are inside the speech. This verb has no subject noun	εἶπον,	Οὗτοι οἱ ἄνθρωποι ἐκταράσσουσιν ἡμῶν τὴν πόλιν, Ἰουδαῖοι
 ACT.16.28	7	saying	Paul	explicit	explicit Paul (before the speech word) at ACT.16.28	λέγων,	Μηδὲν πράξῃς σεαυτῷ κακόν· ἅπαντες γάρ ἐσμεν ἐνθάδε.
-ACT.16.30	5	said	Paul	carried	carried Paul (in the clause) at ACT.16.28	ἔφη,	Κύριοι, τί με δεῖ ποιεῖν ἵνα σωθῶ;
-ACT.16.31	3	said	Desmios	carried	carried Desmios (in the clause) at ACT.16.25	εἶπον,	Πίστευσον ἐπὶ τὸν Κύριον Ἰησοῦν Χριστόν, καὶ σωθήσῃ
+ACT.16.30	5	said	the jailer	named	named the jailer from ACT.16.27; unbroken singular narrative chain addressing Paul and Silas	ἔφη,	Κύριοι, τί με δεῖ ποιεῖν ἵνα σωθῶ;
+ACT.16.31	3	said	Paul and Silas	named	named Paul and Silas from ACT.16.29; 3P verb in unbroken two-party dialogue with the jailer	εἶπον,	Πίστευσον ἐπὶ τὸν Κύριον Ἰησοῦν Χριστόν, καὶ σωθήσῃ
 ACT.16.32	2	spoke		not-quotation	not a quotation; he spoke the word. The words are not quoted on this verb.	ἐλάλησαν	αὐτῷ τὸν λόγον τοῦ Κυρίου, καὶ πᾶσι τοῖς
 ACT.16.35	9	saying	the magistrates	explicit	explicit the magistrates (before the speech word) at ACT.16.35	λέγοντες,	Ἀπόλυσον τοὺς ἀνθρώπους ἐκείνους.
 ACT.16.37	4	said	Paul	explicit	explicit Paul (in the clause) at ACT.16.37	ἔφη	πρὸς αὐτούς, Δείραντες ἡμᾶς δημοσίᾳ, ἀκατακρίτους, ἀνθρώπους Ῥωμαίους
@@ -10938,23 +10938,23 @@ ACT.17.7	13	saying		not-quotation	not a quotation; saying that there is another 
 ACT.17.7	14	saying		not-quotation	not a quotation; another. This word does not introduce a quotation.	ἕτερον	εἶναι, Ἰησοῦν.
 ACT.17.18	13	said	some	explicit	explicit some (before the speech word) at ACT.17.18	ἔλεγον,	Τί ἂν θέλοι ὁ σπερμολόγος οὗτος λέγειν; Οἱ
 ACT.17.18	20	saying	Kataggeleus	explicit	explicit Kataggeleus (in the clause) at ACT.17.18	λέγειν;	Οἱ δέ, Ξένων δαιμονίων δοκεῖ καταγγελεὺς εἶναι· ὅτι
-ACT.17.19	9	saying	Adelphos	carried	carried Adelphos (in the clause) at ACT.17.14	λέγοντες,	Δυνάμεθα γνῶναι, τίς ἡ καινὴ αὕτη ἡ ὑπὸ
+ACT.17.19	9	saying	certain Epicurean and Stoic philosophers	named	named certain Epicurean and Stoic philosophers from ACT.17.18; 3P participle bringing Paul to the Areopagus	λέγοντες,	Δυνάμεθα γνῶναι, τίς ἡ καινὴ αὕτη ἡ ὑπὸ
 ACT.17.19	19	saying		not-quotation	not a quotation; the teaching spoken by you. No quotation is introduced.	λαλουμένη	διδαχή;
 ACT.17.21	13	saying		not-quotation	not a quotation; to tell or to hear something new. No quotation is introduced.	λέγειν	τι καὶ ἀκούειν καινότερον.
 ACT.17.22	10	said	Paul	explicit	explicit Paul (before the speech word) at ACT.17.22	ἔφη,	Ἄνδρες Ἀθηναῖοι, κατὰ πάντα ὡς δεισιδαιμονεστέρους ὑμᾶς θεωρῶ.
 ACT.17.28	16	said	some of your own poets	explicit	explicit some of your own poets (before the speech word) at ACT.17.28	εἰρήκασι,Τοῦ	γὰρ καὶ γένος ἐσμέν.
 ACT.17.32	10	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.17.14	εἶπον,	Ἀκουσόμεθά σου πάλιν περὶ τούτου.
-ACT.18.6	9	said	Paul	carried	carried Paul (in the clause) at ACT.18.5	εἶπε	πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν
+ACT.18.6	9	said	Paul	named	named Paul from ACT.18.5; unbroken singular narrative chain addressing the opposing Jews	εἶπε	πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν
 ACT.18.9	1	said	Lord	explicit	explicit Lord (in the clause) at ACT.18.9	Εἶπε	δὲ ὁ Κύριος δι᾿ ὁράματος ἐν νυκτὶ τῷ
 ACT.18.9	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λάλει	καὶ μὴ σιωπήσῃς·
 ACT.18.13	1	saying	the Jews	named	named the Jews in the clause just before; saying continues that speaker. This word has no subject noun.	λέγοντες	ὅτι Παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους
 ACT.18.14	8	said	Gallion	explicit	explicit Gallion (in the clause) at ACT.18.14	εἶπεν	ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν
-ACT.18.21	4	saying	Akulas	carried	carried Akulas (in the clause) at ACT.18.18	εἰπών,	Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι
+ACT.18.21	4	saying	Paul	named	named Paul from ACT.18.18; unbroken singular narrative chain taking leave of the Jews at Ephesus	εἰπών,	Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι
 ACT.18.25	12	spoke		not-quotation	not a quotation; Apollos was speaking and teaching the things about the Lord. The words are not written. He is named in ACT.18.24	ἐλάλει	καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος
 ACT.19.2	1	said	Paul	named	named Paul in the clause just before. This word has no subject noun.	εἶπε	πρὸς αὐτούς, Εἰ πνεῦμα ἅγιον ἐλάβετε πιστεύσαντες; Οἱ
-ACT.19.2	11	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	εἶπον	πρὸς αὐτόν, Ἀλλ᾿ οὐδὲ εἰ πνεῦμα ἅγιόν ἐστιν,
-ACT.19.3	1	said	Akulas	carried	carried Akulas (in the clause) at ACT.18.26	Εἶπέ	τε πρὸς αὐτούς, Εἰς τί οὖν ἐβαπτίσθητε; Οἱ
-ACT.19.3	11	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.18.27	εἶπον,	Εἰς τὸ Ἰωάννου βάπτισμα.
+ACT.19.2	11	said	certain disciples	named	named certain disciples from ACT.19.1; 3P verb in unbroken two-party dialogue with Paul	εἶπον	πρὸς αὐτόν, Ἀλλ᾿ οὐδὲ εἰ πνεῦμα ἅγιόν ἐστιν,
+ACT.19.3	1	said	Paul	named	named Paul from ACT.19.1; unbroken two-party dialogue with the disciples at Ephesus	Εἶπέ	τε πρὸς αὐτούς, Εἰς τί οὖν ἐβαπτίσθητε; Οἱ
+ACT.19.3	11	said	certain disciples	named	named certain disciples from ACT.19.1; 3P verb in unbroken two-party dialogue with Paul	εἶπον,	Εἰς τὸ Ἰωάννου βάπτισμα.
 ACT.19.4	1	said	Paul	explicit	explicit Paul (in the clause) at ACT.19.4	Εἶπε	δὲ Παῦλος, Ἰωάννης μὲν ἐβάπτισε βάπτισμα μετανοίας, τῷ
 ACT.19.4	11	saying	John	named	Rowley English check 2026-12-10: Paul quoting John	λέγων	εἰς τὸν ἐρχόμενον μετ᾿ αὐτὸν ἵνα πιστεύσωσι, τοῦτ᾿
 ACT.19.6	15	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλουν	τε γλώσσαις καὶ προεφήτευον.
@@ -10970,7 +10970,7 @@ ACT.19.32	6	cried	Ekklesia	explicit	explicit Ekklesia (in the clause) at ACT.19.
 ACT.19.34	15	cried	all	named	named all; one voice from all cried for about two hours, Great is Artemis of the Ephesians, in ACT.19.34. This word has no subject noun.	κραζόντων,	Μεγάλη ἡ Ἄρτεμις Ἐφεσίων.
 ACT.19.35	7	said	the city clerk	explicit	explicit the city clerk (before the speech word) at ACT.19.35; he says, Men of Ephesus, what man is there who does not know. A man is inside the speech. Men of Ephesus is the address	φησίν,	Ἄνδρες Ἐφέσιοι, τίς γάρ ἐστιν ἄνθρωπος ὃς οὐ
 ACT.20.10	9	said	Paul	explicit	explicit Paul (in the clause) at ACT.20.10	εἶπε,	Μὴ θορυβεῖσθε· ἡ γὰρ ψυχὴ αὐτοῦ ἐν αὐτῷ
-ACT.20.18	6	said	Paul	carried	carried Paul (in the clause) at ACT.20.16	εἶπεν	αὐτοῖς, Ὑμεῖς ἐπίστασθε, ἀπὸ πρώτης ἡμέρας ἀφ᾿ ἧς
+ACT.20.18	6	said	Paul	named	named Paul from ACT.20.16; unbroken singular narrative chain addressing the Ephesian elders	εἶπεν	αὐτοῖς, Ὑμεῖς ἐπίστασθε, ἀπὸ πρώτης ἡμέρας ἀφ᾿ ἧς
 ACT.20.23	10	saying	the Holy Spirit	explicit	explicit the Holy Spirit (before the speech word) at ACT.20.23	λέγον	ὅτι δεσμά με καὶ θλίψεις μένουσιν.
 ACT.20.30	7	saying		not-quotation	not a quotation; men will rise up speaking perverse things. The things are not written as their words	λαλοῦντες	διεστραμμένα, τοῦ ἀποσπᾷν τοὺς μαθητὰς ὀπίσω αὐτῶν.
 ACT.20.35	20	said	the Lord Jesus	named	named the Lord Jesus in this verse. This word has no subject noun.	εἶπε,	Μακάριόν ἐστι διδόναι μᾶλλον ἢ λαμβάνειν.
@@ -11012,7 +11012,7 @@ ACT.22.25	7	said	Paul	explicit	explicit Paul (after the speech word) at ACT.22.2
 ACT.22.26	9	saying	the centurion	explicit	explicit the centurion (before the speech word) at ACT.22.26	λέγων,	Ὅρα τί μέλλεις ποιεῖν· ὁ γὰρ ἄνθρωπος οὗτος
 ACT.22.27	5	said	Romaios	explicit	explicit Romaios (in the clause) at ACT.22.27	εἶπεν	αὐτῷ, Λέγε μοι, εἰ σὺ Ῥωμαῖος εἶ; Ὁ
 ACT.22.27	7	said	Romaios	explicit	explicit Romaios (in the clause) at ACT.22.27	Λέγε	μοι, εἰ σὺ Ῥωμαῖος εἶ; Ὁ δὲ ἔφη,
-ACT.22.27	15	said	Romaios	carried	carried Romaios (in the clause) at ACT.22.27	ἔφη,	Ναί.
+ACT.22.27	15	said	Paul	named	named Paul from ACT.22.25; unbroken two-party dialogue answering the chief captain	ἔφη,	Ναί.
 ACT.22.28	1	answered	Chiliarchos	explicit	explicit Chiliarchos (in the clause) at ACT.22.28	Ἀπεκρίθη	τε ὁ χιλίαρχος, Ἐγὼ πολλοῦ κεφαλαίου τὴν πολιτείαν
 ACT.22.28	15	said	Paul	explicit	explicit Paul (in the clause) at ACT.22.28	ἔφη,	Ἐγὼ δὲ καὶ γεγέννημαι.
 ACT.23.1	7	said	Paul	explicit	explicit Paul (in the clause) at ACT.23.1	εἶπεν,	Ἄνδρες ἀδελφοί, ἐγὼ πάσῃ συνειδήσει ἀγαθῇ πεπολίτευμαι τῷ
@@ -11060,7 +11060,7 @@ ACT.26.1	6	said	Agrippa	explicit	explicit Agrippa (before the speech word) at AC
 ACT.26.1	11	saying	Paul	explicit	explicit Paul (in the clause) at ACT.26.1	λέγειν.	Τότε ὁ Παῦλος ἀπελογεῖτο, ἐκτείνας τὴν χεῖρα,
 ACT.26.14	10	saying		not-quotation	not a quotation; a voice speaking to me. The quotation is on the next saying.	λαλοῦσαν	πρός με καὶ λέγουσαν τῇ Ἑβραΐδι διαλέκτῳ, Σαούλ,
 ACT.26.14	14	saying	a voice	explicit	explicit a voice (before the speech word) at ACT.26.14	λέγουσαν	τῇ Ἑβραΐδι διαλέκτῳ, Σαούλ, Σαούλ, τί με διώκεις;
-ACT.26.15	3	said	God	carried	carried God (in the clause) at ACT.26.8	εἶπον,	Τίς εἶ, Κύριε; Ὁ δὲ εἶπεν, Ἐγώ εἰμι
+ACT.26.15	3	said	Paul	named	named Paul from ACT.26.1; 1S verb recounting his two-party dialogue with the voice in ACT.26.14-15	εἶπον,	Τίς εἶ, Κύριε; Ὁ δὲ εἶπεν, Ἐγώ εἰμι
 ACT.26.15	9	said	Jesus	explicit	explicit Jesus (in the clause) at ACT.26.15	εἶπεν,	Ἐγώ εἰμι Ἰησοῦς ὃν σὺ διώκεις.
 ACT.26.22	20	saying		not-quotation	not a quotation; saying nothing beyond what the prophets spoke. No quotation is introduced.	λέγων	ὧν τε οἱ προφῆται ἐλάλησαν μελλόντων γίνεσθαι καὶ
 ACT.26.22	25	spoke	Moses	explicit	explicit Moses (in the clause) at ACT.26.22	ἐλάλησαν	μελλόντων γίνεσθαι καὶ Μωσῆς,
@@ -11084,7 +11084,7 @@ ACT.27.35	1	saying		not-quotation	not a quotation; when he had said these things
 ACT.28.4	13	said	Phoneus	explicit	explicit Phoneus (in the clause) at ACT.28.4	ἔλεγον	πρὸς ἀλλήλους, Πάντως φονεύς ἐστιν ὁ ἄνθρωπος οὗτος,
 ACT.28.6	24	said		not-quotation	not a quotation; they said that he was a god. The words are an infinitive. No quotation is introduced.	ἔλεγον	θεὸν αὐτὸν εἶναι.
 ACT.28.17	17	said	Paul	named	named Paul in this verse. This word has no subject noun.	ἔλεγε	πρὸς αὐτούς, Ἄνδρες ἀδελφοί, ἐγὼ οὐδὲν ἐναντίον ποιήσας
-ACT.28.21	5	said	Adelphos	carried	carried Adelphos (in the clause) at ACT.28.15	εἶπον,	Ἡμεῖς οὔτε γράμματα περὶ σοῦ ἐδεξάμεθα ἀπὸ τῆς
+ACT.28.21	5	said	the leaders of the Jews	named	named the leaders of the Jews from ACT.28.17; 3P verb in unbroken two-party dialogue with Paul	εἶπον,	Ἡμεῖς οὔτε γράμματα περὶ σοῦ ἐδεξάμεθα ἀπὸ τῆς
 ACT.28.21	22	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	ἐλάλησέ	τι περὶ σοῦ πονηρόν.
 ACT.28.24	6	saying		not-quotation	not a quotation; the things spoken. No quotation is introduced.	λεγομένοις,	οἱ δὲ ἠπίστουν.
 ACT.28.25	7	saying	Paul	explicit	explicit Paul (in the clause) at ACT.28.25	εἰπόντος	τοῦ Παύλου ῥῆμα ἕν, ὅτι Καλῶς τὸ πνεῦμα
