@@ -70,6 +70,10 @@ const FLApp = (() => {
       window.location.replace("/foundations/what-does-the-bible-say-about-time.html" + search + hash);
       return;
     }
+    if (lower.indexOf("words") !== -1) {
+      window.location.replace("/foundations/what-does-the-bible-say-about-words.html" + search + hash);
+      return;
+    }
     if (path !== lower) {
       window.location.replace(lower + search + hash);
     }
@@ -401,6 +405,10 @@ const FLApp = (() => {
       shortUrl = "https://mt-sin.ai/fl/time";
       title = "Book 6: What Does the Bible Say About Time? (Work, Play & Eternity)";
       desc = "4 Parts, 11 Chapters, 11 Study Checks & the 10-Point Weekly Time & Household Rhythm Audit — covering God's Eternity, Redeeming Today, Work, Rest & Play, and Our Eternal Future. 100% free to read, print & share.";
+    } else if (path.indexOf("words") !== -1) {
+      shortUrl = "https://mt-sin.ai/fl/words";
+      title = "Book 7: What Does the Bible Say About Words, Truth & Media? (The Tongue, Discernment & the Digital Age)";
+      desc = "3 Parts, 9 Chapters, 9 Study Checks & the 10-Point Household Words, Truth & Media Audit — covering taming the tongue, rejecting gossip and propaganda, guarding screens, AI discernment, and proclaiming the Gospel. 100% free to read, print & share.";
     }
 
     if (triggerEl) {

@@ -76,6 +76,13 @@ TIME_CANONICAL_PATH = BASE_DIR / TIME_CANONICAL_SLUG
 TIME_RAW_MD_PATH = BASE_DIR / "raw" / "time_manuscript.md"
 TIME_JSON_OUT_PATH = BASE_DIR / "data" / "time.json"
 
+# Book 7: What Does the Bible Say About Words, Truth & Media?
+WORDS_CANONICAL_SLUG = "what-does-the-bible-say-about-words.html"
+WORDS_CANONICAL_URL = f"https://mt-sin.ai/foundations/{WORDS_CANONICAL_SLUG}"
+WORDS_CANONICAL_PATH = BASE_DIR / WORDS_CANONICAL_SLUG
+WORDS_RAW_MD_PATH = BASE_DIR / "raw" / "words_manuscript.md"
+WORDS_JSON_OUT_PATH = BASE_DIR / "data" / "words.json"
+
 # Redirect & Server Config Paths
 REDIRECT_365DBR_PATH = MONOREPO_APPS_DIR / "365DBR" / "What_We_Know.html"
 HTACCESS_PATH = BASE_DIR / ".htaccess"
@@ -898,6 +905,8 @@ FL_BOOK_REGISTRY = [
     {
         "num": 1,
         "key": "god",
+        "status": "published",
+        "fl_short_slug": "god",
         "json_path": GOD_JSON_OUT_PATH,
         "canonical_slug": GOD_CANONICAL_SLUG,
         "canonical_url": GOD_CANONICAL_URL,
@@ -910,10 +919,14 @@ FL_BOOK_REGISTRY = [
         "active_full": "📖 Book 1: What We Know About God",
         "active_short": "📖 #1: God",
         "router_label": "1: What Does the Bible Say About God? (What We Know About God — Foundational Facts, Biblically Backed)",
+        "htaccess_comment": "# 2. Case-Insensitive [NC] 301 Redirects for Book 1 (What Does the Bible Say About God?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-god|what-we-know-about-god|what-we-know|what_we_know|what_do_we_know|god",
     },
     {
         "num": 2,
         "key": "edu",
+        "status": "published",
+        "fl_short_slug": "edu",
         "json_path": JSON_OUT_PATH,
         "canonical_slug": EDU_CANONICAL_SLUG,
         "canonical_url": EDU_CANONICAL_URL,
@@ -926,10 +939,14 @@ FL_BOOK_REGISTRY = [
         "active_full": "📖 Book 2: What Does the Bible Say About Education?",
         "active_short": "📖 #2: Education",
         "router_label": "2: What Does the Bible Say About Education? (Foundational Truths for Parents &amp; Students)",
+        "htaccess_comment": "# 3. Case-Insensitive [NC] 301 Redirects for Book 2 (What Does the Bible Say About Education?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-education|biblical-education|education",
     },
     {
         "num": 3,
         "key": "gov",
+        "status": "published",
+        "fl_short_slug": "gov",
         "json_path": GOV_JSON_OUT_PATH,
         "canonical_slug": GOV_CANONICAL_SLUG,
         "canonical_url": GOV_CANONICAL_URL,
@@ -942,10 +959,14 @@ FL_BOOK_REGISTRY = [
         "active_full": "📖 Book 3: What Does the Bible Say About Government?",
         "active_short": "📖 #3: Government",
         "router_label": "3: What Does the Bible Say About Government? (Law, Liberty &amp; God's Word)",
+        "htaccess_comment": "# 3B. Case-Insensitive [NC] 301 Redirects for Book 3 (What Does the Bible Say About Government?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-government|biblical-government|government|gov",
     },
     {
         "num": 4,
         "key": "love",
+        "status": "published",
+        "fl_short_slug": "love",
         "json_path": LOVE_JSON_OUT_PATH,
         "canonical_slug": LOVE_CANONICAL_SLUG,
         "canonical_url": LOVE_CANONICAL_URL,
@@ -958,10 +979,14 @@ FL_BOOK_REGISTRY = [
         "active_full": "📖 Book 4: What Does the Bible Say About Love?",
         "active_short": "📖 #4: Love",
         "router_label": "4: What Does the Bible Say About Love? (Foundational Truths on True Devotion, Relationships &amp; Testing Counterfeits)",
+        "htaccess_comment": "# 3C. Case-Insensitive [NC] 301 Redirects for Book 4 (What Does the Bible Say About Love?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-love|biblical-love|love",
     },
     {
         "num": 5,
         "key": "church",
+        "status": "published",
+        "fl_short_slug": "church",
         "json_path": CHURCH_JSON_OUT_PATH,
         "canonical_slug": CHURCH_CANONICAL_SLUG,
         "canonical_url": CHURCH_CANONICAL_URL,
@@ -974,10 +999,14 @@ FL_BOOK_REGISTRY = [
         "active_full": "📖 Book 5: What Does the Bible Say About the Church?",
         "active_short": "📖 #5: Church",
         "router_label": "5: What Does the Bible Say About the Church? (Foundational Facts, Biblically Backed)",
+        "htaccess_comment": "# 3D. Case-Insensitive [NC] 301 Redirects for Book 5 (What Does the Bible Say About the Church?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-the-church|biblical-church|the-church|church",
     },
     {
         "num": 6,
         "key": "time",
+        "status": "published",
+        "fl_short_slug": "time",
         "json_path": TIME_JSON_OUT_PATH,
         "canonical_slug": TIME_CANONICAL_SLUG,
         "canonical_url": TIME_CANONICAL_URL,
@@ -990,6 +1019,28 @@ FL_BOOK_REGISTRY = [
         "active_full": "📖 Book 6: What Does the Bible Say About Time?",
         "active_short": "📖 #6: Time",
         "router_label": "6: What Does the Bible Say About Time? (Work, Play &amp; Eternity)",
+        "htaccess_comment": "# 3E. Case-Insensitive [NC] 301 Redirects for Book 6 (What Does the Bible Say About Time?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-time|biblical-time|time",
+    },
+    {
+        "num": 7,
+        "key": "words",
+        "status": "preview",
+        "fl_short_slug": "words",
+        "json_path": WORDS_JSON_OUT_PATH,
+        "canonical_slug": WORDS_CANONICAL_SLUG,
+        "canonical_url": WORDS_CANONICAL_URL,
+        "canonical_path": WORDS_CANONICAL_PATH,
+        "css_asset": "/foundations/fl-words.css",
+        "sibling_full": "7: Words & Media ↗",
+        "sibling_short": "7: Words ↗",
+        "hub_full": "📖 7: Words & Media ↗",
+        "hub_short": "📖 7: Words ↗",
+        "active_full": "📖 Book 7: What Does the Bible Say About Words, Truth & Media?",
+        "active_short": "📖 #7: Words",
+        "router_label": "7: What Does the Bible Say About Words, Truth &amp; Media? (The Tongue, Discernment &amp; the Digital Age)",
+        "htaccess_comment": "# 3F. Case-Insensitive [NC] 301 Redirects for Book 7 (What Does the Bible Say About Words, Truth & Media?)",
+        "htaccess_aliases": "what-does-the-bible-say-about-words-truth-and-media|what-does-the-bible-say-about-words|biblical-words|words-truth-media|words",
     },
 ]
 
@@ -1000,9 +1051,93 @@ def normalize_book_status(raw_status) -> str:
     return "published"
 
 
-def preserve_book_json_fields(json_path: Path, doc_data: dict) -> dict:
-    """Preserves `status` (defaulting missing to 'published') and `reader_challenges` (defaulting to []) across builds."""
-    status_val = normalize_book_status(doc_data.get("status"))
+def resolve_book_entry(identifier: str) -> dict:
+    """Resolves a book key or alias (e.g. 'bk-7', '7', 'words', 'edu', 'education') to its FL_BOOK_REGISTRY entry."""
+    norm = identifier.strip().lower()
+    aliases = {
+        "education": "edu",
+        "government": "gov",
+        "the-church": "church",
+        "words-truth-media": "words",
+    }
+    norm = aliases.get(norm, norm)
+    m_bk = re.fullmatch(r"(?:bk-?)?(\d+)", norm)
+    if m_bk:
+        target_num = int(m_bk.group(1))
+        for bk in FL_BOOK_REGISTRY:
+            if bk["num"] == target_num:
+                return bk
+    for bk in FL_BOOK_REGISTRY:
+        if bk["key"] == norm or bk.get("fl_short_slug") == norm:
+            return bk
+    valid = ", ".join(f"bk-{bk['num']}/{bk['key']}" for bk in FL_BOOK_REGISTRY)
+    raise ValueError(f"Unknown book identifier {identifier!r}. Valid options: {valid}")
+
+
+def update_registry_status_in_source(
+    script_path: Path, book_key: str, new_status: str, dry_run: bool = False
+) -> bool:
+    """Atomically updates the single `"status"` field for `book_key` inside `FL_BOOK_REGISTRY` in `build_fl.py`."""
+    import ast
+
+    norm_status = normalize_book_status(new_status)
+    src = script_path.read_text(encoding="utf-8")
+
+    reg_start = src.find("FL_BOOK_REGISTRY = [")
+    reg_end = src.find("\n]\n", reg_start)
+    if reg_start == -1 or reg_end == -1:
+        raise RuntimeError("Could not locate FL_BOOK_REGISTRY block in build_fl.py")
+    reg_end += len("\n]\n")
+
+    reg_block = src[reg_start:reg_end]
+    pattern = re.compile(
+        rf'("key":\s*"{re.escape(book_key)}",\s*\n\s*"status":\s*")((?:preview|published))(")'
+    )
+    m = pattern.search(reg_block)
+    if not m:
+        raise RuntimeError(f"Could not locate status field for key {book_key!r} inside FL_BOOK_REGISTRY")
+
+    old_status = m.group(2)
+    new_reg_block = pattern.sub(rf"\g<1>{norm_status}\g<3>", reg_block, count=1)
+    new_src = src[:reg_start] + new_reg_block + src[reg_end:]
+
+    # Validate Python syntax before writing back to build_fl.py
+    ast.parse(new_src)
+
+    # Always update in-memory registry so the immediate rebuild uses the new status
+    for bk in FL_BOOK_REGISTRY:
+        if bk["key"] == book_key:
+            bk["status"] = norm_status
+
+    if old_status == norm_status:
+        print(f" [UNCHANGED] FL_BOOK_REGISTRY[{book_key!r}].status is already {norm_status!r}")
+        return False
+    if dry_run:
+        print(f" [DRY-RUN: WOULD UPDATE] FL_BOOK_REGISTRY[{book_key!r}].status: {old_status!r} -> {norm_status!r}")
+        return True
+    script_path.write_text(new_src, encoding="utf-8")
+    print(f" [UPDATED]   FL_BOOK_REGISTRY[{book_key!r}].status: {old_status!r} -> {norm_status!r} ({script_path})")
+    return True
+
+
+def get_registry_status_for_json_path(json_path: Path, fallback: str = "published") -> str:
+    """Returns the authoritative status from FL_BOOK_REGISTRY for a given book JSON path."""
+    resolved = json_path.resolve()
+    for bk in FL_BOOK_REGISTRY:
+        if bk["json_path"].resolve() == resolved:
+            return normalize_book_status(bk.get("status", fallback))
+    return normalize_book_status(fallback)
+
+
+def preserve_book_json_fields(
+    json_path: Path, doc_data: dict, status_override: str | None = None
+) -> dict:
+    """Inherits `status` directly from FL_BOOK_REGISTRY (single source of truth) and preserves `reader_challenges` across builds."""
+    status_val = (
+        normalize_book_status(status_override)
+        if status_override is not None
+        else get_registry_status_for_json_path(json_path, doc_data.get("status", "published"))
+    )
     challenges_val = doc_data.get("reader_challenges")
     if not isinstance(challenges_val, list):
         challenges_val = []
@@ -1010,8 +1145,6 @@ def preserve_book_json_fields(json_path: Path, doc_data: dict) -> dict:
     if json_path.exists():
         try:
             existing = json.loads(json_path.read_text(encoding="utf-8"))
-            if "status" in existing:
-                status_val = normalize_book_status(existing.get("status"))
             if isinstance(existing.get("reader_challenges"), list):
                 challenges_val = existing["reader_challenges"]
         except Exception:
@@ -1034,18 +1167,11 @@ def preserve_book_json_fields(json_path: Path, doc_data: dict) -> dict:
 
 
 def load_book_statuses(overrides: dict | None = None) -> dict:
-    """Reads `status` for all 5 books from `data/*.json` (defaulting missing to 'published')."""
-    statuses = {}
-    for bk in FL_BOOK_REGISTRY:
-        st = "published"
-        jp = bk["json_path"]
-        if jp.exists():
-            try:
-                raw_json = json.loads(jp.read_text(encoding="utf-8"))
-                st = normalize_book_status(raw_json.get("status"))
-            except Exception:
-                st = "published"
-        statuses[bk["key"]] = st
+    """Returns authoritative `status` for every book directly from FL_BOOK_REGISTRY."""
+    statuses = {
+        bk["key"]: normalize_book_status(bk.get("status", "published"))
+        for bk in FL_BOOK_REGISTRY
+    }
     if overrides:
         for k, v in overrides.items():
             statuses[k] = normalize_book_status(v)
@@ -1077,6 +1203,36 @@ def render_preview_robots_meta(doc_data: dict) -> str:
     if normalize_book_status(doc_data.get("status")) == "preview":
         return '\n  <meta name="robots" content="noindex, nofollow" />'
     return ""
+
+
+def render_book_seo_head_tags(
+    doc_data: dict,
+    canonical_url: str,
+    og_title: str,
+    og_desc: str,
+    og_type: str = "book",
+    extra_tags: list[str] | None = None,
+) -> str:
+    """In 'preview' mode injects noindex/nofollow and omits canonical/crawler tags; in 'published' restores full SEO tags."""
+    if normalize_book_status(doc_data.get("status")) == "preview":
+        return '  <meta name="robots" content="noindex, nofollow" />'
+    lines = [
+        f'  <link rel="canonical" href="{canonical_url}" />',
+        f'  <meta property="og:title" content="{og_title}" />',
+        f'  <meta property="og:description" content="{og_desc}" />',
+        f'  <meta property="og:url" content="{canonical_url}" />',
+        f'  <meta property="og:type" content="{og_type}" />',
+    ]
+    if extra_tags:
+        lines.extend(extra_tags)
+    return "\n".join(lines)
+
+
+def render_book_jsonld_tag(doc_data: dict, schema_ld: dict) -> str:
+    """Emits structured JSON-LD crawler data only when the book is 'published'."""
+    if normalize_book_status(doc_data.get("status")) == "preview":
+        return ""
+    return f'\n  <script type="application/ld+json">\n{json.dumps(schema_ld, indent=2)}\n  </script>'
 
 
 def render_preview_banner_html(doc_data: dict) -> str:
@@ -1374,19 +1530,12 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Education?: Foundational Truths for Parents &amp; Students | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Education?: Foundational Truths for Parents and Students Survival Guide by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Ken Ham, Patricia Engler, and Answers in Genesis." />
-  <link rel="canonical" href="{EDU_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
-  <meta property="og:title" content="What Does the Bible Say About Education?: Foundational Truths for Parents &amp; Students" />
-  <meta property="og:description" content="A Sola Scriptura survival guide for parents and students by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Ken Ham, Patricia Engler, and Answers in Genesis." />
-  <meta property="og:url" content="{EDU_CANONICAL_URL}" />
-  <meta property="og:type" content="book" />
+{render_book_seo_head_tags(doc_data, EDU_CANONICAL_URL, "What Does the Bible Say About Education?: Foundational Truths for Parents &amp; Students", "A Sola Scriptura survival guide for parents and students by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Ken Ham, Patricia Engler, and Answers in Genesis.")}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
-  <link rel="stylesheet" href="/foundations/fl-education.css" />
-  <script type="application/ld+json">
-{json.dumps(schema_ld, indent=2)}
-  </script>
+  <link rel="stylesheet" href="/foundations/fl-education.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="edu" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
 
@@ -1859,13 +2008,8 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What Does the Bible Say About God? — Foundational Facts, Biblically Backed | Foundations Library</title>
-  <link rel="canonical" href="{GOD_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
   <meta name="description" content="A 40-point, 8-day foundational framework of Biblical truth and observational science, cross-referenced directly to the Legacy Standard Bible (LSB), KJV, and Original Hebrew/Greek.">
-  <meta property="og:title" content="What We Know About God — Sola Scriptura Foundations" />
-  <meta property="og:description" content="40 foundational truths of God, Creation, Mankind, and Salvation anchored directly in Scripture (LSB) with 8 Daily Personal &amp; Family Reviews." />
-  <meta property="og:url" content="{GOD_CANONICAL_URL}" />
-  <meta property="og:type" content="article" />
-  <meta name="twitter:card" content="summary" />
+{render_book_seo_head_tags(doc_data, GOD_CANONICAL_URL, "What We Know About God — Sola Scriptura Foundations", "40 foundational truths of God, Creation, Mankind, and Salvation anchored directly in Scripture (LSB) with 8 Daily Personal &amp; Family Reviews.", og_type="article", extra_tags=['  <meta name="twitter:card" content="summary" />'])}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
@@ -2422,19 +2566,12 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Government?: Law, Liberty &amp; God's Word — Foundational Facts on Law, Order, Politics, and Our Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC), attributing Nick Freitas, Ken Ham, Patricia Engler, Answers in Genesis, and Hillsdale College." />
-  <link rel="canonical" href="{GOV_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
-  <meta property="og:title" content="What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic" />
-  <meta property="og:description" content="A 4-Part, 14-Chapter Sola Scriptura guide on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC)." />
-  <meta property="og:url" content="{GOV_CANONICAL_URL}" />
-  <meta property="og:type" content="book" />
+{render_book_seo_head_tags(doc_data, GOV_CANONICAL_URL, "What Does the Bible Say About Government?: Law, Order, Politics &amp; Our Constitutional Republic", "A 4-Part, 14-Chapter Sola Scriptura guide on Civil Authority, the Three Jurisdictions, True Law, and America's Constitutional Republic by Rowley and Patty Shaw (Mt. Sinai LLC).")}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
-  <link rel="stylesheet" href="/foundations/fl-government.css" />
-  <script type="application/ld+json">
-{json.dumps(schema_ld, indent=2)}
-  </script>
+  <link rel="stylesheet" href="/foundations/fl-government.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="gov" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
 
@@ -2993,19 +3130,12 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Love?: True Devotion, Relationships &amp; Testing Counterfeits | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Love?: Foundational Truths on True Devotion, Relationships, and Testing Counterfeits by Rowley and Patty Shaw (Mt. Sinai LLC), with 12 Personal &amp; Family Heart Checks and the 1 Corinthians 13 Love Audit." />
-  <link rel="canonical" href="{LOVE_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
-  <meta property="og:title" content="What Does the Bible Say About Love?: True Devotion, Relationships &amp; Testing Counterfeits" />
-  <meta property="og:description" content="A 4-Part, 12-Chapter Sola Scriptura guide on Agape, Truth vs. Flattery, the Cross, Self-Denial, Courtship, Covenant Marriage, Family Mercy, and the 1 Corinthians 13 Love Audit." />
-  <meta property="og:url" content="{LOVE_CANONICAL_URL}" />
-  <meta property="og:type" content="book" />
+{render_book_seo_head_tags(doc_data, LOVE_CANONICAL_URL, "What Does the Bible Say About Love?: True Devotion, Relationships &amp; Testing Counterfeits", "A 4-Part, 12-Chapter Sola Scriptura guide on Agape, Truth vs. Flattery, the Cross, Self-Denial, Courtship, Covenant Marriage, Family Mercy, and the 1 Corinthians 13 Love Audit.")}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
-  <link rel="stylesheet" href="/foundations/fl-love.css" />
-  <script type="application/ld+json">
-{json.dumps(schema_ld, indent=2)}
-  </script>
+  <link rel="stylesheet" href="/foundations/fl-love.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="love" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
 
@@ -3568,19 +3698,12 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed by Rowley and Patty Shaw (Mt. Sinai LLC), with 11 Study Checks and the 10-Point Biblical Church Health Audit." />
-  <link rel="canonical" href="{CHURCH_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
-  <meta property="og:title" content="What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed" />
-  <meta property="og:description" content="A 4-Part, 11-Chapter Sola Scriptura guide on Christ's Called-Out Assembly, the Torn Temple Curtain, Elders &amp; Deacons, Baptism &amp; the Lord's Supper, Reverent Worship, Exposing Cults, and the 10-Point Church Health Audit." />
-  <meta property="og:url" content="{CHURCH_CANONICAL_URL}" />
-  <meta property="og:type" content="book" />
+{render_book_seo_head_tags(doc_data, CHURCH_CANONICAL_URL, "What Does the Bible Say About the Church?: Foundational Facts, Biblically Backed", "A 4-Part, 11-Chapter Sola Scriptura guide on Christ's Called-Out Assembly, the Torn Temple Curtain, Elders &amp; Deacons, Baptism &amp; the Lord's Supper, Reverent Worship, Exposing Cults, and the 10-Point Church Health Audit.")}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
-  <link rel="stylesheet" href="/foundations/fl-church.css" />
-  <script type="application/ld+json">
-{json.dumps(schema_ld, indent=2)}
-  </script>
+  <link rel="stylesheet" href="/foundations/fl-church.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="church" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
 
@@ -4135,19 +4258,12 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Does the Bible Say About Time?: Work, Play &amp; Eternity | Foundations Library</title>
   <meta name="description" content="What Does the Bible Say About Time?: Work, Play &amp; Eternity by Rowley and Patty Shaw (Mt. Sinai LLC), with 11 Study Checks and the 10-Point Weekly Time &amp; Household Rhythm Audit." />
-  <link rel="canonical" href="{TIME_CANONICAL_URL}" />{render_preview_robots_meta(doc_data)}
-  <meta property="og:title" content="What Does the Bible Say About Time?: Work, Play &amp; Eternity" />
-  <meta property="og:description" content="A 4-Part, 11-Chapter Sola Scriptura guide on God's Eternity, Literal Creation Days, Redeeming Present Opportunities, Diligent Work, Rest &amp; Wholesome Play, and the 10-Point Weekly Time &amp; Household Rhythm Audit." />
-  <meta property="og:url" content="{TIME_CANONICAL_URL}" />
-  <meta property="og:type" content="book" />
+{render_book_seo_head_tags(doc_data, TIME_CANONICAL_URL, "What Does the Bible Say About Time?: Work, Play &amp; Eternity", "A 4-Part, 11-Chapter Sola Scriptura guide on God's Eternity, Literal Creation Days, Redeeming Present Opportunities, Diligent Work, Rest &amp; Wholesome Play, and the 10-Point Weekly Time &amp; Household Rhythm Audit.")}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
-  <link rel="stylesheet" href="/foundations/fl-time.css" />
-  <script type="application/ld+json">
-{json.dumps(schema_ld, indent=2)}
-  </script>
+  <link rel="stylesheet" href="/foundations/fl-time.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="time" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
 
@@ -4261,6 +4377,600 @@ def sync_book6_time_html(dry_run: bool = False, book_statuses: dict | None = Non
 
 
 # ==============================================================================
+# 7F. BOOK 7 COMPILER (WHAT DOES THE BIBLE SAY ABOUT WORDS, TRUTH & MEDIA?)
+# ==============================================================================
+def parse_words_manuscript_to_json(raw_md: str) -> dict:
+    from datetime import UTC as _tz
+    cleaned = raw_md.lstrip("\ufeff").replace("\r\n", "\n").replace("\u00a0", " ")
+    lines = cleaned.split("\n")
+
+    doc_data = {
+        "schema_version": "1.2.0",
+        "status": "published",
+        "app": {
+            "name": "Foundations Library",
+            "abbr": "FL",
+            "slug": "foundations",
+            "storage_prefix": "fl_words_",
+            "base_url": "https://mt-sin.ai/foundations/",
+            "canonical_url": WORDS_CANONICAL_URL,
+            "short_url": "https://mt-sin.ai/fl/words",
+            "sibling_god_url": GOD_CANONICAL_URL,
+            "sibling_education_url": EDU_CANONICAL_URL,
+            "sibling_government_url": GOV_CANONICAL_URL,
+            "sibling_love_url": LOVE_CANONICAL_URL,
+            "sibling_church_url": CHURCH_CANONICAL_URL,
+            "sibling_time_url": TIME_CANONICAL_URL,
+            "scripture_engine_url": "https://mt-sin.ai/365DBR/"
+        },
+        "metadata": {
+            "id": "fl-book-words",
+            "slug": "what-does-the-bible-say-about-words",
+            "short_slug": "words",
+            "title": "What Does the Bible Say About Words, Truth & Media?",
+            "subtitle": "The Tongue, Discernment & the Digital Age",
+            "series_label": "Foundations Library — Book 7 — The Tongue, Discernment &amp; the Digital Age",
+            "authors": ["Rowley Shaw", "Patty Shaw"],
+            "publisher": "Mt. Sinai LLC",
+            "attributions": [
+                "Answers in Genesis (Ken Ham, Patricia Engler)",
+                "Dr. Jason Lisle (Biblical Science Institute)",
+                "Living Waters (Ray Comfort)",
+                "Hillsdale College",
+                "Turning Point USA",
+                "Nick Freitas",
+                "Charles H. Spurgeon",
+                "John MacArthur",
+                "C.S. Lewis",
+                "Billy Graham Evangelistic Association",
+                "Gemini"
+            ],
+            "anchor_scriptures": [
+                "John 1:1–3",
+                "Proverbs 18:21",
+                "James 3:5–10",
+                "Acts 17:11",
+                "Ephesians 4:15"
+            ]
+        },
+        "intro": {
+            "title": "Introduction: Every Word Leaves a Mark",
+            "blocks": [],
+            "sections": []
+        },
+        "parts": [],
+        "further_study": {
+            "title": "Further Study & Trusted Resources",
+            "blocks": []
+        },
+        "attribution_notes": {
+            "title": "Scripture & Attribution Notes",
+            "blocks": []
+        },
+        "generated_at": datetime.now(_tz).isoformat().replace("+00:00", "Z")
+    }
+
+    mode = "frontmatter"
+    current_part = None
+    current_chapter = None
+    current_section = None
+    current_sc = None
+    last_header_obj = None
+
+    def add_words_block(target_list: list, raw_line: str, in_sc: bool = False):
+        s = raw_line.strip()
+        if not s or s == "---":
+            return
+
+        if in_sc:
+            m_chk = re.match(r"^[\*\-]\s+\[\s*\]\s*\(`(fl_words_[a-zA-Z0-9_]+)`\)\s*(.+)$", s)
+            if m_chk:
+                target_list.append({
+                    "type": "audit_checkbox",
+                    "input_id": m_chk.group(1).strip(),
+                    "label": m_chk.group(2).strip()
+                })
+                return
+
+            m_q = re.match(r"^[\*\-]\s+\*\*(.+?)\s*\(`(fl_words_[a-zA-Z0-9_]+)`\)\s*:\*\*\s*(.+)$", s)
+            if not m_q:
+                m_q = re.match(r"^[\*\-]\s+\*\*(.+?)\s*\(`(fl_words_[a-zA-Z0-9_]+)`\)\*\*\s*:?\s*(.+)$", s)
+            if m_q:
+                q_heading = m_q.group(1).strip().rstrip(":")
+                fid = m_q.group(2).strip()
+                q_prompt = m_q.group(3).strip()
+                target_list.append({
+                    "type": "lab_input",
+                    "input_id": fid,
+                    "label": f"**{q_heading}:** {q_prompt}",
+                    "input_kind": "textarea",
+                    "prompt_items": []
+                })
+                return
+
+        if s.startswith(">"):
+            target_list.append({"type": "callout", "text": s.lstrip(">").strip()})
+            return
+        if s.startswith("#### "):
+            target_list.append({"type": "h4", "text": s[5:].strip()})
+            return
+        if re.match(r"^[\*\-]\s+", s):
+            content = re.sub(r"^[\*\-]\s+", "", s).strip()
+            target_list.append({"type": "ul_item", "text": content})
+            return
+        if re.match(r"^\d+\.\s+", s):
+            content = re.sub(r"^\d+\.\s+", "", s).strip()
+            target_list.append({"type": "ol_item", "text": content})
+            return
+
+        target_list.append({"type": "paragraph", "text": s})
+
+    for raw_line in lines:
+        s = raw_line.strip()
+        if not s or s == "---":
+            continue
+
+        if s.startswith("# What Does the Bible Say About Words"):
+            last_header_obj = doc_data["metadata"]
+            continue
+        if mode == "frontmatter" and s.startswith(">"):
+            doc_data["metadata"]["subtitle"] = s.lstrip(">").strip()
+            continue
+        if mode == "frontmatter" and (s.startswith("**Authors:**") or s.startswith("**Series:**") or s.startswith("**Scripture Standard:**")):
+            continue
+
+        if s.startswith("## Introduction:"):
+            mode = "intro"
+            doc_data["intro"]["title"] = s[3:].strip()
+            current_section = None
+            last_header_obj = None
+            continue
+
+        if s.startswith("## Further Study & Trusted Resources"):
+            mode = "further_study"
+            doc_data["further_study"]["title"] = s[3:].strip()
+            current_section = None
+            current_sc = None
+            last_header_obj = None
+            continue
+
+        if s.startswith("## Scripture & Attribution Notes"):
+            mode = "attribution"
+            doc_data["attribution_notes"]["title"] = s[3:].strip()
+            current_section = None
+            current_sc = None
+            last_header_obj = None
+            continue
+
+        m_part = re.match(r"^#\s+(Part\s+(?:I|II|III|IV)\s*:\s*.+)$", s, re.IGNORECASE)
+        if m_part:
+            mode = "body"
+            p_num = len(doc_data["parts"]) + 1
+            current_part = {
+                "part_number": p_num,
+                "id": f"part-{p_num}",
+                "title": m_part.group(1).strip(),
+                "subtitle": "",
+                "chapters": []
+            }
+            doc_data["parts"].append(current_part)
+            current_chapter = None
+            current_section = None
+            current_sc = None
+            last_header_obj = current_part
+            continue
+
+        m_sc = re.match(r"^##\s+(.+?(?:Study Check|Media Audit|Words Audit).*?)\s*(?:\(`(fl_words_[a-zA-Z0-9_]+)`\))?\s*$", s)
+        if m_sc and current_chapter is not None:
+            mode = "sc"
+            sc_title_raw = m_sc.group(1).strip()
+            ch_num = current_chapter["chapter_number"]
+            sc_id = m_sc.group(2).strip() if m_sc.group(2) else f"fl_words_sc{ch_num}"
+            is_capstone = "Audit" in sc_title_raw or "Capstone" in sc_title_raw
+            badge_str = f"Chapter {ch_num} Capstone Study Check & Media Audit" if is_capstone else f"Chapter {ch_num} Personal & Family Study Check"
+            current_sc = {
+                "sc_number": ch_num,
+                "id": sc_id,
+                "badge": badge_str,
+                "title": sc_title_raw,
+                "blocks": []
+            }
+            current_chapter["study_check"] = current_sc
+            current_section = None
+            last_header_obj = current_sc
+            continue
+
+        m_ch = re.match(r"^##\s+Chapter\s+(\d+)\s*:\s*(.+)$", s, re.IGNORECASE)
+        if m_ch:
+            assert current_part is not None
+            mode = "body"
+            ch_num = int(m_ch.group(1))
+            ch_title = f"Chapter {ch_num}: {m_ch.group(2).strip()}"
+            current_chapter = {
+                "chapter_number": ch_num,
+                "id": f"ch-{ch_num}",
+                "title": ch_title,
+                "subtitle": "",
+                "blocks": [],
+                "sections": [],
+                "study_check": None
+            }
+            current_part["chapters"].append(current_chapter)
+            current_section = None
+            current_sc = None
+            last_header_obj = current_chapter
+            continue
+
+        if s.startswith(">") and last_header_obj is not None and "subtitle" in last_header_obj and not last_header_obj["subtitle"]:
+            last_header_obj["subtitle"] = s.lstrip(">").strip()
+            last_header_obj = None
+            continue
+
+        if s.startswith("### "):
+            sec_heading = s[4:].strip()
+            if mode == "intro":
+                sec_idx = len(doc_data["intro"]["sections"]) + 1
+                current_section = {
+                    "id": f"intro-sec-{sec_idx}",
+                    "heading": sec_heading,
+                    "blocks": []
+                }
+                doc_data["intro"]["sections"].append(current_section)
+            elif current_chapter is not None:
+                sec_idx = len(current_chapter["sections"]) + 1
+                current_section = {
+                    "id": f"ch-{current_chapter['chapter_number']}-sec-{sec_idx}",
+                    "heading": sec_heading,
+                    "blocks": []
+                }
+                current_chapter["sections"].append(current_section)
+            last_header_obj = None
+            continue
+
+        last_header_obj = None
+        if mode == "intro":
+            if current_section is not None:
+                add_words_block(current_section["blocks"], raw_line)
+            else:
+                add_words_block(doc_data["intro"]["blocks"], raw_line)
+        elif mode == "sc" and current_sc is not None:
+            add_words_block(current_sc["blocks"], raw_line, in_sc=True)
+        elif mode == "further_study":
+            add_words_block(doc_data["further_study"]["blocks"], raw_line)
+        elif mode == "attribution":
+            add_words_block(doc_data["attribution_notes"]["blocks"], raw_line)
+        elif current_section is not None:
+            add_words_block(current_section["blocks"], raw_line)
+        elif current_chapter is not None:
+            add_words_block(current_chapter["blocks"], raw_line)
+
+    return doc_data
+
+
+def build_words_html(doc_data: dict, book_statuses: dict | None = None) -> str:
+    toc_items = []
+    body_sections = []
+    total_chapters = sum(len(p["chapters"]) for p in doc_data["parts"])
+
+    intro_sub_html = []
+    for isec_idx, isec in enumerate(doc_data["intro"].get("sections", []), 1):
+        intro_sub_html.append(f"""
+        <div id="{isec['id']}" class="fl-chapter-subsection">
+          <h3>{format_inline_md(isec['heading'])}</h3>
+          {render_blocks_html(isec['blocks'], pid_prefix=f"words-intro-s{isec_idx}")}
+        </div>
+        """)
+
+    intro_html = f"""
+    <section id="about-resource" class="fl-intro-card">
+      <h2>{format_inline_md(doc_data['intro']['title'])}</h2>
+      {render_blocks_html(doc_data['intro']['blocks'], pid_prefix="words-intro")}
+      {"".join(intro_sub_html)}
+    </section>
+    """
+    body_sections.append(intro_html)
+
+    part_badges = {
+        1: "Part I • Power & Corruption of Words",
+        2: "Part II • Truth, Discernment & Digital Age",
+        3: "Part III • Courage, AI & Redeeming Speech"
+    }
+
+    for part in doc_data["parts"]:
+        pid = part["id"]
+        pnum = part["part_number"]
+        toc_items.append(f'<li class="fl-toc-part"><a href="#{pid}">{html.escape(part["title"])}</a></li>')
+
+        p_badge = part_badges.get(pnum, f"Part {pnum}")
+        part_header_html = f"""
+        <section id="{pid}" class="fl-part-section fl-page-break-before">
+          <div class="fl-part-banner">
+            <span class="fl-part-badge">{html.escape(p_badge)}</span>
+            <h1>{format_inline_md(part['title'])}</h1>
+            {f'<h2 class="fl-part-subtitle">{format_inline_md(part["subtitle"])}</h2>' if part.get("subtitle") else ''}
+          </div>
+        </section>
+        """
+        body_sections.append(part_header_html)
+
+        for ch in part["chapters"]:
+            cid = ch["id"]
+            cnum = ch["chapter_number"]
+            toc_items.append(f'<li class="fl-toc-ch" data-toc-unit="{cid}"><a href="#{cid}">{html.escape(ch["title"])}</a></li>')
+
+            sec_html_list = []
+            for s_idx, sec in enumerate(ch["sections"], 1):
+                sec_html_list.append(f"""
+                <div id="{sec['id']}" class="fl-chapter-subsection">
+                  <h3>{format_inline_md(sec['heading'])}</h3>
+                  {render_blocks_html(sec['blocks'], pid_prefix=f"words-c{cnum}-s{s_idx}")}
+                </div>
+                """)
+
+            sc_html = ""
+            if ch.get("study_check"):
+                sc = ch["study_check"]
+                sid = sc["id"]
+                snum = sc["sc_number"]
+                toc_label = f"↳ Ch {snum} Study Check & Media Audit" if "Audit" in sc["title"] else f"↳ Ch {snum} Study Check"
+                toc_items.append(f'<li class="fl-toc-lab"><a href="#{sid}">{html.escape(toc_label)}</a></li>')
+                sc_html = f"""
+                <section id="{sid}" class="fl-lab-card fl-page-break-before" data-lab-num="{snum}">
+                  <div class="fl-lab-header">
+                    <span class="fl-lab-badge">{html.escape(sc['badge'])}</span>
+                    <h3>{format_inline_md(sc['title'])}</h3>
+                  </div>
+                  <div class="fl-lab-body">
+                    {render_blocks_html(sc['blocks'], pid_prefix=f"words-sc{snum}")}
+                  </div>
+                  <div class="fl-lab-actions no-print">
+                    <button type="button" class="fl-btn fl-btn-primary" data-fl-print-lab="{sid}">🖨️ Print / Save Study Check #{snum}</button>
+                    <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/words#{sid}" data-share-title="{html.escape(sc['title'])} | What Does the Bible Say About Words, Truth &amp; Media?" data-share-desc="Interactive &amp; printable Sola Scriptura personal &amp; family Study Check from Foundations Library Book 7 — 100% free to use, print, and share.">{SHARE_BTN_SVG} <span>Share Study Check #{snum}</span></button>
+                    <button type="button" class="fl-btn fl-btn-outline" data-fl-clear-lab="{sid}">Clear Study Check #{snum}</button>
+                  </div>
+                </section>
+                """
+
+            ch_intro_html = ""
+            if ch.get("blocks"):
+                ch_intro_html = f'<div class="fl-chapter-intro">{render_blocks_html(ch["blocks"], pid_prefix=f"words-c{cnum}")}</div>'
+
+            feedback_html = render_unit_feedback_html(7, ch["title"], WORDS_CANONICAL_URL, cid, "chapter")
+            ch_html = f"""
+            <article id="{cid}" class="fl-chapter-article fl-page-break-before" data-fl-unit="{cid}" data-fl-unit-num="{cnum}" data-fl-unit-title="{html.escape(ch['title'], quote=True)}">
+              <header class="fl-chapter-header">
+                <h2>{format_inline_md(ch['title'])}</h2>
+                {f'<p class="fl-chapter-subtitle">{format_inline_md(ch["subtitle"])}</p>' if ch.get("subtitle") else ''}
+              </header>
+              {ch_intro_html}
+              {"".join(sec_html_list)}
+              {sc_html}
+              {feedback_html}
+            </article>
+            """
+            body_sections.append(ch_html)
+
+    if doc_data.get("further_study") and doc_data["further_study"].get("blocks"):
+        toc_items.append('<li><a href="#further-study-resources">Further Study &amp; Trusted Resources</a></li>')
+        fs_html = f"""
+        <section id="further-study-resources" class="fl-attribution-card fl-resources-card">
+          <h2>{html.escape(doc_data['further_study']['title'])}</h2>
+          {render_blocks_html(doc_data['further_study']['blocks'], pid_prefix="words-fs")}
+        </section>
+        """
+        body_sections.append(fs_html)
+
+    if doc_data.get("attribution_notes") and doc_data["attribution_notes"].get("blocks"):
+        toc_items.append('<li><a href="#scripture-attribution-notes">Scripture &amp; Attribution Notes</a></li>')
+        attr_html = f"""
+        <section id="scripture-attribution-notes" class="fl-attribution-card">
+          <h2>{html.escape(doc_data['attribution_notes']['title'])}</h2>
+          {render_blocks_html(doc_data['attribution_notes']['blocks'], pid_prefix="words-attr")}
+        </section>
+        """
+        body_sections.append(attr_html)
+
+    rc_toc, rc_html = render_reader_challenges_html(doc_data, "words")
+    if rc_toc:
+        toc_items.append(rc_toc)
+        body_sections.append(rc_html)
+
+    schema_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": ["Book", "LearningResource"],
+                "@id": f"{WORDS_CANONICAL_URL}#book",
+                "name": "What Does the Bible Say About Words, Truth & Media?: The Tongue, Discernment & the Digital Age",
+                "headline": "What Does the Bible Say About Words, Truth & Media?",
+                "alternativeHeadline": doc_data["metadata"]["subtitle"],
+                "author": [
+                    {"@type": "Person", "name": "Rowley Shaw"},
+                    {"@type": "Person", "name": "Patty Shaw"}
+                ],
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Mt. Sinai LLC",
+                    "url": "https://mt-sin.ai/"
+                },
+                "contributor": [
+                    {"@type": "Organization", "name": "Answers in Genesis"},
+                    {"@type": "Person", "name": "Dr. Jason Lisle"},
+                    {"@type": "Organization", "name": "Living Waters"},
+                    {"@type": "Organization", "name": "Hillsdale College"},
+                    {"@type": "Organization", "name": "Turning Point USA"},
+                    {"@type": "Person", "name": "Nick Freitas"},
+                    {"@type": "Person", "name": "Charles H. Spurgeon"},
+                    {"@type": "Person", "name": "John MacArthur"},
+                    {"@type": "Person", "name": "C.S. Lewis"},
+                    {"@type": "Organization", "name": "Billy Graham Evangelistic Association"}
+                ],
+                "inLanguage": "en-US",
+                "isAccessibleForFree": True,
+                "url": WORDS_CANONICAL_URL,
+                "sameAs": "https://mt-sin.ai/foundations/words.html",
+                "educationalUse": ["Discipleship", "Family Table Study", "Biblical Discernment", "Media & AI Literacy"],
+                "about": ["Biblical View of Words", "Taming the Tongue", "Gossip and Slander", "Berean Discernment", "Guarding Eyes and Screens", "AI Discernment", "Speaking Truth in Love", "Sola Scriptura"]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": f"{WORDS_CANONICAL_URL}#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Why does the Bible treat everyday words as serious moral acts?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "God spoke the universe into existence by His Word (Genesis 1:3; Psalm 33:6; John 1:1–3). Because humans bear His image, Proverbs 18:21 declares that death and life are in the power of the tongue, and Jesus warns in Matthew 12:36–37 that we will give account for every idle word on the day of judgment."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How should Christians test breaking news, social-media outrage, and AI-generated content?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Scripture commands believers to hear both sides before answering (Proverbs 18:13, 17), require verified witnesses (Deuteronomy 19:15), test every claim against the written Word of God like the Bereans (Acts 17:11; Isaiah 8:20; 1 John 4:1), and refuse to outsource personal conscience or Bible reading to algorithms."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does 'speaking the truth in love' (Ephesians 4:15) mean Christians should soften hard biblical truths?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. Proverbs 27:5–6 teaches that open rebuke and faithful wounds from a friend are true love, whereas flattery is deceit. Ephesians 4:15 and 1 Peter 3:15 unite unvarnished biblical truth with strength under control (meekness), pairing Proverbs 26:4–5 wisdom to refute public lies without brawling with hardened scoffers."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Does the Bible Say About Words, Truth &amp; Media?: The Tongue, Discernment &amp; the Digital Age | Foundations Library</title>
+  <meta name="description" content="What Does the Bible Say About Words, Truth &amp; Media?: The Tongue, Discernment &amp; the Digital Age by Rowley and Patty Shaw (Mt. Sinai LLC), with 9 Study Checks and the 10-Point Household Words, Truth &amp; Media Audit." />
+{render_book_seo_head_tags(doc_data, WORDS_CANONICAL_URL, "What Does the Bible Say About Words, Truth &amp; Media?: The Tongue, Discernment &amp; the Digital Age", "A 3-Part, 9-Chapter Sola Scriptura guide on the Power of Words, Taming the Tongue, Rejecting Gossip and Propaganda, Guarding Screens, AI Discernment, Courageous Truth in Love, and Redeeming Speech for the Gospel.")}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-words.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
+</head>
+<body data-fl-book="words" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
+
+  <header class="fl-topbar no-print">
+    <div class="fl-topbar-row1">
+      <div class="fl-brand-group">
+        <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
+        <span class="fl-topbar-sep">|</span>
+        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        <span class="fl-topbar-sep">|</span>
+        <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
+        <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
+      </div>
+      <div class="fl-top-actions">
+        <a href="#support-fl" class="fl-btn fl-btn-support" title="Support Rowley &amp; Patty Shaw's independent writing"><span class="fl-lbl-full">❤️ Support FL 🏛️</span><span class="fl-lbl-short">❤️ FL</span></a>
+        <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" title="Freely share or co-brand this book">{SHARE_BTN_SVG} <span class="fl-lbl-full">Share</span><span class="fl-lbl-short">Share</span></button>
+        <button type="button" class="fl-btn fl-btn-light" data-fl-action="print-all-labs" title="Print only the 9 Study Checks &amp; Household Words, Truth &amp; Media Audit"><span class="fl-lbl-full">🖨️ Print All 9 Study Checks</span><span class="fl-lbl-short">🖨️ 9 Checks</span></button>
+        <button type="button" class="fl-btn fl-btn-light" data-fl-action="print-page" title="Print full book and Study Checks"><span class="fl-lbl-full">🖨️ Print</span><span class="fl-lbl-short">🖨️ Print</span></button>
+      </div>
+    </div>
+    <div class="fl-topbar-row2">
+{render_book_topbar_row2("words", book_statuses)}
+    </div>
+  </header>
+
+  <div class="fl-layout">
+    <aside id="toc-drawer" class="fl-sidebar no-print" aria-label="Table of Contents">
+      <h3>Contents &amp; 9 Study Checks</h3>
+      <ul class="fl-toc-list">
+        <li><a href="#about-resource">Introduction &amp; Authority</a></li>
+        {"".join(toc_items)}
+      </ul>
+    </aside>
+
+    <main class="fl-main">
+{render_preview_banner_html(doc_data)}      <div class="fl-hero-header">
+        <h1>{html.escape(doc_data['metadata']['title'])}</h1>
+        <p class="fl-hero-subtitle">{html.escape(doc_data['metadata']['subtitle'])}</p>
+        <p class="fl-hero-meta">
+          By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>) &bull;
+          Supporting Tier 2 Witnesses: <strong>Answers in Genesis</strong>, <strong>Dr. Jason Lisle</strong>, <strong>Living Waters</strong>, <strong>Hillsdale College</strong>, <strong>Turning Point USA</strong>, <strong>Nick Freitas</strong>, <strong>C.H. Spurgeon</strong>, <strong>John MacArthur</strong>, <strong>C.S. Lewis</strong>, &amp; <strong>BGEA</strong>, with <strong>Gemini</strong>
+        </p>
+      </div>
+
+      {"".join(body_sections)}
+
+      {load_support_footer_partial()}
+
+      <div class="print-qr">
+        <div class="print-qr-item">
+          <div class="print-qr-title">Foundations Library</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2F" alt="Foundations Library QR"/>
+          <div class="print-qr-desc">100% free to read, print, duplicate &amp; share</div>
+          <div class="print-qr-url">mt-sin.ai/fl/</div>
+        </div>
+        <div class="print-qr-item">
+          <div class="print-qr-title">Book 7 Online</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fwords" alt="Book 7 Online QR"/>
+          <div class="print-qr-desc">Tap any verse online for live Hebrew/Greek interlinear</div>
+          <div class="print-qr-url">mt-sin.ai/fl/words</div>
+        </div>
+        <div class="print-qr-item">
+          <div class="print-qr-title">365 Daily Bible Plan</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2F365DBR%2F" alt="365DBR Daily QR"/>
+          <div class="print-qr-desc">OT, NT, Psalms &amp; Proverbs (~15 min/day)</div>
+          <div class="print-qr-url">mt-sin.ai/365DBR/</div>
+        </div>
+        <div class="print-qr-item">
+          <div class="print-qr-title">Bible &amp; Interlinear Lookup</div>
+          <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2F365DBR%2Fbible.html" alt="Multi-Translation Lookup QR"/>
+          <div class="print-qr-desc">Hebrew/Greek + LSB &amp; KJV side-by-side</div>
+          <div class="print-qr-url">mt-sin.ai/365DBR/bible.html</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Live 365DBR Scripture Reader (100% Free & Non-Commercial) -->
+  <aside id="bible-drawer" aria-hidden="true" inert>
+    <div class="drawer-header">
+      <span id="drawer-title">Scripture Reader</span>
+      <div class="drawer-actions">
+        <a id="drawer-ext" href="/365DBR/bible.html" target="_blank" rel="noopener">Open Full Tab ↗</a>
+        <button class="drawer-close" id="drawer-close-btn" type="button">✕ Close</button>
+      </div>
+    </div>
+    <iframe
+      id="bible-frame"
+      src="about:blank"
+      title="365DBR Multi-Translation Bible">
+    </iframe>
+  </aside>
+
+  <script src="/foundations/fl-core.js?v=8"></script>
+</body>
+</html>
+"""
+
+
+def sync_book7_words_html(dry_run: bool = False, book_statuses: dict | None = None):
+    """Compiles raw/words_manuscript.md -> data/words.json and what-does-the-bible-say-about-words.html."""
+    if not WORDS_RAW_MD_PATH.exists():
+        raise FileNotFoundError(f"Book 7 source manuscript not found at: {WORDS_RAW_MD_PATH}")
+    raw_md = WORDS_RAW_MD_PATH.read_text(encoding="utf-8")
+    words_data = preserve_book_json_fields(WORDS_JSON_OUT_PATH, parse_words_manuscript_to_json(raw_md))
+    write_json_if_changed(WORDS_JSON_OUT_PATH, words_data, dry_run=dry_run)
+
+    html_out = build_words_html(words_data, book_statuses=book_statuses)
+    html_out = inject_pwa_tags(sync_support_footer_in_html(html_out))
+    write_if_changed(WORDS_CANONICAL_PATH, html_out, dry_run=dry_run)
+
+
+# ==============================================================================
 # 8. REDIRECT STUBS, GODADDY .HTACCESS & CASE-INSENSITIVE ROUTER (CSP-SAFE)
 # ==============================================================================
 def make_redirect_stub(target_path: str, title_label: str) -> str:
@@ -4282,68 +4992,58 @@ def make_redirect_stub(target_path: str, title_label: str) -> str:
 """
 
 
-HTACCESS_CONTENT = r"""# ==============================================================================
-# Foundations Library (apps/foundations/.htaccess) — Mt. Sinai LLC
-# GoDaddy / Apache Case-Insensitive Router & CSP Header Override
-# ==============================================================================
-Options -MultiViews +FollowSymLinks
-RewriteEngine On
-RewriteBase /foundations/
-
-# 0. Override Root CSP so 365DBR Iframe ('self') & Print QR Codes Load Cleanly
-<IfModule mod_headers.c>
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://quickchart.io; frame-src 'self'; frame-ancestors 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';"
-</IfModule>
-
-# 0B. Never browser-cache sw.js so PWA updates propagate immediately
-<IfModule mod_headers.c>
-  <Files "sw.js">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-  </Files>
-</IfModule>
-
-# 1. Enable Apache mod_speling if available on GoDaddy server (auto-fixes mixed case)
-<IfModule mod_speling.c>
-  CheckSpelling On
-  CheckCaseOnly On
-</IfModule>
-
-# 2. Case-Insensitive [NC] 301 Redirects for Book 1 (What Does the Bible Say About God?)
-RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-god\\.html$
-RewriteRule ^(what-does-the-bible-say-about-god|what-we-know-about-god|what-we-know|what_we_know|what_do_we_know|god)(\\.html)?$ /foundations/what-does-the-bible-say-about-god.html [R=301,L,NC,QSA]
-
-# 3. Case-Insensitive [NC] 301 Redirects for Book 2 (What Does the Bible Say About Education?)
-RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-education\\.html$
-RewriteRule ^(what-does-the-bible-say-about-education|biblical-education|education)(\\.html)?$ /foundations/what-does-the-bible-say-about-education.html [R=301,L,NC,QSA]
-
-# 3B. Case-Insensitive [NC] 301 Redirects for Book 3 (What Does the Bible Say About Government?)
-RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-government\\.html$
-RewriteRule ^(what-does-the-bible-say-about-government|biblical-government|government|gov)(\\.html)?$ /foundations/what-does-the-bible-say-about-government.html [R=301,L,NC,QSA]
-
-# 3C. Case-Insensitive [NC] 301 Redirects for Book 4 (What Does the Bible Say About Love?)
-RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-love\\.html$
-RewriteRule ^(what-does-the-bible-say-about-love|biblical-love|love)(\\.html)?$ /foundations/what-does-the-bible-say-about-love.html [R=301,L,NC,QSA]
-
-# 3D. Case-Insensitive [NC] 301 Redirects for Book 5 (What Does the Bible Say About the Church?)
-RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-the-church\\.html$
-RewriteRule ^(what-does-the-bible-say-about-the-church|biblical-church|the-church|church)(\\.html)?$ /foundations/what-does-the-bible-say-about-the-church.html [R=301,L,NC,QSA]
-
-# 3E. Case-Insensitive [NC] 301 Redirects for Book 6 (What Does the Bible Say About Time?)
-RewriteCond %{REQUEST_URI} !^/foundations/what-does-the-bible-say-about-time\\.html$
-RewriteRule ^(what-does-the-bible-say-about-time|biblical-time|time)(\\.html)?$ /foundations/what-does-the-bible-say-about-time.html [R=301,L,NC,QSA]
-
-# 4. Fallback Case-Normalizer for any other future Foundations Library guide
-RewriteRule ^support(\.html)?/?$ /foundations/#support-fl [R=302,L,NC,NE]
-RewriteRule ^(coffee|support5)(\.html)?/?$ https://connect.intuit.com/portal/app/CommerceNetwork/view/scs-v1-455b9660e2924c238018ff5e2d3b67933b548fe02d4945ed9ccdb365515b6a6f28ed8416a246409d93f611b3a965160d-1?locale=EN_US&cta [R=302,L,NC,NE]
-RewriteRule ^support3(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-c1c2a59720144473a27aee64ff2d9701e09df4cb5801458fb017d7b16833e957f51b78ed6ca2491c8fd5923d577d212f-0?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]
-RewriteRule ^support10(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-02fd4483942540d0a9766b7279d6912e6f9fcef4710e4c28a72b95be583e33f6a97dd9f96bd4431fa5640ebfc369d7bd-1?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]
-RewriteRule ^support25(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-dc9f5b03e1b24c53a659e8e409a0b2e66698a1f75d024e7f88de8b15c83afbee92e8ce95daff4bbcb59c12de14a4385a-0?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]
-RewriteRule ^support50(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-cc97092ddbce45b7a7bf9cdb0e07e11cb6f52f0dd12d40ae89554617e1e4a4f393af842986d94db0b6401b68127bbbeb-0?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]
-
-ErrorDocument 404 /foundations/404-case-router.html
-"""
+def make_htaccess_content(book_statuses: dict | None = None) -> str:
+    """Generates apps/foundations/.htaccess dynamically, excluding books in 'preview' mode."""
+    st_map = book_statuses or load_book_statuses()
+    book_rules = []
+    for bk in FL_BOOK_REGISTRY:
+        if st_map.get(bk["key"], "published") == "preview":
+            continue
+        slug = bk["canonical_slug"]
+        slug_esc = slug.replace(".", r"\\.")
+        aliases = bk["htaccess_aliases"]
+        comment = bk["htaccess_comment"]
+        book_rules.append(
+            f"{comment}\n"
+            f"RewriteCond %{{REQUEST_URI}} !^/foundations/{slug_esc}$\n"
+            f"RewriteRule ^({aliases})(\\\\.html)?$ /foundations/{slug} [R=301,L,NC,QSA]\n"
+        )
+    rules_block = "\n".join(book_rules).rstrip()
+    return (
+        "# ==============================================================================\n"
+        "# Foundations Library (apps/foundations/.htaccess) — Mt. Sinai LLC\n"
+        "# GoDaddy / Apache Case-Insensitive Router & CSP Header Override\n"
+        "# ==============================================================================\n"
+        "Options -MultiViews +FollowSymLinks\n"
+        "RewriteEngine On\n"
+        "RewriteBase /foundations/\n\n"
+        "# 0. Override Root CSP so 365DBR Iframe ('self') & Print QR Codes Load Cleanly\n"
+        "<IfModule mod_headers.c>\n"
+        "  Header set Content-Security-Policy \"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://quickchart.io; frame-src 'self'; frame-ancestors 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';\"\n"
+        "</IfModule>\n\n"
+        "# 0B. Never browser-cache sw.js so PWA updates propagate immediately\n"
+        "<IfModule mod_headers.c>\n"
+        "  <Files \"sw.js\">\n"
+        "    Header set Cache-Control \"no-cache, no-store, must-revalidate\"\n"
+        "    Header set Pragma \"no-cache\"\n"
+        "    Header set Expires \"0\"\n"
+        "  </Files>\n"
+        "</IfModule>\n\n"
+        "# 1. Enable Apache mod_speling if available on GoDaddy server (auto-fixes mixed case)\n"
+        "<IfModule mod_speling.c>\n"
+        "  CheckSpelling On\n"
+        "  CheckCaseOnly On\n"
+        "</IfModule>\n\n"
+        f"{rules_block}\n\n"
+        "# 4. Fallback Case-Normalizer for any other future Foundations Library guide\n"
+        r"RewriteRule ^support(\.html)?/?$ /foundations/#support-fl [R=302,L,NC,NE]" + "\n"
+        r"RewriteRule ^(coffee|support5)(\.html)?/?$ https://connect.intuit.com/portal/app/CommerceNetwork/view/scs-v1-455b9660e2924c238018ff5e2d3b67933b548fe02d4945ed9ccdb365515b6a6f28ed8416a246409d93f611b3a965160d-1?locale=EN_US&cta [R=302,L,NC,NE]" + "\n"
+        r"RewriteRule ^support3(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-c1c2a59720144473a27aee64ff2d9701e09df4cb5801458fb017d7b16833e957f51b78ed6ca2491c8fd5923d577d212f-0?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]" + "\n"
+        r"RewriteRule ^support10(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-02fd4483942540d0a9766b7279d6912e6f9fcef4710e4c28a72b95be583e33f6a97dd9f96bd4431fa5640ebfc369d7bd-1?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]" + "\n"
+        r"RewriteRule ^support25(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-dc9f5b03e1b24c53a659e8e409a0b2e66698a1f75d024e7f88de8b15c83afbee92e8ce95daff4bbcb59c12de14a4385a-0?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]" + "\n"
+        r"RewriteRule ^support50(\.html)?/?$ https://connect.intuit.com/pay/PattyShaw/scs-v1-cc97092ddbce45b7a7bf9cdb0e07e11cb6f52f0dd12d40ae89554617e1e4a4f393af842986d94db0b6401b68127bbbeb-0?locale=EN_US&cta=saveandcopylink [R=302,L,NC,NE]" + "\n\n"
+        "ErrorDocument 404 /foundations/404-case-router.html\n"
+    )
 
 def make_case_router_html(book_statuses: dict | None = None) -> str:
     st_map = book_statuses or load_book_statuses()
@@ -4590,6 +5290,42 @@ HUB_CARD_TEMPLATES = {
           </div>
         </div>
       </article>""",
+    "words": """      <!-- Book 7 Card -->
+      <article class="book-card" data-fl-book-card="words" data-fl-units="9" data-fl-unit-label="Chapter">
+        <div>
+          <span class="book-badge">Foundations Book 7</span>
+          <h2>What Does the Bible Say About Words, Truth &amp; Media?</h2>
+          <p class="book-card-sub">The Tongue, Discernment &amp; the Digital Age</p>
+          <p>
+            By <strong>Rowley and Patty Shaw</strong> (<em>Mt. Sinai LLC</em>), with Tier 2 supporting resources including <strong>Answers in Genesis</strong>, <strong>Dr. Jason Lisle</strong>, <strong>Living Waters</strong>, <strong>Hillsdale College</strong>, <strong>Turning Point USA</strong>, and <strong>C.H. Spurgeon</strong>. Equips families to master the tongue, reject gossip and propaganda, guard eyes and screens, test AI claims, and redeem modern media for the Gospel.
+          </p>
+          <ul class="book-features">
+            <li><strong>3 Parts, 9 Chapters &amp; 9 Printable Study Checks:</strong> Grounds speech in Genesis 1 and John 1, exposes Satan's Eden disinformation playbook, and applies the Ninth Commandment to rumors and online mobs.</li>
+            <li><strong>Berean News Filter, Screen Guardrails &amp; AI Discernment:</strong> Tests breaking headlines, outrage algorithms, deepfakes, and chatbots under sole biblical authority without outsourcing conscience.</li>
+            <li><strong>10-Point Household Words, Truth &amp; Media Audit:</strong> Interactive, browser-saved checklist aligning family speech, screens, and courage in love with the unstoppable Gospel of Christ.</li>
+          </ul>
+          <div class="book-refs refs">
+            <strong class="web-only">Key Anchors (Click to Preview):</strong><strong class="print-only">Key Scripture Anchors:</strong>
+            <a href="/365DBR/bible.html?book=JHN&chapter=1&verse=1-3&fullverse=1">John 1:1–3</a>
+            <a href="/365DBR/bible.html?book=PRO&chapter=18&verse=21&fullverse=1">Prov 18:21</a>
+            <a href="/365DBR/bible.html?book=JAS&chapter=3&verse=5-10&fullverse=1">Jas 3:5–10</a>
+            <a href="/365DBR/bible.html?book=ACT&chapter=17&verse=11&fullverse=1">Acts 17:11</a>
+            <a href="/365DBR/bible.html?book=EPH&chapter=4&verse=15&fullverse=1">Eph 4:15</a>
+          </div>
+        </div>
+        <div class="book-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/foundations/what-does-the-bible-say-about-words.html" class="fl-btn fl-btn-primary">📖 Read Book 7: Words, Truth &amp; Media</a>
+          <button type="button" class="fl-btn fl-btn-light" data-fl-action="share-page" data-share-url="https://mt-sin.ai/fl/words" data-share-title="Book 7: What Does the Bible Say About Words, Truth &amp; Media? (The Tongue, Discernment &amp; the Digital Age)" data-share-desc="3 Parts, 9 Chapters, 9 Study Checks &amp; the 10-Point Household Words, Truth &amp; Media Audit — covering taming the tongue, rejecting gossip and propaganda, guarding screens, AI discernment, and proclaiming the Gospel. 100% free to read, print &amp; share."><svg class="fl-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> <span>Share Book 7</span></button>
+        </div>
+        <div class="card-print-qr print-only">
+          <div class="print-qr-item">
+            <div class="print-qr-title">Read Book 7</div>
+            <img src="https://quickchart.io/qr?format=svg&margin=1&size=120&text=https%3A%2F%2Fmt-sin.ai%2Ffl%2Fwords" alt="Book 7 Online QR"/>
+            <div class="print-qr-desc">Scan for 9 Study Checks &amp; the 10-Point Household Words &amp; Media Audit</div>
+            <div class="print-qr-url">mt-sin.ai/fl/words</div>
+          </div>
+        </div>
+      </article>""",
 }
 
 
@@ -4826,6 +5562,7 @@ SITEMAP_EXCLUDED_LOCS = {
     "https://mt-sin.ai/fl/love",
     "https://mt-sin.ai/fl/church",
     "https://mt-sin.ai/fl/time",
+    "https://mt-sin.ai/fl/words",
     "https://mt-sin.ai/foundations/index.html",
     "https://mt-sin.ai/foundations/god.html",
     "https://mt-sin.ai/foundations/education.html",
@@ -4833,6 +5570,7 @@ SITEMAP_EXCLUDED_LOCS = {
     "https://mt-sin.ai/foundations/love.html",
     "https://mt-sin.ai/foundations/church.html",
     "https://mt-sin.ai/foundations/time.html",
+    "https://mt-sin.ai/foundations/words.html",
     "https://mt-sin.ai/foundations/what-we-know.html",
     "https://mt-sin.ai/foundations/what-we-know-about-god.html",
     "https://mt-sin.ai/foundations/404-case-router.html",
@@ -4966,44 +5704,51 @@ def sync_sitemap(dry_run: bool = False, book_statuses: dict | None = None):
     write_if_changed(MTSINAI_SITEMAP_PATH, xml_output, dry_run=dry_run)
     write_if_changed(MONOREPO_SITEMAP_PATH, xml_output, dry_run=dry_run)
 
-FL_ROOT_REWRITE_BLOCK = r"""
-<IfModule mod_rewrite.c>
-  # ?? Foundations Library Ultra-Short Print & QR Redirects (/fl/*)
-  RewriteEngine On
-  RewriteRule ^fl/?$ /foundations/ [R=301,L,NC,QSA]
-  RewriteRule ^fl/god(\.html)?/?$ /foundations/what-does-the-bible-say-about-god.html [R=301,L,NC,QSA]
-  RewriteRule ^fl/edu(\.html)?/?$ /foundations/what-does-the-bible-say-about-education.html [R=301,L,NC,QSA]
-  RewriteRule ^fl/gov(\.html)?/?$ /foundations/what-does-the-bible-say-about-government.html [R=301,L,NC,QSA]
-  RewriteRule ^fl/love(\.html)?/?$ /foundations/what-does-the-bible-say-about-love.html [R=301,L,NC,QSA]
-  RewriteRule ^fl/church(\.html)?/?$ /foundations/what-does-the-bible-say-about-the-church.html [R=301,L,NC,QSA]
-  RewriteRule ^fl/time(\.html)?/?$ /foundations/what-does-the-bible-say-about-time.html [R=301,L,NC,QSA]
-</IfModule>
-"""
+def make_root_fl_rewrite_block(book_statuses: dict | None = None) -> str:
+    """Generates the root /fl/* RewriteRule block strictly for published books."""
+    st_map = book_statuses or load_book_statuses()
+    rule_lines = [
+        "  RewriteRule ^fl/?$ /foundations/ [R=301,L,NC,QSA]",
+    ]
+    for bk in FL_BOOK_REGISTRY:
+        if st_map.get(bk["key"], "published") == "preview":
+            continue
+        short_slug = bk["fl_short_slug"]
+        canon_slug = bk["canonical_slug"]
+        rule_lines.append(
+            f"  RewriteRule ^fl/{short_slug}(\\.html)?/?$ /foundations/{canon_slug} [R=301,L,NC,QSA]"
+        )
+    joined = "\n".join(rule_lines)
+    return (
+        "<IfModule mod_rewrite.c>\n"
+        "  # ?? Foundations Library Ultra-Short Print & QR Redirects (/fl/*)\n"
+        "  RewriteEngine On\n"
+        f"{joined}\n"
+        "</IfModule>"
+    )
 
-def sync_root_htaccess(dry_run: bool = False):
+
+def apply_root_fl_rewrite_block(root_content: str, book_statuses: dict | None = None) -> str:
+    """Idempotently updates (or appends) the /fl/* block in root .htaccess based strictly on published books."""
+    updated = root_content.replace("/foundations/#support-coffee", "/foundations/#support-fl")
+    new_block = make_root_fl_rewrite_block(book_statuses=book_statuses)
+    fl_block_re = re.compile(
+        r"<IfModule\s+mod_rewrite\.c>(?:(?!</IfModule>).)*?RewriteRule\s+\^fl/(?:god|\?\$)(?:(?!</IfModule>).)*?</IfModule>",
+        re.S | re.I,
+    )
+    if fl_block_re.search(updated):
+        return fl_block_re.sub(lambda _m: new_block, updated, count=1)
+    return updated.rstrip() + "\n\n" + new_block + "\n"
+
+
+def sync_root_htaccess(dry_run: bool = False, book_statuses: dict | None = None):
     if not MTSINAI_HTACCESS_PATH.exists():
         print(f" [!] Skipping root .htaccess sync: {MTSINAI_HTACCESS_PATH} not found.")
         return
     root_content = MTSINAI_HTACCESS_PATH.read_text(encoding="utf-8")
-    root_content = root_content.replace("/foundations/#support-coffee", "/foundations/#support-fl")
-    edu_rule = "RewriteRule ^fl/edu(\\.html)?/?$ /foundations/what-does-the-bible-say-about-education.html [R=301,L,NC,QSA]"
-    gov_rule = "RewriteRule ^fl/gov(\\.html)?/?$ /foundations/what-does-the-bible-say-about-government.html [R=301,L,NC,QSA]"
-    love_rule = "RewriteRule ^fl/love(\\.html)?/?$ /foundations/what-does-the-bible-say-about-love.html [R=301,L,NC,QSA]"
-    church_rule = "RewriteRule ^fl/church(\\.html)?/?$ /foundations/what-does-the-bible-say-about-the-church.html [R=301,L,NC,QSA]"
-    time_rule = "RewriteRule ^fl/time(\\.html)?/?$ /foundations/what-does-the-bible-say-about-time.html [R=301,L,NC,QSA]"
-    if "RewriteRule ^fl/god" not in root_content:
-        root_content = root_content.rstrip() + "\n" + FL_ROOT_REWRITE_BLOCK
-    else:
-        if "RewriteRule ^fl/gov" not in root_content:
-            root_content = root_content.replace(edu_rule, edu_rule + "\n  " + gov_rule)
-        if "RewriteRule ^fl/love" not in root_content:
-            root_content = root_content.replace(gov_rule, gov_rule + "\n  " + love_rule)
-        if "RewriteRule ^fl/church" not in root_content:
-            root_content = root_content.replace(love_rule, love_rule + "\n  " + church_rule)
-        if "RewriteRule ^fl/time" not in root_content:
-            root_content = root_content.replace(church_rule, church_rule + "\n  " + time_rule)
-    write_if_changed(MTSINAI_HTACCESS_PATH, root_content, dry_run=dry_run)
-    write_if_changed(MONOREPO_HTACCESS_PATH, root_content, dry_run=dry_run)
+    updated = apply_root_fl_rewrite_block(root_content, book_statuses=book_statuses)
+    write_if_changed(MTSINAI_HTACCESS_PATH, updated, dry_run=dry_run)
+    write_if_changed(MONOREPO_HTACCESS_PATH, updated, dry_run=dry_run)
 
 
 def main():
@@ -5012,9 +5757,16 @@ def main():
     )
     parser.add_argument(
         "--target",
-        choices=["all", "bks", "bk-1", "bk-2", "bk-3", "bk-4", "bk-5", "bk-6", "hub", "stubs", "htaccess", "pwa", "sitemap"],
+        choices=["all", "bks", "bk-1", "bk-2", "bk-3", "bk-4", "bk-5", "bk-6", "bk-7", "hub", "stubs", "htaccess", "pwa", "sitemap"],
         default=None,
-        help="Build scope: all, bks (all books), bk-1..bk-6, hub, stubs, htaccess, pwa, or sitemap."
+        help="Build scope: all, bks (all books), bk-1..bk-7, hub, stubs, htaccess, pwa, or sitemap."
+    )
+    parser.add_argument(
+        "--set-status",
+        nargs=2,
+        metavar=("BOOK", "STATUS"),
+        default=None,
+        help="Update a book's single-source status in build_fl.py (e.g. --set-status bk-7 published) and run a full --target all rebuild + tests."
     )
     parser.add_argument(
         "--bk-1",
@@ -5047,6 +5799,11 @@ def main():
         help="Compile Foundations Book 6 (What Does the Bible Say About Time?)"
     )
     parser.add_argument(
+        "--bk-7",
+        action="store_true",
+        help="Compile Foundations Book 7 (What Does the Bible Say About Words, Truth & Media?)"
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Report which files would be modified vs. unchanged without writing to disk."
@@ -5058,8 +5815,22 @@ def main():
     )
     args = parser.parse_args()
 
+    if args.set_status:
+        raw_book, raw_status = args.set_status
+        st_lower = raw_status.strip().lower()
+        if st_lower not in ("preview", "published"):
+            parser.error(f"--set-status STATUS must be 'preview' or 'published' (got {raw_status!r})")
+        try:
+            bk_entry = resolve_book_entry(raw_book)
+        except ValueError as exc:
+            parser.error(str(exc))
+        update_registry_status_in_source(
+            Path(__file__).resolve(), bk_entry["key"], st_lower, dry_run=args.dry_run
+        )
+        args.target = "all"
+
     target = args.target
-    if target is None and not (args.bk_1 or args.bk_2 or args.bk_3 or args.bk_4 or args.bk_5 or args.bk_6):
+    if target is None and not (args.bk_1 or args.bk_2 or args.bk_3 or args.bk_4 or args.bk_5 or args.bk_6 or args.bk_7):
         target = "bks"
 
     do_bk1 = args.bk_1 or (target in ("all", "bks", "bk-1"))
@@ -5068,7 +5839,8 @@ def main():
     do_bk4 = args.bk_4 or (target in ("all", "bks", "bk-4"))
     do_bk5 = args.bk_5 or (target in ("all", "bks", "bk-5"))
     do_bk6 = args.bk_6 or (target in ("all", "bks", "bk-6"))
-    any_bk = do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5 or do_bk6
+    do_bk7 = args.bk_7 or (target in ("all", "bks", "bk-7"))
+    any_bk = do_bk1 or do_bk2 or do_bk3 or do_bk4 or do_bk5 or do_bk6 or do_bk7
     do_hub = target in ("all", "bks", "hub") or any_bk
     do_stubs = target in ("all", "stubs")
     do_htaccess = target in ("all", "bks", "htaccess") or any_bk
@@ -5078,7 +5850,7 @@ def main():
     book_statuses = load_book_statuses()
 
     mode_label = "DRY-RUN" if args.dry_run else "WRITE"
-    print(f"[FL Build Start — Mode: {mode_label} | bk1={do_bk1}, bk2={do_bk2}, bk3={do_bk3}, bk4={do_bk4}, bk5={do_bk5}, bk6={do_bk6}, hub={do_hub}, stubs={do_stubs}, htaccess={do_htaccess}, pwa={do_pwa}, sitemap={do_sitemap}]")
+    print(f"[FL Build Start — Mode: {mode_label} | bk1={do_bk1}, bk2={do_bk2}, bk3={do_bk3}, bk4={do_bk4}, bk5={do_bk5}, bk6={do_bk6}, bk7={do_bk7}, hub={do_hub}, stubs={do_stubs}, htaccess={do_htaccess}, pwa={do_pwa}, sitemap={do_sitemap}]")
 
     if do_bk2:
         if not RAW_MD_PATH.exists():
@@ -5103,6 +5875,9 @@ def main():
     if do_bk6:
         sync_book6_time_html(dry_run=args.dry_run, book_statuses=book_statuses)
 
+    if do_bk7:
+        sync_book7_words_html(dry_run=args.dry_run, book_statuses=book_statuses)
+
     if do_bk1:
         sync_book1_god_html(dry_run=args.dry_run, book_statuses=book_statuses)
 
@@ -5120,24 +5895,35 @@ def main():
             compiled_keys.add("church")
         if do_bk6:
             compiled_keys.add("time")
+        if do_bk7:
+            compiled_keys.add("words")
         sync_sibling_book_topbars(dry_run=args.dry_run, book_statuses=book_statuses, skip_keys=compiled_keys)
         sync_hub_index(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_stubs:
         stubs = [
-            (BASE_DIR / "time.html", f"/foundations/{TIME_CANONICAL_SLUG}", "What Does the Bible Say About Time?"),
-            (BASE_DIR / "church.html", f"/foundations/{CHURCH_CANONICAL_SLUG}", "What Does the Bible Say About the Church?"),
-            (BASE_DIR / "love.html", f"/foundations/{LOVE_CANONICAL_SLUG}", "What Does the Bible Say About Love?"),
-            (BASE_DIR / "government.html", f"/foundations/{GOV_CANONICAL_SLUG}", "What Does the Bible Say About Government?"),
-            (BASE_DIR / "education.html", f"/foundations/{EDU_CANONICAL_SLUG}", "What Does the Bible Say About Education?"),
-            (BASE_DIR / "god.html", f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (What We Know About God)"),
-            (BASE_DIR / "what-we-know.html", f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (What We Know About God)"),
-            (BASE_DIR / "what-we-know-about-god.html", f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (What We Know About God)"),
+            ("words", BASE_DIR / "words.html", f"/foundations/{WORDS_CANONICAL_SLUG}", "What Does the Bible Say About Words, Truth & Media?"),
+            ("time", BASE_DIR / "time.html", f"/foundations/{TIME_CANONICAL_SLUG}", "What Does the Bible Say About Time?"),
+            ("church", BASE_DIR / "church.html", f"/foundations/{CHURCH_CANONICAL_SLUG}", "What Does the Bible Say About the Church?"),
+            ("love", BASE_DIR / "love.html", f"/foundations/{LOVE_CANONICAL_SLUG}", "What Does the Bible Say About Love?"),
+            ("gov", BASE_DIR / "government.html", f"/foundations/{GOV_CANONICAL_SLUG}", "What Does the Bible Say About Government?"),
+            ("edu", BASE_DIR / "education.html", f"/foundations/{EDU_CANONICAL_SLUG}", "What Does the Bible Say About Education?"),
+            ("god", BASE_DIR / "god.html", f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (What We Know About God)"),
+            ("god", BASE_DIR / "what-we-know.html", f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (What We Know About God)"),
+            ("god", BASE_DIR / "what-we-know-about-god.html", f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (What We Know About God)"),
         ]
-        for stub_path, target_url, label in stubs:
+        for bkey, stub_path, target_url, label in stubs:
+            if book_statuses.get(bkey, "published") == "preview":
+                if stub_path.exists():
+                    if args.dry_run:
+                        print(f" [DRY-RUN: WOULD REMOVE PREVIEW STUB] {stub_path}")
+                    else:
+                        stub_path.unlink()
+                        print(f" [REMOVED PREVIEW STUB] {stub_path}")
+                continue
             write_if_changed(stub_path, make_redirect_stub(target_url, label), dry_run=args.dry_run)
 
-        if REDIRECT_365DBR_PATH.parent.exists():
+        if REDIRECT_365DBR_PATH.parent.exists() and book_statuses.get("god", "published") != "preview":
             write_if_changed(
                 REDIRECT_365DBR_PATH,
                 make_redirect_stub(f"/foundations/{GOD_CANONICAL_SLUG}", "What Does the Bible Say About God? (Foundations Library)"),
@@ -5145,9 +5931,9 @@ def main():
             )
 
     if do_htaccess:
-        write_if_changed(HTACCESS_PATH, HTACCESS_CONTENT, dry_run=args.dry_run)
+        write_if_changed(HTACCESS_PATH, make_htaccess_content(book_statuses=book_statuses), dry_run=args.dry_run)
         write_if_changed(CASE_ROUTER_PATH, make_case_router_html(book_statuses=book_statuses), dry_run=args.dry_run)
-        sync_root_htaccess(dry_run=args.dry_run)
+        sync_root_htaccess(dry_run=args.dry_run, book_statuses=book_statuses)
 
     if do_pwa:
         sync_pwa_assets(dry_run=args.dry_run, book_statuses=book_statuses)

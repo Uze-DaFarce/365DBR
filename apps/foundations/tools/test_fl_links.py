@@ -131,6 +131,7 @@ BOOKS = [
     ("bk-4", "Book 4 (Love)",       "raw/love_manuscript.md",       "what-does-the-bible-say-about-love.html"),
     ("bk-5", "Book 5 (Church)",     "raw/church_manuscript.md",     "what-does-the-bible-say-about-the-church.html"),
     ("bk-6", "Book 6 (Time)",       "raw/time_manuscript.md",       "what-does-the-bible-say-about-time.html"),
+    ("bk-7", "Book 7 (Words)",      "raw/words_manuscript.md",      "what-does-the-bible-say-about-words.html"),
 ]
 
 LINK_RE = re.compile(
