@@ -4,7 +4,7 @@
 
 - Applies numbered .sql files from ../migrations/ in lexical order.
 - Uses a schema_migrations table for idempotency.
-- Prefers DATABASE_URL env var; falls back to components or .env.
+- Connects with db/query/connection.py (db/.env keyword parameters, not a URL).
 - Designed for truth/accuracy first: explicit logging, fails hard on error.
 - Plain SQL for maximum reviewability.
 
@@ -22,12 +22,8 @@ Usage (PowerShell or bash, after DB is running):
 See db/README.md for full setup.
 """
 
-import os
 import sys
 from pathlib import Path
-
-import psycopg
-from psycopg.rows import dict_row
 
 # Load .env if present (optional convenience)
 try:
@@ -42,18 +38,17 @@ MIGRATIONS_DIR = ROOT / "db" / "migrations"
 
 
 def get_connection():
-    """Return a psycopg connection. Prefers DATABASE_URL."""
-    dsn = os.getenv("DATABASE_URL")
-    if not dsn:
-        # Fallback components (from .env or defaults)
-        user = os.getenv("POSTGRES_USER", "365dbr_dev")
-        pw = os.getenv("POSTGRES_PASSWORD", "dev_password_change_me")
-        host = os.getenv("POSTGRES_HOST", "localhost")
-        port = os.getenv("POSTGRES_PORT", "5432")
-        db = os.getenv("POSTGRES_DB", "mt_sinai_365dbr")
-        dsn = f"postgresql://{user}:{pw}@{host}:{port}/{db}"
-    print(f"[apply] Connecting to: {dsn.split('@')[-1] if '@' in dsn else dsn}")  # hide password
-    return psycopg.connect(dsn, row_factory=dict_row)
+    """Return a psycopg connection via db/query/connection.py.
+
+    The vault password contains @, so a DATABASE_URL is not a reliable DSN.
+    """
+    sys.path.insert(0, str(ROOT / "db"))
+    from query.connection import get_connection as connect
+
+    conn = connect()
+    info = conn.info
+    print(f"[apply] Connecting to: {info.host}:{info.port}/{info.dbname}")
+    return conn
 
 
 def ensure_schema_migrations_table(conn):
