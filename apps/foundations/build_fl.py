@@ -20,6 +20,8 @@ import argparse
 import html
 import json
 import re
+import subprocess
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -114,20 +116,20 @@ ONE_CH_BOOK_PATTERN = "|".join(re.escape(b) for b in ONE_CH_BOOKS_SORTED)
 # Require explicit chapter:verse for multi-chapter books so prose mentions ("Genesis 1-11", "Luke 10") never link to verse=1
 CH_VERSE_PART = (
     rf"\d+:\d+(?:[-–—]\d+)?"
-    rf"(?:\s*,\s*\d+(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+)?)*"
+    rf"(?:\s*,\s*\d+(?!\d*:)(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+(?!\d*:))?)*"
 )
 ONE_CH_REF_PART = (
-    rf"(?:\d+:)?\d+(?:[-–—]\d+)?"
-    rf"(?:\s*,\s*\d+(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+)?)*"
+    rf"(?:\d+:)?\d+(?!\d*:)(?:[-–—]\d+(?!\d*:))?"
+    rf"(?:\s*,\s*\d+(?!\d*:)(?!\s+(?:{NUMBERED_BOOK_STEMS})\b)(?:[-–—]\d+(?!\d*:))?)*"
 )
 
 CITATION_REGEX = re.compile(
     rf"\b(?:"
     rf"(?P<mbook>{MULTI_BOOK_PATTERN})\s+(?P<mref>{CH_VERSE_PART})"
-    rf"(?P<mtail>(?:\s*;\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){CH_VERSE_PART})*)"
+    rf"(?P<mtail>(?:\s*[;,]\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){CH_VERSE_PART})*)"
     rf"|"
     rf"(?P<obook>{ONE_CH_BOOK_PATTERN})\s+(?P<oref>{ONE_CH_REF_PART})"
-    rf"(?P<otail>(?:\s*;\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){ONE_CH_REF_PART})*)"
+    rf"(?P<otail>(?:\s*(?:;|,(?=\s*\d+:))\s*(?!\d+\s+(?:{NUMBERED_BOOK_STEMS})\b){ONE_CH_REF_PART})*)"
     rf")"
 )
 
@@ -215,9 +217,9 @@ def linkify_scripture_references(html_text: str) -> str:
             linked = _format_ref_group(book_name, book_code, ref, include_book=True)
 
             if tail:
-                parts = re.split(r"(\s*;\s*)", tail)
+                parts = re.split(r"(\s*;\s*|\s*,\s*(?=\d+:))", tail)
                 for p in parts:
-                    if re.match(r"^\s*;\s*$", p):
+                    if re.match(r"^\s*[;,]\s*$", p):
                         linked += p
                     elif p.strip():
                         linked += _format_ref_group(book_name, book_code, p.strip(), include_book=False)
@@ -5049,6 +5051,11 @@ def main():
         action="store_true",
         help="Report which files would be modified vs. unchanged without writing to disk."
     )
+    parser.add_argument(
+        "--skip-tests",
+        action="store_true",
+        help="Skip running tools/test_fl_links.py regression gate at the end of the build."
+    )
     args = parser.parse_args()
 
     target = args.target
@@ -5149,6 +5156,15 @@ def main():
         sync_sitemap(dry_run=args.dry_run, book_statuses=book_statuses)
 
     print("[FL Build Complete]")
+
+    if not args.skip_tests:
+        gate_script = BASE_DIR / "tools" / "test_fl_links.py"
+        if not gate_script.exists():
+            print(f"[FL Regression Gate ERROR] Missing {gate_script}", file=sys.stderr)
+            sys.exit(1)
+        res = subprocess.run([sys.executable, str(gate_script)], cwd=str(BASE_DIR))
+        if res.returncode != 0:
+            sys.exit(res.returncode)
 
 
 if __name__ == "__main__":
