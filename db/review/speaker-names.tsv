@@ -1450,8 +1450,8 @@ LEV.17.2	10	said	YHWH	carried	carried YHWH (after the speech word) at LEV.17.1	�
 LEV.17.2	15	commanded	YHWH	explicit	explicit YHWH (after the speech word) at LEV.17.2	צִוָּ֥ה	יְהוָ֖ה לֵאמֹֽר
 LEV.17.2	17	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹֽר	
 LEV.17.8	2	said	fat	carried	carried fat (after the speech word) at LEV.17.6	תֹּאמַ֔ר	אִ֥ישׁ אִישׁ֙ מִבֵּ֣ית יִשְׂרָאֵ֔ל וּמִן הַגֵּ֖ר אֲשֶׁר יָג֣וּר
-LEV.17.12	3	said	blood	carried	carried blood (after the speech word) at LEV.17.10	אָמַ֙רְתִּי֙	לִבְנֵ֣י יִשְׂרָאֵ֔ל כָּל נֶ֥פֶשׁ מִכֶּ֖ם לֹא תֹ֣אכַל דָּ֑ם
-LEV.17.14	8	said	YHWH	carried	carried YHWH (after the speech word) at LEV.17.1	וָֽאֹמַר֙	לִבְנֵ֣י יִשְׂרָאֵ֔ל דַּ֥ם כָּל בָּשָׂ֖ר לֹ֣א תֹאכֵ֑לוּ כִּ֣י
+LEV.17.12	3	said	YHWH	named	named YHWH from LEV.17.1; unbroken first-person speech of YHWH in chapter 17	אָמַ֙רְתִּי֙	לִבְנֵ֣י יִשְׂרָאֵ֔ל כָּל נֶ֥פֶשׁ מִכֶּ֖ם לֹא תֹ֣אכַל דָּ֑ם
+LEV.17.14	8	said	YHWH	named	named YHWH from LEV.17.1; unbroken first-person speech of YHWH in chapter 17	וָֽאֹמַר֙	לִבְנֵ֣י יִשְׂרָאֵ֔ל דַּ֥ם כָּל בָּשָׂ֖ר לֹ֣א תֹאכֵ֑לוּ כִּ֣י
 LEV.18.1	1	spoke	YHWH	explicit	explicit YHWH (after the speech word) at LEV.18.1	וַיְדַבֵּ֥ר	יְהוָ֖ה אֶל מֹשֶׁ֥ה לֵּאמֹֽר
 LEV.18.1	5	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵּאמֹֽר	
 LEV.18.2	1	spoke	YHWH	named	named YHWH; YHWH is named in the previous verse. This word is his command to speak, and the words that follow are the quotation. This word has no subject noun.	דַּבֵּר֙	אֶל בְּנֵ֣י יִשְׂרָאֵ֔ל וְאָמַרְתָּ֖ אֲלֵהֶ֑ם אֲנִ֖י יְהוָ֥ה אֱלֹהֵיכֶֽם
@@ -1463,7 +1463,7 @@ LEV.19.2	7	said	YHWH	carried	carried YHWH (after the speech word) at LEV.19.1	ו
 LEV.20.1	1	spoke	YHWH	explicit	explicit YHWH (after the speech word) at LEV.20.1	וַיְדַבֵּ֥ר	יְהוָ֖ה אֶל מֹשֶׁ֥ה לֵּאמֹֽר
 LEV.20.1	5	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵּאמֹֽר	
 LEV.20.2	4	said	YHWH	carried	carried YHWH (after the speech word) at LEV.20.1	תֹּאמַר֒	אִ֣ישׁ אִישׁ֩ מִבְּנֵ֨י יִשְׂרָאֵ֜ל וּמִן הַגֵּ֣ר הַגָּ֣ר בְּיִשְׂרָאֵ֗ל
-LEV.20.24	1	said	YHWH	carried	carried YHWH (after the speech word) at LEV.20.1	וָאֹמַ֣ר	לָ/כֶ֗ם אַתֶּם֮ תִּֽירְשׁ֣וּ אֶת אַדְמָתָם֒ וַאֲנִ֞י אֶתְּנֶ֤נָּה לָ/כֶם֙
+LEV.20.24	1	said	YHWH	named	named YHWH from LEV.20.1; unbroken first-person speech of YHWH in chapter 20	וָאֹמַ֣ר	לָ/כֶ֗ם אַתֶּם֮ תִּֽירְשׁ֣וּ אֶת אַדְמָתָם֒ וַאֲנִ֞י אֶתְּנֶ֤נָּה לָ/כֶם֙
 LEV.21.1	1	said	YHWH	explicit	explicit YHWH (after the speech word) at LEV.21.1	וַיֹּ֤אמֶר	יְהוָה֙ אֶל מֹשֶׁ֔ה אֱמֹ֥ר אֶל הַכֹּהֲנִ֖ים בְּנֵ֣י אַהֲרֹ֑ן
 LEV.21.1	5	said	YHWH	carried	carried YHWH (after the speech word) at LEV.21.1	אֱמֹ֥ר	אֶל הַכֹּהֲנִ֖ים בְּנֵ֣י אַהֲרֹ֑ן וְאָמַרְתָּ֣ אֲלֵהֶ֔ם לְנֶ֥פֶשׁ לֹֽא
 LEV.21.1	10	said	YHWH	carried	carried YHWH (after the speech word) at LEV.21.1	וְאָמַרְתָּ֣	אֲלֵהֶ֔ם לְנֶ֥פֶשׁ לֹֽא יִטַּמָּ֖א בְּעַמָּֽיו
@@ -2876,7 +2876,7 @@ RUT.1.8	1	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.1.8	
 RUT.1.10	1	said	Orpah and Ruth	named	named Orpah and Ruth; they say, and this verb has no subject noun	וַתֹּאמַ֖רְנָה	לָּ֑/הּ כִּי אִתָּ֥ךְ נָשׁ֖וּב לְעַמֵּֽךְ
 RUT.1.11	1	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.1.11	וַתֹּ֤אמֶר	נָעֳמִי֙ שֹׁ֣בְנָה בְנֹתַ֔י לָ֥מָּה תֵלַ֖כְנָה עִמִּ֑י הַֽעֽוֹד לִ֤/י
 RUT.1.12	9	said	Naomi	named	named Naomi in the clause just before. This word has no subject noun.	אָמַ֙רְתִּי֙	יֶשׁ לִ֣/י תִקְוָ֔ה גַּ֣ם הָיִ֤יתִי הַלַּ֙יְלָה֙ לְאִ֔ישׁ וְגַ֖ם
-RUT.1.15	1	said	Ruth	carried	carried Ruth (before the verb) at RUT.1.14	וַתֹּ֗אמֶר	הִנֵּה֙ שָׁ֣בָה יְבִמְתֵּ֔ךְ אֶל עַמָּ֖הּ וְאֶל אֱלֹהֶ֑יהָ שׁ֖וּבִי
+RUT.1.15	1	said	Naomi	named	named Naomi from RUT.1.11; unbroken dialogue with Ruth after Orpah departs in RUT.1.14	וַתֹּ֗אמֶר	הִנֵּה֙ שָׁ֣בָה יְבִמְתֵּ֔ךְ אֶל עַמָּ֖הּ וְאֶל אֱלֹהֶ֑יהָ שׁ֖וּבִי
 RUT.1.16	1	said	Ruth	explicit	explicit Ruth (after the speech word) at RUT.1.16	וַתֹּ֤אמֶר	רוּת֙ אַל תִּפְגְּעִי בִ֔/י לְעָזְבֵ֖ךְ לָשׁ֣וּב מֵאַחֲרָ֑יִךְ כִּ֠י
 RUT.1.18	8	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֥ר	אֵלֶֽיהָ
 RUT.1.19	15	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.1.19	וַתֹּאמַ֖רְנָה	הֲזֹ֥את נָעֳמִֽי
@@ -2887,7 +2887,7 @@ RUT.1.21	8	called		not-quotation	not a quotation; the verb does not introduce a 
 RUT.1.21	12	answered	Almighty	explicit	explicit Almighty (after the speech word) at RUT.1.21	עָ֣נָה	בִ֔/י וְשַׁדַּ֖י הֵ֥רַֽע לִֽ/י
 RUT.2.2	1	said	Ruth	explicit	explicit Ruth (after the speech word) at RUT.2.2	וַתֹּאמֶר֩	ר֨וּת הַמּוֹאֲבִיָּ֜ה אֶֽל נָעֳמִ֗י אֵֽלְכָה נָּ֤א הַשָּׂדֶה֙ וַאֲלַקֳטָּ֣ה
 RUT.2.2	16	said	Naomi	named	named Naomi in this verse. This word has no subject noun.	וַתֹּ֥אמֶר	לָ֖/הּ לְכִ֥י בִתִּֽי
-RUT.2.4	6	said	land	carried	carried land (after the speech word) at RUT.2.3	וַיֹּ֥אמֶר	לַקּוֹצְרִ֖ים יְהוָ֣ה עִמָּכֶ֑ם וַיֹּ֥אמְרוּ ל֖/וֹ יְבָרֶכְךָ֥ יְהוָֽה
+RUT.2.4	6	said	Boaz	named	named Boaz from RUT.2.4; Boaz came from Bethlehem and said to the reapers	וַיֹּ֥אמֶר	לַקּוֹצְרִ֖ים יְהוָ֣ה עִמָּכֶ֑ם וַיֹּ֥אמְרוּ ל֖/וֹ יְבָרֶכְךָ֥ יְהוָֽה
 RUT.2.4	10	said	the reapers	named	named the reapers in this verse. This word has no subject noun.	וַיֹּ֥אמְרוּ	ל֖/וֹ יְבָרֶכְךָ֥ יְהוָֽה
 RUT.2.5	1	said	Boaz	explicit	explicit Boaz (after the speech word) at RUT.2.5	וַיֹּ֤אמֶר	בֹּ֙עַז֙ לְנַעֲר֔וֹ הַנִּצָּ֖ב עַל הַקּֽוֹצְרִ֑ים לְמִ֖י הַנַּעֲרָ֥ה הַזֹּֽאת
 RUT.2.6	1	answered	youth	explicit	explicit youth (after the speech word) at RUT.2.6	וַיַּ֗עַן	הַנַּ֛עַר הַנִּצָּ֥ב עַל הַקּוֹצְרִ֖ים וַיֹּאמַ֑ר נַעֲרָ֤ה מֽוֹאֲבִיָּה֙ הִ֔יא
@@ -2895,16 +2895,16 @@ RUT.2.6	6	said	youth	named	named youth in this verse. This word has no subject n
 RUT.2.7	1	said	Ruth	carried	carried Ruth (after the speech word) at RUT.2.2	וַתֹּ֗אמֶר	אֲלַקֳטָה נָּא֙ וְאָסַפְתִּ֣י בָֽעֳמָרִ֔ים אַחֲרֵ֖י הַקּוֹצְרִ֑ים וַתָּב֣וֹא וַֽתַּעֲמ֗וֹד
 RUT.2.8	1	said	Boaz	explicit	explicit Boaz (after the speech word) at RUT.2.8	וַיֹּאמֶר֩	בֹּ֨עַז אֶל ר֜וּת הֲל֧וֹא שָׁמַ֣עַתְּ בִּתִּ֗י אַל תֵּלְכִי֙
 RUT.2.9	8	commanded		not-quotation	not a quotation; have I not commanded the young men not to touch you? It points back. No quotation opens on this verb	צִוִּ֛יתִי	אֶת הַנְּעָרִ֖ים לְבִלְתִּ֣י נָגְעֵ֑ךְ וְצָמִ֗ת וְהָלַכְתְּ֙ אֶל הַכֵּלִ֔ים
-RUT.2.10	6	said	Ruth	carried	carried Ruth (after the speech word) at RUT.2.2	וַתֹּ֣אמֶר	אֵלָ֗יו מַדּוּעַ֩ מָצָ֨אתִי חֵ֤ן בְּעֵינֶ֙יךָ֙ לְהַכִּירֵ֔נִי וְאָּנֹכִ֖י נָכְרִיָּֽה
+RUT.2.10	6	said	Ruth	named	named Ruth from RUT.2.8; unbroken two-party dialogue with Boaz	וַתֹּ֣אמֶר	אֵלָ֗יו מַדּוּעַ֩ מָצָ֨אתִי חֵ֤ן בְּעֵינֶ֙יךָ֙ לְהַכִּירֵ֔נִי וְאָּנֹכִ֖י נָכְרִיָּֽה
 RUT.2.11	1	answered	Boaz	explicit	explicit Boaz (after the speech word) at RUT.2.11	וַיַּ֤עַן	בֹּ֙עַז֙ וַיֹּ֣אמֶר לָ֔/הּ הֻגֵּ֨ד הֻגַּ֜ד לִ֗/י כֹּ֤ל אֲשֶׁר
 RUT.2.11	3	said	all	explicit	explicit all (after the speech word) at RUT.2.11	וַיֹּ֣אמֶר	לָ֔/הּ הֻגֵּ֨ד הֻגַּ֜ד לִ֗/י כֹּ֤ל אֲשֶׁר עָשִׂית֙ אֶת
-RUT.2.13	1	said	Ruth	carried	carried Ruth (after the speech word) at RUT.2.2	וַ֠תֹּאמֶר	אֶמְצָא חֵ֨ן בְּעֵינֶ֤יךָ אֲדֹנִי֙ כִּ֣י נִֽחַמְתָּ֔נִי וְכִ֥י דִבַּ֖רְתָּ
+RUT.2.13	1	said	Ruth	named	named Ruth from RUT.2.8; unbroken two-party dialogue with Boaz	וַ֠תֹּאמֶר	אֶמְצָא חֵ֨ן בְּעֵינֶ֤יךָ אֲדֹנִי֙ כִּ֣י נִֽחַמְתָּ֔נִי וְכִ֥י דִבַּ֖רְתָּ
 RUT.2.13	9	spoke		not-quotation	not a quotation; he spoke to the heart. No words of a speech are written on this verb.	דִבַּ֖רְתָּ	עַל לֵ֣ב שִׁפְחָתֶ֑ךָ וְאָנֹכִי֙ לֹ֣א אֶֽהְיֶ֔ה כְּאַחַ֖ת שִׁפְחֹתֶֽיךָ
 RUT.2.14	1	said	Boaz	explicit	explicit Boaz (after the speech word) at RUT.2.14	וַיֹּאמֶר֩	לָ֨/ה בֹ֜עַז לְעֵ֣ת הָאֹ֗כֶל גֹּ֤שִֽׁי הֲלֹם֙ וְאָכַ֣לְתְּ מִן
 RUT.2.15	3	commanded	Boaz	explicit	explicit Boaz (after the speech word) at RUT.2.15	וַיְצַו֩	בֹּ֨עַז אֶת נְעָרָ֜יו לֵאמֹ֗ר גַּ֣ם בֵּ֧ין הָֽעֳמָרִ֛ים תְּלַקֵּ֖ט
 RUT.2.15	7	saying	Boaz	named	named Boaz in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֗ר	גַּ֣ם בֵּ֧ין הָֽעֳמָרִ֛ים תְּלַקֵּ֖ט וְלֹ֥א תַכְלִימֽוּהָ
 RUT.2.19	1	said	her mother-in-law	explicit	explicit her mother-in-law (after the speech word) at RUT.2.19	וַתֹּאמֶר֩	לָ֨/הּ חֲמוֹתָ֜הּ אֵיפֹ֨ה לִקַּ֤טְתְּ הַיּוֹם֙ וְאָ֣נָה עָשִׂ֔ית יְהִ֥י
-RUT.2.19	18	said	city	carried	carried city (after the speech word) at RUT.2.18	וַתֹּ֗אמֶר	שֵׁ֤ם הָאִישׁ֙ אֲשֶׁ֨ר עָשִׂ֧יתִי עִמּ֛וֹ הַיּ֖וֹם בֹּֽעַז
+RUT.2.19	18	said	Ruth	named	named Ruth from RUT.2.8; unbroken two-party dialogue with her mother-in-law Naomi	וַתֹּ֗אמֶר	שֵׁ֤ם הָאִישׁ֙ אֲשֶׁ֨ר עָשִׂ֧יתִי עִמּ֛וֹ הַיּ֖וֹם בֹּֽעַז
 RUT.2.20	1	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.2.20	וַתֹּ֨אמֶר	נָעֳמִ֜י לְכַלָּתָ֗הּ בָּר֥וּךְ הוּא֙ לַיהוָ֔ה אֲשֶׁר֙ לֹא עָזַ֣ב
 RUT.2.20	15	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.2.20	וַתֹּ֧אמֶר	לָ֣/הּ נָעֳמִ֗י קָר֥וֹב לָ֨/נוּ֙ הָאִ֔ישׁ מִֽגֹּאֲלֵ֖נוּ הֽוּא
 RUT.2.21	1	said	Ruth	explicit	explicit Ruth (after the speech word) at RUT.2.21	וַתֹּ֖אמֶר	ר֣וּת הַמּוֹאֲבִיָּ֑ה גַּ֣ם כִּי אָמַ֣ר אֵלַ֗י עִם הַנְּעָרִ֤ים
@@ -2914,23 +2914,23 @@ RUT.3.1	1	said	Naomi	explicit	explicit Naomi (after the speech word) at RUT.3.1	
 RUT.3.5	1	said	Naomi	carried	carried Naomi (after the speech word) at RUT.3.1	וַתֹּ֖אמֶר	אֵלֶ֑יהָ כֹּ֛ל אֲשֶׁר תֹּאמְרִ֥י אֶֽעֱשֶֽׂה
 RUT.3.5	5	said		not-quotation	not a quotation; whatever you say, I will do. No quotation is introduced.	תֹּאמְרִ֥י	אֶֽעֱשֶֽׂה
 RUT.3.6	6	commanded		not-quotation	not a quotation; she did according to all that her mother-in-law commanded her. It points back	צִוַּ֖תָּה	חֲמוֹתָֽהּ
-RUT.3.9	1	said	man	carried	carried man (after the speech word) at RUT.3.8	וַיֹּ֖אמֶר	מִי אָ֑תּ וַתֹּ֗אמֶר אָנֹכִי֙ ר֣וּת אֲמָתֶ֔ךָ וּפָרַשְׂתָּ֤ כְנָפֶ֙ךָ֙
+RUT.3.9	1	said	Boaz	named	named Boaz from RUT.3.7; unbroken narrative chain at the threshing floor	וַיֹּ֖אמֶר	מִי אָ֑תּ וַתֹּ֗אמֶר אָנֹכִי֙ ר֣וּת אֲמָתֶ֔ךָ וּפָרַשְׂתָּ֤ כְנָפֶ֙ךָ֙
 RUT.3.9	4	said	Ruth	explicit	explicit Ruth (after the speech word) at RUT.3.9	וַתֹּ֗אמֶר	אָנֹכִי֙ ר֣וּת אֲמָתֶ֔ךָ וּפָרַשְׂתָּ֤ כְנָפֶ֙ךָ֙ עַל אֲמָ֣תְךָ֔ כִּ֥י
-RUT.3.10	1	said	man	carried	carried man (after the speech word) at RUT.3.8	וַיֹּ֗אמֶר	בְּרוּכָ֨ה אַ֤תְּ לַֽיהוָה֙ בִּתִּ֔י הֵיטַ֛בְתְּ חַסְדֵּ֥ךְ הָאַחֲר֖וֹן מִן
+RUT.3.10	1	said	Boaz	named	named Boaz from RUT.3.7; unbroken two-party dialogue with Ruth from RUT.3.9	וַיֹּ֗אמֶר	בְּרוּכָ֨ה אַ֤תְּ לַֽיהוָה֙ בִּתִּ֔י הֵיטַ֛בְתְּ חַסְדֵּ֥ךְ הָאַחֲר֖וֹן מִן
 RUT.3.11	7	said		not-quotation	not a quotation; all that you say, I will do for you. No quotation is introduced.	תֹּאמְרִ֖י	אֶֽעֱשֶׂה לָּ֑/ךְ כִּ֤י יוֹדֵ֙עַ֙ כָּל שַׁ֣עַר עַמִּ֔י כִּ֛י
-RUT.3.14	11	said	man	carried	carried man (after the speech word) at RUT.3.14	וַיֹּ֙אמֶר֙	אַל יִוָּדַ֔ע כִּי בָ֥אָה הָאִשָּׁ֖ה הַגֹּֽרֶן
-RUT.3.15	1	said	man	carried	carried man (after the speech word) at RUT.3.14	וַיֹּ֗אמֶר	הָ֠בִי הַמִּטְפַּ֧חַת אֲשֶׁר עָלַ֛יִךְ וְאֶֽחֳזִי בָ֖/הּ וַתֹּ֣אחֶז בָּ֑/הּ
-RUT.3.16	4	said	woman	carried	carried woman (after the speech word) at RUT.3.14	וַתֹּ֖אמֶר	מִי אַ֣תְּ בִּתִּ֑י וַתַּ֨גֶּד לָ֔/הּ אֵ֛ת כָּל אֲשֶׁ֥ר
-RUT.3.17	1	said	woman	carried	carried woman (after the speech word) at RUT.3.14	וַתֹּ֕אמֶר	שֵׁשׁ הַשְּׂעֹרִ֥ים הָאֵ֖לֶּה נָ֣תַן לִ֑/י כִּ֚י אָמַ֣ר אַל
+RUT.3.14	11	said	Boaz	named	named Boaz from RUT.3.7; unbroken scene with Ruth at the threshing floor	וַיֹּ֙אמֶר֙	אַל יִוָּדַ֔ע כִּי בָ֥אָה הָאִשָּׁ֖ה הַגֹּֽרֶן
+RUT.3.15	1	said	Boaz	named	named Boaz from RUT.3.7; unbroken speech to Ruth at the threshing floor	וַיֹּ֗אמֶר	הָ֠בִי הַמִּטְפַּ֧חַת אֲשֶׁר עָלַ֛יִךְ וְאֶֽחֳזִי בָ֖/הּ וַתֹּ֣אחֶז בָּ֑/הּ
+RUT.3.16	4	said	Naomi	named	named Naomi from RUT.3.1; her mother-in-law in RUT.3.16 asks Ruth, Who are you, my daughter	וַתֹּ֖אמֶר	מִי אַ֣תְּ בִּתִּ֑י וַתַּ֨גֶּד לָ֔/הּ אֵ֛ת כָּל אֲשֶׁ֥ר
+RUT.3.17	1	said	Ruth	named	named Ruth from RUT.3.9; unbroken two-party dialogue with Naomi	וַתֹּ֕אמֶר	שֵׁשׁ הַשְּׂעֹרִ֥ים הָאֵ֖לֶּה נָ֣תַן לִ֑/י כִּ֚י אָמַ֣ר אַל
 RUT.3.17	8	said	man	carried	carried man (after the speech word) at RUT.3.14	אָמַ֣ר	אַל תָּב֥וֹאִי רֵיקָ֖ם אֶל חֲמוֹתֵֽךְ
-RUT.3.18	1	said	woman	carried	carried woman (after the speech word) at RUT.3.14	וַתֹּ֙אמֶר֙	שְׁבִ֣י בִתִּ֔י עַ֚ד אֲשֶׁ֣ר תֵּֽדְעִ֔ין אֵ֖יךְ יִפֹּ֣ל דָּבָ֑ר
+RUT.3.18	1	said	Naomi	named	named Naomi from RUT.3.1; unbroken two-party dialogue with Ruth	וַתֹּ֙אמֶר֙	שְׁבִ֣י בִתִּ֔י עַ֚ד אֲשֶׁ֣ר תֵּֽדְעִ֔ין אֵ֖יךְ יִפֹּ֣ל דָּבָ֑ר
 RUT.4.1	10	spoke	Boaz	explicit	explicit Boaz (after the speech word) at RUT.4.1	דִּבֶּר	בֹּ֔עַז וַיֹּ֛אמֶר ס֥וּרָה שְׁבָה פֹּ֖ה פְּלֹנִ֣י אַלְמֹנִ֑י וַיָּ֖סַר
-RUT.4.1	12	said	man	carried	carried man (after the speech word) at RUT.3.14	וַיֹּ֛אמֶר	ס֥וּרָה שְׁבָה פֹּ֖ה פְּלֹנִ֣י אַלְמֹנִ֑י וַיָּ֖סַר וַיֵּשֵֽׁב
-RUT.4.2	6	said	man	carried	carried man (after the speech word) at RUT.3.14	וַיֹּ֣אמֶר	שְׁבוּ פֹ֑ה וַיֵּשֵֽׁבוּ
-RUT.4.3	1	said	man	carried	carried man (after the speech word) at RUT.3.14	וַיֹּ֙אמֶר֙	לַגֹּאֵ֔ל חֶלְקַת֙ הַשָּׂדֶ֔ה אֲשֶׁ֥ר לְאָחִ֖ינוּ לֶאֱלִימֶ֑לֶךְ מָכְרָ֣ה נָעֳמִ֔י
+RUT.4.1	12	said	Boaz	named	named Boaz from RUT.4.1; Boaz calls the passing redeemer to sit down	וַיֹּ֛אמֶר	ס֥וּרָה שְׁבָה פֹּ֖ה פְּלֹנִ֣י אַלְמֹנִ֑י וַיָּ֖סַר וַיֵּשֵֽׁב
+RUT.4.2	6	said	Boaz	named	named Boaz from RUT.4.1; unbroken narrative chain as Boaz seats the ten elders	וַיֹּ֣אמֶר	שְׁבוּ פֹ֑ה וַיֵּשֵֽׁבוּ
+RUT.4.3	1	said	Boaz	named	named Boaz from RUT.4.1; unbroken narrative chain addressing the redeemer	וַיֹּ֙אמֶר֙	לַגֹּאֵ֔ל חֶלְקַת֙ הַשָּׂדֶ֔ה אֲשֶׁ֥ר לְאָחִ֖ינוּ לֶאֱלִימֶ֑לֶךְ מָכְרָ֣ה נָעֳמִ֔י
 RUT.4.4	2	said	man	carried	carried man (after the speech word) at RUT.3.14	אָמַ֜רְתִּי	אֶגְלֶ֧ה אָזְנְךָ֣ לֵאמֹ֗ר קְ֠נֵה נֶ֥גֶד הַֽיֹּשְׁבִים֮ וְנֶ֣גֶד זִקְנֵ֣י
 RUT.4.4	5	saying	man	carried	carried man (after the speech word) at RUT.3.14	לֵאמֹ֗ר	קְ֠נֵה נֶ֥גֶד הַֽיֹּשְׁבִים֮ וְנֶ֣גֶד זִקְנֵ֣י עַמִּי֒ אִם תִּגְאַל֙
-RUT.4.4	27	said	man	carried	carried man (after the speech word) at RUT.3.14	וַיֹּ֖אמֶר	אָנֹכִ֥י אֶגְאָֽל
+RUT.4.4	27	said	the redeemer	named	named the redeemer from RUT.4.3; unbroken two-party dialogue with Boaz	וַיֹּ֖אמֶר	אָנֹכִ֥י אֶגְאָֽל
 RUT.4.5	1	said	Boaz	explicit	explicit Boaz (after the speech word) at RUT.4.5	וַיֹּ֣אמֶר	בֹּ֔עַז בְּיוֹם קְנוֹתְךָ֥ הַשָּׂדֶ֖ה מִיַּ֣ד נָעֳמִ֑י וּ֠מֵאֵת ר֣וּת
 RUT.4.6	1	said	the redeemer	explicit	explicit the redeemer (after the speech word) at RUT.4.6	וַיֹּ֣אמֶר	הַגֹּאֵ֗ל לֹ֤א אוּכַל֙ לגאול לִ֔/י פֶּן אַשְׁחִ֖ית אֶת
 RUT.4.8	1	said	the redeemer	explicit	explicit the redeemer (after the speech word) at RUT.4.8	וַיֹּ֧אמֶר	הַגֹּאֵ֛ל לְבֹ֖עַז קְנֵה לָ֑/ךְ וַיִּשְׁלֹ֖ף נַעֲלֽוֹ
@@ -4904,7 +4904,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1CH.15.16	1	said	David	explicit	explicit David (after the speech word) at 1CH.15.16	וַיֹּ֣אמֶר	דָּוִיד֮ לְשָׂרֵ֣י הַלְוִיִּם֒ לְהַֽעֲמִ֗יד אֶת אֲחֵיהֶם֙ הַמְשֹׁ֣רְרִ֔ים בִּכְלֵי
 1CH.16.8	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קִרְא֣וּ	בִשְׁמ֔וֹ הוֹדִ֥יעוּ בָעַמִּ֖ים עֲלִילֹתָֽיו
 1CH.16.15	5	commanded	word	explicit	explicit word (before the verb) at 1CH.16.15	צִוָּ֖ה	לְאֶ֥לֶף דּֽוֹר
-1CH.16.18	1	saying	YHWH	carried	carried YHWH (after the speech word) at 1CH.16.10	לֵאמֹ֗ר	לְ/ךָ֙ אֶתֵּ֣ן אֶֽרֶץ כְּנָ֔עַן חֶ֖בֶל נַחֲלַתְכֶֽם
+1CH.16.18	1	saying	YHWH	named	named YHWH from 1CH.16.14; unbroken third-person chain of YHWH's covenant oath in 1CH.16.15-18	לֵאמֹ֗ר	לְ/ךָ֙ אֶתֵּ֣ן אֶֽרֶץ כְּנָ֔עַן חֶ֖בֶל נַחֲלַתְכֶֽם
 1CH.16.31	5	said	land	explicit	explicit land (before the verb) at 1CH.16.31	וְיֹאמְר֥וּ	בַגּוֹיִ֖ם יְהוָ֥ה מָלָֽךְ
 1CH.16.35	1	said	land	carried	carried land (before the verb) at 1CH.16.31	וְאִמְר֕וּ	הוֹשִׁיעֵ֙נוּ֙ אֱלֹהֵ֣י יִשְׁעֵ֔נוּ וְקַבְּצֵ֥נוּ וְהַצִּילֵ֖נוּ מִן הַגּוֹיִ֑ם לְהֹדוֹת֙
 1CH.16.36	9	said	all the people	explicit	explicit all the people (after the speech word) at 1CH.16.36	וַיֹּאמְר֤וּ	כָל הָעָם֙ אָמֵ֔ן וְהַלֵּ֖ל לַֽיהוָֽה
@@ -4939,7 +4939,7 @@ RUT.4.17	9	called		not-quotation	not a quotation; the verb names or labels. A na
 1CH.21.10	2	spoke	YHWH	named	named YHWH; YHWH is named in the previous verse. This word is his command to speak, and the words that follow are the quotation. This word has no subject noun.	וְדִבַּרְתָּ֨	אֶל דָּוִ֜יד לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהוָ֔ה שָׁל֕וֹשׁ אֲנִ֖י
 1CH.21.10	5	saying	YHWH	carried	carried YHWH (after the speech word) at 1CH.21.9	לֵאמֹ֗ר	כֹּ֚ה אָמַ֣ר יְהוָ֔ה שָׁל֕וֹשׁ אֲנִ֖י נֹטֶ֣ה עָלֶ֑יךָ בְּחַר
 1CH.21.10	7	said	YHWH	explicit	explicit YHWH (after the speech word) at 1CH.21.10	אָמַ֣ר	יְהוָ֔ה שָׁל֕וֹשׁ אֲנִ֖י נֹטֶ֣ה עָלֶ֑יךָ בְּחַר לְ/ךָ֛ אַחַ֥ת
-1CH.21.11	5	said	Gad	carried	carried Gad (after the speech word) at 1CH.21.11	וַיֹּ֥אמֶר	ל֛/וֹ כֹּֽה אָמַ֥ר יְהוָ֖ה קַבֶּל לָֽ/ךְ
+1CH.21.11	5	said	Gad	named	named Gad from 1CH.21.11; Gad came to David and said to him	וַיֹּ֥אמֶר	ל֛/וֹ כֹּֽה אָמַ֥ר יְהוָ֖ה קַבֶּל לָֽ/ךְ
 1CH.21.11	8	said	YHWH	explicit	explicit YHWH (after the speech word) at 1CH.21.11	אָמַ֥ר	יְהוָ֖ה קַבֶּל לָֽ/ךְ
 1CH.21.13	1	said	David	explicit	explicit David (after the speech word) at 1CH.21.13	וַיֹּ֧אמֶר	דָּוִ֛יד אֶל גָּ֖ד צַר לִ֣/י מְאֹ֑ד אֶפְּלָה נָּ֣א
 1CH.21.15	12	said	YHWH	named	named YHWH in this verse. This word has no subject noun.	וַיֹּ֨אמֶר	לַמַּלְאָ֤ךְ הַמַּשְׁחִית֙ רַ֔ב עַתָּ֖ה הֶ֣רֶף יָדֶ֑ךָ וּמַלְאַ֤ךְ יְהוָה֙
@@ -5227,13 +5227,13 @@ EZR.1.2	2	said	Cyrus	explicit	explicit Cyrus (after the speech word) at EZR.1.2	
 EZR.2.61	15	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וַיִּקָּרֵ֖א	עַל שְׁמָֽם
 EZR.2.63	1	said	governor	explicit	explicit governor (after the speech word) at EZR.2.63	וַיֹּ֤אמֶר	הַתִּרְשָׁ֙תָא֙ לָ/הֶ֔ם אֲשֶׁ֥ר לֹא יֹאכְל֖וּ מִקֹּ֣דֶשׁ הַקֳּדָשִׁ֑ים עַ֛ד
 EZR.3.11	1	answered	the priests, Levites, and sons of Asaph	named	Rowley English check 2026-12-10: praising YHWH	וַֽ֠יַּעֲנוּ	בְּהַלֵּ֨ל וּבְהוֹדֹ֤ת לַֽיהוָה֙ כִּ֣י ט֔וֹב כִּֽי לְעוֹלָ֥ם חַסְדּ֖וֹ
-EZR.4.2	7	said	Judah	carried	carried Judah (after the speech word) at EZR.4.1	וַיֹּאמְר֤וּ	לָהֶם֙ נִבְנֶ֣ה עִמָּכֶ֔ם כִּ֣י כָ/כֶ֔ם נִדְר֖וֹשׁ לֵֽאלֹהֵיכֶ֑ם ולא
+EZR.4.2	7	said	the adversaries of Judah and Benjamin	named	named the adversaries of Judah and Benjamin from EZR.4.1; unbroken narrative chain into EZR.4.2	וַיֹּאמְר֤וּ	לָהֶם֙ נִבְנֶ֣ה עִמָּכֶ֔ם כִּ֣י כָ/כֶ֔ם נִדְר֖וֹשׁ לֵֽאלֹהֵיכֶ֑ם ולא
 EZR.4.3	1	said	Zerubbabel	explicit	explicit Zerubbabel (after the speech word) at EZR.4.3	וַיֹּאמֶר֩	לָ/הֶ֨ם זְרֻבָּבֶ֜ל וְיֵשׁ֗וּעַ וּשְׁאָ֨ר רָאשֵׁ֤י הָֽאָבוֹת֙ לְיִשְׂרָאֵ֔ל לֹֽא
 EZR.4.3	23	commanded	king	explicit	explicit king (after the speech word) at EZR.4.3	צִוָּ֔נוּ	הַמֶּ֖לֶךְ כּ֥וֹרֶשׁ מֶֽלֶךְ פָּרָֽס
 EZR.5.3	13	said	Tattenai the governor of Beyond the River, and Shethar-bozenai, and their companions	explicit	explicit Tattenai the governor of Beyond the River, and Shethar-bozenai, and their companions (before the speech word) at EZR.5.3	אָמְרִ֣ין	לְ/הֹ֔ם מַן שָׂ֨ם לְ/כֹ֜ם טְעֵ֗ם בַּיְתָ֤א דְנָה֙ לִבְּנֵ֔א
 EZR.5.4	3	said	Jerusalem	carried	carried Jerusalem (after the speech word) at EZR.5.2	אֲמַ֣רְנָא	לְּ/הֹ֑ם מַן אִנּוּן֙ שְׁמָהָ֣ת גֻּבְרַיָּ֔א דִּֽי דְנָ֥ה בִנְיָנָ֖א
-EZR.5.9	6	said	Darius	carried	carried Darius (after the speech word) at EZR.5.5	אֲמַ֣רְנָא	לְּ/הֹ֑ם מַן שָׂ֨ם לְ/כֹ֜ם טְעֵ֗ם בַּיְתָ֤א דְנָה֙ לְמִבְנְיָ֔ה
-EZR.5.11	4	saying	Darius	carried	carried Darius (after the speech word) at EZR.5.7	לְמֵמַ֑ר	אֲנַ֣חְנָא הִמּ֡וֹ עַבְדוֹהִי֩ דִֽי אֱלָ֨הּ שְׁמַיָּ֜א וְאַרְעָ֗א וּבָנַ֤יִן
+EZR.5.9	6	said	Tattenai, governor of Beyond the River, and Shethar-bozenai, and his companions the Apharsachites	named	named Tattenai, governor of Beyond the River, and Shethar-bozenai, and his companions the Apharsachites from EZR.5.6; first-person plural letter authors	אֲמַ֣רְנָא	לְּ/הֹ֑ם מַן שָׂ֨ם לְ/כֹ֜ם טְעֵ֗ם בַּיְתָ֤א דְנָה֙ לְמִבְנְיָ֔ה
+EZR.5.11	4	saying	the elders of the Jews	named	named the elders of the Jews from EZR.5.5 and those elders in EZR.5.9; unbroken two-party exchange in the letter	לְמֵמַ֑ר	אֲנַ֣חְנָא הִמּ֡וֹ עַבְדוֹהִי֩ דִֽי אֱלָ֨הּ שְׁמַיָּ֜א וְאַרְעָ֗א וּבָנַ֤יִן
 EZR.5.15	1	said	Jerusalem	carried	carried Jerusalem (before the verb) at EZR.5.14	וַאֲמַר	לֵ֓/הּ אלה מָֽאנַיָּ֔א שֵׂ֚א אֵֽזֶל אֲחֵ֣ת הִמּ֔וֹ בְּהֵיכְלָ֖א
 EZR.8.17	11	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְ֠דַבֵּר	אֶל אִדּ֨וֹ אָחִ֤יו הנתונים בְּכָסִפְיָ֣א הַמָּק֔וֹם לְהָֽבִיא לָ֥/נוּ
 EZR.8.21	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	וָאֶקְרָ֨א	שָׁ֥ם צוֹם֙ עַל הַנָּהָ֣ר אַהֲוָ֔א לְהִתְעַנּ֖וֹת לִפְנֵ֣י אֱלֹהֵ֑ינוּ
@@ -5331,7 +5331,7 @@ NEH.13.21	3	said	God	carried	carried God (after the speech word) at NEH.13.11	ו
 NEH.13.22	1	said		not-quotation	not a quotation; I commanded the Levites that they should be cleansing. No quotation is introduced.	וָאֹמְרָ֣ה	לַלְוִיִּ֗ם אֲשֶׁ֨ר יִֽהְי֤וּ מִֽטַּהֲרִים֙ וּבָאִים֙ שֹׁמְרִ֣ים הַשְּׁעָרִ֔ים לְקַדֵּ֖שׁ
 NEH.13.24	3	spoke		not-quotation	not a quotation; while he was speaking. No words of a speech are written on this verb.	מְדַבֵּ֣ר	אַשְׁדּוֹדִ֔ית וְאֵינָ֥ם מַכִּירִ֖ים לְדַבֵּ֣ר יְהוּדִ֑ית וְכִלְשׁ֖וֹן עַ֥ם וָעָֽם
 NEH.13.24	7	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֣ר	יְהוּדִ֑ית וְכִלְשׁ֖וֹן עַ֥ם וָעָֽם
-EST.1.10	7	said	king	carried	carried king (after the speech word) at EST.1.8	אָמַ֡ר	לִ֠מְהוּמָן בִּזְּתָ֨א חַרְבוֹנָ֜א בִּגְתָ֤א וַאֲבַגְתָא֙ זֵתַ֣ר וְכַרְכַּ֔ס שִׁבְעַת֙
+EST.1.10	7	said		not-quotation	not a quotation; he commanded the seven eunuchs to bring (infinitive) Queen Vashti in EST.1.10-11	אָמַ֡ר	לִ֠מְהוּמָן בִּזְּתָ֨א חַרְבוֹנָ֜א בִּגְתָ֤א וַאֲבַגְתָא֙ זֵתַ֣ר וְכַרְכַּ֔ס שִׁבְעַת֙
 EST.1.13	1	said	king	explicit	explicit king (after the speech word) at EST.1.13	וַיֹּ֣אמֶר	הַמֶּ֔לֶךְ לַחֲכָמִ֖ים יֹדְעֵ֣י הָֽעִתִּ֑ים כִּי כֵן֙ דְּבַ֣ר הַמֶּ֔לֶךְ
 EST.1.16	1	said	Memucan	explicit	explicit Memucan (after the speech word) at EST.1.16	וַיֹּ֣אמֶר	מומכן לִפְנֵ֤י הַמֶּ֙לֶךְ֙ וְהַשָּׂרִ֔ים לֹ֤א עַל הַמֶּ֙לֶךְ֙ לְבַדּ֔וֹ
 EST.1.17	11	saying	Ahasuerus	carried	carried Ahasuerus (before the verb) at EST.1.16	בְּאָמְרָ֗ם	הַמֶּ֣לֶךְ אֲחַשְׁוֵר֡וֹשׁ אָמַ֞ר לְהָבִ֨יא אֶת וַשְׁתִּ֧י הַמַּלְכָּ֛ה לְפָנָ֖יו
@@ -5901,14 +5901,14 @@ PRO.4.4	2	said	my father	named	named my father in the clause just before. This w
 PRO.5.12	1	said	YHWH	carried	carried YHWH (before the verb) at PRO.2.6	וְֽאָמַרְתָּ֗	אֵ֭יךְ שָׂנֵ֣אתִי מוּסָ֑ר וְ֝תוֹכַ֗חַת נָאַ֥ץ לִבִּֽי
 PRO.7.4	1	said	pitch	carried	carried pitch (after the speech word) at PRO.6.35	אֱמֹ֣ר	לַֽ֭חָכְמָה אֲחֹ֣תִי אָ֑תְּ וּ֝מֹדָ֗ע לַבִּינָ֥ה תִקְרָֽא
 PRO.7.4	7	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	תִקְרָֽא	
-PRO.7.13	7	said	corner	carried	carried corner (before the verb) at PRO.7.12	וַתֹּ֣אמַר	לֽ/וֹ
+PRO.7.13	7	said	a woman	named	named a woman from PRO.7.10; unbroken third-person feminine narrative chain in PRO.7.10-13	וַתֹּ֣אמַר	לֽ/וֹ
 PRO.8.1	3	called	wisdom	explicit	explicit wisdom (before the verb) at PRO.8.1	תִקְרָ֑א	וּ֝תְבוּנָ֗ה תִּתֵּ֥ן קוֹלָֽהּ
 PRO.8.4	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	אֶקְרָ֑א	וְ֝קוֹלִ֗י אֶל בְּנֵ֥י אָדָֽם
 PRO.8.6	4	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	אֲדַבֵּ֑ר	וּמִפְתַּ֥ח שְׂ֝פָתַ֗י מֵישָׁרִֽים
 PRO.9.3	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	תִקְרָ֑א	עַל גַּ֝פֵּ֗י מְרֹ֣מֵי קָֽרֶת
-PRO.9.4	7	said	path	carried	carried path (before the verb) at PRO.8.2	אָ֣מְרָה	לּֽ/וֹ
+PRO.9.4	7	said	Wisdom	named	named Wisdom from PRO.9.1; unbroken third-person feminine chain in PRO.9.1-4	אָ֣מְרָה	לּֽ/וֹ
 PRO.9.15	1	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	לִקְרֹ֥א	לְעֹֽבְרֵי דָ֑רֶךְ הַֽ֝מְיַשְּׁרִ֗ים אֹֽרְחוֹתָֽם
-PRO.9.16	7	said	woman	carried	carried woman (in the clause) at PRO.9.13	וְאָ֣מְרָה	לּֽ/וֹ
+PRO.9.16	7	said	a foolish woman	named	named a foolish woman from PRO.9.13; unbroken third-person feminine chain in PRO.9.13-16	וְאָ֣מְרָה	לּֽ/וֹ
 PRO.9.18	8	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קְרֻאֶֽיהָ	
 PRO.12.23	7	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יִקְרָ֥א	אִוֶּֽלֶת
 PRO.15.28	4	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	לַעֲנ֑וֹת	וּפִ֥י רְ֝שָׁעִ֗ים יַבִּ֥יעַ רָעֽוֹת
@@ -5952,7 +5952,7 @@ ECC.1.2	3	said	preacher	explicit	explicit preacher (after the speech word) at EC
 ECC.1.8	7	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֑ר	לֹא תִשְׂבַּ֥ע עַ֙יִן֙ לִרְא֔וֹת וְלֹא תִמָּלֵ֥א אֹ֖זֶן מִשְּׁמֹֽעַ
 ECC.1.10	3	said	word	explicit	explicit word (before the verb) at ECC.1.10	שֶׁיֹּאמַ֥ר	רְאֵה זֶ֖ה חָדָ֣שׁ ה֑וּא כְּבָר֙ הָיָ֣ה לְעֹֽלָמִ֔ים אֲשֶׁ֥ר
 ECC.1.16	1	spoke	Solomon	named	Rowley English check 2026-12-19: the Preacher/Solomon speaking in his heart	דִּבַּ֨רְתִּי	אֲנִ֤י עִם לִבִּי֙ לֵאמֹ֔ר אֲנִ֗י הִנֵּ֨ה הִגְדַּ֤לְתִּי וְהוֹסַ֙פְתִּי֙
-ECC.1.16	5	saying	God	carried	carried God (after the speech word) at ECC.1.13	לֵאמֹ֔ר	אֲנִ֗י הִנֵּ֨ה הִגְדַּ֤לְתִּי וְהוֹסַ֙פְתִּי֙ חָכְמָ֔ה עַ֛ל כָּל אֲשֶׁר
+ECC.1.16	5	saying	the Preacher	named	named the Preacher from ECC.1.12; saying continues I spoke with my heart in ECC.1.16	לֵאמֹ֔ר	אֲנִ֗י הִנֵּ֨ה הִגְדַּ֤לְתִּי וְהוֹסַ֙פְתִּי֙ חָכְמָ֔ה עַ֛ל כָּל אֲשֶׁר
 ECC.2.1	1	said	pain	carried	carried pain (after the speech word) at ECC.1.18	אָמַ֤רְתִּֽי	אֲנִי֙ בְּלִבִּ֔י לְכָה נָּ֛א אֲנַסְּכָ֛ה בְשִׂמְחָ֖ה וּרְאֵ֣ה בְט֑וֹב
 ECC.2.2	2	said	pain	carried	carried pain (after the speech word) at ECC.1.18	אָמַ֣רְתִּי	מְהוֹלָ֑ל וּלְשִׂמְחָ֖ה מַה זֹּ֥ה עֹשָֽׂה
 ECC.2.15	1	said	man	carried	carried man (before the verb) at ECC.2.12	וְאָמַ֨רְתִּֽי	אֲנִ֜י בְּלִבִּ֗י כְּמִקְרֵ֤ה הַכְּסִיל֙ גַּם אֲנִ֣י יִקְרֵ֔נִי וְלָ֧מָּה
@@ -5968,7 +5968,7 @@ ECC.7.21	5	spoke		not-quotation	not a quotation; words that they speak, and no p
 ECC.7.23	5	said	God	carried	carried God (before the verb) at ECC.7.18	אָמַ֣רְתִּי	אֶחְכָּ֔מָה וְהִ֖יא רְחוֹקָ֥ה מִמֶּֽנִּי
 ECC.7.27	4	said	the Preacher	explicit	explicit the Preacher (after the speech word) at ECC.7.27	אָמְרָ֖ה	קֹהֶ֑לֶת אַחַ֥ת לְאַחַ֖ת לִמְצֹ֥א חֶשְׁבּֽוֹן
 ECC.8.4	6	said	king	carried	carried king (after the speech word) at ECC.8.2	יֹֽאמַר	ל֖/וֹ מַֽה תַּעֲשֶֽׂה
-ECC.8.14	21	said	man	carried	carried man (after the speech word) at ECC.8.11	אָמַ֕רְתִּי	שֶׁגַּם זֶ֖ה הָֽבֶל
+ECC.8.14	21	said		not-quotation	not a quotation; indirect clause I said that this also is vanity (parallel to ECC.2.15 w14)	אָמַ֕רְתִּי	שֶׁגַּם זֶ֖ה הָֽבֶל
 ECC.8.17	26	said		not-quotation	not a quotation; if the wise man says that he knows. No quotation is introduced.	יֹאמַ֤ר	הֶֽחָכָם֙ לָדַ֔עַת לֹ֥א יוּכַ֖ל לִמְצֹֽא
 ECC.9.16	1	said	man	carried	carried man (after the speech word) at ECC.9.15	וְאָמַ֣רְתִּי	אָ֔נִי טוֹבָ֥ה חָכְמָ֖ה מִגְּבוּרָ֑ה וְחָכְמַ֤ת הַמִּסְכֵּן֙ בְּזוּיָ֔ה וּדְבָרָ֖יו
 ECC.10.3	7	said	death	carried	carried death (before the verb) at ECC.10.1	וְאָמַ֥ר	לַכֹּ֖ל סָכָ֥ל הֽוּא
@@ -7317,7 +7317,7 @@ LAM.3.37	7	commanded		not-quotation	not a quotation; who is this that spoke and 
 LAM.3.54	5	said	YHWH	carried	carried YHWH (after the speech word) at LAM.3.50	אָמַ֥רְתִּי	נִגְזָֽרְתִּי
 LAM.3.55	1	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קָרָ֤אתִי	שִׁמְךָ֙ יְהוָ֔ה מִבּ֖וֹר תַּחְתִּיּֽוֹת
 LAM.3.57	3	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	אֶקְרָאֶ֔ךָּ	אָמַ֖רְתָּ אַל תִּירָֽא
-LAM.3.57	4	said	YHWH	carried	carried YHWH (after the speech word) at LAM.3.50	אָמַ֖רְתָּ	אַל תִּירָֽא
+LAM.3.57	4	said	YHWH	named	named YHWH from LAM.3.55; unbroken second-person prayer address to YHWH through LAM.3.55-57	אָמַ֖רְתָּ	אַל תִּירָֽא
 LAM.4.15	3	called		not-quotation	Rowley English check 2026-12-10: unnamed speakers; no person named	קָ֣רְאוּ	לָ֗/מוֹ ס֤וּרוּ ס֙וּרוּ֙ אַל תִּגָּ֔עוּ כִּ֥י נָצ֖וּ גַּם
 LAM.4.15	13	said	land	carried	carried land (after the speech word) at LAM.4.12	אָֽמְרוּ֙	בַּגּוֹיִ֔ם לֹ֥א יוֹסִ֖יפוּ לָגֽוּר
 LAM.4.20	8	said	YHWH	carried	carried YHWH (after the speech word) at LAM.4.20	אָמַ֔רְנוּ	בְּצִלּ֖וֹ נִֽחְיֶ֥ה בַגּוֹיִֽם
@@ -7877,7 +7877,7 @@ DAN.2.24	16	said	Daniel	named	named Daniel in the clause just before. This word 
 DAN.2.25	9	said	Arioch	named	named Arioch in the clause just before. This word has no subject noun.	אֲמַר	לֵ֗/הּ דִּֽי הַשְׁכַּ֤חַת גְּבַר֙ מִן בְּנֵ֤י גָֽלוּתָא֙ דִּ֣י
 DAN.2.26	3	said	the king	named	named the king in this verse. This word has no subject noun.	וְאָמַ֣ר	לְדָנִיֵּ֔אל דִּ֥י שְׁמֵ֖הּ בֵּלְטְשַׁאצַּ֑ר האיתיך כָּהֵ֗ל לְהוֹדָעֻתַ֛נִי חֶלְמָ֥א
 DAN.2.27	5	said	Daniel	named	named Daniel in this verse. This word has no subject noun.	וְאָמַ֑ר	רָזָה֙ דִּֽי מַלְכָּ֣א שָׁאֵ֔ל לָ֧א חַכִּימִ֣ין אָֽשְׁפִ֗ין חַרְטֻמִּין֙
-DAN.2.36	4	said	Daniel	carried	carried Daniel (after the speech word) at DAN.2.19	נֵאמַ֥ר	קֳדָם מַלְכָּֽא
+DAN.2.36	4	said		not-quotation	not a quotation; Daniel states we will tell its interpretation before the king, with no quotation introduced	נֵאמַ֥ר	קֳדָם מַלְכָּֽא
 DAN.2.46	11	said		not-quotation	not a quotation; he said to offer an offering. No quotation is introduced.	אֲמַ֖ר	לְנַסָּ֥כָה לֵֽ/הּ
 DAN.2.47	4	said	the king	named	named the king in this verse. This word has no subject noun.	וְאָמַ֗ר	מִן קְשֹׁט֙ דִּ֣י אֱלָהֲכ֗וֹן ה֣וּא אֱלָ֧הּ אֱלָהִ֛ין וּמָרֵ֥א
 DAN.3.4	5	said	a herald	named	named a herald in the clause just before. This word has no subject noun.	אָֽמְרִין֙	עַֽמְמַיָּ֔א אֻמַּיָּ֖א וְלִשָּׁנַיָּֽא
@@ -7894,10 +7894,10 @@ DAN.3.26	9	said	Nebuchadnezzar	named	named Nebuchadnezzar in this verse. This wo
 DAN.3.28	3	said	Nebuchadnezzar	named	named Nebuchadnezzar in this verse. This word has no subject noun.	וְאָמַ֗ר	בְּרִ֤יךְ אֱלָהֲהוֹן֙ דִּֽי שַׁדְרַ֤ךְ מֵישַׁךְ֙ וַעֲבֵ֣ד נְג֔וֹ דִּֽי
 DAN.3.29	10	said		not-quotation	not a quotation; whoever speaks anything amiss. No quotation is introduced.	יֵאמַ֤ר	שלה עַ֣ל אֱלָהֲה֗וֹן דִּֽי שַׁדְרַ֤ךְ מֵישַׁךְ֙ וַעֲבֵ֣ד נְג֔וֹא
 DAN.4.7	8	said		not-quotation	not a quotation; I told the dream before them. No quotation is introduced.	אָמַ֤ר	אֲנָה֙ קֳדָ֣מֵיה֔וֹן וּפִשְׁרֵ֖הּ לָא מְהוֹדְעִ֥ין
-DAN.4.8	17	said	Shadrach	carried	carried Shadrach (after the speech word) at DAN.3.30	אַמְרֵֽת	
-DAN.4.9	20	said	Shadrach	carried	carried Shadrach (after the speech word) at DAN.3.30	אֱמַֽר	
+DAN.4.8	17	said	Nebuchadnezzar	named	named Nebuchadnezzar from DAN.4.4; unbroken first-person account introducing his speech to Daniel in DAN.4.9	אַמְרֵֽת	
+DAN.4.9	20	said		not-quotation	not a quotation; imperative tell the visions of my dream and its interpretation introduces no quotation	אֱמַֽר	
 DAN.4.14	4	said	a watcher and a holy one	named	named a watcher and a holy one in the clause just before. This word has no subject noun.	אָמַ֗ר	גֹּ֤דּוּ אִֽילָנָא֙ וְקַצִּ֣צוּ עַנְפ֔וֹהִי אַתַּ֥רוּ עָפְיֵ֖הּ וּבַדַּ֣רוּ אִנְבֵּ֑הּ
-DAN.4.18	10	said	Shadrach	carried	carried Shadrach (after the speech word) at DAN.3.30	אֱמַ֗ר	כָּל קֳבֵל֙ דִּ֣י כָּל חַכִּימֵ֣י מַלְכוּתִ֗י לָֽא יָכְלִ֤ין
+DAN.4.18	10	said		not-quotation	not a quotation; imperative tell the interpretation introduces no quotation	אֱמַ֗ר	כָּל קֳבֵל֙ דִּ֣י כָּל חַכִּימֵ֣י מַלְכוּתִ֗י לָֽא יָכְלִ֤ין
 DAN.4.19	13	said	the king	named	named the king in this verse. This word has no subject noun.	וְאָמַ֗ר	בֵּלְטְשַׁאצַּר֙ חֶלְמָ֤א וּפִשְׁרֵא֙ אַֽל יְבַהֲלָ֔ךְ עָנֵ֤ה בֵלְטְשַׁאצַּר֙ וְאָמַ֔ר
 DAN.4.19	21	said	Belteshazzar	named	named Belteshazzar in this verse. This word has no subject noun.	וְאָמַ֔ר	מראי חֶלְמָ֥א לשנאיך וּפִשְׁרֵ֥הּ לעריך
 DAN.4.23	9	said	a watcher and a holy one	named	named a watcher and a holy one in this verse. This word has no subject noun.	וְאָמַר֩	גֹּ֨דּוּ אִֽילָנָ֜א וְחַבְּל֗וּהִי בְּרַ֨ם עִקַּ֤ר שָׁרְשׁ֙וֹהִי֙ בְּאַרְעָ֣א שְׁבֻ֔קוּ
@@ -7922,11 +7922,11 @@ DAN.6.16	12	said	the king	named	named the king in this verse. This word has no s
 DAN.6.20	9	said	the king	named	named the king in this verse. This word has no subject noun.	וְאָמַ֣ר	לְדָנִיֵּ֗אל דָּֽנִיֵּאל֙ עֲבֵד֙ אֱלָהָ֣א חַיָּ֔א אֱלָהָ֗ךְ דִּ֣י אנתה
 DAN.6.23	7	said	Daniel	explicit	explicit Daniel (before the verb) at DAN.6.23	אֲמַ֖ר	לְהַנְסָקָ֣ה מִן גֻּבָּ֑א וְהֻסַּ֨ק דָּנִיֵּ֜אל מִן גֻּבָּ֗א וְכָל
 DAN.6.24	1	said		not-quotation	not a quotation; the king commanded, and they brought those men. No quotation is introduced.	וַאֲמַ֣ר	מַלְכָּ֗א וְהַיְתִ֞יו גֻּבְרַיָּ֤א אִלֵּךְ֙ דִּֽי אֲכַ֤לוּ קַרְצ֙וֹהִי֙ דִּ֣י
-DAN.7.1	18	said	Daniel	carried	carried Daniel (after the speech word) at DAN.6.27	אֲמַֽר	
+DAN.7.1	18	said		not-quotation	not a quotation; narrative summary he told the sum of the matters before the quotation opens in DAN.7.2	אֲמַֽר	
 DAN.7.2	3	said	Daniel	named	named Daniel in this verse. This word has no subject noun.	וְאָמַ֔ר	חָזֵ֥ה הֲוֵ֛ית בְּחֶזְוִ֖י עִם לֵֽילְיָ֑א וַאֲר֗וּ אַרְבַּע֙ רוּחֵ֣י
 DAN.7.5	16	said	bear	carried	carried bear (after the speech word) at DAN.7.5	אָמְרִ֣ין	לַ֔/הּ ק֥וּמִֽי אֲכֻ֖לִי בְּשַׂ֥ר שַׂגִּֽיא
-DAN.7.16	12	said	honor	carried	carried honor (after the speech word) at DAN.7.14	וַאֲמַר	לִ֕/י וּפְשַׁ֥ר מִלַּיָּ֖א יְהוֹדְעִנַּֽנִי
-DAN.7.23	2	said	honor	carried	carried honor (after the speech word) at DAN.7.14	אֲמַר֒	חֵֽיוְתָא֙ רְבִיעָ֣יְתָ֔א מַלְכ֤וּ רביעיא תֶּהֱוֵ֣א בְאַרְעָ֔א דִּ֥י תִשְׁנֵ֖א
+DAN.7.16	12	said	one of those standing by	named	named one of those standing by from DAN.7.16; unbroken two-party dialogue with Daniel	וַאֲמַר	לִ֕/י וּפְשַׁ֥ר מִלַּיָּ֖א יְהוֹדְעִנַּֽנִי
+DAN.7.23	2	said	one of those standing by	named	named one of those standing by from DAN.7.16; unbroken two-party dialogue with Daniel	אֲמַר֒	חֵֽיוְתָא֙ רְבִיעָ֣יְתָ֔א מַלְכ֤וּ רביעיא תֶּהֱוֵ֣א בְאַרְעָ֔א דִּ֥י תִשְׁנֵ֖א
 DAN.8.13	4	spoke		not-quotation	not a quotation; while he was speaking. No words of a speech are written on this verb.	מְדַבֵּ֑ר	וַיֹּאמֶר֩ אֶחָ֨ד קָד֜וֹשׁ לַפַּֽלְמוֹנִ֣י הַֽמְדַבֵּ֗ר עַד מָתַ֞י הֶחָז֤וֹן
 DAN.8.13	5	said	a holy one	explicit	explicit a holy one (after the speech word) at DAN.8.13	וַיֹּאמֶר֩	אֶחָ֨ד קָד֜וֹשׁ לַפַּֽלְמוֹנִ֣י הַֽמְדַבֵּ֗ר עַד מָתַ֞י הֶחָז֤וֹן הַתָּמִיד֙
 DAN.8.13	9	spoke		not-quotation	not a quotation; while he was speaking. No words of a speech are written on this verb.	הַֽמְדַבֵּ֗ר	עַד מָתַ֞י הֶחָז֤וֹן הַתָּמִיד֙ וְהַפֶּ֣שַׁע שֹׁמֵ֔ם תֵּ֛ת וְקֹ֥דֶשׁ
@@ -7937,7 +7937,7 @@ DAN.8.17	9	said	Gabriel	named	named Gabriel in the clause just before. This word
 DAN.8.18	1	spoke	vision	explicit	explicit vision (before the verb) at DAN.8.17	וּבְדַבְּר֣וֹ	עִמִּ֔י נִרְדַּ֥מְתִּי עַל פָּנַ֖י אָ֑רְצָה וַיִּ֨גַּע בִּ֔/י וַיַּֽעֲמִידֵ֖נִי
 DAN.8.19	1	said	Gabriel	named	named Gabriel in the clause just before. This word has no subject noun.	וַיֹּ֙אמֶר֙	הִנְנִ֣י מוֹדִֽיעֲךָ֔ אֵ֥ת אֲשֶׁר יִהְיֶ֖ה בְּאַחֲרִ֣ית הַזָּ֑עַם כִּ֖י
 DAN.8.26	5	said		not-quotation	not a quotation; the vision which was told is true. No quotation is introduced.	נֶאֱמַ֖ר	אֱמֶ֣ת ה֑וּא וְאַתָּה֙ סְתֹ֣ם הֶֽחָז֔וֹן כִּ֖י לְיָמִ֥ים רַבִּֽים
-DAN.9.4	5	said	evening	carried	carried evening (after the speech word) at DAN.8.26	וָאֹֽמְרָ֗ה	אָנָּ֤א אֲדֹנָי֙ הָאֵ֤ל הַגָּדוֹל֙ וְהַנּוֹרָ֔א שֹׁמֵ֤ר הַבְּרִית֙ וְֽהַחֶ֔סֶד
+DAN.9.4	5	said	Daniel	named	named Daniel from DAN.9.2; unbroken first-person prayer chain into DAN.9.4	וָאֹֽמְרָ֗ה	אָנָּ֤א אֲדֹנָי֙ הָאֵ֤ל הַגָּדוֹל֙ וְהַנּוֹרָ֔א שֹׁמֵ֤ר הַבְּרִית֙ וְֽהַחֶ֔סֶד
 DAN.9.6	7	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבְּרוּ֙	בְּשִׁמְךָ֔ אֶל מְלָכֵ֥ינוּ שָׂרֵ֖ינוּ וַאֲבֹתֵ֑ינוּ וְאֶ֖ל כָּל עַ֥ם
 DAN.9.12	5	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבֶּ֣ר	עָלֵ֗ינוּ וְעַ֤ל שֹֽׁפְטֵ֙ינוּ֙ אֲשֶׁ֣ר שְׁפָט֔וּנוּ לְהָבִ֥יא עָלֵ֖ינוּ רָעָ֣ה
 DAN.9.18	11	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	נִקְרָ֥א	שִׁמְךָ֖ עָלֶ֑יהָ כִּ֣י לֹ֣א עַל צִדְקֹתֵ֗ינוּ אֲנַ֨חְנוּ מַפִּילִ֤ים
@@ -7953,31 +7953,31 @@ DAN.10.11	19	spoke		not-quotation	not a quotation; the words that were spoken. T
 DAN.10.12	1	said	Daniel	carried	carried Daniel (after the speech word) at DAN.10.11	וַיֹּ֣אמֶר	אֵלַי֮ אַל תִּירָ֣א דָנִיֵּאל֒ כִּ֣י מִן הַיּ֣וֹם הָרִאשׁ֗וֹן
 DAN.10.15	1	spoke		not-quotation	not a quotation; the words that were spoken. The words are not quoted on this verb.	וּבְדַבְּר֣וֹ	עִמִּ֔י כַּדְּבָרִ֖ים הָאֵ֑לֶּה נָתַ֧תִּי פָנַ֛י אַ֖רְצָה וְנֶאֱלָֽמְתִּי
 DAN.10.16	10	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וָאֲדַבְּרָה֙	וָאֹֽמְרָה֙ אֶל הָעֹמֵ֣ד לְנֶגְדִּ֔י אֲדֹנִ֗י בַּמַּרְאָה֙ נֶהֶפְכ֤וּ צִירַי֙
-DAN.10.16	11	said	Daniel	carried	carried Daniel (after the speech word) at DAN.10.11	וָאֹֽמְרָה֙	אֶל הָעֹמֵ֣ד לְנֶגְדִּ֔י אֲדֹנִ֗י בַּמַּרְאָה֙ נֶהֶפְכ֤וּ צִירַי֙ עָלַ֔י
+DAN.10.16	11	said	Daniel	named	named Daniel from DAN.10.7; unbroken first-person narration by Daniel	וָאֹֽמְרָה֙	אֶל הָעֹמֵ֣ד לְנֶגְדִּ֔י אֲדֹנִ֗י בַּמַּרְאָה֙ נֶהֶפְכ֤וּ צִירַי֙ עָלַ֔י
 DAN.10.17	6	spoke		not-quotation	not a quotation; to speak. No words of a speech are written on this verb.	לְדַבֵּ֖ר	עִם אֲדֹ֣נִי זֶ֑ה וַאֲנִ֤י מֵעַ֙תָּה֙ לֹֽא יַעֲמָד בִּ֣/י
 DAN.10.19	1	said	reptile	carried	carried reptile (after the speech word) at DAN.10.17	וַיֹּ֜אמֶר	אַל תִּירָ֧א אִישׁ חֲמֻד֛וֹת שָׁל֥וֹם לָ֖/ךְ חֲזַ֣ק וַחֲזָ֑ק
 DAN.10.19	10	spoke		not-quotation	not a quotation; he spoke with him. No words of a speech are written on this verb.	וּֽבְדַבְּר֤וֹ	עִמִּי֙ הִתְחַזַּ֔קְתִּי וָאֹֽמְרָ֛ה יְדַבֵּ֥ר אֲדֹנִ֖י כִּ֥י חִזַּקְתָּֽנִי
-DAN.10.19	13	said	reptile	carried	carried reptile (after the speech word) at DAN.10.17	וָאֹֽמְרָ֛ה	יְדַבֵּ֥ר אֲדֹנִ֖י כִּ֥י חִזַּקְתָּֽנִי
+DAN.10.19	13	said	Daniel	named	named Daniel from DAN.10.7; unbroken first-person narration by Daniel	וָאֹֽמְרָ֛ה	יְדַבֵּ֥ר אֲדֹנִ֖י כִּ֥י חִזַּקְתָּֽנִי
 DAN.10.19	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יְדַבֵּ֥ר	אֲדֹנִ֖י כִּ֥י חִזַּקְתָּֽנִי
 DAN.10.20	1	said	reptile	carried	carried reptile (after the speech word) at DAN.10.17	וַיֹּ֗אמֶר	הֲיָדַ֙עְתָּ֙ לָמָּה בָּ֣אתִי אֵלֶ֔יךָ וְעַתָּ֣ה אָשׁ֔וּב לְהִלָּחֵ֖ם עִם
 DAN.11.27	9	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יְדַבֵּ֑רוּ	וְלֹ֣א תִצְלָ֔ח כִּי ע֥וֹד קֵ֖ץ לַמּוֹעֵֽד
 DAN.11.36	12	spoke	God	explicit	explicit God (before the verb) at DAN.11.36	יְדַבֵּ֖ר	נִפְלָא֑וֹת וְהִצְלִ֙יחַ֙ עַד כָּ֣לָה זַ֔עַם כִּ֥י נֶחֱרָצָ֖ה נֶעֱשָֽׂתָה
 DAN.12.6	1	said	one	named	named one in this verse. This word has no subject noun.	וַיֹּ֗אמֶר	לָאִישׁ֙ לְב֣וּשׁ הַבַּדִּ֔ים אֲשֶׁ֥ר מִמַּ֖עַל לְמֵימֵ֣י הַיְאֹ֑ר עַד
-DAN.12.8	5	said	dominion	carried	carried dominion (after the speech word) at DAN.11.3	וָאֹ֣מְרָ֔ה	אֲדֹנִ֕י מָ֥ה אַחֲרִ֖ית אֵֽלֶּה
+DAN.12.8	5	said	Daniel	named	named Daniel from DAN.12.5; unbroken first-person narration by Daniel	וָאֹ֣מְרָ֔ה	אֲדֹנִ֕י מָ֥ה אַחֲרִ֖ית אֵֽלֶּה
 DAN.12.9	1	said	the man clothed in linen	named	named the man clothed in linen in the clause just before. This word has no subject noun.	וַיֹּ֖אמֶר	לֵ֣ךְ דָּנִיֵּ֑אל כִּֽי סְתֻמִ֧ים וַחֲתֻמִ֛ים הַדְּבָרִ֖ים עַד עֵ֥ת
 HOS.1.2	2	spoke	YHWH	explicit	explicit YHWH (after the speech word) at HOS.1.2	דִּבֶּר	יְהוָ֖ה בְּהוֹשֵׁ֑עַ וַיֹּ֨אמֶר יְהוָ֜ה אֶל הוֹשֵׁ֗עַ לֵ֣ךְ קַח
 HOS.1.2	5	said	YHWH	explicit	explicit YHWH (after the speech word) at HOS.1.2	וַיֹּ֨אמֶר	יְהוָ֜ה אֶל הוֹשֵׁ֗עַ לֵ֣ךְ קַח לְ/ךָ֞ אֵ֤שֶׁת זְנוּנִים֙
 HOS.1.4	1	said	YHWH	explicit	explicit YHWH (after the speech word) at HOS.1.4	וַיֹּ֤אמֶר	יְהוָה֙ אֵלָ֔יו קְרָ֥א שְׁמ֖וֹ יִזְרְעֶ֑אל כִּי ע֣וֹד מְעַ֗ט
 HOS.1.4	4	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קְרָ֥א	שְׁמ֖וֹ יִזְרְעֶ֑אל כִּי ע֣וֹד מְעַ֗ט וּפָ֨קַדְתִּ֜י אֶת דְּמֵ֤י
-HOS.1.6	5	said	YHWH	carried	carried YHWH (after the speech word) at HOS.1.4	וַיֹּ֣אמֶר	ל֔/וֹ קְרָ֥א שְׁמָ֖הּ לֹ֣א רֻחָ֑מָה כִּי֩ לֹ֨א אוֹסִ֜יף
+HOS.1.6	5	said	YHWH	named	named YHWH from HOS.1.4; unbroken narrative chain of YHWH naming Hosea's children	וַיֹּ֣אמֶר	ל֔/וֹ קְרָ֥א שְׁמָ֖הּ לֹ֣א רֻחָ֑מָה כִּי֩ לֹ֨א אוֹסִ֜יף
 HOS.1.6	7	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קְרָ֥א	שְׁמָ֖הּ לֹ֣א רֻחָ֑מָה כִּי֩ לֹ֨א אוֹסִ֜יף ע֗וֹד אֲרַחֵם֙
-HOS.1.9	1	said	YHWH	carried	carried YHWH (after the speech word) at HOS.1.4	וַיֹּ֕אמֶר	קְרָ֥א שְׁמ֖וֹ לֹ֣א עַמִּ֑י כִּ֤י אַתֶּם֙ לֹ֣א עַמִּ֔י
+HOS.1.9	1	said	YHWH	named	named YHWH from HOS.1.4; unbroken narrative chain of YHWH naming Hosea's children	וַיֹּ֕אמֶר	קְרָ֥א שְׁמ֖וֹ לֹ֣א עַמִּ֑י כִּ֤י אַתֶּם֙ לֹ֣א עַמִּ֔י
 HOS.1.9	2	called		not-quotation	not a quotation; the verb names or labels. A name that was given is not the speaker.	קְרָ֥א	שְׁמ֖וֹ לֹ֣א עַמִּ֑י כִּ֤י אַתֶּם֙ לֹ֣א עַמִּ֔י וְאָנֹכִ֖י
 HOS.2.1	1	said	YHWH	named	named YHWH, whose speaking to Hosea begins at HOS.1.2; Say is his command, and Ammi is the name to be spoken	אִמְר֥וּ	
 HOS.1.10	15	said	Israel	carried	carried Israel (after the speech word) at HOS.1.10	יֵאָמֵ֤ר	לָהֶם֙ לֹֽא עַמִּ֣י אַתֶּ֔ם יֵאָמֵ֥ר לָהֶ֖ם בְּנֵ֥י אֵֽל
 HOS.1.10	20	said	God	explicit	explicit God (after the speech word) at HOS.1.10	יֵאָמֵ֥ר	לָהֶ֖ם בְּנֵ֥י אֵֽל חָֽי
 HOS.2.5	7	said	their mother	named	named their mother in this verse. This word has no subject noun.	אָמְרָ֗ה	אֵלְכָ֞ה אַחֲרֵ֤י מְאַהֲבַי֙ נֹתְנֵ֤י לַחְמִי֙ וּמֵימַ֔י צַמְרִ֣י וּפִשְׁתִּ֔י
-HOS.2.7	10	said	woman	carried	carried woman (in the clause) at HOS.2.2	וְאָמְרָ֗ה	אֵלְכָ֤ה וְאָשׁ֙וּבָה֙ אֶל אִישִׁ֣י הָֽרִאשׁ֔וֹן כִּ֣י ט֥וֹב אָ֖ז
+HOS.2.7	10	said	their mother	named	named their mother from HOS.2.5; unbroken third-person feminine chain through HOS.2.5-7	וְאָמְרָ֗ה	אֵלְכָ֤ה וְאָשׁ֙וּבָה֙ אֶל אִישִׁ֣י הָֽרִאשׁ֔וֹן כִּ֣י ט֥וֹב אָ֖ז
 HOS.2.12	5	said	wages	explicit	explicit wages (after the speech word) at HOS.2.12	אָמְרָ֗ה	אֶתְנָ֥ה הֵ֙מָּה֙ אֲשֶׁ֥ר נָֽתְנוּ מְאַֽהֲבָ֑י וְשַׂמְתִּ֣ים לְיַ֔עַר וַאֲכָלָ֖תַם
 HOS.2.13	17	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָֽה
 HOS.2.14	7	spoke		not-quotation	not a quotation; he spoke to the heart. No words of a speech are written on this verb.	וְדִבַּרְתִּ֖י	עַל לִבָּֽהּ
@@ -7991,7 +7991,7 @@ HOS.2.21	7	answered		not-quotation	not a quotation; the verb does not introduce 
 HOS.2.21	11	answered	heaven	explicit	explicit heaven (before the verb) at HOS.2.21	יַעֲנ֥וּ	אֶת הָאָֽרֶץ
 HOS.2.22	2	answered	land	explicit	explicit land (before the verb) at HOS.2.22	תַּעֲנֶ֔ה	אֶת הַדָּגָ֖ן וְאֶת הַתִּיר֣וֹשׁ וְאֶת הַיִּצְהָ֑ר וְהֵ֖ם יַעֲנ֥וּ
 HOS.2.22	10	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	יַעֲנ֥וּ	אֶֽת יִזְרְעֶֽאל
-HOS.2.23	7	said	YHWH	carried	carried YHWH (before the verb) at HOS.2.20	וְאָמַרְתִּ֤י	לְלֹֽא עַמִּי֙ עַמִּי אַ֔תָּה וְה֖וּא יֹאמַ֥ר אֱלֹהָֽי
+HOS.2.23	7	said	YHWH	named	named YHWH from HOS.2.21; unbroken first-person oracle chain into HOS.2.23	וְאָמַרְתִּ֤י	לְלֹֽא עַמִּי֙ עַמִּי אַ֔תָּה וְה֖וּא יֹאמַ֥ר אֱלֹהָֽי
 HOS.2.23	13	said	Not my people	named	named Not my people in this verse. This word has no subject noun.	יֹאמַ֥ר	אֱלֹהָֽי
 HOS.3.1	1	said	YHWH	explicit	explicit YHWH (after the speech word) at HOS.3.1	וַיֹּ֨אמֶר	יְהוָ֜ה אֵלַ֗י ע֚וֹד לֵ֣ךְ אֱֽהַב אִשָּׁ֔ה אֲהֻ֥בַת רֵ֖עַ
 HOS.3.3	1	said	YHWH	carried	carried YHWH (after the speech word) at HOS.3.1	וָאֹמַ֣ר	אֵלֶ֗יהָ יָמִ֤ים רַבִּים֙ תֵּ֣שְׁבִי לִ֔/י לֹ֣א תִזְנִ֔י וְלֹ֥א
@@ -8001,7 +8001,7 @@ HOS.7.7	11	called		not-quotation	not a quotation; the verb does not introduce a 
 HOS.7.10	1	answered	Israel	explicit	explicit Israel (after the speech word) at HOS.7.10	וְעָנָ֥ה	גְאֽוֹן יִשְׂרָאֵ֖ל בְּפָנָ֑יו וְלֹֽא שָׁ֙בוּ֙ אֶל יְהוָ֣ה אֱלֹֽהֵיהֶ֔ם
 HOS.7.11	8	called	Asshur	explicit	explicit Asshur (after the speech word) at HOS.7.11	קָרָ֖אוּ	אַשּׁ֥וּר הָלָֽכוּ
 HOS.7.13	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבְּר֥וּ	עָלַ֖י כְּזָבִֽים
-HOS.10.3	3	said	abomination	carried	carried abomination (after the speech word) at HOS.9.10	יֹֽאמְר֔וּ	אֵ֥ין מֶ֖לֶךְ לָ֑/נוּ כִּ֣י לֹ֤א יָרֵ֙אנוּ֙ אֶת יְהֹוָ֔ה
+HOS.10.3	3	said	Israel	named	named Israel from HOS.10.1; unbroken chain through HOS.10.1-3	יֹֽאמְר֔וּ	אֵ֥ין מֶ֖לֶךְ לָ֑/נוּ כִּ֣י לֹ֤א יָרֵ֙אנוּ֙ אֶת יְהֹוָ֔ה
 HOS.10.4	1	spoke	word	explicit	explicit word (after the speech word) at HOS.10.4	דִּבְּר֣וּ	דְבָרִ֔ים אָל֥וֹת שָׁ֖וְא כָּרֹ֣ת בְּרִ֑ית וּפָרַ֤ח כָּרֹאשׁ֙ מִשְׁפָּ֔ט
 HOS.10.8	11	said	water	carried	carried water (before the verb) at HOS.10.7	וְאָמְר֤וּ	לֶֽהָרִים֙ כַּסּ֔וּנוּ וְלַגְּבָע֖וֹת נִפְל֥וּ עָלֵֽינוּ
 HOS.11.1	6	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קָרָ֥אתִי	לִבְנִֽי
@@ -8013,7 +8013,7 @@ HOS.12.8	1	said	Ephraim	explicit	explicit Ephraim (after the speech word) at HOS
 HOS.12.10	1	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וְדִבַּ֙רְתִּי֙	עַל הַנְּבִיאִ֔ים וְאָנֹכִ֖י חָז֣וֹן הִרְבֵּ֑יתִי וּבְיַ֥ד הַנְּבִיאִ֖ים אֲדַמֶּֽה
 HOS.13.1	1	spoke		not-quotation	not a quotation; as he spoke. It points back. No words are quoted on this verb.	כְּדַבֵּ֤ר	אֶפְרַ֙יִם֙ רְתֵ֔ת נָשָׂ֥א ה֖וּא בְּיִשְׂרָאֵ֑ל וַיֶּאְשַׁ֥ם בַּבַּ֖עַל וַיָּמֹֽת
 HOS.13.2	15	said	Ephraim	carried	carried Ephraim (after the speech word) at HOS.12.14	אֹמְרִ֔ים	זֹבְחֵ֣י אָדָ֔ם עֲגָלִ֖ים יִשָּׁקֽוּן
-HOS.13.10	9	said	Israel	carried	carried Israel (after the speech word) at HOS.13.9	אָמַ֔רְתָּ	תְּנָה לִּ֖/י מֶ֥לֶךְ וְשָׂרִֽים
+HOS.13.10	9	said	Israel	named	named Israel from HOS.13.9; unbroken second-person address to Israel in HOS.13.9-10	אָמַ֔רְתָּ	תְּנָה לִּ֖/י מֶ֥לֶךְ וְשָׂרִֽים
 HOS.14.2	7	said	calf	carried	carried calf (before the verb) at HOS.13.2	אִמְר֣וּ	אֵלָ֗יו כָּל תִּשָּׂ֤א עָוֺן֙ וְקַח ט֔וֹב וּֽנְשַׁלְּמָ֥ה פָרִ֖ים
 HOS.14.3	9	said		not-quotation	not a quotation; we will not say again, Our God, to the work of our hands. No quotation is introduced.	נֹ֥אמַר	ע֛וֹד אֱלֹהֵ֖ינוּ לְמַעֲשֵׂ֣ה יָדֵ֑ינוּ אֲשֶׁר יְרֻחַ֥ם יָתֽוֹם
 HOS.14.8	6	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	עָנִ֣יתִי	וַאֲשׁוּרֶ֗נּוּ אֲנִי֙ כִּבְר֣וֹשׁ רַֽעֲנָ֔ן מִמֶּ֖נִּי פֶּרְיְךָ֥ נִמְצָֽא
@@ -8129,17 +8129,17 @@ JON.1.2	7	called		not-quotation	not a quotation; the verb does not introduce a q
 JON.1.6	5	said	the captain	named	named the captain in this verse. This word has no subject noun.	וַיֹּ֥אמֶר	ל֖/וֹ מַה לְּ/ךָ֣ נִרְדָּ֑ם ק֚וּם קְרָ֣א אֶל אֱלֹהֶ֔יךָ
 JON.1.6	11	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קְרָ֣א	אֶל אֱלֹהֶ֔יךָ אוּלַ֞י יִתְעַשֵּׁ֧ת הָאֱלֹהִ֛ים לָ֖/נוּ וְלֹ֥א נֹאבֵֽד
 JON.1.7	1	said	each man	explicit	explicit each man (after the speech word) at JON.1.7	וַיֹּאמְר֞וּ	אִ֣ישׁ אֶל רֵעֵ֗הוּ לְכוּ֙ וְנַפִּ֣ילָה גֽוֹרָל֔וֹת וְנֵ֣דְעָ֔ה בְּשֶׁלְּמִ֛י
-JON.1.8	1	said	allotted	carried	carried allotted (after the speech word) at JON.1.7	וַיֹּאמְר֣וּ	אֵלָ֔יו הַגִּידָה נָּ֣א לָ֔/נוּ בַּאֲשֶׁ֛ר לְמִי הָרָעָ֥ה הַזֹּ֖את
-JON.1.9	1	said	allotted	carried	carried allotted (after the speech word) at JON.1.7	וַיֹּ֥אמֶר	אֲלֵיהֶ֖ם עִבְרִ֣י אָנֹ֑כִי וְאֶת יְהוָ֞ה אֱלֹהֵ֤י הַשָּׁמַ֙יִם֙ אֲנִ֣י
+JON.1.8	1	said	the mariners	named	named the mariners from JON.1.5; unbroken plural crew subject through JON.1.7-8	וַיֹּאמְר֣וּ	אֵלָ֔יו הַגִּידָה נָּ֣א לָ֔/נוּ בַּאֲשֶׁ֛ר לְמִי הָרָעָ֥ה הַזֹּ֖את
+JON.1.9	1	said	Jonah	named	named Jonah from JON.1.7; unbroken two-party dialogue with the mariners	וַיֹּ֥אמֶר	אֲלֵיהֶ֖ם עִבְרִ֣י אָנֹ֑כִי וְאֶת יְהוָ֞ה אֱלֹהֵ֤י הַשָּׁמַ֙יִם֙ אֲנִ֣י
 JON.1.10	5	said	the men	named	named the men in this verse. This word has no subject noun.	וַיֹּאמְר֥וּ	אֵלָ֖יו מַה זֹּ֣את עָשִׂ֑יתָ כִּֽי יָדְע֣וּ הָאֲנָשִׁ֗ים כִּֽי
 JON.1.11	1	said	the men	named	named the men in the clause just before. This word has no subject noun.	וַיֹּאמְר֤וּ	אֵלָיו֙ מַה נַּ֣עֲשֶׂה לָּ֔/ךְ וְיִשְׁתֹּ֥ק הַיָּ֖ם מֵֽעָלֵ֑ינוּ כִּ֥י
-JON.1.12	1	said	sea	carried	carried sea (after the speech word) at JON.1.11	וַיֹּ֣אמֶר	אֲלֵיהֶ֗ם שָׂא֙וּנִי֙ וַהֲטִילֻ֣נִי אֶל הַיָּ֔ם וְיִשְׁתֹּ֥ק הַיָּ֖ם מֵֽעֲלֵיכֶ֑ם
+JON.1.12	1	said	Jonah	named	named Jonah from JON.1.7; unbroken two-party dialogue with the men from JON.1.10-11	וַיֹּ֣אמֶר	אֲלֵיהֶ֗ם שָׂא֙וּנִי֙ וַהֲטִילֻ֣נִי אֶל הַיָּ֔ם וְיִשְׁתֹּ֥ק הַיָּ֖ם מֵֽעֲלֵיכֶ֑ם
 JON.1.14	1	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַיִּקְרְא֨וּ	אֶל יְהוָ֜ה וַיֹּאמְר֗וּ אָנָּ֤ה יְהוָה֙ אַל נָ֣א נֹאבְדָ֗ה
-JON.1.14	4	said	man	carried	carried man (after the speech word) at JON.1.13	וַיֹּאמְר֗וּ	אָנָּ֤ה יְהוָה֙ אַל נָ֣א נֹאבְדָ֗ה בְּנֶ֙פֶשׁ֙ הָאִ֣ישׁ הַזֶּ֔ה
+JON.1.14	4	said	the men	named	named the men from JON.1.13; unbroken narrative chain as the men pray to YHWH	וַיֹּאמְר֗וּ	אָנָּ֤ה יְהוָה֙ אַל נָ֣א נֹאבְדָ֗ה בְּנֶ֙פֶשׁ֙ הָאִ֣ישׁ הַזֶּ֔ה
 JON.2.2	1	said	Jonah	named	named Jonah in the clause just before. This word has no subject noun.	וַיֹּ֗אמֶר	קָ֠רָאתִי מִצָּ֥רָה אֶל יְהוָ֖ה וַֽיַּעֲנֵ֑נִי מִבֶּ֧טֶן שְׁא֛וֹל שִׁוַּ֖עְתִּי
 JON.2.2	2	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	קָ֠רָאתִי	מִצָּ֥רָה אֶל יְהוָ֖ה וַֽיַּעֲנֵ֑נִי מִבֶּ֧טֶן שְׁא֛וֹל שִׁוַּ֖עְתִּי שָׁמַ֥עְתָּ
 JON.2.2	6	answered		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on this verb	וַֽיַּעֲנֵ֑נִי	מִבֶּ֧טֶן שְׁא֛וֹל שִׁוַּ֖עְתִּי שָׁמַ֥עְתָּ קוֹלִֽי
-JON.2.4	2	said	Jonah	carried	carried Jonah (after the speech word) at JON.2.1	אָמַ֔רְתִּי	נִגְרַ֖שְׁתִּי מִנֶּ֣גֶד עֵינֶ֑יךָ אַ֚ךְ אוֹסִ֣יף לְהַבִּ֔יט אֶל הֵיכַ֖ל
+JON.2.4	2	said	Jonah	named	named Jonah from JON.2.1; unbroken first-person prayer of Jonah in chapter 2	אָמַ֔רְתִּי	נִגְרַ֖שְׁתִּי מִנֶּ֣גֶד עֵינֶ֑יךָ אַ֚ךְ אוֹסִ֣יף לְהַבִּ֔יט אֶל הֵיכַ֖ל
 JON.2.10	1	said	YHWH	explicit	explicit YHWH (after the speech word) at JON.2.10	וַיֹּ֥אמֶר	יְהוָ֖ה לַדָּ֑ג וַיָּקֵ֥א אֶת יוֹנָ֖ה אֶל הַיַּבָּשָֽׁה
 JON.3.1	7	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹֽר	
 JON.3.2	7	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וִּקְרָ֤א	אֵלֶ֙יהָ֙ אֶת הַקְּרִיאָ֔ה אֲשֶׁ֥ר אָנֹכִ֖י דֹּבֵ֥ר אֵלֶֽיךָ
@@ -8147,7 +8147,7 @@ JON.3.2	13	spoke		not-quotation	not a quotation; the verb does not introduce a q
 JON.3.4	8	called		not-quotation	not a quotation; the words of the speech are on the saying verb. No speaker is stored on this call.	וַיִּקְרָא֙	וַיֹּאמַ֔ר ע֚וֹד אַרְבָּעִ֣ים י֔וֹם וְנִֽינְוֵ֖ה נֶהְפָּֽכֶת
 JON.3.4	9	said	Jonah	named	named Jonah in this verse. This word has no subject noun.	וַיֹּאמַ֔ר	ע֚וֹד אַרְבָּעִ֣ים י֔וֹם וְנִֽינְוֵ֖ה נֶהְפָּֽכֶת
 JON.3.5	5	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וַיִּקְרְאוּ	צוֹם֙ וַיִּלְבְּשׁ֣וּ שַׂקִּ֔ים מִגְּדוֹלָ֖ם וְעַד קְטַנָּֽם
-JON.3.7	2	said	sackcloth	carried	carried sackcloth (after the speech word) at JON.3.6	וַיֹּ֙אמֶר֙	בְּנִֽינְוֵ֔ה מִטַּ֧עַם הַמֶּ֛לֶךְ וּגְדֹלָ֖יו לֵאמֹ֑ר הָאָדָ֨ם וְהַבְּהֵמָ֜ה הַבָּקָ֣ר
+JON.3.7	2	said	the king of Nineveh	named	named the king of Nineveh from JON.3.6; unbroken third-person singular chain into JON.3.7	וַיֹּ֙אמֶר֙	בְּנִֽינְוֵ֔ה מִטַּ֧עַם הַמֶּ֛לֶךְ וּגְדֹלָ֖יו לֵאמֹ֑ר הָאָדָ֨ם וְהַבְּהֵמָ֜ה הַבָּקָ֣ר
 JON.3.7	7	saying	the king and his nobles	named	named the king and his nobles in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹ֑ר	הָאָדָ֨ם וְהַבְּהֵמָ֜ה הַבָּקָ֣ר וְהַצֹּ֗אן אַֽל יִטְעֲמוּ֙ מְא֔וּמָה אַ֨ל
 JON.3.8	5	called		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	וְיִקְרְא֥וּ	אֶל אֱלֹהִ֖ים בְּחָזְקָ֑ה וְיָשֻׁ֗בוּ אִ֚ישׁ מִדַּרְכּ֣וֹ הָֽרָעָ֔ה וּמִן
 JON.3.10	14	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבֶּ֥ר	לַעֲשׂוֹת לָהֶ֖ם וְלֹ֥א עָשָֽׂה
@@ -8196,7 +8196,7 @@ ZEP.1.10	4	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	י
 ZEP.1.12	14	said	the men who thicken on their lees	named	named the men who thicken on their lees in this verse. This word has no subject noun.	הָאֹֽמְרִים֙	בִּלְבָבָ֔ם לֹֽא יֵיטִ֥יב יְהוָ֖ה וְלֹ֥א יָרֵֽעַ
 ZEP.2.9	4	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH of Hosts	נְאֻם֩	יְהוָ֨ה צְבָא֜וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֗ל כִּֽי מוֹאָ֞ב כִּסְדֹ֤ם תִּֽהְיֶה֙
 ZEP.2.15	6	said	the exultant city	named	named the exultant city in this verse. This word has no subject noun.	הָאֹֽמְרָה֙	בִּלְבָבָ֔הּ אֲנִ֖י וְאַפְסִ֣י ע֑וֹד אֵ֣יךְ הָיְתָ֣ה לְשַׁמָּ֗ה מַרְבֵּץ֙
-ZEP.3.7	1	said	unjust	carried	carried unjust (after the speech word) at ZEP.3.5	אָמַ֜רְתִּי	אַךְ תִּירְאִ֤י אוֹתִי֙ תִּקְחִ֣י מוּסָ֔ר וְלֹֽא יִכָּרֵ֣ת מְעוֹנָ֔הּ
+ZEP.3.7	1	said	YHWH	named	named YHWH from ZEP.3.5; unbroken first-person oracle of YHWH across ZEP.3.6-8	אָמַ֜רְתִּי	אַךְ תִּירְאִ֤י אוֹתִי֙ תִּקְחִ֣י מוּסָ֔ר וְלֹֽא יִכָּרֵ֣ת מְעוֹנָ֔הּ
 ZEP.3.8	4	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָ֔ה לְי֖וֹם קוּמִ֣י לְעַ֑ד כִּ֣י מִשְׁפָּטִי֩ לֶאֱסֹ֨ף גּוֹיִ֜ם
 ZEP.3.9	8	called		not-quotation	not a quotation; called upon, and no words of a speech are written on this verb.	לִקְרֹ֤א	כֻלָּם֙ בְּשֵׁ֣ם יְהוָ֔ה לְעָבְד֖וֹ שְׁכֶ֥ם אֶחָֽד
 ZEP.3.13	7	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	יְדַבְּר֣וּ	כָזָ֔ב וְלֹֽא יִמָּצֵ֥א בְּפִיהֶ֖ם לְשׁ֣וֹן תַּרְמִ֑ית כִּֽי הֵ֛מָּה
@@ -8432,7 +8432,7 @@ MAL.1.8	20	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.1.8	�
 MAL.1.9	13	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.1.9	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
 MAL.1.10	14	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.1.10	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת וּמִנְחָ֖ה לֹֽא אֶרְצֶ֥ה מִיֶּדְכֶֽם
 MAL.1.11	20	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.1.11	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
-MAL.1.12	4	saying	YHWH	carried	carried YHWH (after the speech word) at MAL.1.11	בֶּאֱמָרְכֶ֗ם	שֻׁלְחַ֤ן אֲדֹנָי֙ מְגֹאָ֣ל ה֔וּא וְנִיב֖וֹ נִבְזֶ֥ה אָכְלֽוֹ
+MAL.1.12	4	saying	the priests	named	named the priests from MAL.1.6; unbroken second-person disputation with the priests through MAL.1.6-13	בֶּאֱמָרְכֶ֗ם	שֻׁלְחַ֤ן אֲדֹנָי֙ מְגֹאָ֣ל ה֔וּא וְנִיב֖וֹ נִבְזֶ֥ה אָכְלֽוֹ
 MAL.1.13	1	said	the priests	named	named the priests from MAL.1.6; you have said	וַאֲמַרְתֶּם֩	הִנֵּ֨ה מַתְּלָאָ֜ה וְהִפַּחְתֶּ֣ם אוֹת֗וֹ אָמַר֙ יְהוָ֣ה צְבָא֔וֹת וַהֲבֵאתֶ֣ם
 MAL.1.13	6	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.1.13	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת וַהֲבֵאתֶ֣ם גָּז֗וּל וְאֶת הַפִּסֵּ֙חַ֙ וְאֶת הַ֣חוֹלֶ֔ה
 MAL.1.13	21	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.1.13	אָמַ֥ר	יְהוָֽה
@@ -8449,15 +8449,15 @@ MAL.2.17	7	saying	YHWH	carried	carried YHWH (after the speech word) at MAL.2.16	
 MAL.3.1	22	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.1	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
 MAL.3.5	20	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.5	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
 MAL.3.7	11	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.7	אָמַ֖ר	יְהוָ֣ה צְבָא֑וֹת וַאֲמַרְתֶּ֖ם בַּמֶּ֥ה נָשֽׁוּב
-MAL.3.7	14	said	YHWH	carried	carried YHWH (after the speech word) at MAL.2.7	וַאֲמַרְתֶּ֖ם	בַּמֶּ֥ה נָשֽׁוּב
-MAL.3.8	8	said	YHWH	carried	carried YHWH (after the speech word) at MAL.2.7	וַאֲמַרְתֶּ֖ם	בַּמֶּ֣ה קְבַעֲנ֑וּךָ הַֽמַּעֲשֵׂ֖ר וְהַתְּרוּמָֽה
+MAL.3.7	14	said	the sons of Jacob	named	named the sons of Jacob from MAL.3.6; unbroken second-person disputation dialogue with YHWH	וַאֲמַרְתֶּ֖ם	בַּמֶּ֥ה נָשֽׁוּב
+MAL.3.8	8	said	the sons of Jacob	named	named the sons of Jacob from MAL.3.6; unbroken second-person disputation dialogue with YHWH	וַאֲמַרְתֶּ֖ם	בַּמֶּ֣ה קְבַעֲנ֑וּךָ הַֽמַּעֲשֵׂ֖ר וְהַתְּרוּמָֽה
 MAL.3.10	14	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.10	אָמַ֖ר	יְהוָ֣ה צְבָא֑וֹת אִם לֹ֧א אֶפְתַּ֣ח לָ/כֶ֗ם אֵ֚ת אֲרֻבּ֣וֹת
 MAL.3.11	15	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.11	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
 MAL.3.12	10	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.12	אָמַ֖ר	יְהוָ֥ה צְבָאֽוֹת
 MAL.3.13	4	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.13	אָמַ֣ר	יְהוָ֑ה וַאֲמַרְתֶּ֕ם מַה נִּדְבַּ֖רְנוּ עָלֶֽיךָ
-MAL.3.13	6	said	army	carried	carried army (before the verb) at MAL.3.12	וַאֲמַרְתֶּ֕ם	מַה נִּדְבַּ֖רְנוּ עָלֶֽיךָ
+MAL.3.13	6	said	the sons of Jacob	named	named the sons of Jacob from MAL.3.6; unbroken second-person disputation dialogue with YHWH	וַאֲמַרְתֶּ֕ם	מַה נִּדְבַּ֖רְנוּ עָלֶֽיךָ
 MAL.3.13	8	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	נִּדְבַּ֖רְנוּ	עָלֶֽיךָ
-MAL.3.14	1	said	army	carried	carried army (before the verb) at MAL.3.12	אֲמַרְתֶּ֕ם	שָׁ֖וְא עֲבֹ֣ד אֱלֹהִ֑ים וּמַה בֶּ֗צַע כִּ֤י שָׁמַ֙רְנוּ֙ מִשְׁמַרְתּ֔וֹ
+MAL.3.14	1	said	the sons of Jacob	named	named the sons of Jacob from MAL.3.6; unbroken second-person disputation dialogue with YHWH	אֲמַרְתֶּ֕ם	שָׁ֖וְא עֲבֹ֣ד אֱלֹהִ֑ים וּמַה בֶּ֗צַע כִּ֤י שָׁמַ֙רְנוּ֙ מִשְׁמַרְתּ֔וֹ
 MAL.3.16	2	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	נִדְבְּר֛וּ	יִרְאֵ֥י יְהוָ֖ה אִ֣ישׁ אֶת רֵעֵ֑הוּ וַיַּקְשֵׁ֤ב יְהוָה֙ וַיִּשְׁמָ֔ע
 MAL.3.17	3	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.3.17	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת לַיּ֕וֹם אֲשֶׁ֥ר אֲנִ֖י עֹשֶׂ֣ה סְגֻלָּ֑ה וְחָמַלְתִּ֣י
 MAL.4.1	18	said	YHWH	explicit	explicit YHWH (after the speech word) at MAL.4.1	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת אֲשֶׁ֛ר לֹא יַעֲזֹ֥ב לָהֶ֖ם שֹׁ֥רֶשׁ וְעָנָֽף
@@ -11095,7 +11095,7 @@ ACT.28.29	4	saying		not-quotation	not a quotation; when he had said these things
 ROM.2.22	2	saying		not-quotation	not a quotation; you who say not to commit adultery. No quotation is introduced.	λέγων	μὴ μοιχεύειν, μοιχεύεις; Ὁ βδελυσσόμενος τὰ εἴδωλα, ἱεροσυλεῖς;
 ROM.3.5	10	said	God	explicit	explicit God (in the clause) at ROM.3.5	ἐροῦμεν;	Μὴ ἄδικος ὁ Θεὸς ὁ ἐπιφέρων τὴν ὀργήν;
 ROM.3.5	22	said		not-quotation	not a quotation; I speak as a man (parenthetical manner of speaking). No quotation is introduced.	λέγω	—
-ROM.3.8	8	said	Poietes	carried	carried Poietes (in the clause) at ROM.2.13	φασί	τινες ἡμᾶς λέγειν — ὅτι Ποιήσωμεν τὰ κακὰ
+ROM.3.8	8	said		not-quotation	not a quotation; indirect infinitive construction (some affirm us to say); quotation sits on w11 saying	φασί	τινες ἡμᾶς λέγειν — ὅτι Ποιήσωμεν τὰ κακὰ
 ROM.3.8	11	saying	God	carried	carried God (in the clause) at ROM.3.6	λέγειν	— ὅτι Ποιήσωμεν τὰ κακὰ ἵνα ἔλθῃ τὰ
 ROM.3.19	7	said	Nomos	explicit	explicit Nomos (in the clause) at ROM.3.19	λέγει,	τοῖς ἐν τῷ νόμῳ λαλεῖ, ἵνα πᾶν στόμα
 ROM.3.19	12	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλεῖ,	ἵνα πᾶν στόμα φραγῇ, καὶ ὑπόδικος γένηται πᾶς
@@ -11118,7 +11118,7 @@ ROM.9.15	4	said	God	named	named God from ROM.9.14; to Moses he says. Moses is th
 ROM.9.17	1	said	Graphe	explicit	explicit Graphe (in the clause) at ROM.9.17	Λέγει	γὰρ ἡ γραφὴ τῷ Φαραὼ ὅτι Εἰς αὐτὸ
 ROM.9.19	1	said		not-quotation	no person is named; you will say to me then. The you is unnamed	Ἐρεῖς	οὖν μοι, Τί ἔτι μέμφεται; Τῷ γὰρ βουλήματι
 ROM.9.20	12	said	the thing formed	explicit	explicit the thing formed (after the speech word) at ROM.9.20	ἐρεῖ	τὸ πλάσμα τῷ πλάσαντι, Τί με ἐποίησας οὕτως;
-ROM.9.25	6	said	God	carried	carried God (in the clause) at ROM.9.22	λέγει,Καλέσω	τὸν οὐ λαόν μου λαόν μου·καὶ τὴν οὐκ
+ROM.9.25	6	said	God	named	named God from ROM.9.22; unbroken subject chain through ROM.9.22-25 (God speaking in Hosea)	λέγει,Καλέσω	τὸν οὐ λαόν μου λαόν μου·καὶ τὴν οὐκ
 ROM.9.26	7	said	Laos	explicit	explicit Laos (in the clause) at ROM.9.26	ἐρρήθη	αὐτοῖς, Οὐ λαός μου ὑμεῖς,ἐκεῖ κληθήσονται υἱοὶ Θεοῦ
 ROM.9.27	3	cried	Esaias	explicit	explicit Esaias (in the clause) at ROM.9.27	κράζει	ὑπὲρ τοῦ Ἰσραήλ,Ἐὰν ᾖ ὁ ἀριθμὸς τῶν υἱῶν
 ROM.9.30	3	said		not-quotation	not a quotation; what then shall we say. Rhetorical question; no quotation is introduced.	ἐροῦμεν;	Ὅτι ἔθνη τὰ μὴ διώκοντα δικαιοσύνην, κατέλαβε δικαιοσύνην,
@@ -11133,7 +11133,7 @@ ROM.10.19	9	said	Moses	explicit	explicit Moses (in the clause) at ROM.10.19	λέ
 ROM.10.20	5	said	Esaias	explicit	explicit Esaias (in the clause) at ROM.10.20	λέγει,Εὑρέθην	τοῖς ἐμὲ μὴ ζητοῦσιν,ἐμφανὴς ἐγενόμην τοῖς ἐμὲ μὴ
 ROM.10.21	5	said	Esaias	carried	carried Esaias (in the clause) at ROM.10.20	λέγει,	Ὅλην τὴν ἡμέραν ἐξεπέτασα τὰς χεῖράς μου πρὸς
 ROM.11.1	1	said	God	explicit	explicit God (in the clause) at ROM.11.1	Λέγω	οὖν, μὴ ἀπώσατο ὁ Θεὸς τὸν λαὸν αὐτοῦ;
-ROM.11.2	16	said	God	carried	carried God (in the clause) at ROM.11.2	λέγει	ἡ γραφή; Ὡς ἐντυγχάνει τῷ Θεῷ κατὰ τοῦ
+ROM.11.2	16	said		not-quotation	not a quotation; rhetorical question what the Scripture says in Elijah; quotation is introduced by w26 saying	λέγει	ἡ γραφή; Ὡς ἐντυγχάνει τῷ Θεῷ κατὰ τοῦ
 ROM.11.2	26	saying	Elijah	named	named Elijah in this verse; saying continues that speaker. This word has no subject noun.	λέγων,	
 ROM.11.4	3	said	the divine answer	explicit	explicit the divine answer (after the speech word) at ROM.11.4	λέγει	αὐτῷ ὁ χρηματισμός; Κατέλιπον ἐμαυτῷ ἑπτακισχιλίους ἄνδρας, οἵτινες
 ROM.11.9	3	said	Trapeza	explicit	explicit Trapeza (in the clause) at ROM.11.9	λέγει,Γενηθήτω	ἡ τράπεζα αὐτῶν εἰς παγίδα καὶ εἰς θήραν,καὶ
@@ -11173,7 +11173,7 @@ ROM.15.18	5	saying	Christ	explicit	explicit Christ (in the clause) at ROM.15.18	
 1CO.10.28	5	said	someone	explicit	explicit someone (before the speech word) at 1CO.10.28	εἴπῃ,	Τοῦτο εἰδωλόθυτόν ἐστι, μὴ ἐσθίετε δι᾿ ἐκεῖνον τὸν
 1CO.10.29	3	said		not-quotation	not a quotation; conscience, I say, not your own but of the other. Clarifies a term; no quotation is introduced.	λέγω,	οὐχὶ τὴν ἑαυτοῦ, ἀλλὰ τὴν τοῦ ἑτέρου· ἵνα
 1CO.11.24	5	said	the Lord Jesus	named	named the Lord Jesus in the clause just before (1CO.11.23). This word has no subject noun.	εἶπε,	Λάβετε, φάγετε· τοῦτό μού ἐστι τὸ σῶμα τὸ
-1CO.11.25	8	saying	Jesus	carried	carried Jesus (in the clause) at 1CO.11.23	λέγων,	Τοῦτο τὸ ποτήριον ἡ καινὴ διαθήκη ἐστὶν ἐν
+1CO.11.25	8	saying	the Lord Jesus	named	named the Lord Jesus from 1CO.11.23; unbroken Last Supper account through 1CO.11.24-25	λέγων,	Τοῦτο τὸ ποτήριον ἡ καινὴ διαθήκη ἐστὶν ἐν
 1CO.12.3	9	saying		not-quotation	not a quotation; no one speaking by the Spirit of God. The saying is the next word	λαλῶν	λέγει Ἀνάθεμα Ἰησοῦν· καὶ οὐδεὶς δύναται εἰπεῖν, Κύριον
 1CO.12.3	10	said	no one	explicit	explicit no one (before the speech word) at 1CO.12.3; no one speaking by the Spirit of God says, Jesus is accursed. The Spirit is the means	λέγει	Ἀνάθεμα Ἰησοῦν· καὶ οὐδεὶς δύναται εἰπεῖν, Κύριον Ἰησοῦν,
 1CO.12.3	16	saying	no one	explicit	explicit no one (before the speech word) at 1CO.12.3; no one can say Jesus is Lord except by the Holy Spirit. The Spirit is the means	εἰπεῖν,	Κύριον Ἰησοῦν, εἰ μὴ ἐν πνεύματι ἁγίῳ.
@@ -11299,7 +11299,7 @@ HEB.1.1	18	spoke		not-quotation	not a quotation; the verb does not introduce a q
 HEB.1.5	3	said	God	named	named God from HEB.1.1; to which of the angels did he ever say, You are my Son. The Son is the one addressed	εἶπέ	ποτε τῶν ἀγγέλων,Υἱός μου εἶ σύ,ἐγὼ σήμερον γεγέννηκά
 HEB.1.6	10	said	Aggelos	explicit	explicit Aggelos (in the clause) at HEB.1.6	λέγει,Καὶ	προσκυνησάτωσαν αὐτῷ πάντες ἄγγελοι Θεοῦ.
 HEB.1.7	6	said	God	named	named God from HEB.1.1; and of the angels he says	λέγει,Ὁ	ποιῶν τοὺς ἀγγέλους αὐτοῦ πνεύματα,καὶ τοὺς λειτουργοὺς αὐτοῦ
-HEB.1.13	6	said	God	carried	carried God (in the clause) at HEB.1.9	εἴρηκέ	ποτε,Κάθου ἐκ δεξιῶν μου,ἕως ἂν θῶ τοὺς ἐχθρούς
+HEB.1.13	6	said	God	named	named God from HEB.1.1; unbroken chain of God speaking to angels and the Son in HEB.1.5-13	εἴρηκέ	ποτε,Κάθου ἐκ δεξιῶν μου,ἕως ἂν θῶ τοὺς ἐχθρούς
 HEB.2.2	6	spoke	Logos	explicit	explicit Logos (in the clause) at HEB.2.2	λαληθεὶς	λόγος ἐγένετο βέβαιος, καὶ πᾶσα παράβασις καὶ παρακοὴ
 HEB.2.3	10	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	λαλεῖσθαι	διὰ τοῦ Κυρίου, ὑπὸ τῶν ἀκουσάντων εἰς ἡμᾶς
 HEB.2.5	11	spoke		not-quotation	not a quotation; the world to come, of which we speak. No words are written	λαλοῦμεν.	
@@ -11398,7 +11398,7 @@ JUD.1.18	2	said	the apostles of our Lord Jesus Christ	named	named the apostles o
 REV.1.8	11	said	Lord	explicit	explicit Lord (in the clause) at REV.1.8	λέγει	ὁ Κύριος, ὁ ὢν καὶ ὁ ἦν καὶ
 REV.1.11	1	saying	a loud voice	named	named a loud voice in the clause just before; saying continues that speaker. This word has no subject noun.	λεγούσης,	Ἐγώ εἰμι τὸ Α καὶ τὸ Ω, ὁ
 REV.1.12	7	spoke		not-quotation	not a quotation; he spoke with him. No words of a speech are written on this verb.	ἐλάλησε	μετ᾿ ἐμοῦ. Καὶ ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς,
-REV.1.17	20	saying	Elios	carried	carried Elios (in the clause) at REV.1.16	λέγων	μοι, Μὴ φοβοῦ· ἐγώ εἰμι ὁ πρῶτος καὶ
+REV.1.17	20	saying	one like a son of man	named	named one like a son of man from REV.1.13; unbroken description chain through REV.1.13-17	λέγων	μοι, Μὴ φοβοῦ· ἐγώ εἰμι ὁ πρῶτος καὶ
 REV.2.1	8	said	he who holds the seven stars in his right hand, who walks among the seven golden lampstands	explicit	explicit he who holds the seven stars in his right hand, who walks among the seven golden lampstands (after the speech word) at REV.2.1	λέγει	ὁ κρατῶν τοὺς ἑπτὰ ἀστέρας ἐν τῇ δεξιᾷ
 REV.2.7	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις. Τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἐκ
 REV.2.8	9	said	the first and the last, who became dead and lived	explicit	explicit the first and the last, who became dead and lived (after the speech word) at REV.2.8	λέγει	ὁ πρῶτος καὶ ὁ ἔσχατος, ὃς ἐγένετο νεκρὸς
@@ -11408,7 +11408,7 @@ REV.2.12	10	said	he who has the sharp two-edged sword	explicit	explicit he who h
 REV.2.17	8	said		not-quotation	not a quotation; what the Spirit says to the churches. No quotation is introduced.	λέγει	ταῖς ἐκκλησίαις. Τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἀπὸ
 REV.2.18	10	said	the Son of God	explicit	explicit the Son of God (after the speech word) at REV.2.18	λέγει	ὁ υἱὸς τοῦ Θεοῦ, ὁ ἔχων τοὺς ὀφθαλμοὺς
 REV.2.20	12	saying	Jezebel	explicit	explicit Jezebel (before the speech word) at REV.2.20; who calls herself a prophetess	λέγουσαν	ἑαυτὴν προφῆτιν, διδάσκειν καὶ πλανᾶσθαι ἐμοὺς δούλους πορνεῦσαι
-REV.2.24	3	said	the Son of God	carried	carried the Son of God (after the speech word) at REV.2.18; but to you I say	λέγω	καὶ λοιποῖς τοῖς ἐν Θυατείροις, ὅσοι οὐκ ἔχουσι
+REV.2.24	3	said	the Son of God	named	named the Son of God from REV.2.18; unbroken first-person address to the church in Thyatira	λέγω	καὶ λοιποῖς τοῖς ἐν Θυατείροις, ὅσοι οὐκ ἔχουσι
 REV.2.24	24	said		not-quotation	not a quotation; as they say. No quotation is introduced.	λέγουσιν,	οὐ βαλῶ ἐφ᾿ ὑμᾶς ἄλλο βάρος.
 REV.2.29	8	said	the Spirit	explicit	explicit the Spirit (before the speech word) at REV.2.29	λέγει	ταῖς ἐκκλησίαις.
 REV.3.1	10	said	he who has the seven spirits of God and the seven stars	explicit	explicit he who has the seven spirits of God and the seven stars (after the speech word) at REV.3.1	λέγει	ὁ ἔχων τὰ ἑπτὰ πνεύματα τοῦ Θεοῦ καὶ
@@ -11445,7 +11445,7 @@ REV.7.12	1	saying	all the angels	named	named all the angels in the clause just b
 REV.7.13	2	answered	one of the elders	explicit	explicit one of the elders (after the speech word) at REV.7.13	ἀπεκρίθη	εἷς ἐκ τῶν πρεσβυτέρων, λέγων μοι, Οὗτοι οἱ
 REV.7.13	7	saying	one of the elders	explicit	explicit one of the elders (before the speech word) at REV.7.13	λέγων	μοι, Οὗτοι οἱ περιβεβλημένοι τὰς στολὰς τὰς λευκάς,
 REV.7.14	2	said	Ochlos	carried	carried Ochlos (in the clause) at REV.7.9	εἴρηκα	αὐτῷ, Κύριε, σὺ οἶδας. Καὶ εἶπέ μοι, Οὗτοί
-REV.7.14	8	said	Ochlos	carried	carried Ochlos (in the clause) at REV.7.9	εἶπέ	μοι, Οὗτοί εἰσιν οἱ ἐρχόμενοι ἐκ τῆς θλίψεως
+REV.7.14	8	said	one of the elders	named	named one of the elders from REV.7.13; unbroken two-party dialogue	εἶπέ	μοι, Οὗτοί εἰσιν οἱ ἐρχόμενοι ἐκ τῆς θλίψεως
 REV.8.11	6	said		not-quotation	not a quotation; the star is called Wormwood. No quotation is introduced.	λέγεται	Ἄψινθος· καὶ γίνεται τὸ τρίτον τῶν ὑδάτων εἰς
 REV.8.13	10	saying	an angel	explicit	explicit an angel (before the speech word) at REV.8.13	λέγοντος	φωνῇ μεγάλῃ, Οὐαί, οὐαί, οὐαὶ τοῖς κατοικοῦσιν ἐπὶ
 REV.9.4	2	said		not-quotation	not a quotation; it was said to them that they should not hurt the grass. No quotation is introduced.	ἐρρέθη	αὐταῖς ἵνα μὴ ἀδικήσωσι τὸν χόρτον τῆς γῆς,
@@ -11460,7 +11460,7 @@ REV.10.8	10	saying		not-quotation	not a quotation; the voice speaking with me. T
 REV.10.8	14	saying	the voice	explicit	explicit the voice (before the speech word) at REV.10.8	λέγουσα,	Ὕπαγε, λάβε τὸ βιβλαρίδιον τὸ ἠνεῳγμένον ἐν τῇ
 REV.10.9	6	saying	Chronos	carried	carried Chronos (in the clause) at REV.10.6	λέγων	αὐτῷ, Δός μοι τὸ βιβλαρίδιον. Καὶ λέγει μοι,
 REV.10.9	13	said	the angel	named	named the angel in this verse. This word has no subject noun.	λέγει	μοι, Λάβε καὶ κατάφαγε αὐτό· καὶ πικρανεῖ σου
-REV.10.11	2	said	Chronos	carried	carried Chronos (in the clause) at REV.10.6	λέγει	μοι, Δεῖ σε πάλιν προφητεῦσαι ἐπὶ λαοῖς καὶ
+REV.10.11	2	said	the angel	named	named the angel from REV.10.9-10; unbroken dialogue with the angel in TR	λέγει	μοι, Δεῖ σε πάλιν προφητεῦσαι ἐπὶ λαοῖς καὶ
 REV.11.1	11	saying	the angel	explicit	explicit the angel (before the speech word) at REV.11.1	λέγων,	Ἔγειραι, καὶ μέτρησον τὸν ναὸν τοῦ Θεοῦ, καὶ
 REV.11.12	8	saying	a loud voice from heaven	explicit	explicit a loud voice from heaven (before the speech word) at REV.11.12	λέγουσαν	αὐτοῖς, Ἀνάβητε ὧδε. Καὶ ἀνέβησαν εἰς τὸν οὐρανὸν
 REV.11.15	13	saying	loud voices	explicit	explicit loud voices (before the speech word) at REV.11.15	λέγουσαι,	Ἐγένοντο αἱ βασιλεῖαι τοῦ κόσμου τοῦ Κυρίου ἡμῶν
@@ -11511,13 +11511,13 @@ REV.19.17	13	saying	an angel	explicit	explicit an angel (before the speech word)
 REV.21.3	8	saying	a loud voice from heaven	explicit	explicit a loud voice from heaven (before the speech word) at REV.21.3	λεγούσης,	Ἰδού, ἡ σκηνὴ τοῦ Θεοῦ μετὰ τῶν ἀνθρώπων,
 REV.21.5	2	said	he who sits on the throne	explicit	explicit he who sits on the throne (after the speech word) at REV.21.5	εἶπεν	ὁ καθήμενος ἐπὶ τοῦ θρόνου, Ἰδού, καινὰ πάντα
 REV.21.5	13	said	he who sits on the throne	named	named he who sits on the throne in this verse. This word has no subject noun.	λέγει	μοι, Γράψον· ὅτι οὗτοι οἱ λόγοι ἀληθινοὶ καὶ
-REV.21.6	2	said	Ponos	carried	carried Ponos (in the clause) at REV.21.4	εἶπέ	μοι, Γέγονε. Ἐγώ εἰμι τὸ Α καὶ τὸ
+REV.21.6	2	said	he who sits on the throne	named	named he who sits on the throne from REV.21.5; unbroken continuation of speech to John	εἶπέ	μοι, Γέγονε. Ἐγώ εἰμι τὸ Α καὶ τὸ
 REV.21.9	22	spoke	one of the seven angels who had the seven bowls full of the seven last plagues	explicit	explicit one of the seven angels who had the seven bowls full of the seven last plagues (before the speech word) at REV.21.9	ἐλάλησε	μετ᾿ ἐμοῦ, λέγων, Δεῦρο, δείξω σοι τὴν νύμφην
 REV.21.9	25	saying	one of the seven angels who had the seven bowls full of the seven last plagues	explicit	explicit one of the seven angels who had the seven bowls full of the seven last plagues (before the speech word) at REV.21.9	λέγων,	Δεῦρο, δείξω σοι τὴν νύμφην τοῦ ἀρνίου τὴν
 REV.21.15	3	saying		not-quotation	not a quotation; the one who spoke with me had a golden reed. No quotation is introduced.	λαλῶν	μετ᾿ ἐμοῦ εἶχε κάλαμον χρυσοῦν, ἵνα μετρήσῃ τὴν
 REV.22.6	2	said	Logos	explicit	explicit Logos (in the clause) at REV.22.6	εἶπέ	μοι, Οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί· καὶ
 REV.22.9	2	said	the angel	named	named the angel in the clause just before. This word has no subject noun.	λέγει	μοι, Ὅρα μή· σύνδουλός σου γάρ εἰμι, καὶ
-REV.22.10	2	said	Sundoulos	carried	carried Sundoulos (in the clause) at REV.22.9	λέγει	μοι, Μὴ σφραγίσῃς τοὺς λόγους τῆς προφητείας τοῦ
+REV.22.10	2	said	the angel	named	named the angel from REV.22.8; unbroken continuation of the angel's speech from REV.22.9	λέγει	μοι, Μὴ σφραγίσῃς τοὺς λόγους τῆς προφητείας τοῦ
 REV.22.17	7	said	Numphe	explicit	explicit Numphe (in the clause) at REV.22.17	λέγουσιν,	Ἐλθέ. Καὶ ὁ ἀκούων εἰπάτω, Ἐλθέ. Καὶ ὁ
 REV.22.17	12	said	Aster	carried	carried Aster (in the clause) at REV.22.16	εἰπάτω,	Ἐλθέ. Καὶ ὁ διψῶν ἐλθέτω· καὶ ὁ θέλων
 REV.22.20	1	said	he who testifies these things	explicit	explicit he who testifies these things (after the speech word) at REV.22.20	Λέγει	ὁ μαρτυρῶν ταῦτα, Ναί, ἔρχομαι ταχύ. Ἀμήν. Ναί,
