@@ -9,8 +9,9 @@ GEN.18.13 w9 nested check. A failed check rolls the transaction back.
 Does not delete or update tier1_speaker_attributions. It only reads that table.
 It counts annotations before and after and aborts if that count changes.
 
-Canonical keys were queried from tier1_speaker_attributions:
-  GEN.3.4 w1 serpent/explicit, GEN.18.15 w3 Sarah/named, ACT.5.8 w15 Sapphira/named.
+Canonical keys were queried from tier1_speaker_attributions.
+The original three remain, and later batches append only clean speech-opening keys.
+A false "saith the LORD" token is included so refuted wins over divine-speech.
 GEN.18.13 w9 is Sarah/nested and must stay out of divine-speech.
 
 Usage, from the monorepo root:
@@ -39,6 +40,37 @@ CANONICAL: dict[tuple[str, int], tuple[str, str, str]] = {
     ("GEN.3.4", 1): ("serpent", "explicit", "GEN.2.17"),
     ("GEN.18.15", 3): ("Sarah", "named", "GEN.18.15"),
     ("ACT.5.8", 15): ("Sapphira", "named", "ACT.5.9"),
+    ("JOB.4.1", 1): ("Eliphaz", "explicit", "JOB.42.7"),
+    ("JOB.4.1", 4): ("Eliphaz the Temanite", "named", "JOB.42.7"),
+    ("JOB.8.1", 1): ("Bildad", "explicit", "JOB.42.7"),
+    ("JOB.8.1", 4): ("Bildad the Shuhite", "named", "JOB.42.7"),
+    ("JOB.11.1", 1): ("Zophar", "explicit", "JOB.42.7"),
+    ("JOB.11.1", 4): ("Zophar the Naamathite", "named", "JOB.42.7"),
+    ("JOB.15.1", 1): ("Eliphaz", "explicit", "JOB.42.7"),
+    ("JOB.15.1", 4): ("Eliphaz the Temanite", "named", "JOB.42.7"),
+    ("JOB.18.1", 1): ("Bildad", "explicit", "JOB.42.7"),
+    ("JOB.18.1", 4): ("Bildad the Shuhite", "named", "JOB.42.7"),
+    ("JOB.20.1", 1): ("Zophar", "explicit", "JOB.42.7"),
+    ("JOB.20.1", 4): ("Zophar the Naamathite", "named", "JOB.42.7"),
+    ("JOB.22.1", 1): ("Eliphaz", "explicit", "JOB.42.7"),
+    ("JOB.22.1", 4): ("Eliphaz the Temanite", "named", "JOB.42.7"),
+    ("JOB.25.1", 1): ("Bildad", "explicit", "JOB.42.7"),
+    ("1KI.22.6", 18): ("the prophets", "named", "1KI.22.23"),
+    ("1KI.22.11", 8): ("Zedekiah the son of Chenaanah", "named", "1KI.22.23"),
+    ("1KI.22.11", 10): ("YHWH", "explicit", "1KI.22.23"),
+    ("1KI.22.12", 5): ("all the prophets", "named", "1KI.22.23"),
+    ("1KI.22.24", 10): ("Zedekiah the son of Chenaanah", "named", "1KI.22.23"),
+    ("JER.28.2", 2): ("YHWH", "explicit", "JER.28.15"),
+    ("JER.28.2", 7): ("YHWH", "named", "JER.28.15"),
+    ("JER.28.4", 18): ("YHWH", "explicit", "JER.28.15"),
+    ("JER.28.11", 1): ("Hananiah", "explicit", "JER.28.15"),
+    ("JER.28.11", 6): ("Hananiah", "named", "JER.28.15"),
+    ("JER.28.11", 8): ("YHWH", "explicit", "JER.28.15"),
+    ("MAT.4.6", 2): ("the devil", "named", "MAT.4.7"),
+    ("MAT.4.9", 2): ("the devil", "named", "MAT.4.10"),
+    ("LUK.4.3", 2): ("the devil", "explicit", "LUK.4.4"),
+    ("LUK.4.6", 2): ("the devil", "explicit", "LUK.4.8"),
+    ("LUK.4.9", 15): ("the devil", "named", "LUK.4.12"),
 }
 NESTED_KEY = ("GEN.18.13", 9)
 DIVINE_SPEAKERS = frozenset(
