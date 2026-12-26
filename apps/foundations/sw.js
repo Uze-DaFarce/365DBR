@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fl-v-20261226_135111'; // seed_ns=1798318271116064314
+const CACHE_NAME = 'fl-v-20261226_142831'; // seed_ns=1798320511106534446
 const CORE_ASSETS = [
   '/foundations/index.html',
   '/foundations/what-does-the-bible-say-about-god.html',
