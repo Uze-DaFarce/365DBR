@@ -7,13 +7,13 @@
 # carried: the same person is still the subject. unresolved: no name claimed.
 # reply: this speech word names nobody. It answers the person just addressed. The name stops at this word.
 # heading: the psalm opens "of David," and this word is his "I." His name is not the subject of the word. Psalm 16:2 is the feminine "you said"; no other person is named. The name stops at this word.
-# named: this speech word has no subject noun. The person is named in this verse or the clause just before. The name stops at this word.
+# named: this speech word has no subject noun. The person is named in this verse or the clause just before. The name stops at this word. (unbroken discourse may cross man-made chapter boundaries; nested quotes use basis=nested with outer speaker in evidence)
 # not-quotation: the word does not introduce a quotation. No speaker is stored.
 # not-spoken: someone is told to say this, and they do not say it. No speaker is stored. The person who gave the instruction stays on the outer verb. A refusal that is spoken stays on the verb where it is spoken.
 # יהוה is written YHWH. אֱלֹהִים is written God. Ἰησοῦς is written Jesus.
 # Greek Strong numbers were not used to identify a Greek word.
 # A reply is only the next said or answered after a named speaker, one named person spoken to, and a Hebrew question word. The English question mark is not the test. The same speaker continuing, a said inside the quotation, and a later scene stay as they were.
-# explicit=4525 carried=6595 reply=11 heading=13 named=240 not-quotation=117 not-spoken=5 unresolved=0
+# explicit=5044 carried=1082 reply=11 heading=26 named=3010 nested=4 not-quotation=2323 not-spoken=6
 verse_id	word_order	marker_class	speaker	basis	evidence	surface	following
 GEN.1.3	1	said	God	explicit	explicit God (after the speech word) at GEN.1.3	וַיֹּ֥אמֶר	אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי אֽוֹר
 GEN.1.5	1	called	God	explicit	explicit God (after the speech word) at GEN.1.5	וַיִּקְרָ֨א	אֱלֹהִ֤ים לָאוֹר֙ י֔וֹם וְלַחֹ֖שֶׁךְ קָ֣רָא לָ֑יְלָה וַֽיְהִי עֶ֥רֶב
@@ -164,7 +164,7 @@ GEN.18.9	6	said	Abraham	named	named Abraham from GEN.18.7; unbroken dialogue rep
 GEN.18.10	1	said	cattle	carried	carried cattle (after the speech word) at GEN.18.7	וַיֹּ֗אמֶר	שׁ֣וֹב אָשׁ֤וּב אֵלֶ֙יךָ֙ כָּעֵ֣ת חַיָּ֔ה וְהִנֵּה בֵ֖ן לְשָׂרָ֣ה
 GEN.18.12	4	saying	Sarah	named	named Sarah in this verse; Sarah laughed within herself, saying. This word has no subject noun.	לֵאמֹ֑ר	אַחֲרֵ֤י בְלֹתִי֙ הָֽיְתָה לִּ֣/י עֶדְנָ֔ה וַֽאדֹנִ֖י זָקֵֽן
 GEN.18.13	1	said	YHWH	explicit	explicit YHWH (after the speech word) at GEN.18.13	וַיֹּ֥אמֶר	יְהוָ֖ה אֶל אַבְרָהָ֑ם לָ֣מָּה זֶּה֩ צָחֲקָ֨ה שָׂרָ֜ה לֵאמֹ֗ר
-GEN.18.13	9	saying	Sarah	named	Rowley English check 2026-12-10: nested quote; Sarah speaking	לֵאמֹ֗ר	הַאַ֥ף אֻמְנָ֛ם אֵלֵ֖ד וַאֲנִ֥י זָקַֽנְתִּי
+GEN.18.13	9	saying	Sarah	nested	nested inside YHWH (GEN.18.13); YHWH quoting Sarah to rebuke her unbelief	לֵאמֹ֗ר	הַאַ֥ף אֻמְנָ֛ם אֵלֵ֖ד וַאֲנִ֥י זָקַֽנְתִּי
 GEN.18.15	3	saying	Sarah	named	named Sarah from GEN.18.15; Sarah denied, saying	לֵאמֹ֛ר	לֹ֥א צָחַ֖קְתִּי כִּ֣י יָרֵ֑אָה וַיֹּ֥אמֶר לֹ֖א כִּ֥י צָחָֽקְתְּ
 GEN.18.15	8	said	YHWH	named	named YHWH from GEN.18.13; unbroken exchange answering Sarah's denial in GEN.18.15	וַיֹּ֥אמֶר	לֹ֖א כִּ֥י צָחָֽקְתְּ
 GEN.18.17	2	said	YHWH	explicit	explicit YHWH (before the verb) at GEN.18.17	אָמָ֑ר	הַֽמְכַסֶּ֤ה אֲנִי֙ מֵֽאַבְרָהָ֔ם אֲשֶׁ֖ר אֲנִ֥י עֹשֶֽׂה
@@ -6610,7 +6610,7 @@ JER.11.14	16	called		not-quotation	not a quotation; the verb does not introduce 
 JER.11.16	6	called	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.16	קָרָ֥א	יְהוָ֖ה שְׁמֵ֑ךְ לְק֣וֹל הֲמוּלָּ֣ה גְדֹלָ֗ה הִצִּ֥ית אֵשׁ֙ עָלֶ֔יהָ
 JER.11.17	5	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	דִּבֶּ֥ר	עָלַ֖יִךְ רָעָ֑ה בִּ֠גְלַל רָעַ֨ת בֵּֽית יִשְׂרָאֵ֜ל וּבֵ֣ית יְהוּדָ֗ה
 JER.11.21	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.21	אָמַ֤ר	יְהוָה֙ עַל אַנְשֵׁ֣י עֲנָת֔וֹת הַֽמְבַקְשִׁ֥ים אֶֽת נַפְשְׁךָ֖ לֵאמֹ֑ר
-JER.11.21	11	saying	the men of Anathoth	named	Rowley English check 2026-12-10: nested quote; men of Anathoth	לֵאמֹ֑ר	לֹ֤א תִנָּבֵא֙ בְּשֵׁ֣ם יְהוָ֔ה וְלֹ֥א תָמ֖וּת בְּיָדֵֽנוּ
+JER.11.21	11	saying	the men of Anathoth	nested	nested inside YHWH (JER.11.21); YHWH quoting the men of Anathoth	לֵאמֹ֑ר	לֹ֤א תִנָּבֵא֙ בְּשֵׁ֣ם יְהוָ֔ה וְלֹ֥א תָמ֖וּת בְּיָדֵֽנוּ
 JER.11.22	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.11.22	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת הִנְנִ֥י פֹקֵ֖ד עֲלֵיהֶ֑ם הַבַּֽחוּרִים֙ יָמֻ֣תוּ בַחֶ֔רֶב
 JER.12.1	9	spoke		not-quotation	not a quotation; the verb does not introduce a quotation. No words of a speech are written on it.	אֲדַבֵּ֣ר	אוֹתָ֔ךְ מַדּ֗וּעַ דֶּ֤רֶךְ רְשָׁעִים֙ צָלֵ֔חָה שָׁל֖וּ כָּל בֹּ֥גְדֵי
 JER.12.4	16	said	youth	carried	carried youth (before the verb) at JER.11.22	אָמְר֔וּ	לֹ֥א יִרְאֶ֖ה אֶת אַחֲרִיתֵֽנוּ
@@ -6865,7 +6865,7 @@ JER.27.15	4	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	�
 JER.27.16	7	spoke	Jeremiah	named	Rowley English check 2026-12-19: Jeremiah speaking to priests and people	דִּבַּ֣רְתִּי	לֵאמֹ֗ר כֹּה֮ אָמַ֣ר יְהוָה֒ אַֽל תִּשְׁמְע֞וּ אֶל דִּבְרֵ֣י
 JER.27.16	8	saying	Jeremiah	named	named Jeremiah from JER.27.1; saying continues spoke at JER.27.16 w7	לֵאמֹ֗ר	כֹּה֮ אָמַ֣ר יְהוָה֒ אַֽל תִּשְׁמְע֞וּ אֶל דִּבְרֵ֣י נְבִֽיאֵיכֶ֗ם
 JER.27.16	10	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.16	אָמַ֣ר	יְהוָה֒ אַֽל תִּשְׁמְע֞וּ אֶל דִּבְרֵ֣י נְבִֽיאֵיכֶ֗ם הַֽנִּבְּאִ֤ים לָ/כֶם֙
-JER.27.16	19	saying	the prophets	named	Rowley English check 2026-12-10: nested quote; false prophets	לֵאמֹ֔ר	הִנֵּ֨ה כְלֵ֧י בֵית יְהוָ֛ה מוּשָׁבִ֥ים מִבָּבֶ֖לָה עַתָּ֣ה מְהֵרָ֑ה
+JER.27.16	19	saying	the prophets	nested	nested inside Jeremiah (JER.27.16); Jeremiah quoting the false prophets	לֵאמֹ֔ר	הִנֵּ֨ה כְלֵ֧י בֵית יְהוָ֛ה מוּשָׁבִ֥ים מִבָּבֶ֖לָה עַתָּ֣ה מְהֵרָ֑ה
 JER.27.19	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.19	אָמַר֙	יְהוָ֣ה צְבָא֔וֹת אֶל הָֽעַמֻּדִ֔ים וְעַל הַיָּ֖ם וְעַל הַמְּכֹנ֑וֹת
 JER.27.21	3	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.27.21	אָמַ֛ר	יְהוָ֥ה צְבָא֖וֹת אֱלֹהֵ֣י יִשְׂרָאֵ֑ל עַל הַכֵּלִ֗ים הַנּֽוֹתָרִים֙ בֵּ֣ית
 JER.27.22	9	oracle	YHWH	explicit	explicit YHWH, declaration of YHWH	נְאֻם	יְהוָ֔ה וְהַֽעֲלִיתִים֙ וַהֲשִׁ֣יבֹתִ֔ים אֶל הַמָּק֖וֹם הַזֶּֽה
@@ -6911,7 +6911,7 @@ JER.29.24	4	said	Hananiah	carried	carried Hananiah (after the speech word) at JE
 JER.29.24	5	saying	Hananiah	carried	carried Hananiah (after the speech word) at JER.28.17	לֵאמֹֽר	
 JER.29.25	2	said	YHWH	explicit	explicit YHWH (after the speech word) at JER.29.25	אָמַ֞ר	יְהוָ֧ה צְבָא֛וֹת אֱלֹהֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר יַ֡עַן אֲשֶׁ֣ר אַתָּה֩
 JER.29.25	7	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun	לֵאמֹ֑ר	יַ֡עַן אֲשֶׁ֣ר אַתָּה֩ שָׁלַ֨חְתָּ בְשִׁמְכָ֜ה סְפָרִ֗ים אֶל כָּל
-JER.29.25	27	saying	Shemaiah	named	Rowley English check 2026-12-10: nested quote; Shemaiah's letters	לֵאמֹֽר	
+JER.29.25	27	saying	Shemaiah	nested	nested inside YHWH (JER.29.25); YHWH quoting Shemaiah's letters	לֵאמֹֽר	
 JER.29.28	7	saying	Babylon	carried	carried Babylon (after the speech word) at JER.29.28	לֵאמֹ֖ר	אֲרֻכָּ֣ה הִ֑יא בְּנ֤וּ בָתִּים֙ וְשֵׁ֔בוּ וְנִטְע֣וּ גַנּ֔וֹת וְאִכְל֖וּ
 JER.29.29	1	called	Zephaniah	explicit	explicit Zephaniah (after the speech word) at JER.29.29	וַיִּקְרָ֛א	צְפַנְיָ֥ה הַכֹּהֵ֖ן אֶת הַסֵּ֣פֶר הַזֶּ֑ה בְּאָזְנֵ֖י יִרְמְיָ֥הוּ הַנָּבִֽיא
 JER.29.30	6	saying	YHWH	named	named YHWH in this verse; saying continues that speaker. This word has no subject noun.	לֵאמֹֽר	
