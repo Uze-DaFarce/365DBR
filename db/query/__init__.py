@@ -16,6 +16,7 @@ Public API:
   ask_tier1(conn, word, claim=None) -> Tier 1 speaks / contradicts / silent
   dual_read_day(conn, day, source=local|prod) -> comparison report
   annotations_covering_verse / find_by_speaker / find_by_theme / si_demo_query
+  retrieve_verified_verse(verse_id) / retrieve_verified_passage(...) -> text plus veracity
 """
 
 from .annotations import (
@@ -27,6 +28,7 @@ from .annotations import (
 )
 from .connection import get_connection
 from .day_load import dual_read_day, load_day, load_verse, search_strong
+from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .tier1 import ask_tier1
 from .verify import verify_verse
 from .word import search_word
@@ -45,4 +47,7 @@ __all__ = [
     "find_by_speaker",
     "find_by_theme",
     "si_demo_query",
+    "VerifiedVerse",
+    "retrieve_verified_passage",
+    "retrieve_verified_verse",
 ]
