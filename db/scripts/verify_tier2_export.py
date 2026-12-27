@@ -25,8 +25,8 @@ TIER2_NAME = "db/review/statement-veracity.tsv"
 EXPECTED_ROWS = 11506
 EXPECTED_VERACITY = {
     "divine-speech": 2930,
-    "explicitly-refuted": 34,
-    "unrated": 8542,
+    "explicitly-refuted": 38,
+    "unrated": 8538,
 }
 BASIS_ORDER = (
     "explicit",

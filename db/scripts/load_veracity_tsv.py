@@ -71,6 +71,12 @@ CANONICAL: dict[tuple[str, int], tuple[str, str, str]] = {
     ("LUK.4.3", 2): ("the devil", "explicit", "LUK.4.4"),
     ("LUK.4.6", 2): ("the devil", "explicit", "LUK.4.8"),
     ("LUK.4.9", 15): ("the devil", "named", "LUK.4.12"),
+    # 2KI.5.22 w1 stores speaker peace (the word after said). 2KI.5.25 w6 is Elisha's question.
+    # MRK.14.58 w5 is carried. MAT.26.72 and MAT.26.74 have no speech row.
+    ("2KI.5.22", 5): ("Gehazi", "named", "2KI.5.26"),
+    ("2KI.5.25", 11): ("Gehazi", "named", "2KI.5.26"),
+    ("MAT.26.70", 6): ("Peter", "named", "MAT.26.75"),
+    ("MRK.14.57", 7): ("some", "explicit", "MRK.14.59"),
 }
 NESTED_KEY = ("GEN.18.13", 9)
 DIVINE_SPEAKERS = frozenset(

@@ -111,7 +111,7 @@ def main() -> int:
     refuted = {source: get_explicitly_refuted(source=source) for source in sources}
     check(
         "explicitly-refuted count",
-        refuted["static"] == refuted["postgres"] and len(refuted["static"]) == 34,
+        refuted["static"] == refuted["postgres"] and len(refuted["static"]) == 38,
         str(len(refuted["static"])),
     )
     one_verse = {source: get_explicitly_refuted("GEN.3.4", source=source) for source in sources}
@@ -152,7 +152,7 @@ def main() -> int:
         "JER.28.11 YHWH explicitly-refuted unsafe | "
         "JHN 9:41-10:1 rows=3 | "
         "MAT 5:48-6:2 rows=1 MAT.6.2 | "
-        "refuted=34 | "
+        "refuted=38 | "
         "fail-closed=ValueError"
     )
     return 0
