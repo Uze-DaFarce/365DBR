@@ -220,15 +220,25 @@ a:focus-visible,
 .fl-nav-link:hover { color: #fff; }
 
 .fl-dbr-link,
+.fl-dbr-link:link,
+.fl-dbr-link:visited,
 .fl-dbr-link:hover,
 .fl-dbr-link:focus,
 .fl-dbr-link:active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
   color: var(--fl-topbar-highlight);
   text-decoration: none;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 .fl-dbr-link:hover { color: #fff; }
+.fl-dbr-link .fl-icon-svg {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: 0;
+}
 
 .fl-active-book {
   display: inline-flex;

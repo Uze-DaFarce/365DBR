@@ -36,6 +36,23 @@ RAW_MD_PATH = BASE_DIR / "raw" / "education_manuscript.md"
 JSON_OUT_PATH = BASE_DIR / "data" / "education.json"
 FEEDBACK_EMAIL = "truth@mt-sin.ai"
 
+# Open-book mark aligned to the 14px header icons (FL Hub / Bible). Replaces U+1F56E.
+DBR_BOOK_SVG = (
+    '<svg class="fl-icon-svg fl-dbr-book" viewBox="0 0 24 24" width="14" height="14" '
+    'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>'
+    '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
+    "</svg>"
+)
+DBR_DAILY_LINK = (
+    '<a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link">'
+    f"{DBR_BOOK_SVG}"
+    '<span class="fl-lbl-full">365DBR Daily</span>'
+    '<span class="fl-lbl-short">365DBR</span>'
+    "</a>"
+)
+
 # Book 1: What Does the Bible Say About God? (What We Know About God)
 GOD_CANONICAL_SLUG = "what-does-the-bible-say-about-god.html"
 GOD_CANONICAL_URL = f"https://mt-sin.ai/foundations/{GOD_CANONICAL_SLUG}"
@@ -1534,7 +1551,7 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
   <link rel="stylesheet" href="/foundations/fl-education.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="edu" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -1544,7 +1561,7 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -2013,7 +2030,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12">
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13">
   <link rel="stylesheet" href="/foundations/fl-god.css">
 </head>
 <body data-fl-book="god" data-fl-unit-label="Day" data-fl-units="{total_days}">
@@ -2022,7 +2039,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -2570,7 +2587,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
   <link rel="stylesheet" href="/foundations/fl-government.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="gov" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -2580,7 +2597,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -3134,7 +3151,7 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
   <link rel="stylesheet" href="/foundations/fl-love.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="love" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -3144,7 +3161,7 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -3702,7 +3719,7 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
   <link rel="stylesheet" href="/foundations/fl-church.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="church" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -3712,7 +3729,7 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -4262,7 +4279,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
   <link rel="stylesheet" href="/foundations/fl-time.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="time" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -4272,7 +4289,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -4856,7 +4873,7 @@ def build_words_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
   <link rel="stylesheet" href="/foundations/fl-words.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="words" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -4866,7 +4883,7 @@ def build_words_html(doc_data: dict, book_statuses: dict | None = None) -> str:
       <div class="fl-brand-group">
         <a href="/foundations/" class="fl-brand-title"><span class="fl-lbl-full">🏛️ Foundations Library</span><span class="fl-lbl-short">🏛️ FL</span></a>
         <span class="fl-topbar-sep">|</span>
-        <a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link"><span class="fl-lbl-full">🕮 365DBR Daily</span><span class="fl-lbl-short">🕮 365DBR</span></a>
+        {DBR_DAILY_LINK}
         <span class="fl-topbar-sep">|</span>
         <a href="/365DBR/bible.html" target="_blank" rel="noopener" class="fl-nav-link"><span class="fl-lbl-full">✝️ Multi-Translation Bible</span><span class="fl-lbl-short">✝️ Bible</span></a>
         <div id="fl-cobrand-box" class="fl-cobrand-banner"></div>
@@ -5059,7 +5076,7 @@ def make_case_router_html(book_statuses: dict | None = None) -> str:
   <meta charset="UTF-8" />
   <title>Routing | Foundations Library (Mt. Sinai LLC)</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=12" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
 </head>
 <body data-fl-case-router="true" style="font-family: Georgia, serif; padding: 40px;">
   <h2>Mt. Sinai LLC — Foundations Library</h2>
@@ -5361,6 +5378,13 @@ def sync_hub_index(dry_run: bool = False, book_statuses: dict | None = None):
         return
     st_map = book_statuses or load_book_statuses()
     hub_content = HUB_INDEX_PATH.read_text(encoding="utf-8")
+    hub_content = re.sub(
+        r'<a href="/365DBR/" target="_blank" rel="noopener" class="fl-dbr-link">.*?</a>',
+        DBR_DAILY_LINK,
+        hub_content,
+        count=1,
+        flags=re.S,
+    )
 
     # 1. Sync .fl-topbar-row2 published links
     row2_open = '<div class="fl-topbar-row2">'
@@ -5395,7 +5419,7 @@ def sync_hub_index(dry_run: bool = False, book_statuses: dict | None = None):
         new_grid = f"{grid_open}\n{cards_joined}\n    </div>\n\n    "
         hub_content = hub_content[:g_idx] + new_grid + hub_content[backup_idx:]
 
-    hub_content = re.sub(r"/foundations/fl-core\.css\?v=\d+", "/foundations/fl-core.css?v=12", hub_content)
+    hub_content = re.sub(r"/foundations/fl-core\.css\?v=\d+", "/foundations/fl-core.css?v=13", hub_content)
     hub_content = re.sub(r"/foundations/fl-core\.js\?v=\d+", "/foundations/fl-core.js?v=8", hub_content)
     hub_content = inject_pwa_tags(sync_support_footer_in_html(hub_content))
     write_if_changed(HUB_INDEX_PATH, hub_content, dry_run=dry_run)
@@ -5438,7 +5462,7 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
         "start_url": "/foundations/index.html",
         "scope": "/foundations/",
         "display": "standalone",
-        "orientation": "portrait-primary",
+        "orientation": "any",
         "background_color": "#7a2020",
         "theme_color": "#7a2020",
         "icons": [
@@ -5470,7 +5494,7 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     core_assets_list = (
         ["/foundations/index.html"]
         + published_html_assets
-        + ["/foundations/fl-core.css?v=12"]
+        + ["/foundations/fl-core.css?v=13"]
         + published_css_assets
         + [
             "/foundations/fl-core.js?v=8",

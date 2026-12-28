@@ -1,4 +1,4 @@
-const SHELL_CACHE = "dbr-shell-v-20261228_124852";
+const SHELL_CACHE = "dbr-shell-v-20261228_154106";
 const DATA_CACHE = "dbr-data-v1";
 const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, "mts-tts-v1"]);
 

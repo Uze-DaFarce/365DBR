@@ -988,6 +988,16 @@ function BookmarkDialog({ isOpen, onClose, onSave, bookmarks, targetVid }) {
 
 // --- MAIN APP (Bible Browser) ---
 
+function FoundationsLibraryLink() {
+  return (
+    <a href="/fl/" className="dbr-fl-link" aria-label="Foundations Library" title="Foundations Library">
+      <span className="dbr-fl-wide">Foundations Library ↗</span>
+      <span className="dbr-fl-mid">Foundations ↗</span>
+      <span className="dbr-fl-narrow">FL ↗</span>
+    </a>
+  );
+}
+
 function ScrollToTop() {
   const [show, setShow] = useState(false);
 
@@ -3374,12 +3384,13 @@ function App() {
         if (!IS_FL_EMBED) {
           return (
             <footer id="footer" className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#fdfcfb]/95 backdrop-blur border-t border-stone-200 px-3 py-1.5 text-[9px] text-stone-500 text-center font-serif leading-snug print:static">
-              <div className="max-w-7xl mx-auto" style={{ paddingRight: '2rem', paddingLeft: '2rem' }}>
+              <div className="max-w-7xl mx-auto dbr-footer-legal" style={{ paddingRight: '2rem', paddingLeft: '2rem' }}>
               {IS_KIDS_MODE ? (
-                <>World English Bible (WEB) is public domain. · &copy; 2025-2026 <a href="https://mt-sin.ai" target="_blank" rel="noopener noreferrer" className="underline">Mt. Sinai LLC</a>.</>
+                <span>World English Bible (WEB) is public domain. · &copy; 2025-2026 <a href="https://mt-sin.ai" target="_blank" rel="noopener noreferrer" className="underline">Mt. Sinai LLC</a>.</span>
               ) : (
-                <>The (LSB®) Legacy Standard Bible® is copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing, Inc.{' '}LSV is © Covenant Press (CC BY-SA 4.0). KJV is public domain.</>
+                <span>The (LSB®) Legacy Standard Bible® is copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing, Inc.{' '}LSV is © Covenant Press (CC BY-SA 4.0). KJV is public domain.</span>
               )}
+              <FoundationsLibraryLink />
               </div>
               <ScrollToTop />
             </footer>

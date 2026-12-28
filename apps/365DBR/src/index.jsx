@@ -1598,6 +1598,14 @@ const Header = React.memo(({
   );
 });
 
+const FoundationsLibraryLink = () => (
+  <a href="/fl/" className="dbr-fl-link" aria-label="Foundations Library" title="Foundations Library">
+    <span className="dbr-fl-wide">Foundations Library ↗</span>
+    <span className="dbr-fl-mid">Foundations ↗</span>
+    <span className="dbr-fl-narrow">FL ↗</span>
+  </a>
+);
+
 const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, navigateDate, navigateVerse, handleToggle, hasUsableVoice }) => {
   return (
     <footer id="footer" className="fixed bottom-0 left-0 right-0 z-50 w-full bg-stone-100/95 backdrop-blur border-t border-stone-200 py-1 px-1 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] print:static print:shadow-none">
@@ -1613,6 +1621,7 @@ const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, n
           <button onClick={(e) => { e.currentTarget.blur(); navigateVerse(-1); }} type="button" aria-label="Previous Verse (Shortcut: Up Arrow)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">↑</kbd> Verse</button>
           <button onClick={(e) => { e.currentTarget.blur(); navigateVerse(1); }} type="button" aria-label="Next Verse (Shortcut: Down Arrow)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">↓</kbd> Verse</button>
           {hasUsableVoice && <button onClick={handleToggle} type="button" aria-label="Toggle Playback (Shortcut: K)" className="flex items-center gap-1 hover:text-stone-600 transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded"><kbd className="font-sans border border-stone-300 rounded px-1 min-w-[1.2em] text-center group-hover:border-stone-400 group-hover:bg-white transition-colors">K</kbd> Play</button>}
+          <FoundationsLibraryLink />
         </div>
 
         {IS_KIDS_MODE ? (
@@ -1620,6 +1629,8 @@ const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, n
             <span>World English Bible (WEB) is public domain.</span>
             <span>·</span>
             <span>&copy; 2025-2026 <a href="https://mt-sin.ai" target="_blank" rel="noopener noreferrer" className="underline">Mt. Sinai LLC</a>.</span>
+            <span className="md:hidden">·</span>
+            <span className="md:hidden"><FoundationsLibraryLink /></span>
           </div>
         ) : (
         <>
@@ -1643,8 +1654,10 @@ const Footer = React.memo(({ isStatic, currentDate, readingLabel, readingTime, n
             <div>
               LSB® © Lockman Foundation · LSV © Covenant Press · <a href="https://mt-sin.ai" target="_blank" rel="noopener noreferrer" className="text-stone-400 underline">&copy; Mt. Sinai LLC</a>
             </div>
-            <div className="text-[7px] opacity-75">
-              * OH = Orig. Hebrew / OG = Orig. Greek
+            <div className="text-[7px] opacity-75 inline-flex items-center justify-center gap-1 max-w-full">
+              <span>* OH = Orig. Hebrew / OG = Orig. Greek</span>
+              <span aria-hidden="true">·</span>
+              <FoundationsLibraryLink />
             </div>
         </div>
         </>

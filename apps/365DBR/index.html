@@ -62,6 +62,41 @@
         ::-webkit-scrollbar-thumb { background: #e7e5e4; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #d6d3d1; }
 
+        .dbr-fl-link,
+        .dbr-fl-link:link,
+        .dbr-fl-link:visited,
+        .dbr-fl-link:hover,
+        .dbr-fl-link:active,
+        .dbr-fl-link:focus {
+            color: #78716c;
+            text-decoration: none !important;
+            text-transform: none;
+            letter-spacing: 0;
+            font-family: Inter, sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            font-size: 9px;
+            line-height: 1.2;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+        }
+        .dbr-fl-link:hover,
+        .dbr-fl-link:focus-visible { color: #b45309; }
+        .dbr-fl-wide,
+        .dbr-fl-mid { display: none; }
+        .dbr-fl-narrow { display: inline; }
+        @media (min-width: 480px) and (max-width: 767px) {
+            .dbr-fl-narrow,
+            .dbr-fl-wide { display: none; }
+            .dbr-fl-mid { display: inline; }
+        }
+        @media (min-width: 768px) {
+            .dbr-fl-narrow,
+            .dbr-fl-mid { display: none; }
+            .dbr-fl-wide { display: inline; }
+        }
+
         @media print {
             /* Reset Layout & Colors */
             body { background-color: white !important; color: black !important; }
@@ -122,6 +157,7 @@
                 margin-top: 2rem !important;
                 border-top: 1px solid #000 !important;
             }
+            .dbr-fl-link { display: none !important; }
         }
     </style>
 
@@ -145,7 +181,7 @@
     <!-- Optional Strong's helpers (window.__DBR_STRONGs__); classic script for esm.sh/run -->
     <script src="strongs_optional.js?v=20261206"></script>
     <!-- Application Code -->
-    <script src="index.bundle.js?v=20261228_124852" defer></script>
+    <script src="index.bundle.js?v=20261228_154106" defer></script>
     <!-- The ESM Run script to execute the TSX code -->
 </body>
 </html>

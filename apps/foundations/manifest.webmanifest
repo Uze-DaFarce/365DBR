@@ -4,7 +4,7 @@
   "start_url": "/foundations/index.html",
   "scope": "/foundations/",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#7a2020",
   "theme_color": "#7a2020",
   "icons": [
