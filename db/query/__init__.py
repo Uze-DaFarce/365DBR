@@ -18,6 +18,7 @@ Public API:
   annotations_covering_verse / find_by_speaker / find_by_theme / si_demo_query
   retrieve_verified_verse(verse_id) / retrieve_verified_passage(...) -> text plus veracity
   search_verses(query, mode=PHRASE|AND, translation=KJV) -> ranked verified hits
+  search_pericopes(query, translation=KJV) -> pericope-bounded AND hits
 """
 
 from .annotations import (
@@ -30,7 +31,15 @@ from .annotations import (
 from .connection import get_connection
 from .day_load import dual_read_day, load_day, load_verse, search_strong
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
-from .search import ALLOWED_TRANSLATIONS, SearchHit, SearchMode, cover_score, search_verses
+from .search import (
+    ALLOWED_TRANSLATIONS,
+    PericopeSearchHit,
+    SearchHit,
+    SearchMode,
+    cover_score,
+    search_pericopes,
+    search_verses,
+)
 from .tier1 import ask_tier1
 from .verify import verify_verse
 from .word import search_word
@@ -57,4 +66,6 @@ __all__ = [
     "SearchMode",
     "cover_score",
     "search_verses",
+    "PericopeSearchHit",
+    "search_pericopes",
 ]

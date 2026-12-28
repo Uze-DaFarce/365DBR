@@ -18,9 +18,13 @@ from pathlib import Path
 def main() -> int:
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / "db"))
+    from typing import cast
+
+    from query import PericopeSearchHit, search_pericopes
     from query.retrieval import retrieve_verified_passage, retrieve_verified_verse
     from query.search import ALLOWED_TRANSLATIONS, cover_score, search_verses
-    from query.veracity import is_safe_divine_speech
+    from query.search import search_pericopes as search_pericopes_direct
+    from query.veracity import SourceName, is_safe_divine_speech
 
     failures = 0
 
@@ -306,6 +310,116 @@ def main() -> int:
     )
     check("zero hits with context", search_verses("xyzzyplugh", context_before=2, context_after=2) == [])
 
+    print("=== SI pericope search ===")
+    check("pericope export", search_pericopes is search_pericopes_direct)
+    verse_pair = search_verses("generations enmity", mode="AND")
+    peri = search_pericopes("generations enmity", limit=20)
+    peri_again = search_pericopes("generations enmity", limit=20, translation="KJV")
+    named = [hit for hit in peri if hit.start_verse_id == "GEN.2.4" and hit.end_verse_id == "GEN.3.15"]
+    check("generations and enmity share no single verse", verse_pair == [])
+    check(
+        "GEN.2.4-3.15 is one cross-chapter pericope hit",
+        peri == peri_again
+        and len(named) == 1
+        and isinstance(named[0], PericopeSearchHit)
+        and named[0].book == "GEN"
+        and named[0].crosses_chapter is True
+        and named[0].primary_source == "wlc_masoretic"
+        and named[0].matched_lexemes == 2
+        and named[0].span >= 1
+        and named[0].score == cover_score(named[0].matched_lexemes, named[0].span)
+        and [item.verse_id for item in named[0].passage][0] == "GEN.2.4"
+        and [item.verse_id for item in named[0].passage][-1] == "GEN.3.15",
+        str([(hit.unit_id, hit.start_verse_id, hit.end_verse_id) for hit in peri]),
+    )
+    direct_gen = {
+        source: retrieve_verified_passage("GEN", 2, 4, 3, 15, veracity_source=source) for source in sources
+    }
+    peri_sources = {
+        source: search_pericopes("generations enmity", limit=20, veracity_source=source) for source in sources
+    }
+    check("pericope generations enmity static/postgres parity", peri_sources["static"] == peri_sources["postgres"])
+    gen_candidates = [
+        hit for hit in peri_sources["static"] if hit.start_verse_id == "GEN.2.4" and hit.end_verse_id == "GEN.3.15"
+    ]
+    if len(gen_candidates) != 1:
+        check("GEN.2.4-3.15 passage keeps GEN.3.4 refuted by GEN.2.17", False, "missing unit")
+    else:
+        gen_hit = gen_candidates[0]
+        gen34 = next(item for item in gen_hit.passage if item.verse_id == "GEN.3.4")
+        gen34_rows = [row for row in gen34.attributions if row.effective_veracity == "explicitly-refuted"]
+        check(
+            "GEN.2.4-3.15 passage keeps GEN.3.4 refuted by GEN.2.17",
+            gen_hit.passage == tuple(direct_gen["static"])
+            and direct_gen["static"] == direct_gen["postgres"]
+            and gen34 == direct_die["static"]
+            and gen34.has_explicitly_refuted is True
+            and gen34.has_safe_divine_speech is False
+            and len(gen34_rows) >= 1
+            and all(row.refutation_verse_id == "GEN.2.17" for row in gen34_rows),
+        )
+    horeb_verses = search_verses("Horeb signs", mode="AND")
+    horeb = search_pericopes("Horeb signs", limit=30)
+    exodus = [hit for hit in horeb if hit.start_verse_id == "EXO.3.1" and hit.end_verse_id == "EXO.4.17"]
+    direct_exo = retrieve_verified_passage("EXO", 3, 1, 4, 17)
+    check(
+        "EXO.3.1-4.17 joins Horeb and signs across the chapter seam",
+        horeb_verses == []
+        and len(exodus) == 1
+        and exodus[0].crosses_chapter is True
+        and exodus[0].primary_source == "wlc_masoretic"
+        and exodus[0].passage == tuple(direct_exo)
+        and exodus[0].passage[0].verse_id == "EXO.3.1"
+        and exodus[0].passage[-1].verse_id == "EXO.4.17",
+        str([(hit.start_verse_id, hit.end_verse_id) for hit in horeb]),
+    )
+    sarah_peri = {
+        source: search_pericopes("Wherefore did Sarah laugh", limit=20, veracity_source=source) for source in sources
+    }
+    check("pericope GEN.18.13 static/postgres parity", sarah_peri["static"] == sarah_peri["postgres"])
+    sarah_unit = next(
+        (
+            hit
+            for hit in sarah_peri["static"]
+            if any(item.verse_id == "GEN.18.13" for item in hit.passage)
+        ),
+        None,
+    )
+    sarah_peri_verse = None if sarah_unit is None else next(item for item in sarah_unit.passage if item.verse_id == "GEN.18.13")
+    peri_sarah = None if sarah_peri_verse is None else next((row for row in sarah_peri_verse.attributions if row.word_order == 9), None)
+    peri_yhwh = None if sarah_peri_verse is None else next((row for row in sarah_peri_verse.attributions if row.word_order == 1), None)
+    sarah_ok = False
+    if sarah_peri_verse is not None and peri_sarah is not None and peri_yhwh is not None:
+        sarah_ok = (
+            sarah_peri_verse == direct_sarah["static"]
+            and peri_sarah.speaker == "Sarah"
+            and peri_sarah.requires_outer_frame is True
+            and sarah_peri_verse.has_nested_outer_frame is True
+            and sarah_peri_verse.has_safe_divine_speech is True
+            and peri_yhwh.speaker == "YHWH"
+            and peri_yhwh.effective_veracity == "divine-speech"
+            and is_safe_divine_speech("GEN.18.13", 9, source="static") is False
+            and is_safe_divine_speech("GEN.18.13", 9, source="postgres") is False
+        )
+    check("pericope GEN.18.13 keeps Sarah nested and YHWH safe", sarah_ok)
+    raises("pericope empty query is rejected", lambda: search_pericopes(""))
+    raises("pericope blank query is rejected", lambda: search_pericopes("   "))
+    raises("pericope WEB is rejected", lambda: search_pericopes("beginning God", translation="WEB"))
+    raises("pericope NIV is rejected", lambda: search_pericopes("beginning God", translation="NIV"))
+    raises("pericope LSB without opt-in is rejected", lambda: search_pericopes("beginning God", translation="LSB"))
+    raises("pericope limit 0 is rejected", lambda: search_pericopes("beginning God", limit=0))
+    bad_source = cast(SourceName, "file")
+    raises("pericope bad veracity source is rejected", lambda: search_pericopes("beginning God", veracity_source=bad_source))
+    lsb_peri = search_pericopes("beginning God", translation="LSB", allow_lsb=True, limit=1)
+    check(
+        "opt-in LSB pericope beginning God",
+        len(lsb_peri) == 1
+        and lsb_peri[0].passage[0].verse_id == "GEN.1.1"
+        and lsb_peri[0].passage[0].translation == "LSB"
+        and "heavens" in lsb_peri[0].passage[0].text,
+    )
+    check("pericope zero hits", search_pericopes("xyzzyplugh") == [])
+
     print("=" * 40)
     if failures:
         print(f"=== FAIL ({failures}) ===")
@@ -319,6 +433,7 @@ def main() -> int:
         "OR rejected | "
         "LSB opt-in | "
         "GEN.18.13 outer_frame=True Sarah w9 safe=False | "
+        "pericope GEN.2.4-3.15 and EXO.3.1-4.17 | "
         "static=postgres"
     )
     return 0

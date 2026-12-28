@@ -22,6 +22,10 @@ Modes, all fail-closed:
 ``OR`` is rejected. Retrieval Pass 4, the weighted Boolean OR, stays unbuilt
 until the Bleed logic layer can reject a near neighbor.
 
+``search_pericopes`` is Pass 2. Every query lexeme must occur somewhere in
+the same literary unit. A unit may cross a chapter. The score uses the same
+cover formula on the unit's joined text.
+
 An empty query, a query that yields no lexemes, an unknown mode, an unknown
 translation, or a limit below 1 raises ``ValueError``. ``LSB`` is accepted
 only when ``allow_lsb=True``. ``WEB`` is not searchable. ``pg_trgm`` is
@@ -49,7 +53,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Literal, LiteralString
+from typing import Any, Literal, LiteralString
 
 from .connection import get_connection
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
@@ -554,3 +558,504 @@ def _boolean(value: object, where: str) -> bool:
     if not isinstance(value, bool):
         raise ValueError(f"Expected boolean at {where}")
     return value
+
+
+_PERICOPE_SOURCES = frozenset({"wlc_masoretic", "grctr_usx", "kjv_usfm_stanza", "kjv_usfm_p"})
+_PERICOPE_SQL: LiteralString = """
+WITH input AS (
+    SELECT
+        plainto_tsquery('english', %s) AS query,
+        to_tsvector('english', %s) AS lexemes
+),
+query_lexemes AS MATERIALIZED (
+    SELECT u.lexeme
+    FROM input AS i
+    CROSS JOIN LATERAL unnest(i.lexemes) AS u(lexeme, positions, weights)
+),
+verse_hits AS (
+    SELECT luv.unit_id, ql.lexeme
+    FROM literary_unit_verses AS luv
+    JOIN verse_translations AS vt ON vt.verse_id = luv.verse_id
+    JOIN translations AS t ON t.id = vt.translation_id AND t.code = %s
+    JOIN query_lexemes AS ql ON TRUE
+    WHERE EXISTS (
+        SELECT 1
+        FROM unnest(vt.text_tsv) AS w(lexeme, positions, weights)
+        WHERE w.lexeme = ql.lexeme
+    )
+    GROUP BY luv.unit_id, ql.lexeme
+),
+complete_units AS MATERIALIZED (
+    SELECT unit_id
+    FROM verse_hits
+    GROUP BY unit_id
+    HAVING count(*) = (SELECT count(*) FROM query_lexemes)
+),
+unit_docs AS MATERIALIZED (
+    SELECT
+        lu.unit_id,
+        lu.book_code AS book,
+        lu.unit_index,
+        lu.start_verse_id,
+        lu.end_verse_id,
+        lu.crosses_chapter,
+        lu.primary_source,
+        lu.kjv_confirmed,
+        b.order_canonical,
+        to_tsvector(
+            'english',
+            string_agg(vt.text, ' ' ORDER BY vs.chapter, vs.verse, vs.id)
+        ) AS doc
+    FROM complete_units AS cu
+    JOIN literary_units AS lu ON lu.unit_id = cu.unit_id
+    JOIN literary_unit_verses AS luv ON luv.unit_id = lu.unit_id
+    JOIN verses AS vs ON vs.id = luv.verse_id
+    JOIN verse_translations AS vt ON vt.verse_id = vs.id
+    JOIN translations AS t ON t.id = vt.translation_id AND t.code = %s
+    JOIN books AS b ON b.code = lu.book_code
+    GROUP BY
+        lu.unit_id,
+        lu.book_code,
+        lu.unit_index,
+        lu.start_verse_id,
+        lu.end_verse_id,
+        lu.crosses_chapter,
+        lu.primary_source,
+        lu.kjv_confirmed,
+        b.order_canonical
+    HAVING count(vt.text) = count(*)
+),
+scored AS (
+    SELECT
+        ud.unit_id,
+        ud.book,
+        ud.unit_index,
+        ud.start_verse_id,
+        ud.end_verse_id,
+        ud.crosses_chapter,
+        ud.primary_source,
+        ud.kjv_confirmed,
+        ud.order_canonical,
+        cover.matched,
+        cover.span,
+        round(
+            (cover.matched::numeric * (cover.span::numeric + 1)) / cover.span::numeric,
+            6
+        ) AS score_key
+    FROM unit_docs AS ud
+    CROSS JOIN input AS i
+    CROSS JOIN LATERAL (
+        SELECT
+            count(*)::int AS matched,
+            (max(u.positions[1]) - min(u.positions[1]) + 1)::int AS span
+        FROM unnest(ud.doc) AS u(lexeme, positions, weights)
+        WHERE u.lexeme IN (SELECT lexeme FROM query_lexemes)
+    ) AS cover
+    WHERE ud.doc @@ i.query
+      AND cover.matched = (SELECT count(*)::int FROM query_lexemes)
+      AND cover.span >= 1
+)
+SELECT *
+FROM (
+(
+    SELECT
+        'hit'::text AS kind,
+        unit_id,
+        book,
+        unit_index,
+        start_verse_id,
+        end_verse_id,
+        crosses_chapter,
+        primary_source,
+        kjv_confirmed,
+        order_canonical,
+        matched,
+        span,
+        score_key
+    FROM scored
+    ORDER BY score_key DESC NULLS LAST, order_canonical ASC, unit_index ASC, unit_id ASC
+    LIMIT %s
+)
+UNION ALL
+(
+    SELECT
+        'bad'::text AS kind,
+        ud.unit_id,
+        NULL::text AS book,
+        NULL::int AS unit_index,
+        NULL::text AS start_verse_id,
+        NULL::text AS end_verse_id,
+        NULL::bool AS crosses_chapter,
+        NULL::text AS primary_source,
+        NULL::bool AS kjv_confirmed,
+        NULL::int AS order_canonical,
+        cover.matched,
+        NULL::int AS span,
+        NULL::numeric AS score_key
+    FROM unit_docs AS ud
+    CROSS JOIN LATERAL (
+        SELECT count(*)::int AS matched
+        FROM unnest(ud.doc) AS u(lexeme, positions, weights)
+        WHERE u.lexeme IN (SELECT lexeme FROM query_lexemes)
+    ) AS cover
+    WHERE cover.matched <> (SELECT count(*)::int FROM query_lexemes)
+    LIMIT 1
+)
+) AS pericope_rows
+ORDER BY kind ASC, score_key DESC NULLS LAST, order_canonical ASC NULLS LAST, unit_index ASC NULLS LAST, unit_id ASC
+"""
+_MEMBER_SQL: LiteralString = """
+SELECT
+    vs.id AS verse_id,
+    vs.book_code AS book,
+    vs.chapter,
+    vs.verse
+FROM literary_unit_verses AS luv
+JOIN verses AS vs ON vs.id = luv.verse_id
+WHERE luv.unit_id = %s
+ORDER BY vs.chapter, vs.verse, vs.id
+"""
+_RANGE_SQL: LiteralString = """
+SELECT
+    vs.id AS verse_id,
+    vs.chapter,
+    vs.verse,
+    (vt.verse_id IS NOT NULL) AS has_text
+FROM verses AS vs
+LEFT JOIN translations AS t ON t.code = %s
+LEFT JOIN verse_translations AS vt
+    ON vt.verse_id = vs.id AND vt.translation_id = t.id
+WHERE vs.book_code = %s
+  AND (vs.chapter, vs.verse) >= (%s, %s)
+  AND (vs.chapter, vs.verse) <= (%s, %s)
+ORDER BY vs.chapter, vs.verse, vs.id
+"""
+_PERICOPE_COLUMNS = frozenset(
+    {
+        "kind",
+        "unit_id",
+        "book",
+        "unit_index",
+        "start_verse_id",
+        "end_verse_id",
+        "crosses_chapter",
+        "primary_source",
+        "kjv_confirmed",
+        "order_canonical",
+        "matched",
+        "span",
+        "score_key",
+    }
+)
+_MEMBER_COLUMNS = frozenset({"verse_id", "book", "chapter", "verse"})
+_RANGE_COLUMNS = frozenset({"verse_id", "chapter", "verse", "has_text"})
+
+
+@dataclass(frozen=True, slots=True)
+class PericopeSearchHit:
+    """One literary unit whose verses together contain every query lexeme.
+
+    ``passage`` is that unit's verses in canonical order, loaded through
+    ``retrieve_verified_passage``. A versification gap is not filled with a
+    verse from another unit. The passage verse ids are the unit's verses.
+    ``score`` is ``cover_score(matched_lexemes, span)`` on the joined text.
+    """
+
+    score: float
+    matched_lexemes: int
+    span: int
+    unit_id: str
+    book: str
+    unit_index: int
+    start_verse_id: str
+    end_verse_id: str
+    crosses_chapter: bool
+    primary_source: str
+    kjv_confirmed: bool
+    passage: tuple[VerifiedVerse, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class _Run:
+    start_chapter: int
+    start_verse: int
+    end_chapter: int
+    end_verse: int
+    verse_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class _PericopeRow:
+    unit_id: str
+    book: str
+    unit_index: int
+    start_verse_id: str
+    end_verse_id: str
+    crosses_chapter: bool
+    primary_source: str
+    kjv_confirmed: bool
+    order_canonical: int
+    matched: int
+    span: int
+    score: Decimal
+    member_ids: tuple[str, ...]
+    runs: tuple[_Run, ...]
+
+
+def search_pericopes(
+    query: str,
+    *,
+    translation: str = "KJV",
+    limit: int = 20,
+    veracity_source: SourceName = "static",
+    allow_lsb: bool = False,
+) -> list[PericopeSearchHit]:
+    """Ranked literary units that contain every query lexeme.
+
+    This is pericope-bounded AND. Lexemes may sit in different verses, including
+    across a chapter boundary inside one unit. Order is score descending, then
+    ``books.order_canonical``, ``unit_index``, and ``unit_id``. LSB requires
+    ``allow_lsb=True``. ``WEB`` is not searchable. An empty query, a query with
+    no lexemes, an unknown translation, or a limit below 1 raises ``ValueError``.
+    """
+    if not isinstance(query, str) or "\x00" in query:
+        raise ValueError("query must be text")
+    normalized = query.strip()
+    if normalized == "":
+        raise ValueError("query is empty")
+    if not isinstance(allow_lsb, bool):
+        raise ValueError("allow_lsb must be a boolean")
+    code = _translation(translation, allow_lsb)
+    row_limit = _limit(limit)
+    source = _source(veracity_source)
+    rows = _fetch_pericopes(normalized, code, row_limit)
+    return [_enrich_pericope(row, code, source) for row in rows]
+
+
+def _fetch_pericopes(query: str, translation: str, limit: int) -> list[_PericopeRow]:
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_FLAG_SQL, (translation,))
+            _require_translation_flags(cur.fetchall(), translation)
+            cur.execute(_LEXEME_SQL, (query,))
+            lexeme_count = _lexeme_count(cur.fetchall())
+            cur.execute(_PERICOPE_SQL, (query, query, translation, translation, limit))
+            fetched = cur.fetchall()
+            hits = [_pericope_hit(item, index, lexeme_count) for index, item in enumerate(fetched, start=1)]
+            _require_pericope_order(hits)
+            return [_with_members(cur, hit, translation) for hit in hits]
+    finally:
+        conn.close()
+
+
+def _pericope_hit(item: object, index: int, lexeme_count: int) -> _PericopeRow:
+    where = f"pericope row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _PERICOPE_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    kind = _label(mapping["kind"], f"{where} kind")
+    unit_id = _label(mapping["unit_id"], f"{where} unit_id")
+    if kind == "bad":
+        raise ValueError(f"Unit document dropped a query lexeme at {unit_id}")
+    if kind != "hit":
+        raise ValueError(f"Unexpected pericope row {kind}")
+    book = _label(mapping["book"], f"{where} book")
+    unit_index = _whole(mapping["unit_index"], f"{where} unit_index", minimum=1)
+    start_verse_id = _label(mapping["start_verse_id"], f"{where} start_verse_id")
+    end_verse_id = _label(mapping["end_verse_id"], f"{where} end_verse_id")
+    _require_verse_key(start_verse_id, book, *_chapter_verse(start_verse_id, where))
+    _require_verse_key(end_verse_id, book, *_chapter_verse(end_verse_id, where))
+    source = _label(mapping["primary_source"], f"{where} primary_source")
+    if source not in _PERICOPE_SOURCES:
+        raise ValueError(f"Unexpected literary-unit source at {unit_id}")
+    if unit_id != f"{book}.{unit_index:04d}":
+        raise ValueError(f"Unit id mismatch at {unit_id}")
+    matched = _whole(mapping["matched"], f"{where} matched", minimum=1)
+    if matched != lexeme_count:
+        raise ValueError(f"Pericope hit is missing a query lexeme at {unit_id}")
+    span = _whole(mapping["span"], f"{where} span", minimum=1)
+    score = _score_decimal(matched, span)
+    stored = mapping["score_key"]
+    if not isinstance(stored, Decimal) or stored != score:
+        raise ValueError(f"Score formula mismatch at {unit_id}")
+    crosses = _boolean(mapping["crosses_chapter"], f"{where} crosses_chapter")
+    start_chapter = _chapter_verse(start_verse_id, where)[0]
+    end_chapter = _chapter_verse(end_verse_id, where)[0]
+    if crosses is not (start_chapter != end_chapter):
+        raise ValueError(f"crosses_chapter does not match the bounds at {unit_id}")
+    return _PericopeRow(
+        unit_id=unit_id,
+        book=book,
+        unit_index=unit_index,
+        start_verse_id=start_verse_id,
+        end_verse_id=end_verse_id,
+        crosses_chapter=crosses,
+        primary_source=source,
+        kjv_confirmed=_boolean(mapping["kjv_confirmed"], f"{where} kjv_confirmed"),
+        order_canonical=_whole(mapping["order_canonical"], f"{where} order_canonical", minimum=1),
+        matched=matched,
+        span=span,
+        score=score,
+        member_ids=(),
+        runs=(),
+    )
+
+
+def _require_pericope_order(rows: list[_PericopeRow]) -> None:
+    seen: set[str] = set()
+    previous: tuple[Decimal, int, int, str] | None = None
+    for row in rows:
+        if row.unit_id in seen:
+            raise ValueError(f"Duplicate pericope hit {row.unit_id}")
+        seen.add(row.unit_id)
+        key = (-row.score, row.order_canonical, row.unit_index, row.unit_id)
+        if previous is not None and key < previous:
+            raise ValueError(f"Pericope order is not deterministic at {row.unit_id}")
+        previous = key
+
+
+def _with_members(cur: Any, row: _PericopeRow, translation: str) -> _PericopeRow:
+    cur.execute(_MEMBER_SQL, (row.unit_id,))
+    members = [_member_verse(item, index, row) for index, item in enumerate(cur.fetchall(), start=1)]
+    if not members:
+        raise ValueError(f"Literary unit {row.unit_id} has no verses")
+    if members[0][0] != row.start_verse_id or members[-1][0] != row.end_verse_id:
+        raise ValueError(f"Literary unit bounds do not match its verses at {row.unit_id}")
+    start = _chapter_verse(row.start_verse_id, row.unit_id)
+    end = _chapter_verse(row.end_verse_id, row.unit_id)
+    cur.execute(_RANGE_SQL, (translation, row.book, start[0], start[1], end[0], end[1]))
+    ranged = [_range_verse(item, index) for index, item in enumerate(cur.fetchall(), start=1)]
+    runs = _runs_for(row.unit_id, members, ranged)
+    return _PericopeRow(
+        unit_id=row.unit_id,
+        book=row.book,
+        unit_index=row.unit_index,
+        start_verse_id=row.start_verse_id,
+        end_verse_id=row.end_verse_id,
+        crosses_chapter=row.crosses_chapter,
+        primary_source=row.primary_source,
+        kjv_confirmed=row.kjv_confirmed,
+        order_canonical=row.order_canonical,
+        matched=row.matched,
+        span=row.span,
+        score=row.score,
+        member_ids=tuple(item[0] for item in members),
+        runs=runs,
+    )
+
+
+def _member_verse(item: object, index: int, row: _PericopeRow) -> tuple[str, int, int]:
+    where = f"{row.unit_id} member {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _MEMBER_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+    book = _label(mapping["book"], f"{where} book")
+    chapter = _whole(mapping["chapter"], f"{where} chapter", minimum=1)
+    verse = _whole(mapping["verse"], f"{where} verse", minimum=0)
+    if book != row.book:
+        raise ValueError(f"Literary unit {row.unit_id} left {row.book}")
+    _require_verse_key(verse_id, book, chapter, verse)
+    return verse_id, chapter, verse
+
+
+def _range_verse(item: object, index: int) -> tuple[str, int, int, bool]:
+    where = f"range row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _RANGE_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+    chapter = _whole(mapping["chapter"], f"{where} chapter", minimum=1)
+    verse = _whole(mapping["verse"], f"{where} verse", minimum=0)
+    has_text = _boolean(mapping["has_text"], f"{where} has_text")
+    _require_verse_key(verse_id, verse_id.split(".")[0], chapter, verse)
+    return verse_id, chapter, verse, has_text
+
+
+def _runs_for(
+    unit_id: str,
+    members: list[tuple[str, int, int]],
+    ranged: list[tuple[str, int, int, bool]],
+) -> tuple[_Run, ...]:
+    member_ids = [item[0] for item in members]
+    member_set = set(member_ids)
+    if len(member_set) != len(member_ids):
+        raise ValueError(f"Duplicate verse in literary unit {unit_id}")
+    runs: list[list[tuple[str, int, int]]] = []
+    current: list[tuple[str, int, int]] = []
+    seen: list[str] = []
+    for verse_id, chapter, verse, has_text in ranged:
+        if verse_id not in member_set:
+            if current:
+                runs.append(current)
+                current = []
+            continue
+        if not has_text:
+            raise ValueError(f"Literary unit {unit_id} includes {verse_id} with no translation text")
+        current.append((verse_id, chapter, verse))
+        seen.append(verse_id)
+    if current:
+        runs.append(current)
+    if seen != member_ids or not runs:
+        raise ValueError(f"Literary unit {unit_id} is not a canonical verse range")
+    built: list[_Run] = []
+    for run in runs:
+        built.append(
+            _Run(
+                start_chapter=run[0][1],
+                start_verse=run[0][2],
+                end_chapter=run[-1][1],
+                end_verse=run[-1][2],
+                verse_ids=tuple(item[0] for item in run),
+            )
+        )
+    return tuple(built)
+
+
+def _enrich_pericope(row: _PericopeRow, translation: str, source: SourceName) -> PericopeSearchHit:
+    parts: list[VerifiedVerse] = []
+    for run in row.runs:
+        loaded = retrieve_verified_passage(
+            row.book,
+            run.start_chapter,
+            run.start_verse,
+            run.end_chapter,
+            run.end_verse,
+            translation=translation,
+            veracity_source=source,
+        )
+        if tuple(item.verse_id for item in loaded) != run.verse_ids:
+            raise ValueError(f"Verified passage does not match literary unit {row.unit_id}")
+        parts.extend(loaded)
+    passage = tuple(parts)
+    if tuple(item.verse_id for item in passage) != row.member_ids:
+        raise ValueError(f"Verified passage does not match literary unit {row.unit_id}")
+    if not passage or passage[0].verse_id != row.start_verse_id or passage[-1].verse_id != row.end_verse_id:
+        raise ValueError(f"Verified passage bounds do not match {row.unit_id}")
+    if any(item.book != row.book or item.translation != translation for item in passage):
+        raise ValueError(f"Verified passage left {row.book} at {row.unit_id}")
+    return PericopeSearchHit(
+        score=float(row.score),
+        matched_lexemes=row.matched,
+        span=row.span,
+        unit_id=row.unit_id,
+        book=row.book,
+        unit_index=row.unit_index,
+        start_verse_id=row.start_verse_id,
+        end_verse_id=row.end_verse_id,
+        crosses_chapter=row.crosses_chapter,
+        primary_source=row.primary_source,
+        kjv_confirmed=row.kjv_confirmed,
+        passage=passage,
+    )
+
+
+def _chapter_verse(verse_id: str, where: str) -> tuple[int, int]:
+    parts = verse_id.split(".")
+    if len(parts) != 3 or not parts[1].isdigit() or not parts[2].isdigit():
+        raise ValueError(f"Verse key mismatch at {where}")
+    return int(parts[1]), int(parts[2])
