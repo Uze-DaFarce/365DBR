@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "status": "preview",
+  "status": "published",
   "app": {
     "name": "Foundations Library",
     "abbr": "FL",
@@ -481,7 +481,7 @@
             },
             {
               "id": "ch-4-sec-3",
-              "heading": "4.3 Slander, Online Dogpiles & the Devil's Own Job Title",
+              "heading": "4.3 Slander, Online Dogpiles & the Devil's Own Role",
               "blocks": [
                 {
                   "type": "paragraph",
@@ -843,7 +843,7 @@
                 },
                 {
                   "type": "ol_item",
-                  "text": "**Never Use AI as a Confessor, Counselor, or Substitute for Real Community:** An unregenerate machine cannot discern spiritual truth (1 Corinthians 2:14–15) or carry your burdens in real Christian fellowship."
+                  "text": "**Never Use AI as a Confessor, Counselor, or Substitute for Real Community:** A soulless machine cannot discern spiritual truth (1 Corinthians 2:14–15) or carry your burdens in real Christian fellowship."
                 },
                 {
                   "type": "ol_item",
@@ -935,7 +935,7 @@
                 },
                 {
                   "type": "ul_item",
-                  "text": "***Apologia* (ἀπολογία) — A Reasoned, Prepared Defense:** Not shrugging *I just feel it in my heart*, and not yelling louder than your opponent, but giving clear, biblical reasons grounded in the risen Christ."
+                  "text": "***Apologia* (ἀπολογία) — A Reasoned, Prepared Defense:** This is where we get the English word **apologetics**—which does not mean *apologizing* for your faith, but standing ready with a courtroom-clear defense. You cannot give an answer you have never studied: being *\"ready always\"* means knowing *what* you believe and *why* from Scripture before the challenge hits—never shrugging *I just feel it in my heart* or yelling louder than your opponent, but giving clear, biblical reasons grounded in the risen Christ."
                 },
                 {
                   "type": "ul_item",
@@ -1031,7 +1031,7 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Look at the beauty Scripture attaches to wise, timely speech: *\"A word fitly spoken is like apples of gold in pictures of silver\"* (Proverbs 25:11 -KJV). Anxiety weighs a person's heart down, yet one good, timely word makes it glad (Proverbs 12:25). Pleasant, truthful words are like honeycomb—sweet to the soul and **healing** (*marpe* (מַרְפֵּא) — wholesome medicine) to the bones, turning a wholesome tongue into a literal tree of life (Proverbs 15:4; Proverbs 16:24)!"
+                  "text": "Look at the beauty Scripture attaches to wise, timely speech: *\"A word fitly spoken is like apples of gold in pictures of silver\"* (Proverbs 25:11 -KJV)—meaning golden fruit set in crafted settings of silver. Anxiety weighs a person's heart down, yet one good, timely word makes it glad (Proverbs 12:25). Pleasant, truthful words are like honeycomb—sweet to the soul and **healing** (*marpe* (מַרְפֵּא) — wholesome medicine) to the bones, turning a wholesome tongue into a literal tree of life (Proverbs 15:4; Proverbs 16:24)!"
                 },
                 {
                   "type": "paragraph",
@@ -1249,5 +1249,5 @@
     ]
   },
   "reader_challenges": [],
-  "generated_at": "2026-12-26T23:27:39.242371Z"
+  "generated_at": "2026-12-28T01:43:24.271241Z"
 }

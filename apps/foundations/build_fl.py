@@ -1025,7 +1025,7 @@ FL_BOOK_REGISTRY = [
     {
         "num": 7,
         "key": "words",
-        "status": "preview",
+        "status": "published",
         "fl_short_slug": "words",
         "json_path": WORDS_JSON_OUT_PATH,
         "canonical_slug": WORDS_CANONICAL_SLUG,

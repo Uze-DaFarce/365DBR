@@ -159,7 +159,7 @@ Even worse inside churches is **baptized gossip**—disguising slander as a *pra
 
 Solomon hands us the simplest fire-extinguisher in the Bible for stopping rumors dead in their tracks: *"Where no wood is, there the fire goeth out: so where there is no talebearer, the strife ceaseth"* (Proverbs 26:20 -KJV). As **Charles H. Spurgeon** pointed out, a talebearer would soon shut up shop if nobody bought his wares—meaning the ears that gladly listen to gossip feed the exact same fire as the mouth that spreads it! Refuse to hand the gossiper another stick of wood, avoid anyone who runs around revealing confidences (Proverbs 11:13; Proverbs 20:19), and watch the flame die.
 
-### 4.3 Slander, Online Dogpiles & the Devil's Own Job Title
+### 4.3 Slander, Online Dogpiles & the Devil's Own Role
 
 Now bring that command into the digital age. Social media turns local whispering into global mob violence in thirty seconds flat. Someone posts an out-of-context ten-second clip, thousands pile on with insults and ruined reputations, and by the time the truth comes out two days later, the mob has already moved on to its next target.
 
@@ -287,7 +287,7 @@ As **Patricia Engler** (*Answers in Genesis*, in *The Effects of Artificial Inte
 
 Therefore, lock down three practical AI guardrails in your home and church:
 1. **Never Outsource Personal Bible Reading or Prayer:** Letting a chatbot summarize chapters so you stop reading Scripture yourself starves your soul! God's Word is a lamp to *your* feet (Psalm 119:105), and mature discernment grows only through steady personal practice in the Word (Hebrews 5:14; 2 Timothy 3:13–15).
-2. **Never Use AI as a Confessor, Counselor, or Substitute for Real Community:** An unregenerate machine cannot discern spiritual truth (1 Corinthians 2:14–15) or carry your burdens in real Christian fellowship.
+2. **Never Use AI as a Confessor, Counselor, or Substitute for Real Community:** A soulless machine cannot discern spiritual truth (1 Corinthians 2:14–15) or carry your burdens in real Christian fellowship.
 3. **Verify Every Quote, Verse, and Fact:** AI tools confidently invent fake Bible verses, misquoted statistics, and imaginary citations (*hallucinations*). Treat every generated claim like an unverified rumor until you open the actual Bible or primary source yourself (Jeremiah 14:14).
 
 ### 7.4 Worldly Lie vs. Biblical Authority
@@ -318,7 +318,7 @@ Paul joins backbone and tenderness together in four famous words: *"speaking the
 How do we confront lies boldly without becoming obnoxious brawlers who sound just like the angry world? Peter gives every believer—whether a teenager in a classroom, a mom in a PTA meeting, or a tradesman on a job site—the exact posture: *"be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear"* (1 Peter 3:15 -KJV; *apologia* (ἀπολογία)).
 
 Two Greek words in Peter's command keep us out of both ditches—cowardice on one side and arrogance on the other:
-* ***Apologia* (ἀπολογία) — A Reasoned, Prepared Defense:** Not shrugging *I just feel it in my heart*, and not yelling louder than your opponent, but giving clear, biblical reasons grounded in the risen Christ.
+* ***Apologia* (ἀπολογία) — A Reasoned, Prepared Defense:** This is where we get the English word **apologetics**—which does not mean *apologizing* for your faith, but standing ready with a courtroom-clear defense. You cannot give an answer you have never studied: being *"ready always"* means knowing *what* you believe and *why* from Scripture before the challenge hits—never shrugging *I just feel it in my heart* or yelling louder than your opponent, but giving clear, biblical reasons grounded in the risen Christ.
 * ***Praütēs* (πραΰτης) — Strength Under Control (Meekness):** Never confuse biblical meekness with weakness! In classical Greek, *praütēs* (πραΰτης) described a powerful warhorse broken to the rider's bit—full strength kept under disciplined command. You stand bold as a lion because your conscience is clear before God (Proverbs 28:1), while correcting opponents patiently in hope that God may grant them repentance leading to a knowledge of the truth (2 Timothy 2:24–26).
 
 ### 8.3 Knowing When to Answer a Fool — And When to Mute the Thread
@@ -350,7 +350,7 @@ And when a hardened scoffer shows zero interest in truth and only wants to sneer
 
 Up to this point, we have spent much of this book tearing down bad habits—lying, cursing, gossip, outrage, screen slavery, and cowardice. Yet Christianity is never merely a list of *don'ts*! God redeemed your tongue so you can use it for the glorious purpose He created it for: **building homes, healing bruised hearts, and heralding Jesus Christ.**
 
-Look at the beauty Scripture attaches to wise, timely speech: *"A word fitly spoken is like apples of gold in pictures of silver"* (Proverbs 25:11 -KJV). Anxiety weighs a person's heart down, yet one good, timely word makes it glad (Proverbs 12:25). Pleasant, truthful words are like honeycomb—sweet to the soul and **healing** (*marpe* (מַרְפֵּא) — wholesome medicine) to the bones, turning a wholesome tongue into a literal tree of life (Proverbs 15:4; Proverbs 16:24)!
+Look at the beauty Scripture attaches to wise, timely speech: *"A word fitly spoken is like apples of gold in pictures of silver"* (Proverbs 25:11 -KJV)—meaning golden fruit set in crafted settings of silver. Anxiety weighs a person's heart down, yet one good, timely word makes it glad (Proverbs 12:25). Pleasant, truthful words are like honeycomb—sweet to the soul and **healing** (*marpe* (מַרְפֵּא) — wholesome medicine) to the bones, turning a wholesome tongue into a literal tree of life (Proverbs 15:4; Proverbs 16:24)!
 
 Think how much power sits inside your ordinary daily speech:
 * **Blessing Your Household:** Instead of letting suppertime collapse into grumbling or silent screens, parents and grandparents pass down the praises and mighty deeds of the LORD to the coming generation (Psalm 78:4–7). A father speaking specific encouragement to his son, or a mother thanking her husband honestly in front of the kids, builds walls of strength no secular culture can knock down.

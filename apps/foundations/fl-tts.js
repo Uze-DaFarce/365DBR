@@ -578,7 +578,19 @@ export function normalizeProseForSpeech(text) {
     /(^|[\s(\["'\u201D,;:])[\-\u2013\u2014]\s*(KJV|WEB|YLT|LSV|LSB|ESV)\s*©?(?=$|[\s),.;:!?\]"'\u201D])/g,
     (_, lead, code) => `${lead}${SPOKEN_TRANSLATION_TAGS[code]}`
   );
+  // 1. Prevent "copyright ©" -> "copyright copyright"
+  s = s.replace(/\bcopyright\s*©/gi, 'copyright');
 
+  // 2. Scope "Job" -> "Jobe" strictly to biblical contexts (protects "Job Title")
+  s = s.replace(/\bJob(?=\s+\d+|'s\b|\u2019s\b)/g, 'Jobe');
+  s = s.replace(/\b(book of )Job\b/gi, '$1Jobe');
+
+  // 3. Decimal section/version numbers ("6.3" -> "6 point 3" for natural voices)
+  s = s.replace(/\b(\d+)\.(\d+)\b/g, '$1 point $2');
+
+  // 4. Bare all-caps initialisms (spelled out cleanly without breaking LORD/GOD)
+  const INITIALISMS = /\b(AI|KJV|YLT|WEB|LSB|LSV|WLC|TR|NT|OT|PTA|SA|USA|CC)\b/g;
+  s = s.replace(INITIALISMS, (m) => m.split('').join('. ') + '.');
   // 5. Strip raw web URLs & dangling link glue (never read "h t t p s colon slash slash..." aloud),
   //    expand #1–#4 -> numbers 1 to 4, #N -> number N (leaving #Word hashtags alone),
   //    Part Roman numerals (Part I -> Part One), general numeric ranges, tilde approximations,
