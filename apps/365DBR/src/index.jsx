@@ -128,6 +128,25 @@ const extractText = (nodes) => {
   return out;
 };
 
+// Focal translation whitespace tokens at 180 wpm. Ceiling turns 11.51 into "12 min read".
+const WORDS_PER_MINUTE = 180;
+
+const countTranslationWords = (verseMap, translationKey) => {
+  if (!verseMap || !translationKey) return 0;
+  const code = String(translationKey).toUpperCase();
+  let wordCount = 0;
+  Object.values(verseMap).forEach((block) => {
+    const text = extractText(block && block.verses && block.verses[code]).trim();
+    if (text) wordCount += text.split(/\s+/).length;
+  });
+  return wordCount;
+};
+
+const readingMinutesFor = (verseMap, translationKey) => {
+  const words = countTranslationWords(verseMap, translationKey);
+  return words > 0 ? Math.ceil(words / WORDS_PER_MINUTE) : 0;
+};
+
 function normStrong(value) {
   const raw = String(value || '').trim().toUpperCase();
   const m = raw.match(/^([HG])0*(\d+)(.*)$/);
@@ -336,17 +355,9 @@ const loadDailyBread = async (dateFolder, opts = {}) => {
   // Extract translation keys (e.g., LSB, KJV, LSV) but exclude the primary Hebrew/Greek base
   const availableKeys = Object.keys(canonicalMap[vids[0]].verses).filter(k => k !== 'HEB');
 
-  let wordCount = 0;
-  Object.values(canonicalMap).forEach(block => {
-      // Calculate word count from the focal text
-      const text = extractText(block.verses.LSB || block.verses.KJV || block.verses.HEB);
-      wordCount += text.trim().split(/\s+/).length;
-  });
-
-  return { 
-      verseMap: canonicalMap, 
-      availableTranslations: availableKeys, 
-      readingTime: Math.ceil(wordCount / 200) 
+  return {
+      verseMap: canonicalMap,
+      availableTranslations: availableKeys
   };
 };
 
@@ -1742,7 +1753,6 @@ const App = () => {
   }, []);
 
   const [verseMap, setVerseMap] = useState(null);
-  const [readingTime, setReadingTime] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryTick, setRetryTick] = useState(0);
@@ -1839,6 +1849,10 @@ const App = () => {
   const [availableTranslations, setAvailableTranslations] = useState([]);
   const [focalTranslation, setFocalTranslation] = useState(IS_KIDS_MODE ? 'web' : (initialState.focal || null)); // Slot 3 (Bottom)
   const [compareTranslation, setCompareTranslation] = useState(initialState.compare || null); // Slot 2 (Middle)
+  const readingTime = useMemo(
+    () => readingMinutesFor(verseMap, IS_KIDS_MODE ? 'web' : focalTranslation),
+    [verseMap, focalTranslation]
+  );
 
   // Scroll target for restoration
   const [targetScrollVerse, setTargetScrollVerse] = useState(initialState.verseId || null);
@@ -2526,8 +2540,6 @@ const App = () => {
         const data = await loadDailyBread(currentDate);
         if (!isMounted) return;
         setVerseMap(data.verseMap);
-        setReadingTime(data.readingTime || 0);
-        // setReadingLabel(data.label); // REMOVED: Now handled by useEffect
         setAvailableTranslations(data.availableTranslations);
 
         // Smart Defaults: 

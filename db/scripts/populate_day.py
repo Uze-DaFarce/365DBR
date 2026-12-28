@@ -11,6 +11,10 @@ Usage (from monorepo root or db/):
   python db/scripts/populate_day.py --day 0123
   python db/scripts/populate_day.py --day 0123,0702,0823
   python db/scripts/populate_day.py --day 0123 --source prod
+  python db/scripts/populate_day.py --plan-only
+
+--plan-only reloads daily_readings and daily_passages from readings.json.
+reading_time_min is round(kjv_words / 180, 2). It does not fetch day packs.
 
 Requires: schema applied + books/translations seeded (Phase 1).
 """
@@ -19,14 +23,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import urllib.request
 from datetime import date
 from pathlib import Path
-
-import psycopg
-from psycopg.rows import dict_row
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -38,6 +38,8 @@ from etl.parse_passage import (  # noqa: E402
     parse_passage_payload,
     parse_range_endpoints,
 )
+from generate_readings import expand_api_section  # noqa: E402
+from query.connection import get_connection  # noqa: E402
 
 try:
     from dotenv import load_dotenv
@@ -50,18 +52,6 @@ PRODUCTION_BASE = "https://mt-sin.ai/365DBR/data"
 LOCAL_DATA = ROOT / "apps" / "365DBR" / "data"
 READINGS_PATH = LOCAL_DATA / "readings.json"
 SECTION_NAMES = ("OT", "NT", "PSA", "PRO")
-
-
-def get_connection():
-    dsn = os.getenv("DATABASE_URL")
-    if not dsn:
-        user = os.getenv("POSTGRES_USER", "365dbr_dev")
-        pw = os.getenv("POSTGRES_PASSWORD", "dev_password_change_me")
-        host = os.getenv("POSTGRES_HOST", "localhost")
-        port = os.getenv("POSTGRES_PORT", "5432")
-        db = os.getenv("POSTGRES_DB", "mt_sinai_365dbr")
-        dsn = f"postgresql://{user}:{pw}@{host}:{port}/{db}"
-    return psycopg.connect(dsn, row_factory=dict_row)
 
 
 def build_verse_order_map() -> dict[str, int]:
@@ -79,6 +69,92 @@ def load_readings() -> dict[str, dict]:
     with open(READINGS_PATH, encoding="utf-8") as f:
         rows = json.load(f)
     return {r["day"]: r for r in rows}
+
+
+COUNT_KEYS = {
+    "OT": "ot_verse_count",
+    "NT": "nt_verse_count",
+    "PSA": "ps_verse_count",
+    "PRO": "pr_verse_count",
+}
+
+
+def load_kjv_index(conn) -> tuple[list[str], dict[str, int], dict[str, int]]:
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT v.id, vt.text
+            FROM verses v
+            JOIN books b ON b.code = v.book_code
+            JOIN verse_translations vt ON vt.verse_id = v.id
+            JOIN translations t ON t.id = vt.translation_id
+            WHERE t.code = %s
+            ORDER BY b.order_canonical, v.chapter, v.verse
+            """,
+            ("KJV",),
+        )
+        rows = cur.fetchall()
+    ordered = [str(row["id"]) for row in rows]
+    position = {verse_id: index for index, verse_id in enumerate(ordered)}
+    words = {str(row["id"]): len(str(row["text"]).split()) for row in rows}
+    return ordered, position, words
+
+
+def sync_reading_plan(conn) -> None:
+    """Replace daily_readings and daily_passages from readings.json.
+
+    Idempotent. Verse text, tokens, and S.I. tables are left untouched.
+    """
+    readings = load_readings()
+    if len(readings) != 365:
+        raise SystemExit(f"readings.json has {len(readings)} days")
+    ordered, position, words = load_kjv_index(conn)
+    days = sorted(readings)
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            ALTER TABLE daily_readings
+            ALTER COLUMN reading_time_min TYPE NUMERIC(5,2)
+            USING reading_time_min::numeric
+            """
+        )
+        cur.execute("DELETE FROM daily_passages")
+        cur.execute("DELETE FROM daily_readings")
+        for day in days:
+            plan = readings[day]
+            ranges = str(plan["api_format"]).split(",")
+            if len(ranges) != 4:
+                raise SystemExit(f"{day}: api_format must have 4 sections, got {len(ranges)}")
+            total_words = 0
+            sections: list[tuple[str, str, str, str, int]] = []
+            for section, range_str in zip(SECTION_NAMES, ranges, strict=True):
+                verse_ids = expand_api_section(range_str, position, ordered)
+                expected = int(plan[COUNT_KEYS[section]])
+                if len(verse_ids) != expected:
+                    raise SystemExit(f"{day} {section}: expanded {len(verse_ids)} verses, plan says {expected}")
+                total_words += sum(words[verse_id] for verse_id in verse_ids)
+                start_id, end_id = parse_range_endpoints(range_str)
+                sections.append((section, start_id, end_id, range_str, expected))
+            minutes = round(total_words / 180.0, 2)
+            total_verses = sum(int(plan[key]) for key in COUNT_KEYS.values())
+            cur.execute(
+                """
+                INSERT INTO daily_readings (day, label, reading_time_min, total_verses)
+                VALUES (%s, %s, %s, %s)
+                """,
+                (day, plan.get("text_friendly") or day, minutes, total_verses),
+            )
+            for section, start_id, end_id, range_str, expected in sections:
+                cur.execute(
+                    """
+                    INSERT INTO daily_passages
+                        (day, section, start_verse_id, end_verse_id, file_ref, verse_count)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    """,
+                    (day, section, start_id, end_id, range_str, expected),
+                )
+    conn.commit()
+    print(f"Synced {len(days)} daily_readings and {len(days) * 4} daily_passages from readings.json")
 
 
 def resolve_source(day: str, source: str) -> str:
@@ -548,6 +624,11 @@ def main():
         help="Populate every day in readings.json (365 days)",
     )
     parser.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="Reload daily_readings and daily_passages from readings.json. No day-pack fetch.",
+    )
+    parser.add_argument(
         "--source",
         choices=("auto", "local", "prod"),
         default="auto",
@@ -560,8 +641,16 @@ def main():
     )
     args = parser.parse_args()
 
+    if args.plan_only:
+        conn = get_connection()
+        try:
+            sync_reading_plan(conn)
+        finally:
+            conn.close()
+        return
+
     if not args.all and not args.day:
-        parser.error("Provide --day MMDD or --all")
+        parser.error("Provide --day MMDD, --all, or --plan-only")
 
     readings = load_readings()
     if args.all:

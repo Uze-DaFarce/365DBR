@@ -1,10 +1,28 @@
-"""Build pre-aligned Canonical Reference maps for the React frontend."""
+"""Build pre-aligned Canonical Reference maps for the React frontend.
 
+Default reads the day-pack JSON already on disk. `--from-db` rebuilds every
+`data/MMDD/canonical_map.json` and `data/chapter_days.json` from Postgres
+`verse_translations` and `original_tokens`, using `readings.json` for the
+day's verse set.
+"""
+
+from __future__ import annotations
+
+import argparse
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 from bible_common import ALL_BOOKS
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "db"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from generate_readings import TRACK_ORDER, expand_api_section  # noqa: E402
+from query.connection import get_connection  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -257,5 +275,234 @@ def build_all_canonical_maps():
     print(f"Wrote {index_path.name} ({sum(len(chs) for chs in chapter_days.values())} chapters).")
 
 
+ENGLISH_SLOT_ORDER = ("LSB", "KJV", "LSV", "WEB", "YLT")
+SLOT_ORDER = ("HEB", *ENGLISH_SLOT_ORDER)
+COUNT_KEYS = {
+    "OT": "ot_verse_count",
+    "NT": "nt_verse_count",
+    "PSA": "ps_verse_count",
+    "PRO": "pr_verse_count",
+}
+
+
+def text_node(text: str, verse_id: str | None = None, org_ids: list[str] | None = None) -> dict[str, Any]:
+    attrs: dict[str, Any] = {}
+    if verse_id is not None:
+        attrs["verseId"] = verse_id
+    if org_ids is not None:
+        attrs["verseOrgIds"] = org_ids
+    return {"type": "text", "text": text, "attrs": attrs}
+
+
+def para(style: str, items: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"type": "tag", "name": "para", "attrs": {"style": style}, "items": items}
+
+
+def english_nodes(text: str, verse_id: str, org_id: str) -> list[dict[str, Any]]:
+    return [para("p", [text_node(text, verse_id, [org_id])])]
+
+
+def original_nodes(token_rows: list[dict[str, Any]], fallback_org: str) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    for index, row in enumerate(token_rows):
+        org = str(row["source_verse_id"] or fallback_org)
+        if index:
+            items.append(text_node(" ", org, [org]))
+        attrs: dict[str, Any] = {"style": "w"}
+        strong = row["strong_number"]
+        if strong:
+            attrs["strong"] = str(strong)
+        surface = "" if row["surface_text"] is None else str(row["surface_text"])
+        items.append(
+            {
+                "type": "tag",
+                "name": "char",
+                "attrs": attrs,
+                "items": [text_node(surface, org, [org])],
+            }
+        )
+    if not items:
+        return []
+    return [para("p", items)]
+
+
+def heading_slot(source: str, metadata: dict[str, Any]) -> str | None:
+    parallel = str(metadata.get("from_parallel") or "").upper()
+    if parallel in ENGLISH_SLOT_ORDER:
+        return parallel
+    if ":original" in source:
+        return "HEB"
+    if source.endswith(":KJV"):
+        return "KJV"
+    return None
+
+
+def load_map_sources(
+    conn: Any,
+) -> tuple[
+    dict[str, dict[str, str]],
+    dict[str, list[dict[str, Any]]],
+    dict[str, str],
+    dict[str, dict[str, list[dict[str, Any]]]],
+    list[str],
+    dict[str, int],
+]:
+    texts: dict[str, dict[str, str]] = {}
+    tokens: dict[str, list[dict[str, Any]]] = {}
+    headings: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT vt.verse_id, t.code, vt.text
+            FROM verse_translations vt
+            JOIN translations t ON t.id = vt.translation_id
+            WHERE t.code = ANY(%s)
+            """,
+            (list(ENGLISH_SLOT_ORDER),),
+        )
+        for row in cur.fetchall():
+            texts.setdefault(str(row["verse_id"]), {})[str(row["code"])] = str(row["text"])
+
+        cur.execute(
+            """
+            SELECT verse_id, word_order, surface_text, strong_number, source_verse_id
+            FROM original_tokens
+            ORDER BY verse_id, word_order
+            """
+        )
+        for row in cur.fetchall():
+            tokens.setdefault(str(row["verse_id"]), []).append(row)
+
+        cur.execute(
+            """
+            SELECT english_verse_id, source_verse_id
+            FROM verse_alignments
+            WHERE source_system = %s
+            """,
+            ("api.bible-org",),
+        )
+        align = {str(row["english_verse_id"]): str(row["source_verse_id"]) for row in cur.fetchall()}
+
+        cur.execute(
+            """
+            SELECT start_verse_id, value, source, metadata
+            FROM annotations
+            WHERE annotation_type = ANY(%s)
+            ORDER BY id
+            """,
+            (["superscription", "title"],),
+        )
+        for row in cur.fetchall():
+            metadata = row["metadata"] if isinstance(row["metadata"], dict) else {}
+            slot = heading_slot(str(row["source"] or ""), metadata)
+            if slot is None or row["value"] is None:
+                continue
+            anchor = str(metadata.get("anchor_verse_id") or row["start_verse_id"])
+            style = str(metadata.get("style") or "d")
+            headings.setdefault(anchor, {}).setdefault(slot, []).append(
+                para(style, [text_node(str(row["value"]))])
+            )
+
+        cur.execute(
+            """
+            SELECT v.id
+            FROM verses v
+            JOIN books b ON b.code = v.book_code
+            JOIN verse_translations vt ON vt.verse_id = v.id
+            JOIN translations t ON t.id = vt.translation_id
+            WHERE t.code = %s
+            ORDER BY b.order_canonical, v.chapter, v.verse
+            """,
+            ("KJV",),
+        )
+        ordered = [str(row["id"]) for row in cur.fetchall()]
+    position = {verse_id: index for index, verse_id in enumerate(ordered)}
+    return texts, tokens, align, headings, ordered, position
+
+
+def verse_block(
+    verse_id: str,
+    texts: dict[str, dict[str, str]],
+    tokens: dict[str, list[dict[str, Any]]],
+    align: dict[str, str],
+    headings: dict[str, dict[str, list[dict[str, Any]]]],
+) -> dict[str, Any]:
+    org = align.get(verse_id, verse_id)
+    stored_heads = headings.get(verse_id, {})
+    head_out = {slot: list(stored_heads.get(slot, [])) for slot in SLOT_ORDER}
+    verse_out: dict[str, list[dict[str, Any]]] = {"HEB": original_nodes(tokens.get(verse_id, []), org)}
+    translated = texts.get(verse_id, {})
+    for code in ENGLISH_SLOT_ORDER:
+        body = translated.get(code)
+        verse_out[code] = english_nodes(body, verse_id, org) if body else []
+    return {"displayVid": verse_id, "headings": head_out, "verses": verse_out}
+
+
+def build_from_postgres() -> None:
+    readings_path = DATA_DIR / "readings.json"
+    rows = json.loads(readings_path.read_text(encoding="utf-8"))
+    if len(rows) != 365:
+        raise SystemExit(f"readings.json has {len(rows)} days")
+    conn = get_connection()
+    try:
+        texts, tokens, align, headings, ordered, position = load_map_sources(conn)
+    finally:
+        conn.close()
+
+    chapter_days: dict[str, dict[str, list[str]]] = defaultdict(dict)
+    missing_original = 0
+    written = 0
+    for plan in rows:
+        day = str(plan["day"])
+        ranges = str(plan["api_format"]).split(",")
+        if len(ranges) != 4:
+            raise SystemExit(f"{day}: expected 4 sections")
+        canonical: dict[str, Any] = {}
+        for name, range_str in zip(TRACK_ORDER, ranges, strict=True):
+            verse_ids = expand_api_section(range_str, position, ordered)
+            expected = int(plan[COUNT_KEYS[name]])
+            if len(verse_ids) != expected:
+                raise SystemExit(f"{day} {name}: expanded {len(verse_ids)} verses, plan says {expected}")
+            for verse_id in verse_ids:
+                if verse_id in canonical:
+                    raise SystemExit(f"{day} repeats {verse_id}")
+                block = verse_block(verse_id, texts, tokens, align, headings)
+                if not block["verses"]["HEB"]:
+                    missing_original += 1
+                canonical[verse_id] = block
+                book, chapter, _verse = verse_id.split(".")
+                chapter_key = str(int(chapter))
+                days = chapter_days[book].setdefault(chapter_key, [])
+                if day not in days:
+                    days.append(day)
+        out_path = DATA_DIR / day / "canonical_map.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(canonical, ensure_ascii=False, indent=2), encoding="utf-8")
+        written += 1
+        if written % 30 == 0:
+            print(f"  wrote {written} daypacks")
+
+    index_path = DATA_DIR / "chapter_days.json"
+    payload = {book: chapter_days[book] for book in ALL_BOOKS if book in chapter_days}
+    index_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Generated canonical_map.json for {written} days from Postgres.")
+    print(f"Wrote {index_path.name} ({sum(len(chs) for chs in payload.values())} chapters).")
+    print(f"Verses with no original tokens: {missing_original}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build canonical_map.json daypacks")
+    parser.add_argument(
+        "--from-db",
+        action="store_true",
+        help="Rebuild maps from Postgres using readings.json. Does not call api.bible.",
+    )
+    args = parser.parse_args()
+    if args.from_db:
+        build_from_postgres()
+    else:
+        build_all_canonical_maps()
+
+
 if __name__ == "__main__":
-    build_all_canonical_maps()
+    main()

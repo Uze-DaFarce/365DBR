@@ -42,7 +42,7 @@ exclude = [
   "apps/*/raw",
 ]
 executionEnvironments = [
-  { root = "apps/365DBR", extraPaths = ["apps/365DBR"] },
+  { root = "apps/365DBR", extraPaths = ["apps/365DBR", "db"] },
   { root = "db", extraPaths = ["db", "db/query", "db/etl", "apps/365DBR"] },
   { root = "apps/HeIsRisen", extraPaths = ["apps/HeIsRisen", "apps/HeIsRisen/tests"] },
   { root = "apps/foundations", extraPaths = ["apps/foundations", "apps/foundations/tools"] },
