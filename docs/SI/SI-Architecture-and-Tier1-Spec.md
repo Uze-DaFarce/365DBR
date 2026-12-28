@@ -50,6 +50,12 @@ Rowley, the same day. The speaker is a liar whenever any human contradicts the W
 
 Reason. The old sentence stays on the page because it is true, and because a later session must still see the words it is not allowed to reinterpret in private. Read alone, "not that God said it" can be taken to mean that the verse is outside God's Word, or that the speaker of a concordance hit is God. A missing speaker row can be taken the same way. Those readings are false. Either one corrupts the engine: one cites a liar as God, and the other treats the inspired record as if it were not the Word. Section 4's speaker weights stay as written. Bleed does not assign the speaker. This rule does not turn shared words into a match.
 
+### Terminology lock (2026-12-27)
+
+- The 4 Tiers (Section 1) and Two Logic Layers (Patricia Engler's 7 Checks + Bleed) remain locked as written.
+- Speaker Attribution, Statement Veracity, and the Retrieval Cascade (Passes 1–3) are internal layers of **Tier 1 (Scripture)**.
+- Legacy artifact names containing `tier2` (`tier2_statement_veracity`, `v_tier2_statement_veracity`, `tier2-veracity.json`, `verify_tier2_export.py`, `export_tier2_static.py`) refer to the Tier 1 Statement Veracity layer, not Tier 2 (Observable Reality). Do not rename them; do not confuse them with Tier 2.
+
 ### What a later session must not do
 
 - Do not start the vault or 365DBR over.
