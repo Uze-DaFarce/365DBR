@@ -5518,8 +5518,17 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {{
+  const manifestUrl = '/foundations/manifest.webmanifest';
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => {{
+      const precache = CORE_ASSETS.filter((path) => path !== manifestUrl);
+      return cache.addAll(precache).then(() =>
+        fetch(manifestUrl, {{ cache: 'reload' }}).then((res) => {{
+          if (!res.ok) throw new Error('manifest fetch failed');
+          return cache.put(manifestUrl, res);
+        }})
+      );
+    }}).then(() => self.skipWaiting())
   );
 }});
 
@@ -5540,16 +5549,20 @@ self.addEventListener('fetch', (event) => {{
   if (url.pathname.startsWith('/365DBR/') || url.pathname.startsWith('/tts/') || url.pathname.startsWith('/mtsinai/tts/')) return;
 
   const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/foundations/';
+  // Chrome bakes manifest orientation into the installed app. Apache caches this
+  // file for an hour, and a normal addAll/cache-first fetch can keep portrait-primary.
+  const isManifest = url.pathname === '/foundations/manifest.webmanifest';
 
-  if (isHtml) {{
+  if (isHtml || isManifest) {{
     event.respondWith(
-      fetch(event.request, {{ cache: 'no-cache' }})
+      fetch(event.request, {{ cache: isManifest ? 'reload' : 'no-cache' }})
         .then((res) => {{
+          if (isManifest && !res.ok) return res;
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return res;
         }})
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(isManifest ? '/foundations/manifest.webmanifest' : event.request))
     );
     return;
   }}
