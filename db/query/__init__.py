@@ -19,6 +19,7 @@ Public API:
   retrieve_verified_verse(verse_id) / retrieve_verified_passage(...) -> text plus veracity
   search_verses(query, mode=PHRASE|AND, translation=KJV) -> ranked verified hits
   search_pericopes(query, translation=KJV) -> pericope-bounded AND hits
+  list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
 from .annotations import (
@@ -29,6 +30,7 @@ from .annotations import (
     si_demo_query,
 )
 from .connection import get_connection
+from .cross_references import CrossReference, list_cross_references
 from .day_load import dual_read_day, load_day, load_verse, search_strong
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .search import (
@@ -68,4 +70,6 @@ __all__ = [
     "search_verses",
     "PericopeSearchHit",
     "search_pericopes",
+    "CrossReference",
+    "list_cross_references",
 ]

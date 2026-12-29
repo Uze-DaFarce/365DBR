@@ -1,0 +1,48 @@
+source_start	source_end	target_start	target_end	ref_type	citation_formula	witness
+MAT.3.3	MAT.3.3	ISA.40.3	ISA.40.3	explicit_quote	ῥηθεὶς + Ἠσαΐου + προφήτου + λέγοντος,Φωνὴ	ngram:in the wilderness prepare ye the way of the lord make
+MAT.4.4	MAT.4.4	DEU.8.3	DEU.8.3	explicit_quote	εἶπε + Γέγραπται,Οὐκ	ngram:but by every word that proceedeth out of the mouth of
+MAT.4.6	MAT.4.6	PSA.91.11	PSA.91.11	explicit_quote	λέγει + γέγραπται	ngram:he shall give his angels charge
+MAT.4.6	MAT.4.6	PSA.91.12	PSA.91.12	explicit_quote	λέγει + γέγραπται	ngram:thou dash thy foot against a stone
+MAT.4.15	MAT.4.15	ISA.9.1	ISA.9.1	explicit_quote	πληρωθῇ + ῥηθὲν + Ἠσαΐου + προφήτου + λέγοντος	ngram:by the way of the sea beyond jordan
+MAT.19.18	MAT.19.18	EXO.20.14	EXO.20.15	explicit_quote	Λέγει + εἶπε	ngram:thou shalt not commit adultery thou shalt not steal
+MAT.19.18	MAT.19.18	EXO.20.15	EXO.20.16	explicit_quote	Λέγει + εἶπε	ngram:thou shalt not steal thou shalt not bear false witness
+MAT.21.9	MAT.21.9	PSA.118.26	PSA.118.26	explicit_quote	λέγοντες,Ὡσαννὰ + Δαβίδ·εὐλογημένος	ngram:he that cometh in the name of the lord
+MAT.21.16	MAT.21.16	PSA.8.2	PSA.8.2	explicit_quote	εἶπον + λέγουσιν + λέγει	ngram:out of the mouth of babes and sucklings
+MAT.21.42	MAT.21.42	PSA.118.22	PSA.118.23	explicit_quote	Λέγει + γραφαῖς,Λίθον	ngram:of the corner this is the lord s doing
+MAT.26.31	MAT.26.31	ZEC.13.7	ZEC.13.7	explicit_quote	λέγει + γέγραπται	ngram:smite the shepherd and the sheep
+MAT.27.9	MAT.27.9	ZEC.11.13	ZEC.11.13	explicit_quote	ἐπληρώθη + ῥηθὲν + προφήτου + λέγοντος	ngram:took the thirty pieces of silver
+MRK.12.36	MRK.12.36	PSA.110.1	PSA.110.1	explicit_quote	Δαβὶδ + εἶπεν + ἁγίῳ,Εἶπεν	ngram:i make thine enemies thy footstool
+MRK.14.27	MRK.14.27	ZEC.13.7	ZEC.13.7	explicit_quote	λέγει + γέγραπται	ngram:smite the shepherd and the sheep shall be scattered
+LUK.3.4	LUK.3.4	ISA.40.3	ISA.40.3	explicit_quote	γέγραπται + Ἠσαΐου + προφήτου + λέγοντος,Φωνὴ	ngram:in the wilderness prepare ye the way of the lord make
+LUK.3.5	LUK.3.5	ISA.40.4	ISA.40.4	explicit_quote	γέγραπται + Ἠσαΐου + προφήτου + λέγοντος,Φωνὴ	ngram:low and the crooked shall be made straight and the rough
+LUK.4.10	LUK.4.10	PSA.91.11	PSA.91.11	explicit_quote	γέγραπται	ngram:he shall give his angels charge over thee to keep thee
+LUK.4.11	LUK.4.11	PSA.91.12	PSA.91.12	explicit_quote	γέγραπται	ngram:thou dash thy foot against a stone
+LUK.13.27	LUK.13.27	PSA.6.8	PSA.6.8	explicit_quote	ἐρεῖ + Λέγω	ngram:depart from me all ye workers of iniquity
+LUK.20.42	LUK.20.42	PSA.110.1	PSA.110.1	explicit_quote	Δαβὶδ + λέγει + ψαλμῶν,Εἶπεν	ngram:the lord said unto my lord sit thou
+LUK.20.43	LUK.20.43	PSA.110.1	PSA.110.1	explicit_quote	Δαβὶδ + λέγει + ψαλμῶν,Εἶπεν	ngram:i make thine enemies thy footstool
+JHN.2.17	JHN.2.17	PSA.69.9	PSA.69.9	explicit_quote	γεγραμμένον	ngram:the zeal of thine house hath eaten me up
+JHN.12.38	JHN.12.38	ISA.53.1	ISA.53.1	explicit_quote	Ἠσαΐου + προφήτου + πληρωθῇ + εἶπε,Κύριε	ngram:who hath believed our report and to whom
+JHN.13.18	JHN.13.18	PSA.41.9	PSA.41.9	explicit_quote	λέγω + γραφὴ + πληρωθῇ	ngram:hath lifted up his heel against me
+ACT.2.34	ACT.2.34	PSA.110.1	PSA.110.1	explicit_quote	Δαβὶδ + λέγει + αὐτός,Εἶπεν	ngram:the lord said unto my lord sit thou
+ACT.4.25	ACT.4.25	PSA.2.1	PSA.2.1	explicit_quote	Δαβὶδ + εἰπών,Ἵνα	ngram:the heathen rage and the people imagine
+ACT.4.26	ACT.4.26	PSA.2.2	PSA.2.2	explicit_quote	Δαβὶδ + εἰπών,Ἵνα	ngram:together against the lord and against his
+ACT.7.3	ACT.7.3	GEN.12.1	GEN.12.1	explicit_quote	εἶπε	ngram:get thee out of thy country and from thy kindred and
+ACT.13.33	ACT.13.33	PSA.2.7	PSA.2.7	explicit_quote	ψαλμῷ + γέγραπται,Υἱός	ngram:thou art my son this day have i begotten thee
+ROM.8.36	ROM.8.36	PSA.44.22	PSA.44.22	explicit_quote	γέγραπται	ngram:killed all the day long we are
+ROM.9.17	ROM.9.17	EXO.9.16	EXO.9.16	explicit_quote	Λέγει + γραφὴ	ngram:be declared throughout all the earth
+ROM.9.27	ROM.9.27	ISA.10.22	ISA.10.22	explicit_quote	Ἠσαΐας	ngram:israel be as the sand of the sea
+1CO.3.19	1CO.3.19	JOB.5.13	JOB.5.13	explicit_quote	Γέγραπται	ngram:he taketh the wise in their own craftiness
+1CO.10.7	1CO.10.7	EXO.32.6	EXO.32.6	explicit_quote	γέγραπται	ngram:the people sat down to eat and
+1CO.10.28	1CO.10.28	PSA.24.1	PSA.24.1	explicit_quote	εἴπῃ	ngram:the earth is the lord s and the fulness thereof
+2CO.8.15	2CO.8.15	EXO.16.18	EXO.16.18	explicit_quote	γέγραπται	ngram:gathered much had nothing over and he that
+2CO.9.9	2CO.9.9	PSA.112.9	PSA.112.9	explicit_quote	γέγραπται,Ἐσκόρπισεν	ngram:he hath given to the poor his righteousness
+GAL.4.30	GAL.4.30	GEN.21.10	GEN.21.10	explicit_quote	λέγει + γραφή	ngram:bondwoman and her son for the son of
+HEB.1.5	HEB.1.5	PSA.2.7	PSA.2.7	explicit_quote	εἶπέ	ngram:thou art my son this day have i begotten thee
+HEB.1.13	HEB.1.13	PSA.110.1	PSA.110.1	explicit_quote	εἴρηκέ	ngram:my right hand until i make thine enemies thy footstool
+HEB.2.6	HEB.2.6	PSA.8.4	PSA.8.4	explicit_quote	λέγων,Τί	ngram:what is man that thou art mindful of him
+HEB.3.10	HEB.3.10	PSA.95.10	PSA.95.10	explicit_quote	εἶπον	ngram:err in their heart and they have not known my ways
+HEB.3.15	HEB.3.15	PSA.95.7	PSA.95.8	explicit_quote	λέγεσθαι,Σήμερον	ngram:to day if ye will hear his voice harden not your
+HEB.4.7	HEB.4.7	PSA.95.7	PSA.95.7	explicit_quote	Δαβὶδ + λέγων + εἴρηται,Σήμερον	ngram:to day if ye will hear his voice
+HEB.4.7	HEB.4.7	PSA.95.7	PSA.95.8	explicit_quote	Δαβὶδ + λέγων + εἴρηται,Σήμερον	ngram:to day if ye will hear his voice harden not your
+HEB.7.21	HEB.7.21	PSA.110.4	PSA.110.4	explicit_quote	λέγοντος	ngram:and will not repent thou art a priest for ever after the
+JAS.2.8	JAS.2.8	LEV.19.18	LEV.19.18	explicit_quote	γραφήν	ngram:thou shalt love thy neighbour as thyself
