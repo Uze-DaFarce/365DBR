@@ -45,6 +45,24 @@ const TRANSLATION_LABELS = {
   ylt: "YLT",
 };
 
+const BOOK_ABBREV = {
+  GEN: "Gen", EXO: "Exod", LEV: "Lev", NUM: "Num", DEU: "Deut",
+  JOS: "Josh", JDG: "Judg", RUT: "Ruth", "1SA": "1 Sam", "2SA": "2 Sam",
+  "1KI": "1 Kgs", "2KI": "2 Kgs", "1CH": "1 Chr", "2CH": "2 Chr",
+  EZR: "Ezra", NEH: "Neh", EST: "Esth", JOB: "Job", PSA: "Ps",
+  PRO: "Prov", ECC: "Eccl", SNG: "Song", ISA: "Isa", JER: "Jer",
+  LAM: "Lam", EZK: "Ezek", DAN: "Dan", HOS: "Hos", JOL: "Joel",
+  AMO: "Amos", OBA: "Obad", JON: "Jonah", MIC: "Mic", NAM: "Nah",
+  HAB: "Hab", ZEP: "Zeph", HAG: "Hag", ZEC: "Zech", MAL: "Mal",
+  MAT: "Matt", MRK: "Mark", LUK: "Luke", JHN: "John", ACT: "Acts",
+  ROM: "Rom", "1CO": "1 Cor", "2CO": "2 Cor", GAL: "Gal", EPH: "Eph",
+  PHP: "Phil", COL: "Col", "1TH": "1 Thess", "2TH": "2 Thess",
+  "1TI": "1 Tim", "2TI": "2 Tim", TIT: "Titus", PHM: "Phlm",
+  HEB: "Heb", JAS: "Jas", "1PE": "1 Pet", "2PE": "2 Pet",
+  "1JN": "1 John", "2JN": "2 John", "3JN": "3 John", JUD: "Jude",
+  REV: "Rev",
+};
+
 const BOOK_NAMES = {
   GEN: "Genesis", EXO: "Exodus", LEV: "Leviticus", NUM: "Numbers", DEU: "Deuteronomy",
   JOS: "Joshua", JDG: "Judges", RUT: "Ruth", "1SA": "1 Samuel", "2SA": "2 Samuel",
@@ -185,6 +203,19 @@ export function parseScriptureHref(rawHref) {
   }
 }
 
+export function formatRefCompact(ref) {
+  if (!ref) return "";
+  const name = BOOK_ABBREV[ref.book] || ref.book || "";
+  if (ONE_CHAPTER_CODES.has(ref.book)) {
+    return ref.startVerse === ref.endVerse
+      ? `${name} ${ref.startVerse}`
+      : `${name} ${ref.startVerse}-${ref.endVerse}`;
+  }
+  return ref.startVerse === ref.endVerse
+    ? `${name} ${ref.chapter}:${ref.startVerse}`
+    : `${name} ${ref.chapter}:${ref.startVerse}-${ref.endVerse}`;
+}
+
 export function formatRefDisplay(ref, singleVerse = null) {
   if (!ref) return "";
   const name = ref.book === "PSA" ? "Psalm" : (ref.bookName || BOOK_NAMES[ref.book] || ref.book);
@@ -299,27 +330,99 @@ function setSavedReviewMode(rm) {
 
 function createScriptureDataLoader() {
   let indexPromise = null;
+  let indexGen = 0;
   let chapterDays = null;
   let readings = null;
-  const chapterCache = new Map(); // "BOOK.CH" -> { finalMap, sortedVids }
+  const chapterCache = new Map(); // "BOOK.CH" -> merged day-pack { finalMap, sortedVids }
 
-  async function fetchCachedJson(url, timeoutMs = 7000) {
+  function resolveFetchOptions(options) {
+    if (typeof options === "number") return { timeoutMs: options, cache: "no-cache" };
+    const opts = options || {};
+    return {
+      timeoutMs: opts.timeoutMs || 7000,
+      cache: opts.cache === "reload" ? "reload" : "no-cache",
+    };
+  }
+
+  async function readDataCache(absUrl, url) {
+    if (typeof caches === "undefined") return null;
+    try {
+      const c = await caches.open(DBR_DATA_CACHE);
+      const hit = (await c.match(absUrl)) || (await c.match(url));
+      if (hit) return await hit.json();
+    } catch (_) {}
+    return null;
+  }
+
+  async function deleteDataCacheEntry(url) {
+    if (typeof caches === "undefined") return;
+    try {
+      const c = await caches.open(DBR_DATA_CACHE);
+      const abs = new URL(url, window.location.origin);
+      const bare = abs.origin + abs.pathname;
+      const keys = await c.keys();
+      await Promise.all(keys.map((req) => {
+        try {
+          const u = new URL(req.url);
+          if (u.origin + u.pathname === bare) return c.delete(req);
+        } catch (_) {}
+        return undefined;
+      }));
+      await c.delete(bare);
+      await c.delete(url);
+    } catch (_) {}
+  }
+
+  function daysTouchingRef(ref) {
+    if (!ref || !chapterDays) return [];
+    const chStr = String(ref.chapter);
+    const initialDays = new Set((chapterDays[ref.book] && chapterDays[ref.book][chStr]) || []);
+    const daysToLoad = new Set(initialDays);
+    if (Array.isArray(readings)) {
+      readings.forEach((r, i) => {
+        if (!initialDays.has(r.day)) return;
+        if (i > 0) daysToLoad.add(readings[i - 1].day);
+        if (i + 1 < readings.length) daysToLoad.add(readings[i + 1].day);
+      });
+    }
+    return Array.from(daysToLoad).filter((day) => /^\d{4}$/.test(day));
+  }
+
+  async function purgeStaleCitation(ref) {
+    const urls = ["/365DBR/data/chapter_days.json"];
+    for (const day of daysTouchingRef(ref)) {
+      urls.push(`/365DBR/data/${day}/canonical_map.json`);
+    }
+    await Promise.all(urls.map((url) => deleteDataCacheEntry(url)));
+    invalidateCitation(ref);
+  }
+
+  async function fetchCachedJson(url, options) {
+    const { timeoutMs, cache } = resolveFetchOptions(options);
     const absUrl = new URL(url, window.location.origin).href;
-    if (typeof caches !== "undefined") {
-      try {
-        const c = await caches.open(DBR_DATA_CACHE);
-        const hit = (await c.match(absUrl)) || (await c.match(url));
-        if (hit) return await hit.json();
-      } catch (_) {}
+    // A self-heal or Retry passes cache:"reload". Delete the permanent
+    // dbr-data-v1 entry first, then force the network. Other fetches may
+    // use that cache and fall back to it only when offline.
+    if (cache === "reload") {
+      await deleteDataCacheEntry(absUrl);
+    } else {
+      const cached = await readDataCache(absUrl, url);
+      if (cached) return cached;
     }
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      const cached = await readDataCache(absUrl, url);
+      if (cached) return cached;
       throw new Error("Offline and passage is not cached on this device yet.");
     }
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(() => { try { ctrl && ctrl.abort(); } catch (_) {} }, timeoutMs);
     try {
-      const res = await fetch(absUrl, { cache: "no-cache", signal: ctrl ? ctrl.signal : undefined });
+      const headers = cache === "reload" ? { "X-Force-Refresh": "1" } : undefined;
+      const res = await fetch(absUrl, { cache, headers, signal: ctrl ? ctrl.signal : undefined });
       if (!res || !res.ok) throw new Error(`HTTP ${res ? res.status : "network error"}`);
+      if (res.headers.get("X-SW-Fallback") === "timeout") {
+        throw new Error("Stale cached passage was returned before the network.");
+      }
       if (typeof caches !== "undefined") {
         try {
           const c = await caches.open(DBR_DATA_CACHE);
@@ -332,26 +435,43 @@ function createScriptureDataLoader() {
     }
   }
 
-  async function ensureIndex() {
-    if (chapterDays && readings) return;
-    if (!indexPromise) {
-      indexPromise = (async () => {
-        const [cd, rd] = await Promise.all([
-          fetchCachedJson("/365DBR/data/chapter_days.json"),
-          fetchCachedJson("/365DBR/data/readings.json"),
-        ]);
-        chapterDays = cd || {};
-        readings = Array.isArray(rd) ? rd : [];
-      })();
-      indexPromise.catch(() => { indexPromise = null; });
+  async function ensureIndex(fetchOpts) {
+    const reload = !!(fetchOpts && fetchOpts.cache === "reload");
+    if (!reload && chapterDays && readings) return;
+    if (!reload && indexPromise) {
+      try { await indexPromise; } catch (_) {}
+      if (chapterDays && readings) return;
     }
-    await indexPromise;
+    const gen = ++indexGen;
+    const pending = Promise.all([
+      fetchCachedJson("/365DBR/data/chapter_days.json", fetchOpts),
+      fetchCachedJson("/365DBR/data/readings.json", fetchOpts),
+    ]).then(([cd, rd]) => {
+      if (gen !== indexGen) return;
+      chapterDays = cd || {};
+      readings = Array.isArray(rd) ? rd : [];
+    });
+    if (!reload) {
+      indexPromise = pending;
+      pending.catch(() => { if (indexPromise === pending) indexPromise = null; });
+    }
+    await pending;
   }
 
-  async function loadChapter(book, chapter) {
+  function invalidateCitation(ref) {
+    if (!ref) return;
+    chapterCache.delete(`${ref.book}.${ref.chapter}`);
+    chapterDays = null;
+    readings = null;
+    indexPromise = null;
+  }
+
+  async function loadChapter(book, chapter, fetchOpts) {
     const key = `${book}.${chapter}`;
-    if (chapterCache.has(key)) return chapterCache.get(key);
-    await ensureIndex();
+    const reload = !!(fetchOpts && fetchOpts.cache === "reload");
+    if (!reload && chapterCache.has(key)) return chapterCache.get(key);
+    if (reload) chapterCache.delete(key);
+    await ensureIndex(fetchOpts);
 
     const chStr = String(chapter);
     const initialDays = new Set((chapterDays?.[book]?.[chStr]) || []);
@@ -369,7 +489,7 @@ function createScriptureDataLoader() {
     }
 
     const settled = await Promise.allSettled(
-      dayList.map((d) => fetchCachedJson(`/365DBR/data/${d}/canonical_map.json`))
+      dayList.map((d) => fetchCachedJson(`/365DBR/data/${d}/canonical_map.json`, fetchOpts))
     );
     const mergedMap = {};
     let loadedAny = false;
@@ -428,8 +548,8 @@ function createScriptureDataLoader() {
     return null;
   }
 
-  async function fetchVerbatimVerses(ref, focalKey = "lsb") {
-    const pack = await loadChapter(ref.book, ref.chapter);
+  async function fetchVerbatimVerses(ref, focalKey = "lsb", fetchOpts) {
+    const pack = await loadChapter(ref.book, ref.chapter, fetchOpts);
     const src = String(focalKey || "lsb").toUpperCase();
     const results = [];
     const seenActualVids = new Set();
@@ -457,7 +577,7 @@ function createScriptureDataLoader() {
     return results;
   }
 
-  return { fetchVerbatimVerses, loadChapter };
+  return { fetchVerbatimVerses, loadChapter, invalidateCitation, purgeStaleCitation };
 }
 
 /* ==========================================================================
@@ -1522,6 +1642,11 @@ async function initFlTts() {
   let downloadState = null; // { tierId, voiceId, pct, phase, label }
   let ttsError = "";
   let offlineNotice = "";
+  let offlineNoticeTitle = "";
+  function clearOfflineNotice() {
+    offlineNotice = "";
+    offlineNoticeTitle = "";
+  }
   let completionToast = "";
   let completionToastTimer = null;
   let isPickerOpen = false;
@@ -1540,6 +1665,8 @@ async function initFlTts() {
   let iframeReady = false;
   let pendingIframeNav = null;
   let pausedForFetchErrorStepIdx = -1;
+  const skippedCitationKeys = new Set();
+  const verbatimRetriedKeys = new Set();
   let pausedAtReviewStepIdx = -1;
   let pausedAtReviewPrompt = false;
   let lastAnchorEl = null;
@@ -1920,10 +2047,36 @@ async function initFlTts() {
     return null;
   }
 
+  function citationIdentity(ref) {
+    if (!ref) return "";
+    const spec = ref.verseSpec
+      || (ref.startVerse === ref.endVerse ? String(ref.startVerse) : `${ref.startVerse}-${ref.endVerse}`);
+    return `${ref.book}.${ref.chapter}:${spec}`;
+  }
+
   // --- Batch Expander for Streaming Queue (Preserves WebGPU-Safe Chunking & Zero-Bleed Review Pause!) ---
-  async function expandNextPlanBatch(maxSteps = 6) {
+  async function loadVerbatimWithSelfHeal(step, useReload) {
+    const key = `${citationIdentity(step.ref)}|${focalTranslation}`;
+    try {
+      if (useReload && step.ref) await dataLoader.purgeStaleCitation(step.ref);
+      return await dataLoader.fetchVerbatimVerses(
+        step.ref,
+        focalTranslation,
+        useReload ? { cache: "reload" } : undefined
+      );
+    } catch (err) {
+      const online = typeof navigator === "undefined" || navigator.onLine !== false;
+      if (useReload || !online || !key || verbatimRetriedKeys.has(key)) throw err;
+      verbatimRetriedKeys.add(key);
+      if (step.ref) await dataLoader.purgeStaleCitation(step.ref);
+      return await dataLoader.fetchVerbatimVerses(step.ref, focalTranslation, { cache: "reload" });
+    }
+  }
+
+  async function expandNextPlanBatch(maxSteps = 6, opts = {}) {
     const out = [];
     let stepsConsumed = 0;
+    let reloadNextScripture = !!opts.reloadFirstScripture;
 
     while (planCursor < masterPlan.length && stepsConsumed < maxSteps) {
       const stepIdx = planCursor;
@@ -1953,8 +2106,14 @@ async function initFlTts() {
       }
 
       if (step.kind === "scripture-ref") {
+        if (step.ref && skippedCitationKeys.has(citationIdentity(step.ref))) {
+          planCursor++;
+          continue;
+        }
+        const useReload = reloadNextScripture;
+        reloadNextScripture = false;
         try {
-          const verses = await dataLoader.fetchVerbatimVerses(step.ref, focalTranslation);
+          const verses = await loadVerbatimWithSelfHeal(step, useReload);
           planCursor++;
           stepsConsumed++;
 
@@ -2012,12 +2171,16 @@ async function initFlTts() {
             break;
           }
         } catch (err) {
-          offlineNotice = `Unable to load ${formatRefDisplay(step.ref)} verbatim (${err.message || "offline/unavailable"}). Connect once to cache this passage.`;
+          offlineNotice = formatRefCompact(step.ref);
+          offlineNoticeTitle = `Missing ${formatRefDisplay(step.ref)}`;
           pausedForFetchErrorStepIdx = stepIdx;
           renderControls();
           if (out.length === 0) {
             setTimeout(() => {
-              if (playbackStatus === "playing" || playbackStatus === "loading") {
+              if (
+                pausedForFetchErrorStepIdx === stepIdx &&
+                (playbackStatus === "playing" || playbackStatus === "loading")
+              ) {
                 queue.pause();
               }
             }, 0);
@@ -2027,6 +2190,30 @@ async function initFlTts() {
       }
     }
     return out;
+  }
+
+  async function resumeAfterFetchError(stepIdx, { reload = false, skipCurrent = false } = {}) {
+    if (stepIdx < 0 || stepIdx >= masterPlan.length) return;
+    const step = masterPlan[stepIdx];
+    clearOfflineNotice();
+    renderControls();
+    if (skipCurrent) {
+      if (step?.ref) skippedCitationKeys.add(citationIdentity(step.ref));
+      planCursor = stepIdx + 1;
+    } else {
+      if (step?.ref) {
+        verbatimRetriedKeys.delete(`${citationIdentity(step.ref)}|${focalTranslation}`);
+      }
+      planCursor = stepIdx;
+    }
+    pausedForFetchErrorStepIdx = -1;
+    const batch = await expandNextPlanBatch(6, { reloadFirstScripture: reload && !skipCurrent });
+    renderControls();
+    if (batch.length) {
+      queue.playFrom(batch, 0);
+      return;
+    }
+    if (!offlineNotice && playbackStatus !== "stopped") stopPlayback();
   }
 
   const queue = mts.createSpeechQueue({
@@ -2177,7 +2364,7 @@ async function initFlTts() {
 
   async function startPlayback(startAnchorEl = null, voiceOverride = null) {
     ttsError = "";
-    offlineNotice = "";
+    clearOfflineNotice();
     pausedForFetchErrorStepIdx = -1;
     pausedAtReviewStepIdx = -1;
     pausedAtReviewPrompt = false;
@@ -2222,7 +2409,7 @@ async function initFlTts() {
     pausedForFetchErrorStepIdx = -1;
     pausedAtReviewStepIdx = -1;
     pausedAtReviewPrompt = false;
-    offlineNotice = "";
+    clearOfflineNotice();
     userClosedRunId = null;
     userMovedWhilePaused = false;
     lastActiveUnitId = "";
@@ -2259,13 +2446,7 @@ async function initFlTts() {
         return;
       }
       if (pausedForFetchErrorStepIdx !== -1) {
-        offlineNotice = "";
-        planCursor = pausedForFetchErrorStepIdx;
-        pausedForFetchErrorStepIdx = -1;
-        const retryBatch = await expandNextPlanBatch(6);
-        if (retryBatch.length) {
-          queue.playFrom(retryBatch, 0);
-        }
+        await resumeAfterFetchError(pausedForFetchErrorStepIdx, { reload: true });
         return;
       }
       queue.resume();
@@ -2616,7 +2797,7 @@ async function initFlTts() {
       `);
     }
 
-    if (active && currentItem) {
+    if (active && currentItem && !offlineNotice) {
       const isScripture = currentItem.kind === "scripture";
       const spokenTr = TRANSLATION_LABELS[String(currentItem.translation || focalTranslation).toLowerCase()] || trLabel;
       const pillCls = isScripture ? "fl-tts-kind-scripture" : "fl-tts-kind-book";
@@ -2649,11 +2830,11 @@ async function initFlTts() {
     if (offlineNotice) {
       parts.push(`
         <div class="fl-tts-err-banner" role="alert">
-          <span>⚠️ ${escapeHtml(offlineNotice)}</span>
+          <span class="fl-tts-err-msg" title="${escapeHtml(offlineNoticeTitle || offlineNotice)}">⚠ ${escapeHtml(offlineNotice)}</span>
           <div class="fl-tts-err-actions">
             <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="retry-fetch">Retry</button>
-            <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="skip-fetch">Skip Citation</button>
-            <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="dismiss-notice">✕</button>
+            <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="skip-fetch">Skip</button>
+            <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="dismiss-notice" aria-label="Dismiss">×</button>
           </div>
         </div>
       `);
@@ -2662,8 +2843,8 @@ async function initFlTts() {
     if (ttsError) {
       parts.push(`
         <div class="fl-tts-err-banner" role="alert">
-          <span>⚠️ ${escapeHtml(ttsError)}</span>
-          <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="dismiss-error">✕</button>
+          <span class="fl-tts-err-msg">⚠ ${escapeHtml(ttsError)}</span>
+          <button type="button" class="fl-tts-mini-btn" data-fl-tts-act="dismiss-error" aria-label="Dismiss">×</button>
         </div>
       `);
     }
@@ -2766,7 +2947,7 @@ async function initFlTts() {
       : "";
 
     const errHtml = ttsError
-      ? `<div class="fl-tts-err-banner" role="alert"><span>⚠️ ${escapeHtml(ttsError)}</span></div>`
+      ? `<div class="fl-tts-err-banner" role="alert"><span class="fl-tts-err-msg">⚠ ${escapeHtml(ttsError)}</span></div>`
       : "";
 
     const cacheHint =
@@ -2932,25 +3113,20 @@ async function initFlTts() {
       ttsError = "";
       renderControls();
     } else if (act === "dismiss-notice") {
-      offlineNotice = "";
-      renderControls();
+      if (pausedForFetchErrorStepIdx !== -1) {
+        await resumeAfterFetchError(pausedForFetchErrorStepIdx, { skipCurrent: true });
+      } else {
+        clearOfflineNotice();
+        renderControls();
+      }
     } else if (act === "reopen-reader" && currentItem?.kind === "scripture") {
       userClosedRunId = null;
       openAndSyncReader(currentItem.ref, currentItem.verseNum, "", 0, false, currentItem.translation || focalTranslation);
       renderControls();
     } else if (act === "retry-fetch" && pausedForFetchErrorStepIdx !== -1) {
-      offlineNotice = "";
-      planCursor = pausedForFetchErrorStepIdx;
-      pausedForFetchErrorStepIdx = -1;
-      const batch = await expandNextPlanBatch(6);
-      if (batch.length) queue.playFrom(batch, 0);
+      await resumeAfterFetchError(pausedForFetchErrorStepIdx, { reload: true });
     } else if (act === "skip-fetch" && pausedForFetchErrorStepIdx !== -1) {
-      offlineNotice = "";
-      planCursor = pausedForFetchErrorStepIdx + 1;
-      pausedForFetchErrorStepIdx = -1;
-      const batch = await expandNextPlanBatch(6);
-      if (batch.length) queue.playFrom(batch, 0);
-      else stopPlayback();
+      await resumeAfterFetchError(pausedForFetchErrorStepIdx, { skipCurrent: true });
     }
   });
 
@@ -3037,6 +3213,7 @@ async function initFlTts() {
     buildListeningPlan,
     parseScriptureHref,
     formatRefDisplay,
+    formatRefCompact,
     formatSpokenRefIntro,
     extractAstText,
     stripVisualUiPhrasesForAudio,

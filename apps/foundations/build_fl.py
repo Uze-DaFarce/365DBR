@@ -1551,7 +1551,7 @@ def build_education_html(doc_data: dict, book_statuses: dict | None = None) -> s
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
   <link rel="stylesheet" href="/foundations/fl-education.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="edu" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -2030,7 +2030,7 @@ def build_god_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13">
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14">
   <link rel="stylesheet" href="/foundations/fl-god.css">
 </head>
 <body data-fl-book="god" data-fl-unit-label="Day" data-fl-units="{total_days}">
@@ -2587,7 +2587,7 @@ def build_government_html(doc_data: dict, book_statuses: dict | None = None) -> 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
   <link rel="stylesheet" href="/foundations/fl-government.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="gov" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -3151,7 +3151,7 @@ def build_love_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
   <link rel="stylesheet" href="/foundations/fl-love.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="love" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -3719,7 +3719,7 @@ def build_church_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
   <link rel="stylesheet" href="/foundations/fl-church.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="church" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -4279,7 +4279,7 @@ def build_time_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
   <link rel="stylesheet" href="/foundations/fl-time.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="time" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -4873,7 +4873,7 @@ def build_words_html(doc_data: dict, book_statuses: dict | None = None) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
   <link rel="stylesheet" href="/foundations/fl-words.css" />{render_book_jsonld_tag(doc_data, schema_ld)}
 </head>
 <body data-fl-book="words" data-fl-unit-label="Chapter" data-fl-units="{total_chapters}">
@@ -5076,7 +5076,7 @@ def make_case_router_html(book_statuses: dict | None = None) -> str:
   <meta charset="UTF-8" />
   <title>Routing | Foundations Library (Mt. Sinai LLC)</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="/foundations/fl-core.css?v=13" />
+  <link rel="stylesheet" href="/foundations/fl-core.css?v=14" />
 </head>
 <body data-fl-case-router="true" style="font-family: Georgia, serif; padding: 40px;">
   <h2>Mt. Sinai LLC — Foundations Library</h2>
@@ -5419,7 +5419,7 @@ def sync_hub_index(dry_run: bool = False, book_statuses: dict | None = None):
         new_grid = f"{grid_open}\n{cards_joined}\n    </div>\n\n    "
         hub_content = hub_content[:g_idx] + new_grid + hub_content[backup_idx:]
 
-    hub_content = re.sub(r"/foundations/fl-core\.css\?v=\d+", "/foundations/fl-core.css?v=13", hub_content)
+    hub_content = re.sub(r"/foundations/fl-core\.css\?v=\d+", "/foundations/fl-core.css?v=14", hub_content)
     hub_content = re.sub(r"/foundations/fl-core\.js\?v=\d+", "/foundations/fl-core.js?v=8", hub_content)
     hub_content = inject_pwa_tags(sync_support_footer_in_html(hub_content))
     write_if_changed(HUB_INDEX_PATH, hub_content, dry_run=dry_run)
@@ -5438,7 +5438,7 @@ PWA_HEAD_TAGS = """  <meta name="theme-color" content="#7a2020" />
   <link rel="apple-touch-icon" sizes="180x180" href="/foundations/icons/apple-touch-icon.png" />"""
 
 PWA_SCRIPT_TAG = '  <script src="/foundations/fl-pwa.js"></script>'
-TTS_SCRIPT_TAG = '  <script type="module" src="/foundations/fl-tts.js?v=10"></script>'
+TTS_SCRIPT_TAG = '  <script type="module" src="/foundations/fl-tts.js?v=11"></script>'
 
 def inject_pwa_tags(html_text: str) -> str:
     """Idempotently injects PWA manifest, icons, CSP-safe SW loader, and book TTS module into HTML."""
@@ -5446,12 +5446,275 @@ def inject_pwa_tags(html_text: str) -> str:
         html_text = html_text.replace("</head>", PWA_HEAD_TAGS + "\n</head>", 1)
     if 'data-fl-book="' in html_text and "</body>" in html_text:
         if '/foundations/fl-tts.js' in html_text:
-            html_text = re.sub(r"/foundations/fl-tts\.js(?:\?v=\d+)?", "/foundations/fl-tts.js?v=10", html_text)
+            html_text = re.sub(r"/foundations/fl-tts\.js(?:\?v=\d+)?", "/foundations/fl-tts.js?v=11", html_text)
         else:
             html_text = html_text.replace("</body>", TTS_SCRIPT_TAG + "\n</body>", 1)
     if '/foundations/fl-pwa.js' not in html_text and "</body>" in html_text:
         html_text = html_text.replace("</body>", PWA_SCRIPT_TAG + "\n</body>", 1)
     return html_text
+
+# Lie-fi helper plus Foundations fetch routes. CACHE_NAME, DATA_CACHE, and CORE_ASSETS
+# are declared by render_fl_sw_js before this body is concatenated.
+FL_SW_BODY = r"""function canonicalHtmlKey(pathname) {
+  if (pathname === "/foundations/" || pathname === "/foundations/index.html") return "/foundations/index.html";
+  if (pathname === "/365DBR/bible.html") return "/365DBR/bible.html";
+  if (pathname === "/365DBR/" || pathname === "/365DBR/index.html") return "/365DBR/index.html";
+  return pathname;
+}
+
+function canonicalRequestKey(request) {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/365DBR/data/")) return url.origin + url.pathname;
+  return url.origin + canonicalHtmlKey(url.pathname);
+}
+
+function offlineFallbackResponse() {
+  return new Response("Offline", {
+    status: 503,
+    statusText: "Offline",
+    headers: { "Content-Type": "text/plain" }
+  });
+}
+
+async function matchStored(request, cacheName, cacheKey) {
+  const direct = await caches.match(request);
+  if (direct) return direct;
+  const cache = await caches.open(cacheName);
+  const exact = await cache.match(cacheKey);
+  if (exact) return exact;
+  const byReq = await cache.match(request);
+  if (byReq) return byReq;
+  return (await cache.match(cacheKey, { ignoreSearch: true })) || null;
+}
+
+function requestBypassesDataCache(request) {
+  if (request.cache === "reload") return true;
+  try {
+    return request.headers.get("X-Force-Refresh") === "1";
+  } catch (_) {
+    return false;
+  }
+}
+
+async function storeNetworkResponse(cacheName, request, cacheKey, res) {
+  const cache = await caches.open(cacheName);
+  await cache.put(cacheKey, res.clone());
+  const reqUrl = new URL(request.url);
+  const bare = reqUrl.origin + reqUrl.pathname;
+  if (bare !== cacheKey && !reqUrl.pathname.startsWith("/365DBR/data/")) {
+    await cache.put(bare, res.clone());
+  }
+}
+
+// Lie-fi: a cached copy is served at 2.5s while a slow 200 still updates cacheName.
+// A cold miss is never aborted; the caller waits for the network or the 503 fallback.
+// A /365DBR/data/ retry (cache "reload" or X-Force-Refresh: 1) skips Cache Storage
+// and the timeout race, then overwrites that one dbr-data-v1 entry on HTTP 200.
+function networkFirstWithTimeout(event, request, cacheName, timeoutMs = 2500) {
+  const cacheKey = canonicalRequestKey(request);
+  if (cacheName === DATA_CACHE && requestBypassesDataCache(request)) {
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(request, { cache: "reload" });
+        if (res && res.ok) {
+          await storeNetworkResponse(cacheName, request, cacheKey, res);
+          return res;
+        }
+        if (res && res.status === 304) {
+          const cached304 = await matchStored(request, cacheName, cacheKey);
+          if (cached304) return cached304;
+        }
+        return res;
+      } catch (_) {
+        return offlineFallbackResponse();
+      }
+    })());
+    return;
+  }
+
+  const networkPromise = fetch(request, {
+    cache: request.cache === "reload" ? "reload" : "no-cache"
+  }).then(async (res) => {
+    if (res && res.ok) {
+      await storeNetworkResponse(cacheName, request, cacheKey, res);
+      return res;
+    }
+    // 304 has an empty body. Never store it over the permanent entry.
+    if (res && res.status === 304) {
+      const cached304 = await matchStored(request, cacheName, cacheKey);
+      if (cached304) return cached304;
+    }
+    return res;
+  });
+  networkPromise.catch(() => {});
+
+  event.respondWith((async () => {
+    const cached = await matchStored(request, cacheName, cacheKey);
+    if (!cached) {
+      try {
+        return await networkPromise;
+      } catch (_) {
+        return offlineFallbackResponse();
+      }
+    }
+
+    let timer = 0;
+    const timeoutPromise = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ timedOut: true }), timeoutMs);
+    });
+    let raced;
+    try {
+      raced = await Promise.race([
+        networkPromise.then(
+          (res) => ({ timedOut: false, res }),
+          (err) => ({ timedOut: false, err })
+        ),
+        timeoutPromise
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (raced.timedOut) {
+      event.waitUntil(networkPromise.catch(() => {}));
+      const headers = new Headers();
+      const type = cached.headers.get("Content-Type");
+      if (type) headers.set("Content-Type", type);
+      headers.set("X-SW-Fallback", "timeout");
+      return new Response(cached.clone().body, {
+        status: cached.status,
+        statusText: cached.statusText,
+        headers
+      });
+    }
+    if (raced.err) return cached;
+    return raced.res;
+  })());
+}
+
+self.addEventListener('install', (event) => {
+  const manifestUrl = '/foundations/manifest.webmanifest';
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      const precache = CORE_ASSETS.filter((path) => path !== manifestUrl);
+      return cache.addAll(precache.map((path) => new Request(path, { cache: 'reload' }))).then(() =>
+        fetch(manifestUrl, { cache: 'reload' }).then((res) => {
+          if (!res.ok) throw new Error('manifest fetch failed');
+          return cache.put(manifestUrl, res);
+        })
+      );
+    }).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k.startsWith('fl-v-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
+
+  // mts-tts-v1 manages its own CacheStorage. Do not intercept voice files.
+  if (url.pathname.startsWith('/tts/') || url.pathname.startsWith('/mtsinai/tts/')) return;
+
+  // Lie-fi failover for /365DBR/data/ only.
+  // dbr-data-v1 stays permanent: one entry is replaced in place, never the whole cache.
+  // cache:"no-cache" sends If-None-Match / If-Modified-Since. A page retry with
+  // cache:"reload" stays reload so a stale Cache API entry cannot answer it.
+  if (url.pathname.startsWith('/365DBR/data/')) {
+    networkFirstWithTimeout(event, event.request, DATA_CACHE, 2500);
+    return;
+  }
+
+  // Reader shell and other 365DBR routes stay pass-through.
+  if (url.pathname.startsWith('/365DBR/')) return;
+
+  const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/foundations/';
+  // Chrome bakes manifest orientation into the installed app. Apache caches this
+  // file for an hour, and a normal addAll/cache-first fetch can keep portrait-primary.
+  const isManifest = url.pathname === '/foundations/manifest.webmanifest';
+
+  if (isManifest) {
+    event.respondWith(
+      fetch(event.request, { cache: 'reload' })
+        .then((res) => {
+          if (!res.ok) return res;
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+        .catch(() => caches.match('/foundations/manifest.webmanifest'))
+    );
+    return;
+  }
+
+  if (isHtml) {
+    networkFirstWithTimeout(event, event.request, CACHE_NAME, 2500);
+    return;
+  }
+
+  // Query-stamped shell files. A normal cache-first hit would keep the previous
+  // fl-tts.js / fl-core.css after an upload until the ?v= stamp changes.
+  const isStampedCore = url.pathname === '/foundations/fl-core.css' || url.pathname === '/foundations/fl-tts.js';
+  if (isStampedCore) {
+    event.respondWith(
+      fetch(event.request, { cache: 'reload' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((hit) => hit || offlineFallbackResponse()))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      });
+    })
+  );
+});
+"""
+
+
+def render_fl_pwa_js(html_assets: list[str]) -> str:
+    """Copy the shared offline-pack engine from dbr-pwa.js and list published FL pages."""
+    src_path = BASE_DIR.parent / "365DBR" / "dbr-pwa.js"
+    src = src_path.read_text(encoding="utf-8")
+    marker = "const MTS_PROMPT_KEY"
+    start = src.find(marker)
+    if start < 0:
+        raise RuntimeError(f"offline pack engine missing from {src_path}")
+    engine = src[start:]
+    pages = ",\n".join(f"  '{asset}'" for asset in html_assets)
+    old_call = "mountOfflinePack({ pages: [] });"
+    new_call = "mountOfflinePack({ pages: [\n" + pages + "\n] });"
+    if old_call not in engine:
+        raise RuntimeError("offline pack mount call missing from dbr-pwa.js")
+    engine = engine.replace(old_call, new_call, 1)
+    return (
+        "if ('serviceWorker' in navigator) {\n"
+        "  window.addEventListener('load', () => {\n"
+        "    navigator.serviceWorker.register('/foundations/sw.js', { scope: '/foundations/' });\n"
+        "  });\n"
+        "}\n\n"
+        + engine
+    )
+
 
 def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     """Generates manifest.webmanifest, fl-pwa.js, and dynamic date-time-seeded sw.js (excluding preview books)."""
@@ -5472,15 +5735,6 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     }
     write_if_changed(BASE_DIR / "manifest.webmanifest", json.dumps(manifest_obj, indent=2) + "\n", dry_run=dry_run)
 
-    pwa_js = (
-        "if ('serviceWorker' in navigator) {\n"
-        "  window.addEventListener('load', () => {\n"
-        "    navigator.serviceWorker.register('/foundations/sw.js', { scope: '/foundations/' });\n"
-        "  });\n"
-        "}\n"
-    )
-    write_if_changed(BASE_DIR / "fl-pwa.js", pwa_js, dry_run=dry_run)
-
     published_html_assets = [
         f"/foundations/{bk['canonical_slug']}"
         for bk in FL_BOOK_REGISTRY
@@ -5494,11 +5748,11 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     core_assets_list = (
         ["/foundations/index.html"]
         + published_html_assets
-        + ["/foundations/fl-core.css?v=13"]
+        + ["/foundations/fl-core.css?v=14"]
         + published_css_assets
         + [
             "/foundations/fl-core.js?v=8",
-            "/foundations/fl-tts.js?v=10",
+            "/foundations/fl-tts.js?v=11",
             "/foundations/fl-pwa.js",
             "/foundations/manifest.webmanifest",
             "/foundations/icons/icon-192.png",
@@ -5509,76 +5763,20 @@ def sync_pwa_assets(dry_run: bool = False, book_statuses: dict | None = None):
     )
     core_assets_formatted = ",\n".join(f"  '{asset}'" for asset in core_assets_list)
 
+    pwa_js = render_fl_pwa_js(["/foundations/index.html", *published_html_assets])
+    write_if_changed(BASE_DIR / "fl-pwa.js", pwa_js, dry_run=dry_run)
+
     build_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     seed_ns = time.time_ns()
     cache_name = f"fl-v-{build_ts}"
-    sw_js = f"""const CACHE_NAME = '{cache_name}'; // seed_ns={seed_ns}
-const CORE_ASSETS = [
-{core_assets_formatted}
-];
-
-self.addEventListener('install', (event) => {{
-  const manifestUrl = '/foundations/manifest.webmanifest';
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {{
-      const precache = CORE_ASSETS.filter((path) => path !== manifestUrl);
-      return cache.addAll(precache).then(() =>
-        fetch(manifestUrl, {{ cache: 'reload' }}).then((res) => {{
-          if (!res.ok) throw new Error('manifest fetch failed');
-          return cache.put(manifestUrl, res);
-        }})
-      );
-    }}).then(() => self.skipWaiting())
-  );
-}});
-
-self.addEventListener('activate', (event) => {{
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('fl-v-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-}});
-
-self.addEventListener('fetch', (event) => {{
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET') return;
-  if (url.origin !== self.location.origin) return;
-
-  // Explicit 365DBR & shared self-hosted TTS pass-through (mts-tts-v1 manages its own CacheStorage)
-  if (url.pathname.startsWith('/365DBR/') || url.pathname.startsWith('/tts/') || url.pathname.startsWith('/mtsinai/tts/')) return;
-
-  const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/foundations/';
-  // Chrome bakes manifest orientation into the installed app. Apache caches this
-  // file for an hour, and a normal addAll/cache-first fetch can keep portrait-primary.
-  const isManifest = url.pathname === '/foundations/manifest.webmanifest';
-
-  if (isHtml || isManifest) {{
-    event.respondWith(
-      fetch(event.request, {{ cache: isManifest ? 'reload' : 'no-cache' }})
-        .then((res) => {{
-          if (isManifest && !res.ok) return res;
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return res;
-        }})
-        .catch(() => caches.match(isManifest ? '/foundations/manifest.webmanifest' : event.request))
-    );
-    return;
-  }}
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {{
-      if (cached) return cached;
-      return fetch(event.request).then((res) => {{
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        return res;
-      }});
-    }})
-  );
-}});
-"""
+    sw_js = (
+        f"const CACHE_NAME = '{cache_name}'; // seed_ns={seed_ns}\n"
+        "const DATA_CACHE = 'dbr-data-v1';\n"
+        "const CORE_ASSETS = [\n"
+        f"{core_assets_formatted}\n"
+        "];\n\n"
+        + FL_SW_BODY
+    )
     write_if_changed(BASE_DIR / "sw.js", sw_js, dry_run=dry_run)
 
 # ==============================================================================

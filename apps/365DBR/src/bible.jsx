@@ -251,12 +251,48 @@ function canonicalCacheUrl(url) {
   }
 }
 
+function daysListedForChapter(chapterDays, book, chapter) {
+  const bookDays = chapterDays && chapterDays[book];
+  if (!bookDays || typeof bookDays !== "object") return [];
+  const chapterKey = String(chapter);
+  const parsed = parseInt(chapterKey, 10);
+  const raw = bookDays[chapterKey] || (Number.isFinite(parsed) ? bookDays[String(parsed)] : null);
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((day) => typeof day === "string" && /^\d{4}$/.test(day));
+}
+
 async function fetchStaticJson(url, opts = {}) {
-  const { cacheOnly = false, timeoutMs = 6000 } = opts;
+  const { cacheOnly = false, timeoutMs = 6000, bypassCache = false } = opts;
   const cacheKey = canonicalCacheUrl(url);
   const isSameOrigin = (() => {
     try { return new URL(cacheKey).origin === window.location.origin; } catch (_) { return false; }
   })();
+
+  // One online self-heal path. Skip the Cache API so a stale day map cannot answer the retry.
+  if (bypassCache) {
+    if (navigator.onLine === false) return null;
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => { try { ctrl && ctrl.abort(); } catch (_) {} }, timeoutMs);
+    try {
+      const res = await fetch(cacheKey, {
+        cache: "reload",
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (res && res.ok) {
+        if (window.caches) {
+          try {
+            const cache = await caches.open(STATIC_CACHE);
+            await cache.put(cacheKey, res.clone());
+          } catch (_) {}
+        }
+        return res;
+      }
+    } catch (_) {
+    } finally {
+      clearTimeout(timer);
+    }
+    return null;
+  }
 
   if (window.caches) {
     try {
@@ -1281,6 +1317,10 @@ function App() {
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isFocalOpen, setIsFocalOpen] = useState(false);
   const readingsRef = useRef([]);
+  // One cache-bypass retry per book/chapter navigation. Cleared when the selection changes.
+  const chapterHealSeenRef = useRef("");
+  const chapterHealNavRef = useRef("");
+  const chapterDayOverrideRef = useRef(null);
 
   // Playback
   const [playbackVerseId, setPlaybackVerseId] = useState(null);
@@ -2485,6 +2525,11 @@ function App() {
   useEffect(() => {
     if (!selectedBook || !selectedChapter || !index) return;
     let cancelled = false;
+    const navKey = `${selectedBook}.${selectedChapter}`;
+    if (chapterHealSeenRef.current !== navKey) {
+      chapterHealSeenRef.current = navKey;
+      chapterHealNavRef.current = "";
+    }
 
     const applyDayData = (dayDataList) => {
       const mergedMap = {};
@@ -2567,8 +2612,41 @@ function App() {
             setPlaybackVerseId(null);
         }
 
+        const reloadChapterAfterMiss = async () => {
+            if (navigator.onLine === false) return null;
+            if (chapterHealNavRef.current === navKey) return null;
+            chapterHealNavRef.current = navKey;
+            const basePath = getBasePath();
+            let days = [];
+            try {
+                const chapterDaysRes = await fetchStaticJson(`${basePath}data/chapter_days.json`, { bypassCache: true, timeoutMs: 7000 });
+                if (chapterDaysRes && chapterDaysRes.ok) {
+                    const chapterDays = await chapterDaysRes.json();
+                    days = daysListedForChapter(chapterDays, selectedBook, selectedChapter);
+                }
+            } catch (_) {}
+            if (!days.length) {
+                const indexed = index[selectedBook] && index[selectedBook][selectedChapter];
+                if (Array.isArray(indexed)) days = indexed.filter((day) => typeof day === "string" && /^\d{4}$/.test(day));
+            }
+            if (!days.length) return null;
+            chapterDayOverrideRef.current = { key: navKey, days: days.slice() };
+            const settled = await Promise.allSettled(
+                days.map((day) => loadDailyBread(day, { bypassCache: true, timeoutMs: 7000 }))
+            );
+            if (cancelled) return null;
+            const maps = [];
+            settled.forEach((res) => {
+                if (res.status === "fulfilled" && res.value) maps.push(res.value);
+            });
+            return maps.length ? maps : null;
+        };
+
         try {
-            const indexedDays = index[selectedBook][selectedChapter];
+            const dayOverride = chapterDayOverrideRef.current;
+            const indexedDays = (dayOverride && dayOverride.key === navKey && dayOverride.days.length)
+                ? dayOverride.days
+                : index[selectedBook][selectedChapter];
             const initialDays = new Set(indexedDays || []);
             const daysToLoad = new Set(initialDays);
             const readingDays = readingsRef.current;
@@ -2603,6 +2681,12 @@ function App() {
             const missingDays = dayList.filter(d => !loadedByDay.has(d));
             if (missingDays.length === 0) {
                 if (!renderedFromCache) {
+                    const healed = await reloadChapterAfterMiss();
+                    if (cancelled) return;
+                    if (healed && applyDayData(healed)) {
+                        setLoading(false);
+                        return;
+                    }
                     throw new Error("Chapter content missing from data.");
                 }
                 return;

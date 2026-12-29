@@ -2050,17 +2050,41 @@ h4:hover > .fl-sec-play-btn,
   background: #dc2626;
 }
 .fl-tts-err-banner {
+  flex-wrap: nowrap;
   background: rgba(153, 27, 27, 0.92);
   color: #fff;
   border: 1px solid #fca5a5;
   border-radius: 4px;
-  padding: 4px 10px;
+  padding: 0 6px;
+  gap: 4px;
   justify-content: space-between;
+  line-height: 1.2;
+  min-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.fl-tts-err-msg {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
 }
 .fl-tts-err-actions {
   display: inline-flex;
-  gap: 6px;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
   align-items: center;
+}
+.fl-tts-err-banner .fl-tts-mini-btn {
+  padding: 0 6px;
+  line-height: 1.45;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Floating Voice & Bible Translation Picker Popover */
@@ -2348,8 +2372,22 @@ h4:hover > .fl-sec-play-btn,
     padding: 3px 7px;
   }
   .fl-tts-status-bar {
-    padding: 4px 10px;
-    font-size: 10.5px;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+  }
+  .fl-tts-err-banner,
+  .fl-tts-err-msg {
+    flex-wrap: nowrap;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .fl-tts-err-banner {
+    padding: 0 4px;
+    gap: 4px;
+  }
+  .fl-tts-err-banner .fl-tts-mini-btn {
+    padding: 0 5px;
+    font-size: 0.72rem;
   }
   .fl-tts-dl-strip {
     flex-wrap: nowrap;

@@ -1,4 +1,4 @@
-const SHELL_CACHE = "dbr-shell-v-20261228_154106";
+const SHELL_CACHE = "dbr-shell-v-20261229_122421";
 const DATA_CACHE = "dbr-data-v1";
 const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, "mts-tts-v1"]);
 
@@ -52,6 +52,136 @@ function canonicalHtmlKey(pathname) {
   return pathname;
 }
 
+function canonicalRequestKey(request) {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/365DBR/data/")) return url.origin + url.pathname;
+  return url.origin + canonicalHtmlKey(url.pathname);
+}
+
+function offlineFallbackResponse() {
+  return new Response("Offline", {
+    status: 503,
+    statusText: "Offline",
+    headers: { "Content-Type": "text/plain" }
+  });
+}
+
+async function matchStored(request, cacheName, cacheKey) {
+  const direct = await caches.match(request);
+  if (direct) return direct;
+  const cache = await caches.open(cacheName);
+  const exact = await cache.match(cacheKey);
+  if (exact) return exact;
+  const byReq = await cache.match(request);
+  if (byReq) return byReq;
+  return (await cache.match(cacheKey, { ignoreSearch: true })) || null;
+}
+
+function requestBypassesDataCache(request) {
+  if (request.cache === "reload") return true;
+  try {
+    return request.headers.get("X-Force-Refresh") === "1";
+  } catch (_) {
+    return false;
+  }
+}
+
+async function storeNetworkResponse(cacheName, request, cacheKey, res) {
+  const cache = await caches.open(cacheName);
+  await cache.put(cacheKey, res.clone());
+  const reqUrl = new URL(request.url);
+  const bare = reqUrl.origin + reqUrl.pathname;
+  if (bare !== cacheKey && !reqUrl.pathname.startsWith("/365DBR/data/")) {
+    await cache.put(bare, res.clone());
+  }
+}
+
+// Lie-fi: a cached copy is served at 2.5s while a slow 200 still updates cacheName.
+// A cold miss is never aborted; the caller waits for the network or the 503 fallback.
+// A /365DBR/data/ retry (cache "reload" or X-Force-Refresh: 1) skips Cache Storage
+// and the timeout race, then overwrites that one dbr-data-v1 entry on HTTP 200.
+function networkFirstWithTimeout(event, request, cacheName, timeoutMs = 2500) {
+  const cacheKey = canonicalRequestKey(request);
+  if (cacheName === DATA_CACHE && requestBypassesDataCache(request)) {
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(request, { cache: "reload" });
+        if (res && res.ok) {
+          await storeNetworkResponse(cacheName, request, cacheKey, res);
+          return res;
+        }
+        if (res && res.status === 304) {
+          const cached304 = await matchStored(request, cacheName, cacheKey);
+          if (cached304) return cached304;
+        }
+        return res;
+      } catch (_) {
+        return offlineFallbackResponse();
+      }
+    })());
+    return;
+  }
+
+  const networkPromise = fetch(request, {
+    cache: request.cache === "reload" ? "reload" : "no-cache"
+  }).then(async (res) => {
+    if (res && res.ok) {
+      await storeNetworkResponse(cacheName, request, cacheKey, res);
+      return res;
+    }
+    // 304 has an empty body. Never store it over the permanent entry.
+    if (res && res.status === 304) {
+      const cached304 = await matchStored(request, cacheName, cacheKey);
+      if (cached304) return cached304;
+    }
+    return res;
+  });
+  networkPromise.catch(() => {});
+
+  event.respondWith((async () => {
+    const cached = await matchStored(request, cacheName, cacheKey);
+    if (!cached) {
+      try {
+        return await networkPromise;
+      } catch (_) {
+        return offlineFallbackResponse();
+      }
+    }
+
+    let timer = 0;
+    const timeoutPromise = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ timedOut: true }), timeoutMs);
+    });
+    let raced;
+    try {
+      raced = await Promise.race([
+        networkPromise.then(
+          (res) => ({ timedOut: false, res }),
+          (err) => ({ timedOut: false, err })
+        ),
+        timeoutPromise
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (raced.timedOut) {
+      event.waitUntil(networkPromise.catch(() => {}));
+      const headers = new Headers();
+      const type = cached.headers.get("Content-Type");
+      if (type) headers.set("Content-Type", type);
+      headers.set("X-SW-Fallback", "timeout");
+      return new Response(cached.clone().body, {
+        status: cached.status,
+        statusText: cached.statusText,
+        headers
+      });
+    }
+    if (raced.err) return cached;
+    return raced.res;
+  })());
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     Promise.all([
@@ -80,8 +210,10 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
+      // dbr-data-v1 is permanent. Activate may drop old shell caches only.
       const staleDbrKeys = keys.filter(
         (k) =>
+          k !== DATA_CACHE &&
           !KEEP_CACHES.has(k) &&
           (k.startsWith("dbr-shell-v-") || k.startsWith("dbr-v-") || k === "365dbr-static")
       );
@@ -177,74 +309,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Timeout-bounded Network-First with exact pathname fallback for HTML navigations
+  // Lie-fi failover for HTML navigations. Shell HTML updates in place.
   if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/365DBR/") {
-    const htmlKey = canonicalHtmlKey(url.pathname);
-    event.respondWith(
-      (async () => {
-        const shellCache = await caches.open(SHELL_CACHE);
-        const netPromise = fetch(req).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            shellCache.put(htmlKey, copy).catch(() => {});
-          }
-          return res;
-        });
-        // Prevent unhandled rejection if raceWithTimeout times out first
-        netPromise.catch(() => {});
-
-        try {
-          const liveRes = await raceWithTimeout(netPromise, NAV_TIMEOUT_MS);
-          if (liveRes && liveRes.ok) return liveRes;
-        } catch (_) {}
-
-        const cachedHtml =
-          (await shellCache.match(htmlKey)) ||
-          (url.pathname === "/365DBR/" ? await shellCache.match("/365DBR/") : null) ||
-          (await caches.match(htmlKey, { ignoreSearch: true }));
-        if (cachedHtml) return cachedHtml;
-
-        return netPromise;
-      })()
-    );
+    networkFirstWithTimeout(event, req, SHELL_CACHE, 2500);
     return;
   }
 
-  // Persistent Stale-While-Revalidate in DATA_CACHE ("dbr-data-v1") ONLY for /365DBR/data/ requests
+  // Lie-fi failover for /365DBR/data/ only.
+  // dbr-data-v1 stays permanent: one entry is replaced in place, never the whole cache.
+  // cache:"no-cache" sends If-None-Match / If-Modified-Since. A page retry with
+  // cache:"reload" stays reload so a stale Cache API entry cannot answer it.
   if (url.pathname.startsWith("/365DBR/data/")) {
-    const canonicalDataUrl = url.origin + url.pathname;
-    const isRevalidateOnly = req.headers.get("x-dbr-revalidate") === "1";
-
-    if (isRevalidateOnly) {
-      event.respondWith(
-        caches.open(DATA_CACHE).then((cache) =>
-          fetch(req).then((res) => {
-            if (res && res.ok) {
-              cache.put(canonicalDataUrl, res.clone()).catch(() => {});
-            }
-            return res;
-          })
-        )
-      );
-      return;
-    }
-
-    event.respondWith(
-      caches.open(DATA_CACHE).then(async (cache) => {
-        const cached = await cache.match(canonicalDataUrl);
-        const netFetch = fetch(req).then((res) => {
-          if (res && res.ok) {
-            cache.put(canonicalDataUrl, res.clone()).catch(() => {});
-          }
-          return res;
-        });
-        if (cached) {
-          netFetch.catch(() => {});
-          return cached;
-        }
-        return netFetch;
-      })
-    );
+    networkFirstWithTimeout(event, req, DATA_CACHE, 2500);
     return;
   }
 
