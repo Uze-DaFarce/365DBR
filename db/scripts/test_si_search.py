@@ -5,17 +5,25 @@ PHRASE and AND hits keep canonical tie-break order. OR (Pass 4) is rejected
 until the Bleed logic layer can reject a near neighbor. Static and Postgres
 veracity sources must agree. Search does not bypass verified retrieval.
 
+The 2026-12-28 cascade section checks Passes 1–3 on vectors other than
+GEN.1.1 and MAT.1.1. Silence stays silent. LSB and WEB are not scored.
+
 Usage, from the monorepo root:
   python3 db/scripts/test_si_search.py
+  python3 db/scripts/test_si_search.py --verify
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Tier 1 search and cascade gates")
+    parser.add_argument("--verify", action="store_true", help="Run the permanent Tier 1 search gates")
+    parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root / "db"))
     from typing import cast
@@ -420,6 +428,8 @@ def main() -> int:
     )
     check("pericope zero hits", search_pericopes("xyzzyplugh") == [])
 
+    _cascade_checks(check, raises)
+
     print("=" * 40)
     if failures:
         print(f"=== FAIL ({failures}) ===")
@@ -434,9 +444,187 @@ def main() -> int:
         "LSB opt-in | "
         "GEN.18.13 outer_frame=True Sarah w9 safe=False | "
         "pericope GEN.2.4-3.15 and EXO.3.1-4.17 | "
-        "static=postgres"
+        "static=postgres | "
+        "cascade ROM.9.17->EXO.9.16 | "
+        "ISA.0184 pericope | "
+        "GEN.3.4 refuted | "
+        "silent | "
+        "LSB/WEB excluded"
     )
     return 0
+
+
+def _cascade_checks(check: object, raises: object) -> None:
+    """2026-12-28 vectors. GEN.1.1 and MAT.1.1 are not used."""
+    if not callable(check) or not callable(raises):
+        raise TypeError("cascade checks need check and raises")
+    from query.search import TIER1_CORPORA, search_tier1
+
+    check("cascade corpora are KJV LSV YLT", TIER1_CORPORA == ("KJV", "LSV", "YLT"))
+    source = Path(__file__).resolve().parents[1].joinpath("query", "search.py").read_text(encoding="utf-8")
+    check(
+        "cascade source does not name the external cross-reference table",
+        "tier2_external_cross_references" not in source,
+    )
+
+    phrase = search_tier1("for this same purpose have I raised thee")
+    rom_hits = [hit for hit in phrase.hits if hit.verse.verse_id == "ROM.9.17"]
+    exo_hits = [hit for hit in phrase.hits if hit.verse.verse_id == "EXO.9.16"]
+    rom = rom_hits[0] if len(rom_hits) == 1 else None
+    exo = exo_hits[0] if len(exo_hits) == 1 else None
+    rom_passage = tuple(f"ROM.9.{number}" for number in range(14, 21))
+    exo_passage = tuple(f"EXO.9.{number}" for number in range(13, 22))
+    phrase_ok = False
+    if rom is not None and exo is not None and exo.bridge is not None:
+        phrase_ok = (
+            phrase.status == "speaks"
+            and phrase.pass4 == "unbuilt"
+            and phrase.lower_tiers == "closed"
+            and phrase.external_cross_references == "excluded"
+            and phrase.corpora == TIER1_CORPORA
+            and rom.pass_id == 1
+            and rom.match == "phrase"
+            and rom.translation == "KJV"
+            and rom.bridge is None
+            and rom.speaker_status == "attributed"
+            and [(mark.word_order, mark.speaker, mark.basis) for mark in rom.speakers] == [(1, "Graphe", "explicit")]
+            and rom.cited_as_god is False
+            and rom.veracity_warning is False
+            and tuple(item.verse_id for item in rom.passage) == rom_passage
+            and exo.pass_id == 3
+            and exo.match == "level-1a"
+            and exo.bridge.source_start == "ROM.9.17"
+            and exo.bridge.source_end == "ROM.9.17"
+            and exo.bridge.target_start == "EXO.9.16"
+            and exo.bridge.target_end == "EXO.9.16"
+            and exo.bridge.ref_type == "explicit_quote"
+            and exo.bridge.record_source == "vault-level-1a"
+            and exo.speaker_status == "unknown"
+            and exo.speakers == ()
+            and exo.cited_as_god is False
+            and exo.veracity_warning is False
+            and exo.doctrinal_citation is True
+            and tuple(item.verse_id for item in exo.passage) == exo_passage
+            and exo.score == rom.score
+            and [hit.verse.verse_id for hit in phrase.hits if hit.pass_id == 3] == ["EXO.9.16"]
+            and all(hit.verse.verse_id != "1SA.2.7" for hit in phrase.hits)
+            and all(hit.bridge is None or hit.bridge.record_source == "vault-level-1a" for hit in phrase.hits)
+        )
+    check(
+        "ROM.9.17 phrase bridges only to EXO.9.16",
+        phrase_ok,
+        str([(hit.pass_id, hit.match, hit.verse.verse_id) for hit in phrase.hits]),
+    )
+    check(
+        "ROM cascade static/postgres parity",
+        phrase == search_tier1("for this same purpose have I raised thee", veracity_source="postgres"),
+    )
+
+    lemma = search_tier1("γραφή ὁ Φαραώ")
+    lemma_rom = [hit for hit in lemma.hits if hit.verse.verse_id == "ROM.9.17"]
+    lemma_exo = [hit for hit in lemma.hits if hit.verse.verse_id == "EXO.9.16"]
+    check(
+        "ROM.9.17 lemma sequence bridges to EXO.9.16",
+        lemma.status == "speaks"
+        and len(lemma_rom) == 1
+        and lemma_rom[0].pass_id == 1
+        and lemma_rom[0].match == "lemma"
+        and lemma_rom[0].translation == "KJV"
+        and len(lemma_exo) == 1
+        and lemma_exo[0].pass_id == 3
+        and lemma_exo[0].bridge is not None
+        and lemma_exo[0].bridge.target_start == "EXO.9.16"
+        and lemma_exo[0].bridge.record_source == "vault-level-1a"
+        and lemma_exo[0].speaker_status == "unknown"
+        and lemma_exo[0].cited_as_god is False
+        and [hit.verse.verse_id for hit in lemma.hits if hit.pass_id == 3] == ["EXO.9.16"],
+        str([(hit.pass_id, hit.match, hit.verse.verse_id) for hit in lemma.hits]),
+    )
+
+    peri = search_tier1("comeliness shearers")
+    isa = [hit for hit in peri.hits if hit.pass_id == 2]
+    john = [hit for hit in peri.hits if hit.verse.verse_id == "JHN.12.38"]
+    isa_ids: tuple[str, ...] = ()
+    if len(isa) == 1:
+        isa_ids = tuple(item.verse_id for item in isa[0].passage)
+    check(
+        "comeliness and shearers share ISA.0184 across verses",
+        peri.status == "speaks"
+        and len(isa) == 1
+        and isa[0].match == "pericope"
+        and isa[0].unit_ids == ("ISA.0184",)
+        and isa[0].translation == "KJV"
+        and "ISA.52.13" in isa_ids
+        and "ISA.53.2" in isa_ids
+        and "ISA.53.7" in isa_ids
+        and "ISA.53.12" in isa_ids
+        and isa_ids.index("ISA.53.2") < isa_ids.index("ISA.53.7")
+        and len(john) == 1
+        and john[0].pass_id == 3
+        and john[0].bridge is not None
+        and john[0].bridge.source_start == "JHN.12.38"
+        and john[0].bridge.target_start == "ISA.53.1"
+        and john[0].bridge.record_source == "vault-level-1a"
+        and all(hit.pass_id in (2, 3) for hit in peri.hits),
+        str([(hit.pass_id, hit.unit_ids, hit.verse.verse_id) for hit in peri.hits]),
+    )
+
+    refuted = search_tier1("Ye shall not surely die")
+    serpent = [hit for hit in refuted.hits if hit.verse.verse_id == "GEN.3.4"]
+    refuted_ok = False
+    if len(serpent) == 1:
+        hit = serpent[0]
+        rows = [row for row in hit.verse.attributions if row.effective_veracity == "explicitly-refuted"]
+        refuted_ok = (
+            hit.pass_id == 1
+            and hit.match == "phrase"
+            and hit.veracity_warning is True
+            and hit.doctrinal_citation is False
+            and hit.cited_as_god is False
+            and hit.speaker_status == "attributed"
+            and [mark.speaker for mark in hit.speakers] == ["serpent"]
+            and hit.verse.has_explicitly_refuted is True
+            and len(rows) >= 1
+            and all(row.refutation_verse_id == "GEN.2.17" for row in rows)
+            and hit.passage[0].verse_id == "GEN.2.4"
+            and hit.passage[-1].verse_id == "GEN.3.15"
+            and any(item.verse_id == "GEN.3.4" for item in hit.passage)
+        )
+    check("GEN.3.4 cascade flags the refuted serpent", refuted_ok)
+
+    silent = search_tier1("xyzzyplugh")
+    check(
+        "zero hits are silent and do not open Pass 4 or a lower tier",
+        silent.status == "silent"
+        and silent.hits == ()
+        and silent.lower_tiers == "closed"
+        and silent.pass4 == "unbuilt"
+        and silent.external_cross_references == "excluded"
+        and silent.corpora == TIER1_CORPORA,
+    )
+    # Yahweh is LSB-only (thousands of LSB rows). acacia is a WEB lexeme with no KJV/LSV/YLT row.
+    licensed = search_tier1("Yahweh")
+    web_only = search_tier1("acacia")
+    displayed = (phrase, lemma, peri, refuted, silent, licensed, web_only)
+    codes = [item.translation for result in displayed for hit in result.hits for item in hit.passage]
+    codes.extend(hit.translation for result in displayed for hit in result.hits)
+    check(
+        "LSB and WEB never appear in cascade results",
+        licensed.status == "silent"
+        and licensed.hits == ()
+        and web_only.status == "silent"
+        and web_only.hits == ()
+        and "LSB" not in TIER1_CORPORA
+        and "WEB" not in TIER1_CORPORA
+        and all(code in TIER1_CORPORA for code in codes)
+        and "LSB" not in codes
+        and "WEB" not in codes,
+        str(sorted(set(codes))),
+    )
+    raises("cascade empty query is rejected", lambda: search_tier1(""))
+    raises("cascade blank query is rejected", lambda: search_tier1("   "))
+    raises("cascade limit 0 is rejected", lambda: search_tier1("Yahweh", limit=0))
+    raises("cascade one-token sequence is rejected", lambda: search_tier1("Yahweh", original_sequence=("γραφή",)))
 
 
 if __name__ == "__main__":

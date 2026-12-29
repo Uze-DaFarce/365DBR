@@ -19,6 +19,7 @@ Public API:
   retrieve_verified_verse(verse_id) / retrieve_verified_passage(...) -> text plus veracity
   search_verses(query, mode=PHRASE|AND, translation=KJV) -> ranked verified hits
   search_pericopes(query, translation=KJV) -> pericope-bounded AND hits
+  search_tier1(query) -> Tier 1 cascade, passes 1-3; silence closes lower tiers
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
@@ -35,11 +36,17 @@ from .day_load import dual_read_day, load_day, load_verse, search_strong
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .search import (
     ALLOWED_TRANSLATIONS,
+    TIER1_CORPORA,
+    Level1ABridge,
     PericopeSearchHit,
     SearchHit,
     SearchMode,
+    SpeakerMark,
+    Tier1Hit,
+    Tier1SearchResult,
     cover_score,
     search_pericopes,
+    search_tier1,
     search_verses,
 )
 from .tier1 import ask_tier1
@@ -70,6 +77,12 @@ __all__ = [
     "search_verses",
     "PericopeSearchHit",
     "search_pericopes",
+    "TIER1_CORPORA",
+    "Level1ABridge",
+    "SpeakerMark",
+    "Tier1Hit",
+    "Tier1SearchResult",
+    "search_tier1",
     "CrossReference",
     "list_cross_references",
 ]

@@ -98,10 +98,10 @@ def _hebrew_letters_sql(expr: str) -> str:
     """
 
 
-def _token_key_sql(language: str) -> str:
+def _token_key_sql(language: str, alias: str = "ot") -> str:
     letters = _hebrew_letters_sql if language == "hebrew" else _greek_letters_sql
-    lemma = letters("ot.lemma")
-    surface = letters("ot.surface_text")
+    lemma = letters(f"{alias}.lemma")
+    surface = letters(f"{alias}.surface_text")
     return f"CASE WHEN ({lemma}) <> '' THEN ({lemma}) ELSE ({surface}) END"
 
 

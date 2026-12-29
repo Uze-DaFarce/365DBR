@@ -1,6 +1,6 @@
 # Scriptural Intelligence (S.I.) — Architecture & Tier 1 Specification
 **Codename:** "Deep Thought"
-**Last Updated:** 2026-11-25
+**Last Updated:** 2026-12-28
 **Priority:** Truth/Accuracy > Safety/Security > Performance ($0 Budget Constraint)
 
 ## Locked contract (2026-11-16)
@@ -56,6 +56,13 @@ Reason. The old sentence stays on the page because it is true, and because a lat
 - Speaker Attribution, Statement Veracity, and the Retrieval Cascade (Passes 1–3) are internal layers of **Tier 1 (Scripture)**.
 - Legacy artifact names containing `tier2` (`tier2_statement_veracity`, `v_tier2_statement_veracity`, `tier2-veracity.json`, `verify_tier2_export.py`, `export_tier2_static.py`) refer to the Tier 1 Statement Veracity layer, not Tier 2 (Observable Reality). Do not rename them; do not confuse them with Tier 2.
 
+### Terminology lock (2026-12-28)
+
+- The 4 Tiers (Section 1), the Two Logic Layers (Patricia Engler's 7 Checks + Bleed), and the Speaker Rule remain locked as written.
+- **Old:** Level 1B (LXX/root equivalents) and TSK-1834 listed under Section 4 Tier 1 Pass 3.
+- **New:** Moved to **Tier 3 (Verified Wisdom / study aids)**, physically isolated outside Tier 1 (`tier2_external_cross_references` holds TSK-1834; legacy table name preserved per naming discipline).
+- **Reason:** LXX is an external translation and Strong's/TSK mappings are human study aids; Tier 1 remains strictly WLC/TR Sola Scriptura (Level 1A explicit quotes only).
+
 ### What a later session must not do
 
 - Do not start the vault or 365DBR over.
@@ -106,7 +113,7 @@ Every prompt is evaluated through a deterministic PostgreSQL cascade before any 
 1. **5-Stage Retrieval Cascade:**
    * *Pass 1:* Exact phrase + Original Lemma sequence match (`phraseto_tsquery` + `original_tokens`).
    * *Pass 2:* Pericope-bounded `AND` (co-occurrence within the same literary unit, not just single BCV).
-   * *Pass 3:* Cross-Testament Bridge (`Hxxxx` ↔ `Gxxxx` via Level 1A explicit OT/NT quotes and Level 1B LXX/root equivalents; TSK-1834 kept strictly at Level 3).
+   * *Pass 3:* Cross-Testament Bridge. Level 1A explicit OT/NT quotes only (`cross_references.source = 'vault-level-1a'`, `ref_type = 'explicit_quote'`). Level 1B (LXX/root equivalents) and TSK-1834 are Tier 3 study aids, outside this pass. TSK-1834 stays in `tier2_external_cross_references` (legacy table name preserved). A Tier 1 query does not join that table.
    * *Pass 4:* Weighted Boolean `OR` fallback. Leave this pass unbuilt until bleed can reject a near neighbor. It must not be implemented as a grey match. See the locked contract.
 2. **Hermeneutical & Context Validators (`annotations` metadata):**
    * **Speaker Authority Tier:** `1.0` (God, Jesus, Holy Spirit, inspired Prophet/Apostle doctrine) vs. `0.5` (descriptive human speech) vs. `0.0 / WARNING` (Satan, demons, Job's friends, scoffers — *never cited as doctrinal truth*).

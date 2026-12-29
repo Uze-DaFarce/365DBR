@@ -32,6 +32,17 @@ only when ``allow_lsb=True``. ``WEB`` is not searchable. ``pg_trgm`` is
 installed for annotation values and is not used here. There is no trigram
 index on verse text.
 
+``search_tier1`` is the Tier 1 cascade, Passes 1–3 only. Pass 1 is
+``phraseto_tsquery`` over KJV, LSV, and YLT, plus an optional consecutive
+original lemma or surface sequence. Pass 2 is ``search_pericopes`` when the
+terms are not already inside a Pass 1 verse. Pass 3 adds the other side of a
+Level 1A quote (``source = 'vault-level-1a'`` and ``ref_type =
+'explicit_quote'``). The external cross-reference table is not read. Each hit
+includes its literary unit and at least three verses of context on each side
+when the book has them, the Tier 1 speaker row (a missing row is unknown), and
+the veracity flag. No hits returns status ``silent``. Lower tiers stay closed.
+Pass 4 stays unbuilt.
+
 Score of a matching verse:
 
     m = number of distinct query lexemes present in text_tsv
@@ -53,11 +64,12 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Any, Literal, LiteralString
+from typing import Any, Literal, LiteralString, cast
 
 from .connection import get_connection
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .veracity import SourceName
+from .word import _query_key, _token_key_sql, token_key
 
 SearchMode = Literal["PHRASE", "AND"]
 ALLOWED_TRANSLATIONS: tuple[str, ...] = ("KJV", "LSV", "YLT", "LSB")
@@ -1059,3 +1071,976 @@ def _chapter_verse(verse_id: str, where: str) -> tuple[int, int]:
     if len(parts) != 3 or not parts[1].isdigit() or not parts[2].isdigit():
         raise ValueError(f"Verse key mismatch at {where}")
     return int(parts[1]), int(parts[2])
+
+
+TIER1_CORPORA: tuple[str, ...] = ("KJV", "LSV", "YLT")
+_LEVEL_1A_SOURCE = "vault-level-1a"
+_LEVEL_1A_REF_TYPE = "explicit_quote"
+_MIN_CONTEXT = 3
+_MAX_ORIGINAL_TOKENS = 12
+_CORPUS_RANK = {code: index for index, code in enumerate(TIER1_CORPORA)}
+
+_SPOT_SQL: LiteralString = """
+SELECT
+    vs.id AS verse_id,
+    vs.book_code AS book,
+    vs.chapter,
+    vs.verse,
+    vs.verse_order,
+    b.order_canonical
+FROM verses AS vs
+JOIN books AS b ON b.code = vs.book_code
+WHERE vs.id = ANY(%s)
+"""
+_UNIT_CONTEXT_SQL: LiteralString = """
+SELECT
+    lu.unit_id,
+    vs.id AS verse_id,
+    vs.book_code AS book,
+    vs.chapter,
+    vs.verse,
+    vs.verse_order
+FROM literary_unit_verses AS anchor
+JOIN literary_units AS lu ON lu.unit_id = anchor.unit_id
+JOIN literary_unit_verses AS member ON member.unit_id = lu.unit_id
+JOIN verses AS vs ON vs.id = member.verse_id
+WHERE anchor.verse_id = %s
+ORDER BY lu.unit_id, vs.verse_order, vs.id
+"""
+_WINDOW_CONTEXT_SQL: LiteralString = """
+SELECT
+    near.id AS verse_id,
+    near.book_code AS book,
+    near.chapter,
+    near.verse,
+    near.verse_order
+FROM verses AS hit
+JOIN verses AS near
+  ON near.book_code = hit.book_code
+ AND near.verse_order BETWEEN hit.verse_order - %s AND hit.verse_order + %s
+WHERE hit.id = %s
+ORDER BY near.verse_order, near.id
+"""
+_SPAN_SQL: LiteralString = """
+SELECT
+    vs.id AS verse_id,
+    vs.book_code AS book,
+    vs.chapter,
+    vs.verse,
+    vs.verse_order
+FROM verses AS vs
+WHERE vs.book_code = %s
+  AND vs.verse_order BETWEEN %s AND %s
+ORDER BY vs.verse_order, vs.id
+"""
+_BRIDGE_SQL: LiteralString = """
+SELECT
+    cr.source_start,
+    cr.source_end,
+    cr.target_start,
+    cr.target_end,
+    cr.ref_type,
+    cr.citation_formula,
+    cr.source AS record_source,
+    ss.book_code AS source_book,
+    ss.verse_order AS source_start_order,
+    se.book_code AS source_end_book,
+    se.verse_order AS source_end_order,
+    ts.book_code AS target_book,
+    ts.verse_order AS target_start_order,
+    te.book_code AS target_end_book,
+    te.verse_order AS target_end_order
+FROM cross_references AS cr
+JOIN verses AS ss ON ss.id = cr.source_start
+JOIN verses AS se ON se.id = cr.source_end
+JOIN verses AS ts ON ts.id = cr.target_start
+JOIN verses AS te ON te.id = cr.target_end
+WHERE cr.source = %s
+  AND cr.ref_type = %s
+ORDER BY ss.verse_order, ss.id, ts.verse_order, ts.id, cr.ref_type
+"""
+_TOKEN_WINDOW_SQL: LiteralString = """
+SELECT verse_id, word_order, language, lemma, surface_text
+FROM original_tokens
+WHERE verse_id = ANY(%s)
+ORDER BY verse_id, word_order
+"""
+_SPOT_COLUMNS = frozenset({"verse_id", "book", "chapter", "verse", "verse_order", "order_canonical"})
+_UNIT_CONTEXT_COLUMNS = frozenset({"unit_id", "verse_id", "book", "chapter", "verse", "verse_order"})
+_PLACE_COLUMNS = frozenset({"verse_id", "book", "chapter", "verse", "verse_order"})
+_TOKEN_COLUMNS = frozenset({"verse_id", "word_order", "language", "lemma", "surface_text"})
+_BRIDGE_COLUMNS = frozenset(
+    {
+        "source_start",
+        "source_end",
+        "target_start",
+        "target_end",
+        "ref_type",
+        "citation_formula",
+        "record_source",
+        "source_book",
+        "source_start_order",
+        "source_end_book",
+        "source_end_order",
+        "target_book",
+        "target_start_order",
+        "target_end_book",
+        "target_end_order",
+    }
+)
+
+
+@dataclass(frozen=True, slots=True)
+class SpeakerMark:
+    """One Tier 1 speaker row for the anchor verse.
+
+    A hit with no row uses speaker_status ``unknown`` and an empty tuple.
+    The speaker is never filled in as God.
+    """
+
+    verse_id: str
+    word_order: int
+    marker_class: str
+    speaker: str
+    basis: str
+
+
+@dataclass(frozen=True, slots=True)
+class Level1ABridge:
+    """One Vault Level 1A explicit quote used by Pass 3."""
+
+    source_start: str
+    source_end: str
+    target_start: str
+    target_end: str
+    ref_type: str
+    citation_formula: str | None
+    record_source: str
+
+
+@dataclass(frozen=True, slots=True)
+class Tier1Hit:
+    """One cascade hit with speaker, veracity, and mandatory context.
+
+    ``pass_id`` 1 is phrase or original sequence, 2 is pericope AND, and 3 is
+    the other side of a Level 1A quote. ``doctrinal_citation`` is false when
+    the anchor or its context has an explicitly refuted statement.
+    ``cited_as_god`` is true only for safe divine speech on the anchor, and
+    never when the speaker row is missing or the context is refuted.
+    """
+
+    pass_id: int
+    match: str
+    score: float
+    translation: str
+    speaker_status: str
+    speakers: tuple[SpeakerMark, ...]
+    veracity_warning: bool
+    doctrinal_citation: bool
+    cited_as_god: bool
+    verse: VerifiedVerse
+    passage: tuple[VerifiedVerse, ...]
+    unit_ids: tuple[str, ...]
+    bridge: Level1ABridge | None
+
+
+@dataclass(frozen=True, slots=True)
+class Tier1SearchResult:
+    """Passes 1–3, or an explicit silent result.
+
+    ``lower_tiers`` stays closed. ``pass4`` stays unbuilt. The external
+    cross-reference table is not a source.
+    """
+
+    status: str
+    query: str
+    original_sequence: tuple[str, ...]
+    corpora: tuple[str, ...]
+    hits: tuple[Tier1Hit, ...]
+    lower_tiers: str
+    pass4: str
+    external_cross_references: str
+
+
+@dataclass(frozen=True, slots=True)
+class _Spot:
+    verse_id: str
+    book: str
+    chapter: int
+    verse: int
+    verse_order: int
+    order_canonical: int
+
+
+@dataclass(frozen=True, slots=True)
+class _Link:
+    source_start: str
+    source_end: str
+    target_start: str
+    target_end: str
+    ref_type: str
+    citation_formula: str | None
+    record_source: str
+    source_book: str
+    source_start_order: int
+    source_end_order: int
+    target_book: str
+    target_start_order: int
+    target_end_order: int
+
+
+@dataclass(frozen=True, slots=True)
+class _Direct:
+    pass_id: int
+    match: str
+    score: float
+    translation: str
+    verse_id: str
+    members: tuple[str, ...]
+    unit_ids: tuple[str, ...]
+    bridge: Level1ABridge | None
+
+
+def search_tier1(
+    query: str,
+    *,
+    original_sequence: Sequence[str] | None = None,
+    limit: int = 20,
+    veracity_source: str = "static",
+) -> Tier1SearchResult:
+    """Run Tier 1 Passes 1–3 and stop.
+
+    KJV, LSV, and YLT are the only English corpora. ``LSB`` and ``WEB`` are
+    not scored. An original sequence is consecutive lemma or surface tokens in
+    one language. Zero hits returns status ``silent`` and does not open a
+    lower tier or Pass 4.
+    """
+    normalized, sequence, english = _tier1_request(query, original_sequence)
+    row_limit = _limit(limit)
+    source = _source(veracity_source)
+    phrase: dict[str, SearchHit] = {}
+    pericopes: dict[str, PericopeSearchHit] = {}
+    if english:
+        for code in TIER1_CORPORA:
+            for hit in search_verses(
+                english,
+                mode="PHRASE",
+                translation=code,
+                limit=row_limit,
+                veracity_source=source,
+            ):
+                previous = phrase.get(hit.verse.verse_id)
+                if previous is None or _better_corpus(hit.score, hit.verse.translation, previous.score, previous.verse.translation):
+                    phrase[hit.verse.verse_id] = hit
+            for hit in search_pericopes(english, translation=code, limit=row_limit, veracity_source=source):
+                previous = pericopes.get(hit.unit_id)
+                if previous is None or _better_corpus(
+                    hit.score,
+                    hit.passage[0].translation,
+                    previous.score,
+                    previous.passage[0].translation,
+                ):
+                    pericopes[hit.unit_id] = hit
+    lemma_ids = _lemma_verse_ids(sequence) if sequence is not None else []
+    lemma_score = cover_score(len(sequence), len(sequence)) if sequence is not None else 0.0
+    directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit)
+    hits = _enrich_directs(directs, source)
+    return Tier1SearchResult(
+        status="silent" if not hits else "speaks",
+        query=normalized,
+        original_sequence=sequence or (),
+        corpora=TIER1_CORPORA,
+        hits=tuple(hits),
+        lower_tiers="closed",
+        pass4="unbuilt",
+        external_cross_references="excluded",
+    )
+
+
+def _tier1_request(query: object, original_sequence: object) -> tuple[str, tuple[str, ...] | None, str]:
+    if not isinstance(query, str) or "\x00" in query:
+        raise ValueError("query must be text")
+    normalized = query.strip()
+    explicit = _explicit_sequence(original_sequence)
+    detected = _detected_sequence(normalized)
+    sequence = explicit if explicit is not None else detected
+    english = "" if detected is not None else normalized
+    if english == "" and sequence is None:
+        raise ValueError("query is empty")
+    if english:
+        _require_english_lexemes(english)
+    return normalized, sequence, english
+
+
+def _explicit_sequence(value: object) -> tuple[str, ...] | None:
+    if value is None:
+        return None
+    if isinstance(value, str) or not isinstance(value, Sequence):
+        raise ValueError("original_sequence must be a sequence of tokens")
+    tokens: list[str] = []
+    for item in value:
+        if not isinstance(item, str) or "\x00" in item or item.strip() == "":
+            raise ValueError("original_sequence must be a sequence of tokens")
+        tokens.append(item.strip())
+    return _checked_sequence(tuple(tokens))
+
+
+def _detected_sequence(query: str) -> tuple[str, ...] | None:
+    parts = query.split()
+    if len(parts) < 2:
+        return None
+    try:
+        keys = [_query_key(part) for part in parts]
+    except ValueError:
+        return None
+    if len({lang for _key, lang in keys}) != 1:
+        return None
+    if len(parts) > _MAX_ORIGINAL_TOKENS:
+        raise ValueError("original sequence is longer than 12 tokens")
+    return tuple(parts)
+
+
+def _checked_sequence(tokens: tuple[str, ...]) -> tuple[str, ...]:
+    if len(tokens) < 2:
+        raise ValueError("original sequence needs at least two tokens")
+    if len(tokens) > _MAX_ORIGINAL_TOKENS:
+        raise ValueError("original sequence is longer than 12 tokens")
+    languages: set[str] = set()
+    for token in tokens:
+        _key, language = _query_key(token)
+        languages.add(language)
+    if len(languages) != 1:
+        raise ValueError("original sequence must be one language")
+    return tokens
+
+
+def _require_english_lexemes(query: str) -> None:
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_LEXEME_SQL, (query,))
+            _lexeme_count(cur.fetchall())
+    finally:
+        conn.close()
+
+
+def _better_corpus(new_score: float, new_code: str, old_score: float, old_code: str) -> bool:
+    return (new_score, -_CORPUS_RANK[new_code]) > (old_score, -_CORPUS_RANK[old_code])
+
+
+def _lemma_verse_ids(sequence: tuple[str, ...]) -> list[str]:
+    keys: list[str] = []
+    language = ""
+    for token in sequence:
+        key, token_language = _query_key(token)
+        if language and token_language != language:
+            raise ValueError("original sequence must be one language")
+        language = token_language
+        keys.append(key)
+    joins: list[str] = []
+    params: list[object] = []
+    for index in range(1, len(keys)):
+        alias = f"a{index}"
+        expr = _token_key_sql(language, alias)
+        joins.append(
+            f"JOIN original_tokens AS {alias} "
+            f"ON {alias}.verse_id = a0.verse_id "
+            f"AND {alias}.word_order = a0.word_order + {index} "
+            f"AND lower({alias}.language) = %s "
+            f"AND ({expr}) = %s"
+        )
+        params.extend((language, keys[index]))
+    head = _token_key_sql(language, "a0")
+    sql = (
+        "SELECT a0.verse_id, a0.word_order AS start_order "
+        "FROM original_tokens AS a0 "
+        + " ".join(joins)
+        + f" WHERE lower(a0.language) = %s AND ({head}) = %s "
+        "ORDER BY a0.verse_id, a0.word_order"
+    )
+    params.extend((language, keys[0]))
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            # Aliases are a0..aN from a fixed range. Token text stays in parameters.
+            cur.execute(cast(LiteralString, sql), tuple(params))
+            found = _lemma_rows(cur.fetchall())
+            if not found:
+                return []
+            cur.execute(_TOKEN_WINDOW_SQL, ([verse_id for verse_id, _start in found],))
+            tokens = _token_rows(cur.fetchall())
+    finally:
+        conn.close()
+    _require_lemma_keys(found, tokens, keys, language)
+    return [verse_id for verse_id, _start in found]
+
+
+def _lemma_rows(fetched: Sequence[object]) -> list[tuple[str, int]]:
+    rows: list[tuple[str, int]] = []
+    seen: set[str] = set()
+    for index, item in enumerate(fetched, start=1):
+        mapping = _mapping(item, f"lemma row {index}")
+        if set(mapping) != {"verse_id", "start_order"}:
+            raise ValueError(f"Unexpected keys at lemma row {index}")
+        verse_id = _label(mapping["verse_id"], f"lemma row {index} verse_id")
+        start = _whole(mapping["start_order"], f"lemma row {index} start_order", minimum=1)
+        if verse_id in seen:
+            continue
+        seen.add(verse_id)
+        rows.append((verse_id, start))
+    return rows
+
+
+def _token_rows(fetched: Sequence[object]) -> dict[str, list[tuple[int, str, str | None, str | None]]]:
+    grouped: dict[str, list[tuple[int, str, str | None, str | None]]] = {}
+    for index, item in enumerate(fetched, start=1):
+        where = f"token row {index}"
+        mapping = _mapping(item, where)
+        if set(mapping) != _TOKEN_COLUMNS:
+            raise ValueError(f"Unexpected keys at {where}")
+        verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+        word_order = _whole(mapping["word_order"], f"{where} word_order", minimum=1)
+        language = _label(mapping["language"], f"{where} language").lower()
+        lemma = _nullable_text(mapping["lemma"], f"{where} lemma")
+        surface = _nullable_text(mapping["surface_text"], f"{where} surface_text")
+        grouped.setdefault(verse_id, []).append((word_order, language, lemma, surface))
+    return grouped
+
+
+def _require_lemma_keys(
+    found: list[tuple[str, int]],
+    tokens: dict[str, list[tuple[int, str, str | None, str | None]]],
+    keys: list[str],
+    language: str,
+) -> None:
+    for verse_id, start in found:
+        window = {word_order: item for word_order, item in ((row[0], row) for row in tokens.get(verse_id, []))}
+        for offset, key in enumerate(keys):
+            item = window.get(start + offset)
+            if item is None:
+                raise ValueError(f"Original-token key drifted at {verse_id}")
+            _word_order, token_language, lemma, surface = item
+            if token_language != language or token_key(token_language, lemma, surface) != key:
+                raise ValueError(f"Original-token key drifted at {verse_id}")
+
+
+def _nullable_text(value: object, where: str) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or "\x00" in value:
+        raise ValueError(f"Expected text at {where}")
+    return value
+
+
+def _directs(
+    phrase: dict[str, SearchHit],
+    pericopes: dict[str, PericopeSearchHit],
+    lemma_ids: list[str],
+    lemma_score: float,
+    limit: int,
+) -> list[_Direct]:
+    needed = [hit.verse.verse_id for hit in phrase.values()]
+    needed.extend(lemma_ids)
+    for hit in pericopes.values():
+        needed.extend(item.verse_id for item in hit.passage)
+    if not needed:
+        return []
+    spots = _load_spots(needed)
+    pass1 = [_phrase_direct(hit) for hit in phrase.values()]
+    phrase_ids = {hit.verse_id for hit in pass1}
+    for verse_id in lemma_ids:
+        if verse_id in phrase_ids:
+            continue
+        pass1.append(
+            _Direct(
+                pass_id=1,
+                match="lemma",
+                score=lemma_score,
+                translation="KJV",
+                verse_id=verse_id,
+                members=(verse_id,),
+                unit_ids=(),
+                bridge=None,
+            )
+        )
+    pass1 = _trim(pass1, spots, limit)
+    kept_ids = {hit.verse_id for hit in pass1}
+    pass2: list[_Direct] = []
+    for hit in pericopes.values():
+        members = tuple(item.verse_id for item in hit.passage)
+        if any(verse_id in kept_ids for verse_id in members):
+            continue
+        if not members or hit.passage[0].translation not in TIER1_CORPORA:
+            raise ValueError(f"Pericope {hit.unit_id} is not a Tier 1 corpus")
+        pass2.append(
+            _Direct(
+                pass_id=2,
+                match="pericope",
+                score=hit.score,
+                translation=hit.passage[0].translation,
+                verse_id=hit.start_verse_id,
+                members=members,
+                unit_ids=(hit.unit_id,),
+                bridge=None,
+            )
+        )
+    pass2 = _trim(pass2, spots, limit)
+    anchors = _anchor_scores(pass1, pass2)
+    bridges = _bridge_directs(anchors, spots, kept_ids | {hit.verse_id for hit in pass2} | _member_ids(pass2))
+    return _order_directs([*pass1, *pass2, *bridges], spots)
+
+
+def _phrase_direct(hit: SearchHit) -> _Direct:
+    if hit.verse.translation not in TIER1_CORPORA:
+        raise ValueError(f"Phrase hit {hit.verse.verse_id} is not a Tier 1 corpus")
+    return _Direct(
+        pass_id=1,
+        match="phrase",
+        score=hit.score,
+        translation=hit.verse.translation,
+        verse_id=hit.verse.verse_id,
+        members=(hit.verse.verse_id,),
+        unit_ids=(),
+        bridge=None,
+    )
+
+
+def _anchor_scores(pass1: list[_Direct], pass2: list[_Direct]) -> dict[str, float]:
+    scores: dict[str, float] = {}
+    for hit in pass1:
+        scores[hit.verse_id] = hit.score
+    for hit in pass2:
+        for verse_id in hit.members:
+            previous = scores.get(verse_id)
+            if previous is None or hit.score > previous:
+                scores[verse_id] = hit.score
+    return scores
+
+
+def _member_ids(rows: list[_Direct]) -> set[str]:
+    found: set[str] = set()
+    for row in rows:
+        found.update(row.members)
+    return found
+
+
+def _trim(rows: list[_Direct], spots: dict[str, _Spot], limit: int) -> list[_Direct]:
+    return _order_directs(rows, spots)[:limit]
+
+
+def _order_directs(rows: list[_Direct], spots: dict[str, _Spot]) -> list[_Direct]:
+    def key(row: _Direct) -> tuple[int, float, int, int, int, str]:
+        spot = spots.get(row.verse_id)
+        if spot is None:
+            raise ValueError(f"No verse row for {row.verse_id}")
+        return (row.pass_id, -row.score, spot.order_canonical, spot.chapter, spot.verse, row.verse_id)
+
+    return sorted(rows, key=key)
+
+
+def _bridge_directs(
+    anchors: dict[str, float],
+    spots: dict[str, _Spot],
+    occupied: set[str],
+) -> list[_Direct]:
+    if not anchors:
+        return []
+    links = _load_links()
+    chosen: dict[str, tuple[tuple[float, int, str, str], _Direct]] = {}
+    for link in links:
+        source_ids = [verse_id for verse_id in anchors if _on_side(_spot_for(spots, verse_id), link, source=True)]
+        target_ids = [verse_id for verse_id in anchors if _on_side(_spot_for(spots, verse_id), link, source=False)]
+        if source_ids and target_ids:
+            continue
+        if source_ids and link.target_start not in occupied:
+            _keep_bridge(chosen, link, link.target_start, source_ids, anchors, target=True)
+        elif target_ids and link.source_start not in occupied:
+            _keep_bridge(chosen, link, link.source_start, target_ids, anchors, target=False)
+    missing = [verse_id for verse_id in chosen if verse_id not in spots]
+    if missing:
+        spots.update(_load_spots(missing))
+    return [item[1] for item in chosen.values()]
+
+
+def _spot_for(spots: dict[str, _Spot], verse_id: str) -> _Spot:
+    spot = spots.get(verse_id)
+    if spot is None:
+        raise ValueError(f"No verse row for {verse_id}")
+    return spot
+
+
+def _on_side(spot: _Spot, link: _Link, *, source: bool) -> bool:
+    if source:
+        book = link.source_book
+        start = link.source_start_order
+        end = link.source_end_order
+    else:
+        book = link.target_book
+        start = link.target_start_order
+        end = link.target_end_order
+    low = start if start <= end else end
+    high = end if start <= end else start
+    return spot.book == book and low <= spot.verse_order <= high
+
+
+def _keep_bridge(
+    chosen: dict[str, tuple[tuple[float, int, str, str], _Direct]],
+    link: _Link,
+    verse_id: str,
+    parent_ids: list[str],
+    anchors: dict[str, float],
+    *,
+    target: bool,
+) -> None:
+    score = max(anchors[verse_id] for verse_id in parent_ids)
+    order = link.source_start_order if target else link.target_start_order
+    rank = (score, -order, link.source_start, link.target_start)
+    bridge = Level1ABridge(
+        source_start=link.source_start,
+        source_end=link.source_end,
+        target_start=link.target_start,
+        target_end=link.target_end,
+        ref_type=link.ref_type,
+        citation_formula=link.citation_formula,
+        record_source=link.record_source,
+    )
+    direct = _Direct(
+        pass_id=3,
+        match="level-1a",
+        score=score,
+        translation="KJV",
+        verse_id=verse_id,
+        members=(verse_id,),
+        unit_ids=(),
+        bridge=bridge,
+    )
+    previous = chosen.get(verse_id)
+    if previous is None or rank > previous[0]:
+        chosen[verse_id] = (rank, direct)
+
+
+def _enrich_directs(rows: list[_Direct], source: SourceName) -> list[Tier1Hit]:
+    if not rows:
+        return []
+    plans = _context_plans(rows)
+    hits: list[Tier1Hit] = []
+    for row in rows:
+        unit_ids, runs = plans[row.verse_id]
+        if any(unit_id not in unit_ids for unit_id in row.unit_ids):
+            raise ValueError(f"Context missed a literary unit at {row.verse_id}")
+        passage, translation = _load_preferred(row.verse_id, row.translation, runs, source)
+        hits.append(_tier1_hit(row, passage, translation, unit_ids))
+    return hits
+
+
+def _tier1_hit(
+    row: _Direct,
+    passage: tuple[VerifiedVerse, ...],
+    translation: str,
+    unit_ids: tuple[str, ...],
+) -> Tier1Hit:
+    if translation not in TIER1_CORPORA or any(item.translation != translation for item in passage):
+        raise ValueError(f"Context left the Tier 1 corpora at {row.verse_id}")
+    found = [item for item in passage if item.verse_id == row.verse_id]
+    if len(found) != 1:
+        raise ValueError(f"Context missed {row.verse_id}")
+    verse = found[0]
+    warning = any(item.has_explicitly_refuted for item in passage)
+    speakers = tuple(
+        SpeakerMark(
+            verse_id=item.verse_id,
+            word_order=item.word_order,
+            marker_class=item.marker_class,
+            speaker=item.speaker,
+            basis=item.basis,
+        )
+        for item in verse.attributions
+    )
+    if any(mark.verse_id != verse.verse_id for mark in speakers):
+        raise ValueError(f"Speaker row left {verse.verse_id}")
+    speaker_status = "unknown" if not speakers else "attributed"
+    cited_as_god = speaker_status == "attributed" and not warning and verse.has_safe_divine_speech
+    if speaker_status == "unknown" and cited_as_god:
+        raise ValueError(f"Missing speaker was treated as God at {verse.verse_id}")
+    if row.pass_id not in (1, 2, 3):
+        raise ValueError(f"Unexpected pass at {verse.verse_id}")
+    if row.pass_id == 3 and (row.bridge is None or row.bridge.record_source != _LEVEL_1A_SOURCE):
+        raise ValueError(f"Pass 3 hit is not Level 1A at {verse.verse_id}")
+    if row.pass_id != 3 and row.bridge is not None:
+        raise ValueError(f"Direct hit carries a bridge at {verse.verse_id}")
+    return Tier1Hit(
+        pass_id=row.pass_id,
+        match=row.match,
+        score=row.score,
+        translation=translation,
+        speaker_status=speaker_status,
+        speakers=speakers,
+        veracity_warning=warning,
+        doctrinal_citation=not warning,
+        cited_as_god=cited_as_god,
+        verse=verse,
+        passage=passage,
+        unit_ids=unit_ids,
+        bridge=row.bridge,
+    )
+
+
+def _load_preferred(
+    verse_id: str,
+    preferred: str,
+    runs: tuple[_Run, ...],
+    source: SourceName,
+) -> tuple[tuple[VerifiedVerse, ...], str]:
+    if preferred not in TIER1_CORPORA:
+        raise ValueError(f"{preferred} is not a Tier 1 corpus")
+    order = (preferred,) + tuple(code for code in TIER1_CORPORA if code != preferred)
+    last = ValueError(f"No Tier 1 text for {verse_id}")
+    for code in order:
+        try:
+            return _passage_for(verse_id, runs, code, source), code
+        except ValueError as exc:
+            last = exc
+    raise last
+
+
+def _passage_for(
+    verse_id: str,
+    runs: tuple[_Run, ...],
+    translation: str,
+    source: SourceName,
+) -> tuple[VerifiedVerse, ...]:
+    if not runs:
+        raise ValueError(f"Context window missed {verse_id}")
+    book = verse_id.split(".")[0]
+    parts: list[VerifiedVerse] = []
+    for run in runs:
+        loaded = retrieve_verified_passage(
+            book,
+            run.start_chapter,
+            run.start_verse,
+            run.end_chapter,
+            run.end_verse,
+            translation=translation,
+            veracity_source=source,
+        )
+        if tuple(item.verse_id for item in loaded) != run.verse_ids:
+            raise ValueError(f"Context window does not match canonical verses at {verse_id}")
+        parts.extend(loaded)
+    if not any(item.verse_id == verse_id for item in parts):
+        raise ValueError(f"Context window missed {verse_id}")
+    return tuple(parts)
+
+
+def _context_plans(rows: list[_Direct]) -> dict[str, tuple[tuple[str, ...], tuple[_Run, ...]]]:
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        plans: dict[str, tuple[tuple[str, ...], tuple[_Run, ...]]] = {}
+        with conn.cursor() as cur:
+            for row in rows:
+                plans[row.verse_id] = _context_plan(cur, row.verse_id)
+        return plans
+    finally:
+        conn.close()
+
+
+def _context_plan(cur: Any, verse_id: str) -> tuple[tuple[str, ...], tuple[_Run, ...]]:
+    cur.execute(_UNIT_CONTEXT_SQL, (verse_id,))
+    unit_rows = [_unit_place(item, index) for index, item in enumerate(cur.fetchall(), start=1)]
+    cur.execute(_WINDOW_CONTEXT_SQL, (_MIN_CONTEXT, _MIN_CONTEXT, verse_id))
+    window_rows = [_place(item, index, "window") for index, item in enumerate(cur.fetchall(), start=1)]
+    if not window_rows or all(item[0] != verse_id for item in window_rows):
+        raise ValueError(f"Context window missed {verse_id}")
+    book = window_rows[0][1]
+    wanted: dict[str, tuple[str, int, int, int]] = {}
+    unit_ids: list[str] = []
+    for unit_id, place_verse_id, place_book, chapter, verse, verse_order in unit_rows:
+        if place_book != book:
+            raise ValueError(f"Literary unit left {book} at {verse_id}")
+        if unit_id not in unit_ids:
+            unit_ids.append(unit_id)
+        wanted[place_verse_id] = (place_book, chapter, verse, verse_order)
+    for place_verse_id, place_book, chapter, verse, verse_order in window_rows:
+        if place_book != book:
+            raise ValueError(f"Context window left {book} at {verse_id}")
+        wanted[place_verse_id] = (place_book, chapter, verse, verse_order)
+    if verse_id not in wanted:
+        raise ValueError(f"Context window missed {verse_id}")
+    orders = [item[3] for item in wanted.values()]
+    cur.execute(_SPAN_SQL, (book, min(orders), max(orders)))
+    span = [_place(item, index, "span") for index, item in enumerate(cur.fetchall(), start=1)]
+    runs = _context_runs(verse_id, set(wanted), span)
+    return tuple(unit_ids), runs
+
+
+def _context_runs(
+    verse_id: str,
+    wanted: set[str],
+    span: list[tuple[str, str, int, int, int]],
+) -> tuple[_Run, ...]:
+    runs: list[list[tuple[str, int, int]]] = []
+    current: list[tuple[str, int, int]] = []
+    seen: list[str] = []
+    for place_verse_id, _book, chapter, verse, _order in span:
+        if place_verse_id not in wanted:
+            if current:
+                runs.append(current)
+                current = []
+            continue
+        current.append((place_verse_id, chapter, verse))
+        seen.append(place_verse_id)
+    if current:
+        runs.append(current)
+    ordered = [place_verse_id for place_verse_id, _book, _chapter, _verse, _order in span if place_verse_id in wanted]
+    if seen != ordered or set(seen) != wanted or not runs:
+        raise ValueError(f"Context window missed {verse_id}")
+    built: list[_Run] = []
+    for run in runs:
+        built.append(
+            _Run(
+                start_chapter=run[0][1],
+                start_verse=run[0][2],
+                end_chapter=run[-1][1],
+                end_verse=run[-1][2],
+                verse_ids=tuple(item[0] for item in run),
+            )
+        )
+    return tuple(built)
+
+
+def _unit_place(item: object, index: int) -> tuple[str, str, str, int, int, int]:
+    where = f"unit context {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _UNIT_CONTEXT_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    unit_id = _label(mapping["unit_id"], f"{where} unit_id")
+    verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+    book = _label(mapping["book"], f"{where} book")
+    chapter = _whole(mapping["chapter"], f"{where} chapter", minimum=1)
+    verse = _whole(mapping["verse"], f"{where} verse", minimum=0)
+    verse_order = _whole(mapping["verse_order"], f"{where} verse_order", minimum=1)
+    _require_verse_key(verse_id, book, chapter, verse)
+    return unit_id, verse_id, book, chapter, verse, verse_order
+
+
+def _place(item: object, index: int, kind: str) -> tuple[str, str, int, int, int]:
+    where = f"{kind} row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _PLACE_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+    book = _label(mapping["book"], f"{where} book")
+    chapter = _whole(mapping["chapter"], f"{where} chapter", minimum=1)
+    verse = _whole(mapping["verse"], f"{where} verse", minimum=0)
+    verse_order = _whole(mapping["verse_order"], f"{where} verse_order", minimum=1)
+    _require_verse_key(verse_id, book, chapter, verse)
+    return verse_id, book, chapter, verse, verse_order
+
+
+def _load_spots(verse_ids: Sequence[str]) -> dict[str, _Spot]:
+    unique = list(dict.fromkeys(verse_ids))
+    if not unique:
+        return {}
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_SPOT_SQL, (unique,))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    spots: dict[str, _Spot] = {}
+    for index, item in enumerate(fetched, start=1):
+        mapping = _mapping(item, f"spot row {index}")
+        if set(mapping) != _SPOT_COLUMNS:
+            raise ValueError(f"Unexpected keys at spot row {index}")
+        verse_id = _label(mapping["verse_id"], f"spot row {index} verse_id")
+        book = _label(mapping["book"], f"spot row {index} book")
+        chapter = _whole(mapping["chapter"], f"spot row {index} chapter", minimum=1)
+        verse = _whole(mapping["verse"], f"spot row {index} verse", minimum=0)
+        _require_verse_key(verse_id, book, chapter, verse)
+        spots[verse_id] = _Spot(
+            verse_id=verse_id,
+            book=book,
+            chapter=chapter,
+            verse=verse,
+            verse_order=_whole(mapping["verse_order"], f"spot row {index} verse_order", minimum=1),
+            order_canonical=_whole(mapping["order_canonical"], f"spot row {index} order_canonical", minimum=1),
+        )
+    missing = [verse_id for verse_id in unique if verse_id not in spots]
+    if missing:
+        raise ValueError(f"No verse row for {missing[0]}")
+    return spots
+
+
+def _load_links() -> list[_Link]:
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_BRIDGE_SQL, (_LEVEL_1A_SOURCE, _LEVEL_1A_REF_TYPE))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    links: list[_Link] = []
+    for index, item in enumerate(fetched, start=1):
+        links.append(_link(item, index))
+    return links
+
+
+def _link(item: object, index: int) -> _Link:
+    where = f"bridge row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _BRIDGE_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    record_source = _label(mapping["record_source"], f"{where} record_source")
+    ref_type = _label(mapping["ref_type"], f"{where} ref_type")
+    if record_source != _LEVEL_1A_SOURCE or ref_type != _LEVEL_1A_REF_TYPE:
+        raise ValueError(f"Bridge row is not Level 1A at row {index}")
+    source_book = _label(mapping["source_book"], f"{where} source_book")
+    source_end_book = _label(mapping["source_end_book"], f"{where} source_end_book")
+    target_book = _label(mapping["target_book"], f"{where} target_book")
+    target_end_book = _label(mapping["target_end_book"], f"{where} target_end_book")
+    if source_book != source_end_book or target_book != target_end_book:
+        raise ValueError(f"Bridge row crosses books at row {index}")
+    source_start = _label(mapping["source_start"], f"{where} source_start")
+    source_end = _label(mapping["source_end"], f"{where} source_end")
+    target_start = _label(mapping["target_start"], f"{where} target_start")
+    target_end = _label(mapping["target_end"], f"{where} target_end")
+    _require_verse_key(source_start, source_book, *_chapter_verse(source_start, where))
+    _require_verse_key(source_end, source_book, *_chapter_verse(source_end, where))
+    _require_verse_key(target_start, target_book, *_chapter_verse(target_start, where))
+    _require_verse_key(target_end, target_book, *_chapter_verse(target_end, where))
+    return _Link(
+        source_start=source_start,
+        source_end=source_end,
+        target_start=target_start,
+        target_end=target_end,
+        ref_type=ref_type,
+        citation_formula=_optional_label(mapping["citation_formula"], f"{where} citation_formula"),
+        record_source=record_source,
+        source_book=source_book,
+        source_start_order=_whole(mapping["source_start_order"], f"{where} source_start_order", minimum=1),
+        source_end_order=_whole(mapping["source_end_order"], f"{where} source_end_order", minimum=1),
+        target_book=target_book,
+        target_start_order=_whole(mapping["target_start_order"], f"{where} target_start_order", minimum=1),
+        target_end_order=_whole(mapping["target_end_order"], f"{where} target_end_order", minimum=1),
+    )
+
+
+def _optional_label(value: object, where: str) -> str | None:
+    if value is None:
+        return None
+    return _label(value, where)

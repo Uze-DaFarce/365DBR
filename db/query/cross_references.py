@@ -1,9 +1,10 @@
 """Read-only Cross-Testament bridge.
 
 The default read is Tier 1 ``cross_references`` only. That table holds
-Vault-derived Level 1A explicit quotes and, later, Level 1B LXX/root
-equivalents. ``tier2_external_cross_references`` is a different table.
-Pass ``include_tier2_external=True`` to attach those rows, each tagged
+Vault-derived Level 1A explicit quotes (``source = 'vault-level-1a'``).
+Level 1B LXX/root equivalents and TSK-1834 are Tier 3 study aids.
+``tier2_external_cross_references`` holds TSK-1834; the legacy table name
+stays. Pass ``include_tier2_external=True`` to attach those rows, each tagged
 ``unverified_external``. A Sola Scriptura query leaves the flag false.
 """
 
