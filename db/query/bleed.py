@@ -5,7 +5,7 @@ result returns. Shared words are not the same claim. A hit counts only
 when that Hebrew or Greek word is written in the verse.
 
 This layer does not assign the speaker. The place list is not this layer.
-Pass 4 stays unbuilt.
+Pass 4 candidates are gated in logic_layers.
 """
 
 from __future__ import annotations

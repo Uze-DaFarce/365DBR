@@ -19,8 +19,9 @@ Modes, all fail-closed:
 - ``AND``: ``plainto_tsquery('english', query)``. Every lexeme must occur.
   Order does not matter.
 
-``OR`` is rejected. Retrieval Pass 4, the weighted Boolean OR, stays unbuilt
-until the Bleed logic layer can reject a near neighbor.
+``OR`` is rejected on this function. Pass 4, the weighted Boolean OR, is
+``search_tier1`` only, and only after Passes 1–3 miss. Bleed must still
+accept the literary unit.
 
 ``search_pericopes`` is Pass 2. Every query lexeme must occur somewhere in
 the same literary unit. A unit may cross a chapter. The score uses the same
@@ -32,16 +33,18 @@ only when ``allow_lsb=True``. ``WEB`` is not searchable. ``pg_trgm`` is
 installed for annotation values and is not used here. There is no trigram
 index on verse text.
 
-``search_tier1`` is the Tier 1 cascade, Passes 1–3 only. Pass 1 is
-``phraseto_tsquery`` over KJV, LSV, and YLT, plus an optional consecutive
-original lemma or surface sequence. Pass 2 is ``search_pericopes`` when the
-terms are not already inside a Pass 1 verse. Pass 3 adds the other side of a
-Level 1A quote (``source = 'vault-level-1a'`` and ``ref_type =
-'explicit_quote'``). The external cross-reference table is not read. Each hit
-includes its literary unit and at least three verses of context on each side
-when the book has them, the Tier 1 speaker row (a missing row is unknown), and
-the veracity flag. No hits returns status ``silent``. Lower tiers stay closed.
-Pass 4 stays unbuilt.
+``search_tier1`` is the Tier 1 cascade. Pass 1 is ``phraseto_tsquery`` over
+KJV, LSV, and YLT, plus an optional consecutive original lemma or surface
+sequence. Pass 2 is ``search_pericopes`` when the terms are not already inside
+a Pass 1 verse. Pass 3 adds the other side of a Level 1A quote (``source =
+'vault-level-1a'`` and ``ref_type = 'explicit_quote'``). The external
+cross-reference table is not read. Each hit includes its literary unit and at
+least three verses of context on each side when the book has them, the Tier 1
+speaker row (a missing row is unknown), and the veracity flag. No hits from
+Passes 1–3 opens Pass 4, a weighted Boolean OR inside a literary unit. Bleed
+rejects a unit that does not carry at least two thirds of the meaningful
+lexemes. If Bleed rejects every candidate, the status is ``silent`` and those
+rows are not returned. Lower tiers stay closed.
 
 Score of a matching verse:
 
@@ -306,7 +309,7 @@ def _mode(value: object) -> SearchMode:
         return "PHRASE"
     if value == "AND":
         return "AND"
-    raise ValueError("mode must be PHRASE or AND; OR (Pass 4) is disabled until the Bleed logic layer is built")
+    raise ValueError("mode must be PHRASE or AND; weighted OR is search_tier1 Pass 4")
 
 
 def _source(value: object) -> SourceName:
@@ -1222,9 +1225,10 @@ class Level1ABridge:
 class Tier1Hit:
     """One cascade hit with speaker, veracity, and mandatory context.
 
-    ``pass_id`` 1 is phrase or original sequence, 2 is pericope AND, and 3 is
-    the other side of a Level 1A quote. ``doctrinal_citation`` is false when
-    the anchor or its context has an explicitly refuted statement.
+    ``pass_id`` 1 is phrase or original sequence, 2 is pericope AND, 3 is
+    the other side of a Level 1A quote, and 4 is the bleed-gated weighted OR.
+    ``doctrinal_citation`` is false when the anchor or its context has an
+    explicitly refuted statement.
     ``cited_as_god`` is true only for safe divine speech on the anchor, and
     never when the speaker row is missing or the context is refuted.
     """
@@ -1244,12 +1248,17 @@ class Tier1Hit:
     bridge: Level1ABridge | None
 
 
+Pass4State = Literal["not-run", "weighted-or", "rejected", "none"]
+
+
 @dataclass(frozen=True, slots=True)
 class Tier1SearchResult:
-    """Passes 1–3, or an explicit silent result.
+    """Passes 1–4, or an explicit silent result.
 
-    ``lower_tiers`` stays closed. ``pass4`` stays unbuilt. The external
-    cross-reference table is not a source.
+    ``lower_tiers`` stays closed. ``pass4`` is ``not-run`` when an earlier pass
+    already matched, ``weighted-or`` when Bleed kept a Pass 4 unit, ``rejected``
+    when Bleed refused every candidate, and ``none`` when the weighted OR had
+    nothing to score. The external cross-reference table is not a source.
     """
 
     status: str
@@ -1258,7 +1267,7 @@ class Tier1SearchResult:
     corpora: tuple[str, ...]
     hits: tuple[Tier1Hit, ...]
     lower_tiers: str
-    pass4: str
+    pass4: Pass4State
     external_cross_references: str
 
 
@@ -1308,12 +1317,13 @@ def search_tier1(
     limit: int = 20,
     veracity_source: str = "static",
 ) -> Tier1SearchResult:
-    """Run Tier 1 Passes 1–3 and stop.
+    """Run Tier 1 Passes 1–3, then Pass 4 only when those passes are empty.
 
     KJV, LSV, and YLT are the only English corpora. ``LSB`` and ``WEB`` are
     not scored. An original sequence is consecutive lemma or surface tokens in
-    one language. Zero hits returns status ``silent`` and does not open a
-    lower tier or Pass 4.
+    one language. Pass 4 is a weighted Boolean OR inside a literary unit.
+    Bleed drops a unit below the coverage gate. Zero kept hits returns status
+    ``silent`` and does not open a lower tier.
     """
     normalized, sequence, english = _tier1_request(query, original_sequence)
     row_limit = _limit(limit)
@@ -1345,14 +1355,33 @@ def search_tier1(
     lemma_score = cover_score(len(sequence), len(sequence)) if sequence is not None else 0.0
     directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit)
     hits = _enrich_directs(directs, source)
+    if hits:
+        return _tier1_result(normalized, sequence, "speaks", tuple(hits), "not-run")
+    if not english:
+        return _tier1_result(normalized, sequence, "silent", (), "not-run")
+    gated = _pass4_hits(english, row_limit, source)
+    if gated is None:
+        return _tier1_result(normalized, sequence, "silent", (), "none")
+    if not gated:
+        return _tier1_result(normalized, sequence, "silent", (), "rejected")
+    return _tier1_result(normalized, sequence, "speaks", tuple(gated), "weighted-or")
+
+
+def _tier1_result(
+    query: str,
+    sequence: tuple[str, ...] | None,
+    status: str,
+    hits: tuple[Tier1Hit, ...],
+    pass4: Pass4State,
+) -> Tier1SearchResult:
     return Tier1SearchResult(
-        status="silent" if not hits else "speaks",
-        query=normalized,
+        status=status,
+        query=query,
         original_sequence=sequence or (),
         corpora=TIER1_CORPORA,
-        hits=tuple(hits),
+        hits=hits,
         lower_tiers="closed",
-        pass4="unbuilt",
+        pass4=pass4,
         external_cross_references="excluded",
     )
 
@@ -1768,8 +1797,10 @@ def _tier1_hit(
     cited_as_god = speaker_status == "attributed" and not warning and verse.has_safe_divine_speech
     if speaker_status == "unknown" and cited_as_god:
         raise ValueError(f"Missing speaker was treated as God at {verse.verse_id}")
-    if row.pass_id not in (1, 2, 3):
+    if row.pass_id not in (1, 2, 3, 4):
         raise ValueError(f"Unexpected pass at {verse.verse_id}")
+    if row.pass_id == 4 and (row.match != "weighted-or" or row.bridge is not None or not row.unit_ids):
+        raise ValueError(f"Pass 4 hit is not a weighted literary-unit match at {verse.verse_id}")
     if row.pass_id == 3 and (row.bridge is None or row.bridge.record_source != _LEVEL_1A_SOURCE):
         raise ValueError(f"Pass 3 hit is not Level 1A at {verse.verse_id}")
     if row.pass_id != 3 and row.bridge is not None:
@@ -2044,3 +2075,378 @@ def _optional_label(value: object, where: str) -> str | None:
     if value is None:
         return None
     return _label(value, where)
+
+
+PASS4_MIN_MATCHED = 2
+PASS4_SQL_NUM = 1
+PASS4_SQL_DEN = 2
+PASS4_BLEED_NUM = 2
+PASS4_BLEED_DEN = 3
+PASS4_MIN_RANK = Decimal("0.100000")
+
+_MEANING_SQL: LiteralString = """
+SELECT DISTINCT u.lexeme
+FROM unnest(to_tsvector('english', %s)) AS u(lexeme, positions, weights)
+WHERE length(u.lexeme) >= 3
+  AND u.lexeme ~ '^[a-z][a-z0-9]*$'
+ORDER BY u.lexeme
+"""
+_PASS4_SQL: LiteralString = """
+WITH terms AS (
+    SELECT lexeme
+    FROM unnest(%s::text[]) AS lexeme
+),
+term_count AS (
+    SELECT count(*)::int AS total
+    FROM terms
+),
+verse_hits AS (
+    SELECT luv.unit_id, t.code AS translation, tm.lexeme
+    FROM terms AS tm
+    JOIN verse_translations AS vt
+      ON EXISTS (
+          SELECT 1
+          FROM unnest(vt.text_tsv) AS w(lexeme, positions, weights)
+          WHERE w.lexeme = tm.lexeme
+      )
+    JOIN translations AS t
+      ON t.id = vt.translation_id
+     AND t.code = ANY(%s::text[])
+     AND t.allow_tier1_logic IS TRUE
+     AND t.is_non_commercial_only IS FALSE
+    JOIN literary_unit_verses AS luv ON luv.verse_id = vt.verse_id
+    GROUP BY luv.unit_id, t.code, tm.lexeme
+),
+covered AS (
+    SELECT vh.unit_id, vh.translation, count(*)::int AS matched
+    FROM verse_hits AS vh
+    CROSS JOIN term_count AS tc
+    GROUP BY vh.unit_id, vh.translation, tc.total
+    HAVING count(*) >= 2
+       AND count(*) * 2 >= tc.total
+       AND tc.total >= 2
+),
+unit_docs AS (
+    SELECT
+        lu.unit_id,
+        lu.book_code AS book,
+        lu.unit_index,
+        lu.start_verse_id,
+        c.translation,
+        c.matched,
+        tc.total,
+        b.order_canonical,
+        to_tsvector(
+            'english',
+            string_agg(vt.text, ' ' ORDER BY vs.verse_order, vs.id)
+        ) AS doc
+    FROM covered AS c
+    CROSS JOIN term_count AS tc
+    JOIN literary_units AS lu ON lu.unit_id = c.unit_id
+    JOIN literary_unit_verses AS luv ON luv.unit_id = lu.unit_id
+    JOIN verses AS vs ON vs.id = luv.verse_id
+    JOIN translations AS t ON t.code = c.translation
+    JOIN verse_translations AS vt
+      ON vt.verse_id = vs.id AND vt.translation_id = t.id
+    JOIN books AS b ON b.code = lu.book_code
+    GROUP BY
+        lu.unit_id,
+        lu.book_code,
+        lu.unit_index,
+        lu.start_verse_id,
+        c.translation,
+        c.matched,
+        tc.total,
+        b.order_canonical
+    HAVING count(vt.text) = count(*)
+),
+scored AS (
+    SELECT
+        ud.unit_id,
+        ud.book,
+        ud.unit_index,
+        ud.start_verse_id,
+        ud.translation,
+        ud.order_canonical,
+        ud.matched,
+        ud.total,
+        round(cover.rank_value::numeric, 6) AS rank_key,
+        round(
+            (round(cover.rank_value::numeric, 6) * ud.matched::numeric) / ud.total::numeric,
+            6
+        ) AS score_key
+    FROM unit_docs AS ud
+    CROSS JOIN LATERAL (
+        SELECT
+            count(*)::int AS matched,
+            ts_rank_cd(
+                ud.doc,
+                (SELECT to_tsquery('simple', string_agg(lexeme, ' | ' ORDER BY lexeme)) FROM terms),
+                32
+            ) AS rank_value
+        FROM unnest(ud.doc) AS u(lexeme, positions, weights)
+        WHERE u.lexeme IN (SELECT lexeme FROM terms)
+    ) AS cover
+    WHERE cover.matched = ud.matched
+      AND cover.matched >= 2
+      AND round(cover.rank_value::numeric, 6) >= 0.100000
+)
+SELECT
+    unit_id,
+    book,
+    unit_index,
+    start_verse_id,
+    translation,
+    order_canonical,
+    matched,
+    total,
+    rank_key,
+    score_key
+FROM scored
+ORDER BY score_key DESC NULLS LAST, order_canonical ASC, unit_index ASC, translation ASC, unit_id ASC
+LIMIT %s
+"""
+_COVERAGE_SQL: LiteralString = """
+WITH terms AS (
+    SELECT lexeme
+    FROM unnest(%s::text[]) AS lexeme
+),
+doc AS (
+    SELECT to_tsvector(
+        'english',
+        string_agg(vt.text, ' ' ORDER BY vs.verse_order, vs.id)
+    ) AS doc
+    FROM literary_unit_verses AS luv
+    JOIN verses AS vs ON vs.id = luv.verse_id
+    JOIN translations AS t
+      ON t.code = %s
+     AND t.allow_tier1_logic IS TRUE
+     AND t.is_non_commercial_only IS FALSE
+    JOIN verse_translations AS vt
+      ON vt.verse_id = vs.id AND vt.translation_id = t.id
+    WHERE luv.unit_id = ANY(%s::text[])
+    HAVING count(vt.text) = count(*)
+)
+SELECT
+    (SELECT count(*)::int FROM terms) AS total,
+    (
+        SELECT count(*)::int
+        FROM terms AS tm
+        WHERE doc.doc @@ to_tsquery('simple', tm.lexeme)
+    ) AS matched,
+    round(
+        ts_rank_cd(
+            doc.doc,
+            (SELECT to_tsquery('simple', string_agg(lexeme, ' | ' ORDER BY lexeme)) FROM terms),
+            32
+        )::numeric,
+        6
+    ) AS rank_key
+FROM doc
+"""
+_PASS4_COLUMNS = frozenset(
+    {
+        "unit_id",
+        "book",
+        "unit_index",
+        "start_verse_id",
+        "translation",
+        "order_canonical",
+        "matched",
+        "total",
+        "rank_key",
+        "score_key",
+    }
+)
+_COVERAGE_COLUMNS = frozenset({"total", "matched", "rank_key"})
+
+
+def pass4_score(rank: Decimal, matched: int, total: int) -> float:
+    """``round_half_up(ts_rank_cd * matched / total, 6)`` as a float."""
+    return float(_pass4_score(rank, matched, total))
+
+
+def pass4_coverage(query: str, unit_ids: tuple[str, ...], translation: str) -> tuple[int, int, Decimal] | None:
+    """Meaningful lexemes written in the literary units, plus ``ts_rank_cd``.
+
+    ``None`` means the query is below two meaningful lexemes, the translation
+    is outside KJV, LSV, and YLT, or the units have no Tier 1 text. The rank
+    uses normalization 32, so it stays in ``(0, 1)``.
+    """
+    if translation not in TIER1_CORPORA or not unit_ids:
+        return None
+    if any(not _unit_label(unit_id) for unit_id in unit_ids):
+        return None
+    lexemes = _meaningful_lexemes(query)
+    if len(lexemes) < PASS4_MIN_MATCHED:
+        return None
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_COVERAGE_SQL, (list(lexemes), translation, list(unit_ids)))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    if len(fetched) != 1:
+        return None
+    return _coverage_row(fetched[0], len(lexemes))
+
+
+def _pass4_hits(query: str, limit: int, source: SourceName) -> list[Tier1Hit] | None:
+    lexemes = _meaningful_lexemes(query)
+    if len(lexemes) < PASS4_MIN_MATCHED:
+        return None
+    rows = _fetch_pass4(lexemes, limit)
+    if not rows:
+        return None
+    spots = _load_spots([row.verse_id for row in rows])
+    enriched = _enrich_directs(_trim(rows, spots, limit), source)
+    return _gate_pass4(enriched, query)
+
+
+def _gate_pass4(hits: list[Tier1Hit], query: str) -> list[Tier1Hit]:
+    from .logic_layers import evaluate_si_response
+
+    approved: list[Tier1Hit] = []
+    for hit in hits:
+        provisional = _tier1_result(query, None, "speaks", (hit,), "weighted-or")
+        verdict = evaluate_si_response(provisional)
+        kept = verdict.payload.tier1.hits
+        if verdict.verdict != "approved" or len(kept) != 1 or kept[0].verse.verse_id != hit.verse.verse_id:
+            continue
+        if verdict.payload.pass4 != "weighted-or" or any(item.layer == "bleed" for item in verdict.violations):
+            continue
+        approved.append(kept[0])
+    return approved
+
+
+def _meaningful_lexemes(query: str) -> tuple[str, ...]:
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_MEANING_SQL, (query,))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    lexemes: list[str] = []
+    for index, item in enumerate(fetched, start=1):
+        mapping = _mapping(item, f"lexeme row {index}")
+        if set(mapping) != {"lexeme"}:
+            raise ValueError(f"Unexpected keys at lexeme row {index}")
+        lexeme = _label(mapping["lexeme"], f"lexeme row {index} lexeme")
+        if not _lexeme_ok(lexeme):
+            continue
+        if lexeme not in lexemes:
+            lexemes.append(lexeme)
+    return tuple(lexemes)
+
+
+def _lexeme_ok(lexeme: str) -> bool:
+    if len(lexeme) < 3 or not lexeme.isascii() or not lexeme.isalnum() or not lexeme[0].isalpha():
+        return False
+    return lexeme == lexeme.lower()
+
+
+def _unit_label(unit_id: str) -> bool:
+    parts = unit_id.split(".")
+    return len(parts) == 2 and parts[0] != "" and len(parts[1]) == 4 and parts[1].isdigit()
+
+
+def _fetch_pass4(lexemes: tuple[str, ...], limit: int) -> list[_Direct]:
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            for code in TIER1_CORPORA:
+                cur.execute(_FLAG_SQL, (code,))
+                _require_translation_flags(cur.fetchall(), code)
+            cur.execute(_PASS4_SQL, (list(lexemes), list(TIER1_CORPORA), limit * len(TIER1_CORPORA)))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    chosen: dict[str, _Direct] = {}
+    for index, item in enumerate(fetched, start=1):
+        direct = _pass4_direct(item, index, len(lexemes))
+        previous = chosen.get(direct.unit_ids[0])
+        if previous is None or _better_corpus(direct.score, direct.translation, previous.score, previous.translation):
+            chosen[direct.unit_ids[0]] = direct
+    return list(chosen.values())
+
+
+def _pass4_direct(item: object, index: int, lexeme_count: int) -> _Direct:
+    where = f"pass 4 row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _PASS4_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    unit_id = _label(mapping["unit_id"], f"{where} unit_id")
+    book = _label(mapping["book"], f"{where} book")
+    unit_index = _whole(mapping["unit_index"], f"{where} unit_index", minimum=1)
+    if unit_id != f"{book}.{unit_index:04d}":
+        raise ValueError(f"Unit id mismatch at {unit_id}")
+    start_verse_id = _label(mapping["start_verse_id"], f"{where} start_verse_id")
+    _require_verse_key(start_verse_id, book, *_chapter_verse(start_verse_id, where))
+    translation = _label(mapping["translation"], f"{where} translation")
+    if translation not in TIER1_CORPORA:
+        raise ValueError(f"Pass 4 hit left the Tier 1 corpora at {unit_id}")
+    matched = _whole(mapping["matched"], f"{where} matched", minimum=PASS4_MIN_MATCHED)
+    total = _whole(mapping["total"], f"{where} total", minimum=PASS4_MIN_MATCHED)
+    if total != lexeme_count or matched > total or matched * PASS4_SQL_DEN < total * PASS4_SQL_NUM:
+        raise ValueError(f"Pass 4 coverage is below the query gate at {unit_id}")
+    rank = _rank_decimal(mapping["rank_key"], f"{where} rank_key")
+    score = _pass4_score(rank, matched, total)
+    stored = mapping["score_key"]
+    if not isinstance(stored, Decimal) or stored != score:
+        raise ValueError(f"Pass 4 score formula mismatch at {unit_id}")
+    return _Direct(
+        pass_id=4,
+        match="weighted-or",
+        score=float(score),
+        translation=translation,
+        verse_id=start_verse_id,
+        members=(start_verse_id,),
+        unit_ids=(unit_id,),
+        bridge=None,
+    )
+
+
+def _pass4_score(rank: Decimal, matched: int, total: int) -> Decimal:
+    if total < 1:
+        raise ValueError("Pass 4 total is zero")
+    value = (rank * Decimal(matched)) / Decimal(total)
+    return value.quantize(_QUANTUM, rounding=ROUND_HALF_UP)
+
+
+def _rank_decimal(value: object, where: str) -> Decimal:
+    if not isinstance(value, Decimal):
+        raise ValueError(f"Expected rank at {where}")
+    rank = value.quantize(_QUANTUM, rounding=ROUND_HALF_UP)
+    if rank != value or rank < PASS4_MIN_RANK or rank > 1:
+        raise ValueError(f"Pass 4 rank is outside the gate at {where}")
+    return rank
+
+
+def _coverage_row(item: object, lexeme_count: int) -> tuple[int, int, Decimal] | None:
+    mapping = _mapping(item, "coverage")
+    if set(mapping) != _COVERAGE_COLUMNS:
+        raise ValueError("Unexpected coverage columns")
+    total = _whole(mapping["total"], "coverage total", minimum=0)
+    matched = _whole(mapping["matched"], "coverage matched", minimum=0)
+    if total != lexeme_count or matched > total:
+        raise ValueError("Pass 4 coverage lexeme count drifted")
+    rank = mapping["rank_key"]
+    if rank is None:
+        return None
+    if not isinstance(rank, Decimal):
+        raise ValueError("Expected rank at coverage")
+    quantized = rank.quantize(_QUANTUM, rounding=ROUND_HALF_UP)
+    if quantized != rank:
+        raise ValueError("Pass 4 coverage rank is not 6 decimal places")
+    return matched, total, quantized

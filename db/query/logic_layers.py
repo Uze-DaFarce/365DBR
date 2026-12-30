@@ -7,9 +7,11 @@ check 6, and it does not assign the speaker.
 
 The result means the word is written. It does not mean God said it.
 
-``evaluate_si_response`` reads a ``search_tier1`` result. It does not search
-again and it does not build Pass 4. The pericope guard only checks that each
-citation still carries its literary unit and the ±3 verse window.
+``evaluate_si_response`` reads a ``search_tier1`` result. It does not run the
+weighted OR query. Pass 4 hits must still clear Bleed: two-thirds term
+coverage inside the literary unit, a rank at or above the gate, and the same
+pericope and ±3 verse window as Passes 1–3. A rejected near neighbor is
+removed. Silence does not open a lower tier.
 """
 
 from __future__ import annotations
@@ -22,7 +24,19 @@ from typing import Literal, LiteralString, cast
 from .bleed import BleedRefusal
 from .bleed import _refuse_pair as _refuse_shared_words
 from .connection import get_connection
-from .search import TIER1_CORPORA, Level1ABridge, Tier1Hit, Tier1SearchResult
+from .search import (
+    PASS4_BLEED_DEN,
+    PASS4_BLEED_NUM,
+    PASS4_MIN_MATCHED,
+    PASS4_MIN_RANK,
+    TIER1_CORPORA,
+    Level1ABridge,
+    Pass4State,
+    Tier1Hit,
+    Tier1SearchResult,
+    pass4_coverage,
+    pass4_score,
+)
 
 ENGLER_CHECKS: tuple[str, ...] = (
     "Check the Source.",
@@ -124,9 +138,10 @@ class LogicViolation:
 class SanitizedPayload:
     """What may be shown after both layers.
 
-    Lower-tier claims are never copied here. ``pass4`` stays unbuilt.
-    ``doctrinal_verse_ids`` is empty unless the verdict is approved and the
-    caller asserted those verses. A blocked payload is not an answer.
+    Lower-tier claims are never copied here. A Pass 4 near neighbor is not
+    copied here either. ``doctrinal_verse_ids`` is empty unless the verdict is
+    approved and the caller asserted those verses. A blocked payload is not
+    an answer.
     """
 
     tier1: Tier1SearchResult
@@ -134,7 +149,7 @@ class SanitizedPayload:
     doctrinal_verse_ids: tuple[str, ...]
     stripped_verse_ids: tuple[str, ...]
     lower_tiers: Literal["closed"]
-    pass4: Literal["unbuilt"]
+    pass4: Pass4State
     external_cross_references: Literal["excluded"]
 
 
@@ -183,11 +198,13 @@ def evaluate_si_response(
     missing speaker (``unknown``) or refuted veracity (``doctrinal_citation``
     false, or an explicitly-refuted attribution) blocks that assertion.
     Without the flag, the layer reports the cascade: speaks, contradicts, or
-    silent. Silence with any lower-tier claim is blocked. Pass 4 stays unbuilt.
+    silent. Silence with any lower-tier claim is blocked. A Pass 4 hit below
+    the bleed coverage gate is a near neighbor and is removed.
     """
     _require_request(tier1, claim, doctrinal_assertion, asserted_verse_ids, lower_tier_claims)
     claims = _claims(lower_tier_claims)
     asserted = _asserted(tier1, doctrinal_assertion, asserted_verse_ids)
+    rejected = _pass4_reject_ids(tier1)
     contexts = _load_context(tuple(hit.verse.verse_id for hit in tier1.hits))
     refuted = {hit.verse.verse_id for hit in tier1.hits if _is_refuted(hit)}
     checks = (
@@ -197,14 +214,14 @@ def evaluate_si_response(
         _check_logic(tier1, asserted, refuted),
         _check_worldview(tier1, claims),
         _check_definitions(claim),
-        _check_foundation(tier1, asserted, refuted, doctrinal_assertion),
+        _check_foundation(tier1, asserted, refuted, doctrinal_assertion, rejected),
     )
-    bleed = _bleed_violations(tier1, claim, claims, contexts)
+    bleed = _bleed_violations(tier1, claim, claims, contexts, rejected)
     violations = _check_violations(checks) + bleed
-    foundation = _foundation(tier1, asserted, refuted)
+    foundation = _foundation(tier1, asserted, refuted, rejected)
     blocked = any(item.status == "fail" for item in checks) or bool(bleed)
     doctrinal_ids = () if blocked else _doctrinal_ids(tier1, asserted, refuted)
-    payload = _payload(tier1, contexts, foundation, doctrinal_ids)
+    payload = _payload(tier1, contexts, foundation, doctrinal_ids, rejected)
     return LogicVerdict(
         verdict="blocked" if blocked else "approved",
         foundation=foundation,
@@ -339,8 +356,14 @@ def _check_logic(
     refuted: set[str],
 ) -> CheckResult:
     bag = _Bag([], [])
-    if tier1.pass4 != "unbuilt":
-        bag.fail("check4.pass4", "Pass 4 stays unbuilt. A weighted Boolean OR is not a Tier 1 match.")
+    if tier1.pass4 not in ("not-run", "weighted-or", "rejected", "none"):
+        bag.fail("check4.pass4", f"pass4 {tier1.pass4} is not a Tier 1 pass-4 state.")
+    if tier1.pass4 == "weighted-or" and (tier1.status != "speaks" or not tier1.hits):
+        bag.fail("check4.pass4", "Pass 4 was labeled weighted-or without a hit.")
+    if tier1.pass4 in ("rejected", "none") and (tier1.status != "silent" or tier1.hits):
+        bag.fail("check4.inconsistent", f"pass4 {tier1.pass4} still carries hits.")
+    if tier1.pass4 == "not-run" and any(hit.pass_id == 4 for hit in tier1.hits):
+        bag.fail("check4.pass4", "Pass 4 returned a hit while an earlier pass matched.")
     if tier1.status not in ("speaks", "silent"):
         bag.fail("check4.inconsistent", f"status {tier1.status} is not speaks or silent.")
     elif tier1.status == "silent" and tier1.hits:
@@ -349,10 +372,24 @@ def _check_logic(
         bag.fail("check4.inconsistent", "status speaks has no hits.")
     asserted_ids = set(asserted)
     for hit in tier1.hits:
-        if hit.pass_id not in (1, 2, 3):
+        if hit.pass_id not in (1, 2, 3, 4):
             bag.fail(
                 "check4.pass_out_of_range",
-                f"{hit.verse.verse_id} pass_id {hit.pass_id} is outside passes 1-3.",
+                f"{hit.verse.verse_id} pass_id {hit.pass_id} is outside passes 1-4.",
+                hit.verse.verse_id,
+            )
+        if hit.pass_id == 4 and (
+            tier1.pass4 != "weighted-or" or hit.match != "weighted-or" or hit.bridge is not None
+        ):
+            bag.fail(
+                "check4.pass4",
+                f"{hit.verse.verse_id} is not a bleed-gated weighted OR hit.",
+                hit.verse.verse_id,
+            )
+        elif hit.pass_id != 4 and tier1.pass4 == "weighted-or":
+            bag.fail(
+                "check4.pass4",
+                f"{hit.verse.verse_id} was labeled Pass 4 and came from an earlier pass.",
                 hit.verse.verse_id,
             )
         bridge_bad = hit.pass_id == 3 and (
@@ -368,7 +405,7 @@ def _check_logic(
             )
         if hit.verse.verse_id in asserted_ids and (hit.verse.verse_id in refuted or not hit.doctrinal_citation):
             bag.fail("check4.refuted_as_support", _refuted_sentence(hit), hit.verse.verse_id)
-    return _finish(4, "check4.passes_1_to_3", "The citation uses Tier 1 passes 1-3. Pass 4 stays unbuilt.", bag)
+    return _finish(4, "check4.tier1_passes", "The citation uses the Tier 1 cascade. Pass 4 is bleed-gated.", bag)
 
 
 def _check_worldview(tier1: Tier1SearchResult, claims: tuple[LowerTierClaim, ...]) -> CheckResult:
@@ -402,10 +439,12 @@ def _check_foundation(
     asserted: tuple[str, ...],
     refuted: set[str],
     doctrinal_assertion: bool,
+    rejected: frozenset[str],
 ) -> CheckResult:
     bag = _Bag([], [])
-    hit_ids = {hit.verse.verse_id for hit in tier1.hits}
-    silent = tier1.status != "speaks" or not tier1.hits
+    visible = [hit for hit in tier1.hits if hit.verse.verse_id not in rejected]
+    hit_ids = {hit.verse.verse_id for hit in visible}
+    silent = tier1.status != "speaks" or not visible
     if silent:
         if doctrinal_assertion or asserted:
             bag.fail(
@@ -417,7 +456,7 @@ def _check_foundation(
         if verse_id not in hit_ids:
             bag.fail("check7.citation_not_in_result", f"{verse_id} was asserted and is not a Tier 1 hit.", verse_id)
     asserted_ids = set(asserted)
-    for hit in tier1.hits:
+    for hit in visible:
         verse_id = hit.verse.verse_id
         if verse_id in asserted_ids and (verse_id in refuted or not hit.doctrinal_citation):
             bag.fail("check7.refuted_doctrinal", _refuted_sentence(hit), verse_id)
@@ -427,8 +466,8 @@ def _check_foundation(
             bag.fail("check7.unknown_speaker_doctrinal", _unknown_sentence(hit), verse_id)
         elif _is_unknown(hit):
             bag.warn("check7.unknown_speaker", _unknown_sentence(hit), verse_id)
-    if tier1.hits and all(hit.verse.verse_id in refuted for hit in tier1.hits):
-        sample = next(hit for hit in tier1.hits if hit.verse.verse_id in refuted)
+    if visible and all(hit.verse.verse_id in refuted for hit in visible):
+        sample = next(hit for hit in visible if hit.verse.verse_id in refuted)
         return _finish(7, "check7.contradicts", _refuted_sentence(sample), bag, also_ok=True)
     return _finish(7, "check7.speaks", "Tier 1 has spoken.", bag, also_ok=True)
 
@@ -438,6 +477,7 @@ def _bleed_violations(
     claim: str | None,
     claims: tuple[LowerTierClaim, ...],
     contexts: dict[str, _Context],
+    rejected: frozenset[str],
 ) -> tuple[LogicViolation, ...]:
     found: list[LogicViolation] = []
     seen: set[tuple[str, str, str | None, str]] = set()
@@ -501,6 +541,15 @@ def _bleed_violations(
     for hit in tier1.hits:
         for code in sorted(_outsider_codes(hit)):
             _add_corpus(add, code, hit.verse.verse_id, hit.verse.verse_id)
+        if hit.verse.verse_id in rejected:
+            add(
+                LogicViolation(
+                    "bleed",
+                    "bleed.pass4_near_neighbor",
+                    f"{hit.verse.verse_id} is a near neighbor. Term coverage is below the bleed gate.",
+                    hit.verse.verse_id,
+                )
+            )
         if _bridge_external(hit):
             bridge = hit.bridge
             label = bridge.record_source if bridge is not None else "missing"
@@ -586,12 +635,16 @@ def _payload(
     contexts: dict[str, _Context],
     foundation: Foundation,
     doctrinal_ids: tuple[str, ...],
+    rejected: frozenset[str],
 ) -> SanitizedPayload:
+    earlier = any(hit.pass_id in (1, 2, 3) for hit in tier1.hits)
     kept: list[Tier1Hit] = []
     stripped: list[str] = []
     for hit in tier1.hits:
         context = contexts.get(hit.verse.verse_id)
         drop = bool(_outsider_codes(hit)) or _bridge_external(hit) or context is None
+        if hit.verse.verse_id in rejected or (earlier and hit.pass_id == 4):
+            drop = True
         if context is not None and _context_violations(hit, context):
             drop = True
         if drop:
@@ -605,19 +658,20 @@ def _payload(
         doctrinal_verse_ids=doctrinal_ids,
         stripped_verse_ids=tuple(stripped),
         lower_tiers="closed",
-        pass4="unbuilt",
+        pass4=_pass4_label(tier1, tuple(kept)),
         external_cross_references="excluded",
     )
 
 
 def _clean_tier1(tier1: Tier1SearchResult, kept: tuple[Tier1Hit, ...]) -> Tier1SearchResult:
     status = "silent" if not kept else "speaks"
+    label = _pass4_label(tier1, kept)
     unchanged = (
         kept == tier1.hits
         and tier1.status == status
         and tier1.corpora == TIER1_CORPORA
         and tier1.lower_tiers == "closed"
-        and tier1.pass4 == "unbuilt"
+        and tier1.pass4 == label
         and tier1.external_cross_references == "excluded"
     )
     if unchanged:
@@ -628,9 +682,48 @@ def _clean_tier1(tier1: Tier1SearchResult, kept: tuple[Tier1Hit, ...]) -> Tier1S
         corpora=TIER1_CORPORA,
         hits=kept,
         lower_tiers="closed",
-        pass4="unbuilt",
+        pass4=label,
         external_cross_references="excluded",
     )
+
+
+def _pass4_label(tier1: Tier1SearchResult, kept: tuple[Tier1Hit, ...]) -> Pass4State:
+    if not kept:
+        if tier1.pass4 == "weighted-or":
+            return "rejected"
+        if tier1.pass4 in ("rejected", "none", "not-run"):
+            return tier1.pass4
+        return "none"
+    if all(hit.pass_id == 4 for hit in kept):
+        return "weighted-or"
+    return "not-run"
+
+
+def _pass4_reject_ids(tier1: Tier1SearchResult) -> frozenset[str]:
+    found = {hit.verse.verse_id for hit in tier1.hits if hit.pass_id == 4 and _pass4_near_neighbor(tier1.query, hit)}
+    return frozenset(found)
+
+
+def _pass4_near_neighbor(query: str, hit: Tier1Hit) -> bool:
+    """True when a Pass 4 row is shared vocabulary rather than the claim.
+
+    The query gate already discarded a single term and anything under half
+    the meaningful lexemes. Bleed requires two thirds, a rank at or above
+    ``PASS4_MIN_RANK``, and a score that matches that measurement.
+    """
+    if hit.match != "weighted-or" or hit.bridge is not None or not hit.unit_ids:
+        return True
+    if hit.translation not in _TIER1 or hit.verse.translation not in _TIER1:
+        return True
+    covered = pass4_coverage(query, hit.unit_ids, hit.translation)
+    if covered is None:
+        return True
+    matched, total, rank = covered
+    if matched < PASS4_MIN_MATCHED or total < PASS4_MIN_MATCHED or rank < PASS4_MIN_RANK:
+        return True
+    if matched * PASS4_BLEED_DEN < total * PASS4_BLEED_NUM:
+        return True
+    return hit.score != pass4_score(rank, matched, total)
 
 
 def _load_context(verse_ids: tuple[str, ...]) -> dict[str, _Context]:
@@ -744,12 +837,14 @@ def _foundation(
     tier1: Tier1SearchResult,
     asserted: tuple[str, ...],
     refuted: set[str],
+    rejected: frozenset[str],
 ) -> Foundation:
-    if tier1.status != "speaks" or not tier1.hits:
+    visible = [hit for hit in tier1.hits if hit.verse.verse_id not in rejected]
+    if tier1.status != "speaks" or not visible:
         return "silent"
     if asserted and any(verse_id in refuted for verse_id in asserted):
         return "contradicts"
-    if not asserted and all(hit.verse.verse_id in refuted for hit in tier1.hits):
+    if not asserted and all(hit.verse.verse_id in refuted for hit in visible):
         return "contradicts"
     return "speaks"
 

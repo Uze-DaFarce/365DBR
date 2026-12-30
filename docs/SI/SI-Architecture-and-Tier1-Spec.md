@@ -1,6 +1,6 @@
 # Scriptural Intelligence (S.I.) — Architecture & Tier 1 Specification
 **Codename:** "Deep Thought"
-**Last Updated:** 2026-12-28
+**Last Updated:** 2026-12-29
 **Priority:** Truth/Accuracy > Safety/Security > Performance ($0 Budget Constraint)
 
 ## Locked contract (2026-11-16)
@@ -38,7 +38,7 @@ Before a hit is allowed to count, the words have to be about the same claim, not
 
 Silence stops the answer. A lower tier does not fill a silent Tier 1. Man's opinion is labeled, and it is not an answer.
 
-The written-word place list (`search_word`, `ws/word/`) is a list. It is not the bleed layer. Pass 4 of the retrieval cascade, the weighted Boolean OR, must not be built as a "close enough" match. Until bleed can reject a near neighbor, leave Pass 4 unbuilt.
+The written-word place list (`search_word`, `ws/word/`) is a list. It is not the bleed layer. Pass 4 of the retrieval cascade, the weighted Boolean OR, must not be built as a "close enough" match. It is built only as the bleed-gated fallback in the 2026-12-29 terminology lock.
 
 ### Speaker rule (2026-11-25)
 
@@ -62,6 +62,13 @@ Reason. The old sentence stays on the page because it is true, and because a lat
 - **Old:** Level 1B (LXX/root equivalents) and TSK-1834 listed under Section 4 Tier 1 Pass 3.
 - **New:** Moved to **Tier 3 (Verified Wisdom / study aids)**, physically isolated outside Tier 1 (`tier2_external_cross_references` holds TSK-1834; legacy table name preserved per naming discipline).
 - **Reason:** LXX is an external translation and Strong's/TSK mappings are human study aids; Tier 1 remains strictly WLC/TR Sola Scriptura (Level 1A explicit quotes only).
+
+### Terminology lock (2026-12-29)
+
+- The 4 Tiers (Section 1), the Two Logic Layers (Patricia Engler's 7 Checks + Bleed), and the Speaker Rule remain locked as written.
+- **Old:** Pass 4, the weighted Boolean OR, left unbuilt until Bleed could reject a near neighbor.
+- **New:** Pass 4 is built inside `search_tier1`. It runs only when Passes 1–3 return no hits. Meaningful English lexemes (stopwords and tokens shorter than three characters removed) are matched with OR over KJV, LSV, and YLT inside one literary unit. The score is `ts_rank_cd` (normalization 32) times the distinct matched-term ratio. The query discards a unit with fewer than two matched lexemes, under half of the meaningful lexemes, or a rank below `0.100000`. Bleed then requires at least two thirds of those lexemes in that same unit, a rank at or above that floor, and a score that matches the measurement. The hit still carries the literary unit, at least three verses of context, the speaker row (`unknown` when the row is missing), and statement veracity. A candidate Bleed rejects is not returned. If Bleed rejects every candidate, the status is `silent`.
+- **Reason:** The unbuilt condition was that Bleed could not yet reject a near neighbor. That gate now exists, so the cascade can finish without turning shared vocabulary into a grey match. `search_verses` still has no OR mode. LSB, WEB, and `tier2_external_cross_references` stay outside the pass.
 
 ### What a later session must not do
 
@@ -114,7 +121,7 @@ Every prompt is evaluated through a deterministic PostgreSQL cascade before any 
    * *Pass 1:* Exact phrase + Original Lemma sequence match (`phraseto_tsquery` + `original_tokens`).
    * *Pass 2:* Pericope-bounded `AND` (co-occurrence within the same literary unit, not just single BCV).
    * *Pass 3:* Cross-Testament Bridge. Level 1A explicit OT/NT quotes only (`cross_references.source = 'vault-level-1a'`, `ref_type = 'explicit_quote'`). Level 1B (LXX/root equivalents) and TSK-1834 are Tier 3 study aids, outside this pass. TSK-1834 stays in `tier2_external_cross_references` (legacy table name preserved). A Tier 1 query does not join that table.
-   * *Pass 4:* Weighted Boolean `OR` fallback. Leave this pass unbuilt until bleed can reject a near neighbor. It must not be implemented as a grey match. See the locked contract.
+   * *Pass 4:* Weighted Boolean `OR` fallback. Built 2026-12-29 and bleed-gated. Runs only when Passes 1–3 return no hits. See the 2026-12-29 terminology lock. It is not a grey match. The Tier 1 retrieval cascade is complete.
 2. **Hermeneutical & Context Validators (`annotations` metadata):**
    * **Speaker Authority Tier:** `1.0` (God, Jesus, Holy Spirit, inspired Prophet/Apostle doctrine) vs. `0.5` (descriptive human speech) vs. `0.0 / WARNING` (Satan, demons, Job's friends, scoffers — *never cited as doctrinal truth*).
    * **Genre & Speech Mode:** Distinguishes Prescriptive Command/Doctrine from Descriptive Narrative (recording human sin without approving it), Poetry/Metaphor/Anthropomorphism, and Apocalyptic Symbolism.

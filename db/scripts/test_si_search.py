@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Deterministic English verse search over the vault.
 
-PHRASE and AND hits keep canonical tie-break order. OR (Pass 4) is rejected
-until the Bleed logic layer can reject a near neighbor. Static and Postgres
-veracity sources must agree. Search does not bypass verified retrieval.
+PHRASE and AND hits keep canonical tie-break order. ``search_verses`` rejects
+mode OR. Pass 4 is the bleed-gated weighted OR inside ``search_tier1``, and
+only after Passes 1–3 miss. Static and Postgres veracity sources must agree.
+Search does not bypass verified retrieval.
 
 The 2026-12-28 cascade section checks Passes 1–3 on vectors other than
-GEN.1.1 and MAT.1.1. Silence stays silent. LSB and WEB are not scored.
+GEN.1.1 and MAT.1.1. The 2026-12-29 section checks Pass 4 on ISA.0184.
+Silence stays silent. LSB and WEB are not scored.
 
 Usage, from the monorepo root:
   python3 db/scripts/test_si_search.py
@@ -18,6 +20,7 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from typing import Any
 
 
 def main() -> int:
@@ -116,8 +119,8 @@ def main() -> int:
     except ValueError as exc:
         or_error = str(exc)
     check(
-        "OR mode is rejected until Bleed can reject near neighbors",
-        "OR (Pass 4) is disabled until the Bleed logic layer is built" in or_error,
+        "search_verses keeps weighted OR inside search_tier1",
+        "weighted OR is search_tier1 Pass 4" in or_error,
         or_error or "no ValueError",
     )
 
@@ -440,7 +443,7 @@ def main() -> int:
         "AND GEN.3.4 before ISA.22.14 | "
         "heaven tie GEN.1.1 before ISA.45.18 | "
         "AND unicorn NUM.23.22 before DEU.33.17 | "
-        "OR rejected | "
+        "OR stays in search_tier1 | "
         "LSB opt-in | "
         "GEN.18.13 outer_frame=True Sarah w9 safe=False | "
         "pericope GEN.2.4-3.15 and EXO.3.1-4.17 | "
@@ -449,7 +452,9 @@ def main() -> int:
         "ISA.0184 pericope | "
         "GEN.3.4 refuted | "
         "silent | "
-        "LSB/WEB excluded"
+        "LSB/WEB excluded | "
+        "pass4 ISA.0184 | "
+        "pass4 bleed silent"
     )
     return 0
 
@@ -478,7 +483,8 @@ def _cascade_checks(check: object, raises: object) -> None:
     if rom is not None and exo is not None and exo.bridge is not None:
         phrase_ok = (
             phrase.status == "speaks"
-            and phrase.pass4 == "unbuilt"
+            and phrase.pass4 == "not-run"
+            and all(hit.pass_id != 4 for hit in phrase.hits)
             and phrase.lower_tiers == "closed"
             and phrase.external_cross_references == "excluded"
             and phrase.corpora == TIER1_CORPORA
@@ -565,7 +571,8 @@ def _cascade_checks(check: object, raises: object) -> None:
         and john[0].bridge.source_start == "JHN.12.38"
         and john[0].bridge.target_start == "ISA.53.1"
         and john[0].bridge.record_source == "vault-level-1a"
-        and all(hit.pass_id in (2, 3) for hit in peri.hits),
+        and all(hit.pass_id in (2, 3) for hit in peri.hits)
+        and peri.pass4 == "not-run",
         str([(hit.pass_id, hit.unit_ids, hit.verse.verse_id) for hit in peri.hits]),
     )
 
@@ -594,18 +601,44 @@ def _cascade_checks(check: object, raises: object) -> None:
 
     silent = search_tier1("xyzzyplugh")
     check(
-        "zero hits are silent and do not open Pass 4 or a lower tier",
+        "xyzzyplugh stays silent and does not open a lower tier",
         silent.status == "silent"
         and silent.hits == ()
         and silent.lower_tiers == "closed"
-        and silent.pass4 == "unbuilt"
+        and silent.pass4 == "none"
         and silent.external_cross_references == "excluded"
         and silent.corpora == TIER1_CORPORA,
+    )
+    weighted = search_tier1("comeliness shearers xylophone")
+    weak = search_tier1("comeliness shearers xylophone foobar")
+    lone = search_tier1("lord xylophone foobar")
+    _pass4_hit(check, weighted)
+    check(
+        "Pass 4 weighted OR static/postgres parity",
+        weighted == search_tier1("comeliness shearers xylophone", veracity_source="postgres"),
+    )
+    check(
+        "Pass 4 near neighbor is silent and does not leak ISA.0184",
+        weak.status == "silent"
+        and weak.hits == ()
+        and weak.pass4 == "rejected"
+        and weak.lower_tiers == "closed"
+        and weak.external_cross_references == "excluded"
+        and weak.corpora == TIER1_CORPORA
+        and all(hit.verse.verse_id != "ISA.52.13" for hit in weak.hits),
+    )
+    check(
+        "one common word plus unrelated terms is discarded before Pass 4 returns",
+        lone.status == "silent"
+        and lone.hits == ()
+        and lone.pass4 == "none"
+        and lone.lower_tiers == "closed"
+        and "ISA.52.13" not in [hit.verse.verse_id for hit in lone.hits],
     )
     # Yahweh is LSB-only (thousands of LSB rows). acacia is a WEB lexeme with no KJV/LSV/YLT row.
     licensed = search_tier1("Yahweh")
     web_only = search_tier1("acacia")
-    displayed = (phrase, lemma, peri, refuted, silent, licensed, web_only)
+    displayed = (phrase, lemma, peri, refuted, silent, licensed, web_only, weighted, weak, lone)
     codes = [item.translation for result in displayed for hit in result.hits for item in hit.passage]
     codes.extend(hit.translation for result in displayed for hit in result.hits)
     check(
@@ -625,6 +658,49 @@ def _cascade_checks(check: object, raises: object) -> None:
     raises("cascade blank query is rejected", lambda: search_tier1("   "))
     raises("cascade limit 0 is rejected", lambda: search_tier1("Yahweh", limit=0))
     raises("cascade one-token sequence is rejected", lambda: search_tier1("Yahweh", original_sequence=("γραφή",)))
+
+
+def _pass4_hit(check: Any, weighted: Any) -> None:
+    """2026-12-29 vector. The missing term keeps this out of Passes 1–3."""
+    from decimal import Decimal
+
+    from query.search import TIER1_CORPORA, pass4_score
+
+    hits = weighted.hits
+    hit = hits[0] if len(hits) == 1 else None
+    ok = False
+    detail = str(weighted.pass4)
+    if hit is not None:
+        ids = [item.verse_id for item in hit.passage]
+        detail = str((hit.pass_id, hit.match, hit.verse.verse_id, hit.score, ids[:1], ids[-1:], hit.speaker_status))
+        if "ISA.52.13" in ids and "ISA.53.2" in ids and "ISA.53.7" in ids:
+            ok = (
+                weighted.status == "speaks"
+                and weighted.pass4 == "weighted-or"
+                and weighted.lower_tiers == "closed"
+                and weighted.external_cross_references == "excluded"
+                and weighted.corpora == TIER1_CORPORA
+                and hit.pass_id == 4
+                and hit.match == "weighted-or"
+                and hit.translation == "KJV"
+                and hit.verse.verse_id == "ISA.52.13"
+                and hit.unit_ids == ("ISA.0184",)
+                and hit.bridge is None
+                and hit.speaker_status == "unknown"
+                and hit.speakers == ()
+                and hit.cited_as_god is False
+                and hit.veracity_warning is False
+                and hit.doctrinal_citation is True
+                and hit.score == pass4_score(Decimal("0.166667"), 2, 3)
+                and hit.score == 0.111111
+                and ids[0] == "ISA.52.10"
+                and ids[-1] == "ISA.53.12"
+                and ids.index("ISA.52.13") >= 3
+                and ids.index("ISA.53.2") < ids.index("ISA.53.7")
+                and all(item.translation == "KJV" for item in hit.passage)
+                and all(item.book == "ISA" for item in hit.passage)
+            )
+    check("Pass 4 comeliness shearers xylophone keeps ISA.0184", ok, detail)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Engler's 7 checks and Bleed over search_tier1.
 
-The 2026-12-29 vectors are ROM.9.17, EXO.9.16, and GEN.3.4. GEN.1.1 and
-MAT.1.1 are not used. Pass 4 stays unbuilt. Bleed is not check 6.
+The 2026-12-29 vectors are ROM.9.17, EXO.9.16, GEN.3.4, and ISA.0184.
+GEN.1.1 and MAT.1.1 are not used. Pass 4 is bleed-gated. Bleed is not check 6.
 
 Usage, from the monorepo root:
   python3 db/scripts/test_si_logic_layers.py
@@ -60,8 +60,11 @@ def main() -> int:
     )
     source = Path(__file__).resolve().parents[1].joinpath("query", "logic_layers.py").read_text(encoding="utf-8")
     check(
-        "logic layer does not build Pass 4",
-        "Pass 4 stays unbuilt" in source and "phraseto_tsquery" not in source and "plainto_tsquery" not in source,
+        "logic layer gates Pass 4 and does not build the weighted query",
+        "bleed.pass4_near_neighbor" in source
+        and "Pass 4 stays unbuilt" not in source
+        and "phraseto_tsquery" not in source
+        and "plainto_tsquery" not in source,
     )
     check(
         "freedom pair stays in the bleed module",
@@ -78,12 +81,16 @@ def main() -> int:
     _bare_prooftext(check, phrase)
     _unknown_assertion(check, phrase)
     _layer_split(check, phrase, silent, raises)
+    _pass4_gate(check)
 
     print("=" * 40)
     if failures:
         print(f"=== FAIL ({failures}) ===")
         return 1
-    print("=== PASS === ROM.9.17->EXO.9.16 approved | GEN.3.4 doctrinal blocked | silence | LSB/WEB/tsk | bare prooftext")
+    print(
+        "=== PASS === ROM.9.17->EXO.9.16 approved | GEN.3.4 doctrinal blocked | "
+        "silence | LSB/WEB/tsk | bare prooftext | pass4 ISA.0184 | pass4 bleed silent"
+    )
     return 0
 
 
@@ -104,7 +111,7 @@ def _valid_bridge(check: Any, phrase: Any) -> None:
             and verdict.violations == ()
             and verdict.payload.doctrinal_verse_ids == ()
             and verdict.payload.stripped_verse_ids == ()
-            and verdict.payload.pass4 == "unbuilt"
+            and verdict.payload.pass4 == "not-run"
             and verdict.payload.external_cross_references == "excluded"
             and verdict.payload.lower_tiers == "closed"
             and verdict.payload.tier1 == phrase
@@ -355,10 +362,11 @@ def _layer_split(check: Any, phrase: Any, silent: Any, raises: Any) -> None:
 
     passed = evaluate_si_response(replace(phrase, pass4="weighted-or"))
     check(
-        "Pass 4 stays blocked",
+        "a Pass 1 result relabeled as Pass 4 is blocked",
         passed.verdict == "blocked"
         and any(item.code == "check4.pass4" for item in passed.violations)
-        and passed.payload.pass4 == "unbuilt",
+        and passed.payload.pass4 == "not-run"
+        and all(hit.pass_id != 4 for hit in passed.payload.tier1.hits),
         str(codes_of(passed)),
     )
     asserted = evaluate_si_response(silent, doctrinal_assertion=True)
@@ -370,6 +378,58 @@ def _layer_split(check: Any, phrase: Any, silent: Any, raises: Any) -> None:
         str(codes_of(asserted)),
     )
     raises("doctrinal_assertion must be boolean", lambda: evaluate_si_response(phrase, doctrinal_assertion=cast(AnyType, 1)))
+
+
+def _pass4_gate(check: Any) -> None:
+    from dataclasses import replace
+
+    from query.logic_layers import evaluate_si_response
+    from query.search import TIER1_CORPORA, search_tier1
+
+    weighted = search_tier1("comeliness shearers xylophone")
+    verdict = evaluate_si_response(weighted)
+    isa = _hit(weighted, "ISA.52.13")
+    approved = False
+    if isa is not None:
+        approved = (
+            weighted.pass4 == "weighted-or"
+            and weighted.status == "speaks"
+            and isa.pass_id == 4
+            and isa.match == "weighted-or"
+            and isa.unit_ids == ("ISA.0184",)
+            and isa.translation == "KJV"
+            and isa.bridge is None
+            and isa.speaker_status == "unknown"
+            and isa.cited_as_god is False
+            and verdict.verdict == "approved"
+            and verdict.foundation == "speaks"
+            and verdict.violations == ()
+            and verdict.payload.pass4 == "weighted-or"
+            and verdict.payload.tier1 == weighted
+            and verdict.payload.external_cross_references == "excluded"
+            and verdict.payload.lower_tiers == "closed"
+            and all(item.translation in TIER1_CORPORA for item in isa.passage)
+            and isa.passage[0].verse_id == "ISA.52.10"
+            and isa.passage[-1].verse_id == "ISA.53.12"
+        )
+    check(
+        "Pass 4 ISA.0184 clears Bleed and the 7 checks",
+        approved,
+        str(codes_of(verdict)),
+    )
+    weakened = evaluate_si_response(replace(weighted, query="comeliness shearers xylophone foobar"))
+    check(
+        "Bleed strips a Pass 4 near neighbor back to silence",
+        weakened.verdict == "blocked"
+        and weakened.foundation == "silent"
+        and weakened.payload.tier1.hits == ()
+        and weakened.payload.tier1.status == "silent"
+        and weakened.payload.pass4 == "rejected"
+        and any(item.code == "bleed.pass4_near_neighbor" and item.verse_id == "ISA.52.13" for item in weakened.violations)
+        and all(item.code != "check6.definition_collapsed" for item in weakened.violations)
+        and "ISA.52.13" not in [hit.verse.verse_id for hit in weakened.payload.tier1.hits],
+        str(codes_of(weakened)),
+    )
 
 
 def _hit(result: Any, verse_id: str) -> Any:

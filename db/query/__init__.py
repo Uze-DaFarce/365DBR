@@ -19,8 +19,8 @@ Public API:
   retrieve_verified_verse(verse_id) / retrieve_verified_passage(...) -> text plus veracity
   search_verses(query, mode=PHRASE|AND, translation=KJV) -> ranked verified hits
   search_pericopes(query, translation=KJV) -> pericope-bounded AND hits
-  search_tier1(query) -> Tier 1 cascade, passes 1-3; silence closes lower tiers
-  evaluate_si_response(tier1) -> Engler's 7 checks and Bleed; Pass 4 stays unbuilt
+  search_tier1(query) -> Tier 1 cascade, passes 1-4; Pass 4 runs only after a miss
+  evaluate_si_response(tier1) -> Engler's 7 checks and Bleed; Pass 4 is bleed-gated
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
