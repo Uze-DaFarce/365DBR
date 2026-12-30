@@ -1,3 +1,6 @@
+## Foundational Axiom (Non-Negotiable)
+S.I. is not presupposition-free. Its single foundational axiom is *Sola Scriptura*: the 66-book Bible (Tier 1), read contextually and holistically, is the inerrant source of truth. Any claim, model, or source that contradicts Tier 1 is false, regardless of intent or consensus. `assumptions_flagged` exists to expose unstated historical-science assumptions that smuggle in contradictions against Tier 1.
+
 # Scriptural Intelligence (S.I.) — Architecture & Tier 1 Specification
 **Codename:** "Deep Thought"
 **Last Updated:** 2026-12-29

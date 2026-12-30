@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Tier 2 Observable Reality. Date seed 20261229.
+"""Tier 2 Observable Reality. Date seeds 20261229 and 20261230.
 
 Verse corroboration, phrase search, digest integrity, and the Bleed guard.
 Tier 2 may sit beside a Tier 1 result that has spoken only when it is labeled
 Tier 2. Promoted as Tier 1, or attached while Tier 1 is silent, it is blocked.
+The 20261230 seed draws observational_science vectors from the ARJ batch
+and, in a separate draw, Batch 2 archaeology, manuscript, and field rows.
+Category and assumption counts are floors. Known slug sets are subsets.
 
 Usage, from the monorepo root:
   python3 db/scripts/test_si_tier2.py
@@ -11,6 +14,7 @@ Usage, from the monorepo root:
 
 from __future__ import annotations
 
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -70,9 +74,10 @@ def main() -> int:
         after = _snapshot(conn, get_tier2_for_verses)
     finally:
         conn.close()
+    original = {row[1] for row in before}
     check(
-        "reload keeps ids and content_sha256",
-        before == after and len(before) == 5,
+        "reload keeps the original five ids and content_sha256",
+        before == after and _ORIGINAL_FIVE <= original,
         str([(row[1], row[0], row[2][:12]) for row in after]),
     )
 
@@ -82,6 +87,15 @@ def main() -> int:
     check("ISA.52.13 Tier 1 pass is the 20261229 weighted-or hit", _isa_speaks(speaking))
     if isa is not None:
         _bleed(check, speaking, silent, isa, evaluate_si_response, LowerTierClaim)
+    _expanded_batch(
+        check,
+        get_connection,
+        search_tier2,
+        get_tier2_for_verses,
+        search_tier1,
+        evaluate_si_response,
+        LowerTierClaim,
+    )
 
     print("=" * 40)
     if failures:
@@ -90,7 +104,7 @@ def main() -> int:
     print(
         "=== PASS === ISA.52.13 Great Isaiah Scroll | LUK.3.1 Pilate Stone | "
         "2KI.18.1 Hezekiah bulla | House of David tier 2 | sha256 | "
-        "silent Tier 2 blocked"
+        "silent Tier 2 blocked | 20261230 observational batch | 20261230 batch 2"
     )
     return 0
 
@@ -167,17 +181,11 @@ def _integrity(check: Any, rows: tuple[tuple[int, str, str, Any], ...], digest: 
             ok = False
             detail = slug
             break
-    slugs = tuple(row[1] for row in rows)
+    slugs = {row[1] for row in rows}
     check(
-        "content_sha256 matches the five stored rows and changes with the title",
-        ok and slugs == (
-            "cyrus-cylinder",
-            "great-isaiah-scroll-1qisaa",
-            "hezekiah-royal-bulla",
-            "pilate-stone",
-            "tel-dan-stele",
-        ),
-        detail or str(slugs),
+        "content_sha256 matches the stored rows and changes with the title",
+        ok and _ORIGINAL_FIVE <= slugs,
+        detail or str(tuple(row[1] for row in rows)),
     )
 
 
@@ -189,12 +197,12 @@ def _assumptions(
     search_tier2: Any,
     digest: Any,
 ) -> None:
-    """The five clean rows stay unflagged. A flagged row round-trips, then rolls back."""
-    clean = tuple(row[3].assumptions_flagged for row in rows)
+    """The original five rows stay unflagged. A flagged row round-trips, then rolls back."""
+    clean = {row[1]: row[3].assumptions_flagged for row in rows}
     check(
-        "five verified rows return assumptions_flagged == []",
-        len(rows) == 5 and clean == ((), (), (), (), ()),
-        str(clean),
+        "the original five rows return assumptions_flagged == []",
+        all(clean.get(slug) == () for slug in _ORIGINAL_FIVE),
+        str(tuple(clean.get(slug) for slug in _ORIGINAL_FIVE)),
     )
     flags = ("known_initial_conditions", "closed_system", "constant_decay_rate")
     slug = "assumptions-flag-round-trip"
@@ -366,12 +374,335 @@ def _bleed(check: Any, speaking: Any, silent: Any, isa: tuple[int, str, str, Any
     )
 
 
+# Phrase, slug, and one assumption flag. random.Random(20261230).sample draws five.
+_OBSERVATIONAL_VECTORS: tuple[tuple[str, str, str], ...] = (
+    ("Carbon Canyon fold", "carbon-canyon-fold", "uniformitarianism"),
+    ("Matkatamiba fold", "matkatamiba-fold", "uniformitarianism"),
+    ("Whitmore Helipad", "whitmore-helipad-fold", "uniformitarianism"),
+    ("dolomite ooids", "coconino-sandstone-petrology", "uniformitarianism"),
+    ("fossil ammonite", "redding-ammonite-wood-radiocarbon", "constant_decay_rate"),
+    ("Canyon Diablo", "upb-common-pb", "known_initial_conditions"),
+    ("Tuolumne", "po-radiohalos-tuolumne", "constant_decay_rate"),
+    ("Vishnu Schist", "po-radiohalos-grand-canyon-schist", "constant_decay_rate"),
+    ("Thunderhead Sandstone", "po-radiohalos-thunderhead", "constant_decay_rate"),
+    ("Nebraska Sandhills", "beach-dune-quartz-feldspar-rounding", "uniformitarianism"),
+)
+_SEEDED_SLUGS = (
+    "coconino-sandstone-petrology",
+    "po-radiohalos-thunderhead",
+    "beach-dune-quartz-feldspar-rounding",
+    "upb-common-pb",
+    "matkatamiba-fold",
+)
+# Phrase, slug, and category. random.Random(20261230).sample draws all five.
+_BATCH2_VECTORS: tuple[tuple[str, str, str], ...] = (
+    ("Ketef Hinnom", "ketef-hinnom-silver-scrolls", "archaeology"),
+    ("Siloam Inscription", "siloam-inscription", "archaeology"),
+    ("P52", "rylands-papyrus-p52", "manuscript"),
+    ("Mount St. Helens", "mount-st-helens-rapid-strata", "observational_science"),
+    ("MOR 1125", "tyrannosaurus-mor-1125-soft-tissue", "observational_science"),
+)
+_BATCH2_SEEDED = (
+    "siloam-inscription",
+    "tyrannosaurus-mor-1125-soft-tissue",
+    "rylands-papyrus-p52",
+    "ketef-hinnom-silver-scrolls",
+    "mount-st-helens-rapid-strata",
+)
+_CATEGORY_FLOORS = {
+    "archaeology": 21,
+    "historical_record": 2,
+    "manuscript": 7,
+    "observational_science": 30,
+}
+_FLAG_FLOORS = {
+    "alignment_parameters": 4,
+    "closed_system": 11,
+    "constant_decay_rate": 10,
+    "constant_mutation_rate": 4,
+    "known_initial_conditions": 22,
+    "mass_fractionation": 1,
+    "uniformitarianism": 10,
+}
+_FLAG_SQL: LiteralString = """
+SELECT slug
+FROM tier2_observable_reality
+WHERE verification_status = 'verified'
+  AND %s = ANY (assumptions_flagged)
+ORDER BY slug
+"""
+_COUNT_SQL: LiteralString = """
+SELECT category, count(*)::int AS n
+FROM tier2_observable_reality
+GROUP BY category
+ORDER BY category
+"""
+_FLAG_COUNT_SQL: LiteralString = """
+SELECT flag, count(*)::int AS n
+FROM (
+    SELECT unnest(assumptions_flagged) AS flag
+    FROM tier2_observable_reality
+) AS flagged
+GROUP BY flag
+ORDER BY flag
+"""
+
+
+def _seeded_observational_vectors() -> tuple[tuple[str, str, str], ...]:
+    """Five observational queries in the 20261230 sample order."""
+    rng = random.Random(20261230)
+    return tuple(rng.sample(_OBSERVATIONAL_VECTORS, 5))
+
+
+def _seeded_batch2_vectors() -> tuple[tuple[str, str, str], ...]:
+    """All five Batch 2 queries, in the 20261230 sample order."""
+    rng = random.Random(20261230)
+    return tuple(rng.sample(_BATCH2_VECTORS, 5))
+
+
+def _expanded_batch(
+    check: Any,
+    connect: Any,
+    search_tier2: Any,
+    get_tier2_for_verses: Any,
+    search_tier1: Any,
+    evaluate: Any,
+    claim_type: Any,
+) -> None:
+    """Real observational hits, assumption filters, and Bleed on the ARJ batch."""
+    picked = _seeded_observational_vectors()
+    check(
+        "20261230 seed draws five observational vectors",
+        tuple(item[1] for item in picked) == _SEEDED_SLUGS,
+        str(tuple(item[1] for item in picked)),
+    )
+    conn = connect()
+    try:
+        for phrase, slug, flag in picked:
+            rows = search_tier2(conn, phrase, limit=10)
+            flagged = tuple(row for row in rows if flag in row.assumptions_flagged)
+            check(
+                f'search "{phrase}" hits {slug} as observational science',
+                len(rows) == 1
+                and rows[0].slug == slug
+                and rows[0].tier == 2
+                and rows[0].category == "observational_science"
+                and rows[0].verification_status == "verified"
+                and flag in rows[0].assumptions_flagged
+                and flagged == rows,
+                _brief(rows),
+            )
+        _flag_filter(check, conn, search_tier2)
+        _batch_counts(check, conn)
+        folds = get_tier2_for_verses(conn, ("GEN.7.19",))
+        fold_slugs = {row.slug for row in folds}
+        check(
+            "GEN.7.19 returns the Grand Canyon folds with uniformitarianism flagged",
+            {"carbon-canyon-fold", "matkatamiba-fold", "monument-fold", "whitmore-helipad-fold"} <= fold_slugs
+            and all(
+                "uniformitarianism" in row.assumptions_flagged
+                for row in folds
+                if row.slug in {"carbon-canyon-fold", "matkatamiba-fold", "monument-fold", "whitmore-helipad-fold"}
+            ),
+            _brief(folds),
+        )
+        carbon = next((row for row in folds if row.slug == "carbon-canyon-fold"), None)
+        if carbon is not None:
+            _observational_bleed(check, search_tier1, evaluate, claim_type, carbon)
+        _batch2_hits(check, conn, search_tier2)
+    finally:
+        conn.close()
+
+
+def _batch2_hits(check: Any, conn: Any, search_tier2: Any) -> None:
+    """Batch 2 museum, manuscript, and field rows. Extra later hits may remain."""
+    picked = _seeded_batch2_vectors()
+    check(
+        "20261230 seed draws the five Batch 2 vectors",
+        tuple(item[1] for item in picked) == _BATCH2_SEEDED,
+        str(tuple(item[1] for item in picked)),
+    )
+    required_flags = {
+        "mount-st-helens-rapid-strata": frozenset({"uniformitarianism"}),
+        "tyrannosaurus-mor-1125-soft-tissue": frozenset({"uniformitarianism", "known_initial_conditions"}),
+    }
+    for phrase, slug, category in picked:
+        rows = search_tier2(conn, phrase, limit=20)
+        hit = next((row for row in rows if row.slug == slug), None)
+        flags_ok = hit is not None and required_flags.get(slug, frozenset()) <= set(hit.assumptions_flagged)
+        if slug not in required_flags and hit is not None:
+            flags_ok = hit.assumptions_flagged == ()
+        check(
+            f'Batch 2 search "{phrase}" hits {slug}',
+            hit is not None
+            and hit.tier == 2
+            and hit.category == category
+            and hit.verification_status == "verified"
+            and flags_ok,
+            _brief(rows),
+        )
+    siloam = {row.slug for row in search_tier2(conn, "Siloam", limit=20)}
+    check(
+        "Siloam hits the inscription and the pool",
+        {"siloam-inscription", "pool-of-siloam"} <= siloam,
+        str(sorted(siloam)),
+    )
+    helens = search_tier2(conn, "Mount St. Helens", limit=20)
+    by_slug = {row.slug: row for row in helens}
+    rapid = by_slug.get("mount-st-helens-rapid-strata")
+    dacite = by_slug.get("mount-st-helens-dacite-k-ar")
+    check(
+        "Mount St. Helens hits the rapid strata and the dacite ages",
+        rapid is not None
+        and dacite is not None
+        and "uniformitarianism" in rapid.assumptions_flagged
+        and {"known_initial_conditions", "closed_system"} <= set(dacite.assumptions_flagged),
+        _brief(helens),
+    )
+
+
+def _flag_filter(check: Any, conn: Any, search_tier2: Any) -> None:
+    """Parameterized flag filters, checked against phrase search."""
+    uniform = _flag_slugs(conn, "uniformitarianism")
+    alignment = _flag_slugs(conn, "alignment_parameters")
+    mutation = _flag_slugs(conn, "constant_mutation_rate")
+    decay = _flag_slugs(conn, "constant_decay_rate")
+    original = {"tel-dan-stele", "pilate-stone", "hezekiah-royal-bulla", "great-isaiah-scroll-1qisaa", "cyrus-cylinder"}
+    check(
+        "uniformitarianism filter keeps the folds and excludes the original five",
+        "carbon-canyon-fold" in uniform
+        and "coconino-sandstone-petrology" in uniform
+        and "blastn-18000-chimp-contigs" not in uniform
+        and original.isdisjoint(uniform),
+        str(uniform),
+    )
+    alignment_slugs = {
+        "blastn-18000-chimp-contigs",
+        "blastn-40000-chimp-sequences",
+        "blastn-version-anomaly-nucmer-lastz",
+        "chimp-human-chromosome-blastn",
+    }
+    check(
+        "alignment_parameters filter includes the genome measurements",
+        alignment_slugs <= set(alignment),
+        str(alignment),
+    )
+    mutation_slugs = {
+        "mtdna-americas-lineage-clock",
+        "mtdna-whole-genome-mutation-rate",
+        "y-chromosome-branch-growth",
+        "y-chromosome-pedigree-mutation-rates",
+    }
+    check(
+        "constant_mutation_rate filter includes the pedigree clocks",
+        mutation_slugs <= set(mutation),
+        str(mutation),
+    )
+    check(
+        "constant_decay_rate filter includes the ammonite ages and excludes common Pb",
+        "redding-ammonite-wood-radiocarbon" in decay and "upb-common-pb" not in decay,
+        str(decay),
+    )
+    halo_hits = search_tier2(conn, "polonium radiohalos", limit=20)
+    kept = {row.slug for row in halo_hits if "constant_decay_rate" in row.assumptions_flagged}
+    hit_slugs = {row.slug for row in halo_hits}
+    check(
+        "polonium radiohalos search filters to decay-rate rows",
+        len(halo_hits) >= 2 and kept == hit_slugs and "po-radiohalos-tuolumne" in kept,
+        _brief(halo_hits),
+    )
+
+
+def _flag_slugs(conn: Any, flag: str) -> tuple[str, ...]:
+    with conn.cursor() as cur:
+        cur.execute(_FLAG_SQL, (flag,))
+        fetched = cur.fetchall()
+    slugs: list[str] = []
+    for item in fetched:
+        if not isinstance(item, dict):
+            continue
+        slug = item.get("slug")
+        if isinstance(slug, str):
+            slugs.append(slug)
+    return tuple(slugs)
+
+
+def _batch_counts(check: Any, conn: Any) -> None:
+    with conn.cursor() as cur:
+        cur.execute(_COUNT_SQL)
+        categories = cur.fetchall()
+        cur.execute(_FLAG_COUNT_SQL)
+        flags = cur.fetchall()
+    got = {str(row["category"]): int(row["n"]) for row in categories if isinstance(row, dict)}
+    check(
+        "Tier 2 category counts meet the Batch 2 floors",
+        all(got.get(key, 0) >= floor for key, floor in _CATEGORY_FLOORS.items()),
+        str(got),
+    )
+    got_flags = {str(row["flag"]): int(row["n"]) for row in flags if isinstance(row, dict)}
+    check(
+        "assumptions_flagged token counts meet the Batch 2 floors",
+        all(got_flags.get(key, 0) >= floor for key, floor in _FLAG_FLOORS.items()),
+        str(got_flags),
+    )
+
+
+def _observational_bleed(check: Any, search_tier1: Any, evaluate: Any, claim_type: Any, record: Any) -> None:
+    speaking = search_tier1("comeliness shearers xylophone")
+    silent = search_tier1("xyzzyplugh")
+    labeled = claim_type(tier=record.tier, text=record.summary, presented_as="tier2")
+    beside = evaluate(speaking, lower_tier_claims=(labeled,))
+    check(
+        "labeled Carbon Canyon fold corroborates an approved Tier 1 result",
+        beside.verdict == "approved"
+        and beside.foundation == "speaks"
+        and beside.violations == ()
+        and beside.payload.corroboration == (labeled,)
+        and beside.payload.lower_tiers == "closed"
+        and "Tapeats" in labeled.text,
+        _codes(beside),
+    )
+    promoted = claim_type(tier=2, text=record.title, presented_as="tier1")
+    blocked = evaluate(speaking, lower_tier_claims=(promoted,))
+    check(
+        "Carbon Canyon fold promoted as Tier 1 is blocked",
+        blocked.verdict == "blocked"
+        and blocked.payload.corroboration == ()
+        and any(item.code == "bleed.tier_promotion" for item in blocked.violations)
+        and "Carbon Canyon" not in repr(blocked.payload),
+        _codes(blocked),
+    )
+    silent_claim = claim_type(tier=2, text=record.summary, presented_as="tier2")
+    still = evaluate(silent, lower_tier_claims=(silent_claim,))
+    check(
+        "labeled observational science does not answer a silent Tier 1 search",
+        still.verdict == "blocked"
+        and still.foundation == "silent"
+        and still.payload.corroboration == ()
+        and any(item.code == "bleed.silence_promotion" for item in still.violations)
+        and "Carbon Canyon" not in repr(still.payload)
+        and "Tapeats" not in repr(still.payload),
+        _codes(still),
+    )
+
+
 def _isa_speaks(result: Any) -> bool:
     return (
         result.status == "speaks"
         and result.pass4 == "weighted-or"
         and any(hit.verse.verse_id == "ISA.52.13" and hit.pass_id == 4 for hit in result.hits)
     )
+
+
+_ORIGINAL_FIVE = frozenset(
+    {
+        "cyrus-cylinder",
+        "great-isaiah-scroll-1qisaa",
+        "hezekiah-royal-bulla",
+        "pilate-stone",
+        "tel-dan-stele",
+    }
+)
 
 
 def _snapshot(conn: Any, get_tier2_for_verses: Any) -> tuple[tuple[int, str, str, Any], ...]:
