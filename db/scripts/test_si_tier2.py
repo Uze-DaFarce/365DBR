@@ -7,6 +7,8 @@ Tier 2. Promoted as Tier 1, or attached while Tier 1 is silent, it is blocked.
 The 20261230 seed draws observational_science vectors from the ARJ batch
 and, in a separate draw, Batch 2 archaeology, manuscript, and field rows.
 Category and assumption counts are floors. Known slug sets are subsets.
+Unanchored rows (empty corroborated_verses) must round-trip through
+search_tier2, keep content_sha256, and stay blocked by Bleed.
 
 Usage, from the monorepo root:
   python3 db/scripts/test_si_tier2.py
@@ -104,7 +106,8 @@ def main() -> int:
     print(
         "=== PASS === ISA.52.13 Great Isaiah Scroll | LUK.3.1 Pilate Stone | "
         "2KI.18.1 Hezekiah bulla | House of David tier 2 | sha256 | "
-        "silent Tier 2 blocked | 20261230 observational batch | 20261230 batch 2"
+        "silent Tier 2 blocked | 20261230 observational batch | 20261230 batch 2 | "
+        "unanchored round-trip"
     )
     return 0
 
@@ -446,6 +449,51 @@ FROM (
 GROUP BY flag
 ORDER BY flag
 """
+_ANCHOR_SQL: LiteralString = """
+SELECT
+    count(*) FILTER (WHERE cardinality(corroborated_verses) = 0)::int AS unanchored,
+    count(*) FILTER (WHERE cardinality(corroborated_verses) > 0)::int AS anchored,
+    count(*)::int AS total
+FROM tier2_observable_reality
+"""
+_DUP_SQL: LiteralString = """
+SELECT count(*)::int AS n
+FROM (
+    SELECT slug
+    FROM tier2_observable_reality
+    GROUP BY slug
+    HAVING count(*) > 1
+) AS duplicated
+"""
+_CR_SQL: LiteralString = """
+SELECT count(*)::int AS n
+FROM tier2_observable_reality
+WHERE position(chr(13) IN title) > 0
+   OR position(chr(13) IN summary) > 0
+   OR position(chr(13) IN primary_source) > 0
+   OR position(chr(13) IN coalesce(location, '')) > 0
+   OR position(chr(13) IN coalesce(historical_period, '')) > 0
+   OR position(chr(13) IN coalesce(date_discovered, '')) > 0
+"""
+_BAD_VERSE_SQL: LiteralString = """
+SELECT count(*)::int AS n
+FROM (
+    SELECT unnest(corroborated_verses) AS verse_id
+    FROM tier2_observable_reality
+) AS listed
+LEFT JOIN verses AS v ON v.id = listed.verse_id
+WHERE v.id IS NULL OR listed.verse_id !~ %s
+"""
+_UNANCHORED_SQL: LiteralString = """
+SELECT slug, title
+FROM tier2_observable_reality
+WHERE verification_status = 'verified'
+  AND cardinality(corroborated_verses) = 0
+  AND length(title) >= 12
+ORDER BY length(title) DESC, slug ASC
+LIMIT 12
+"""
+_VERSE_ID_PATTERN = r"^[0-9A-Z]{2,4}\.[0-9]+\.[0-9]+$"
 
 
 def _seeded_observational_vectors() -> tuple[tuple[str, str, str], ...]:
@@ -512,6 +560,7 @@ def _expanded_batch(
         _batch2_hits(check, conn, search_tier2)
     finally:
         conn.close()
+    _unanchored_batch(check, connect, search_tier2, search_tier1, evaluate, claim_type)
 
 
 def _batch2_hits(check: Any, conn: Any, search_tier2: Any) -> None:
@@ -684,6 +733,129 @@ def _observational_bleed(check: Any, search_tier1: Any, evaluate: Any, claim_typ
         and "Tapeats" not in repr(still.payload),
         _codes(still),
     )
+
+
+def _unanchored_batch(
+    check: Any,
+    connect: Any,
+    search_tier2: Any,
+    search_tier1: Any,
+    evaluate: Any,
+    claim_type: Any,
+) -> None:
+    """Empty corroborated_verses round-trips, and Bleed still blocks promotion."""
+    from query.tier2 import tier2_content_sha256
+
+    tsv_path = Path(__file__).resolve().parents[2] / "db" / "data" / "tier2_observable_reality.tsv"
+    raw = tsv_path.read_bytes()
+    slugs = [line.split("\t", 1)[0] for line in raw.decode("utf-8").split("\n")[1:] if line]
+    check(
+        "tier2 TSV is LF-only and has no duplicate slugs",
+        b"\r" not in raw and raw.endswith(b"\n") and len(slugs) == len(set(slugs)) and len(slugs) >= 700,
+        f"rows={len(slugs)} unique={len(set(slugs))}",
+    )
+    conn = connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(_ANCHOR_SQL)
+            anchor_row = _one_mapping(cur.fetchone())
+            cur.execute(_DUP_SQL)
+            dup_row = _one_mapping(cur.fetchone())
+            cur.execute(_CR_SQL)
+            cr_row = _one_mapping(cur.fetchone())
+            cur.execute(_BAD_VERSE_SQL, (_VERSE_ID_PATTERN,))
+            bad_row = _one_mapping(cur.fetchone())
+            cur.execute(_UNANCHORED_SQL)
+            candidates = cur.fetchall()
+        unanchored = _int_field(anchor_row, "unanchored")
+        anchored = _int_field(anchor_row, "anchored")
+        total = _int_field(anchor_row, "total")
+        check(
+            "Tier 2 anchored and unanchored counts cover the harvested catalog",
+            unanchored >= 393 and anchored >= 295 and total >= 700 and total == anchored + unanchored,
+            f"anchored={anchored} unanchored={unanchored} total={total}",
+        )
+        check(
+            "full Tier 2 table has no duplicate slugs, CR bytes, or invalid verse ids",
+            _int_field(dup_row, "n") == 0 and _int_field(cr_row, "n") == 0 and _int_field(bad_row, "n") == 0,
+            f"dups={dup_row} cr={cr_row} bad_verses={bad_row}",
+        )
+        found = None
+        for item in candidates:
+            mapping = _one_mapping(item)
+            title = mapping.get("title")
+            slug = mapping.get("slug")
+            if not isinstance(title, str) or not isinstance(slug, str):
+                continue
+            rows = search_tier2(conn, title, limit=100)
+            hit = next((row for row in rows if row.slug == slug), None)
+            if hit is None:
+                continue
+            digest = tier2_content_sha256(
+                slug=hit.slug,
+                category=hit.category,
+                title=hit.title,
+                summary=hit.summary,
+                date_discovered=hit.date_discovered,
+                historical_period=hit.historical_period,
+                location=hit.location,
+                primary_source=hit.primary_source,
+                corroborated_verses=hit.corroborated_verses,
+                verification_status=hit.verification_status,
+                assumptions_flagged=hit.assumptions_flagged,
+            )
+            if hit.corroborated_verses == () and hit.content_sha256 == digest and hit.tier == 2:
+                found = hit
+                break
+        check(
+            "an unanchored Tier 2 row round-trips through search_tier2",
+            found is not None,
+            _brief((found,)) if found is not None else "no candidate matched",
+        )
+        if found is not None:
+            _unanchored_bleed(check, search_tier1, evaluate, claim_type, found)
+    finally:
+        conn.close()
+
+
+def _unanchored_bleed(check: Any, search_tier1: Any, evaluate: Any, claim_type: Any, record: Any) -> None:
+    speaking = search_tier1("comeliness shearers xylophone")
+    silent = search_tier1("xyzzyplugh")
+    promoted = claim_type(tier=2, text=record.title, presented_as="tier1")
+    blocked = evaluate(speaking, lower_tier_claims=(promoted,))
+    check(
+        "unanchored Tier 2 promoted as Tier 1 is blocked",
+        blocked.verdict == "blocked"
+        and blocked.payload.corroboration == ()
+        and any(item.code == "bleed.tier_promotion" for item in blocked.violations)
+        and record.title not in repr(blocked.payload),
+        _codes(blocked),
+    )
+    silent_claim = claim_type(tier=2, text=record.summary, presented_as="tier2")
+    still = evaluate(silent, lower_tier_claims=(silent_claim,))
+    check(
+        "unanchored Tier 2 does not answer a silent Tier 1 search",
+        still.verdict == "blocked"
+        and still.foundation == "silent"
+        and still.payload.corroboration == ()
+        and any(item.code == "bleed.silence_promotion" for item in still.violations)
+        and record.title not in repr(still.payload)
+        and record.summary not in repr(still.payload),
+        _codes(still),
+    )
+
+
+def _one_mapping(row: object) -> dict[str, object]:
+    if not isinstance(row, dict):
+        return {}
+    return row
+
+
+def _int_field(row: dict[str, object], key: str) -> int:
+    value = row.get(key)
+    if type(value) is int:
+        return value
+    return -1
 
 
 def _isa_speaks(result: Any) -> bool:

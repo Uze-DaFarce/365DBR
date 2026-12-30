@@ -8,9 +8,9 @@ numbers (P52, P46), Dead Sea Scroll numbers (1QIsaa, 4Q112), and museum
 numbers (BM 90920). Existing lines in db/data/tier2_observable_reality.tsv
 are never rewritten.
 
-Every corroborated verse id is checked against verses. A row with no verse
-ids, or with an id that is not in verses, is not appended. The reader treats
-an empty verse list as an invalid verified row.
+A corroborated verse list may be empty. An empty list is appended and the
+loader stores it as '{}'. Every non-empty verse id is checked against verses.
+A row with an id that is not in verses is not appended.
 
 The append is LF-only and idempotent. A second run adds nothing.
 
@@ -130,7 +130,7 @@ def _take_stage(
 
 
 def _classify(row: dict[str, str], known: _Index, found: set[str]) -> str:
-    """Return duplicate, empty, an invalid-row reason, or an empty string to keep."""
+    """Return duplicate, an invalid-row reason, or an empty string to keep."""
     slug = row["slug"]
     if not _SLUG.fullmatch(slug):
         return "slug is not a Tier 2 slug"
@@ -145,8 +145,6 @@ def _classify(row: dict[str, str], known: _Index, found: set[str]) -> str:
         _required_text(row)
     except ValueError as exc:
         return str(exc)
-    if not verses:
-        return "empty"
     missing = [verse_id for verse_id in verses if verse_id not in found]
     if missing:
         return "verse ids are not in verses: " + ", ".join(missing)

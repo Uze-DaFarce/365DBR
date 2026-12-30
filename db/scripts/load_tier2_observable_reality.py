@@ -2,11 +2,12 @@
 """Load db/data/tier2_observable_reality.tsv into tier2_observable_reality.
 
 The load is idempotent. Each slug is inserted or updated. created_at is
-left in place on conflict. Verse ids are checked against verses before any
-write. assumptions_flagged is a pipe-separated list of lowercase tokens in
-the TSV and a text array in Postgres. content_sha256 is the canonical digest
-from db/query/tier2.py, and the transaction rolls back if the stored row
-does not match that digest.
+left in place on conflict. corroborated_verses may be empty; an empty cell
+is stored as '{}' and is not checked against verses. Every non-empty verse
+id is checked against verses before any write. assumptions_flagged is a
+pipe-separated list of lowercase tokens in the TSV and a text array in
+Postgres. content_sha256 is the canonical digest from db/query/tier2.py,
+and the transaction rolls back if the stored row does not match that digest.
 
 This table is Tier 2 Observable Reality. It is not tier2_statement_veracity.
 
@@ -122,9 +123,11 @@ def read_tsv(path: Path) -> tuple[dict[str, Any], ...]:
 def apply_rows(conn: Any, rows: tuple[dict[str, Any], ...]) -> None:
     """Upsert one TSV snapshot. Raises ValueError and rolls back on mismatch."""
     wanted = sorted({verse_id for row in rows for verse_id in row["corroborated_verses"]})
-    with conn.cursor() as cur:
-        cur.execute(_VERSE_SQL, (wanted,))
-        found = _id_set(cur.fetchall())
+    found: set[str] = set()
+    if wanted:
+        with conn.cursor() as cur:
+            cur.execute(_VERSE_SQL, (wanted,))
+            found = _id_set(cur.fetchall())
     missing = [verse_id for verse_id in wanted if verse_id not in found]
     if missing:
         raise ValueError("verse ids are not in verses: " + ", ".join(missing))

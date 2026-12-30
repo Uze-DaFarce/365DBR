@@ -11,6 +11,11 @@ not a Tier 1 hit.
 The digest covers the content fields, including ``assumptions_flagged``.
 It does not cover ``id``, ``created_at``, or itself. An empty flag list
 is part of the digest, so adding a flag changes the hash.
+
+``corroborated_verses`` may be empty. An empty tuple is an unanchored row:
+``search_tier2`` can return it, and ``get_tier2_for_verses`` does not,
+because an empty array does not overlap a verse id. An unanchored row is
+still Tier 2 corroboration. It is not a Tier 1 hit.
 """
 
 from __future__ import annotations
@@ -206,8 +211,6 @@ def _record(row: object) -> Tier2Record:
     summary = _required(mapping.get("summary"), f"{slug} summary")
     primary_source = _required(mapping.get("primary_source"), f"{slug} primary_source")
     verses = _verse_tuple(mapping.get("corroborated_verses"), f"{slug} corroborated_verses")
-    if not verses:
-        raise ValueError(f"{slug} corroborated_verses is empty")
     assumptions = _assumption_tuple(mapping.get("assumptions_flagged"), f"{slug} assumptions_flagged")
     status = _required(mapping.get("verification_status"), f"{slug} verification_status")
     if status != "verified":
