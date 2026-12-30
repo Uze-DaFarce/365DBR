@@ -11,7 +11,10 @@ The result means the word is written. It does not mean God said it.
 weighted OR query. Pass 4 hits must still clear Bleed: two-thirds term
 coverage inside the literary unit, a rank at or above the gate, and the same
 pericope and ±3 verse window as Passes 1–3. A rejected near neighbor is
-removed. Silence does not open a lower tier.
+removed. Silence does not open a lower tier. A Tier 2 record labeled as
+Tier 2 may sit beside a Tier 1 result that has spoken. It is corroboration.
+It is not copied into the Tier 1 payload. Presented as Tier 1, or attached
+while Tier 1 is silent, it is blocked.
 """
 
 from __future__ import annotations
@@ -21,7 +24,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from typing import Literal, LiteralString, cast
 
-from .bleed import BleedRefusal
+from .bleed import BleedRefusal, allows_labeled_corroboration
 from .bleed import _refuse_pair as _refuse_shared_words
 from .connection import get_connection
 from .search import (
@@ -117,7 +120,11 @@ class CheckResult:
 
 @dataclass(frozen=True, slots=True)
 class LowerTierClaim:
-    """A Tier 2, 3, or 4 claim someone tried to attach to a Tier 1 answer."""
+    """A Tier 2, 3, or 4 claim someone tried to attach to a Tier 1 answer.
+
+    ``presented_as`` is the label on the claim. Tier 2 with
+    ``presented_as="tier2"`` is corroboration. Any other pairing is promotion.
+    """
 
     tier: Literal[2, 3, 4]
     text: str
@@ -138,10 +145,12 @@ class LogicViolation:
 class SanitizedPayload:
     """What may be shown after both layers.
 
-    Lower-tier claims are never copied here. A Pass 4 near neighbor is not
-    copied here either. ``doctrinal_verse_ids`` is empty unless the verdict is
-    approved and the caller asserted those verses. A blocked payload is not
-    an answer.
+    Lower-tier claims are never copied into the Tier 1 answer. A Tier 2
+    record labeled as Tier 2 may sit in ``corroboration`` beside a result
+    that has spoken. Silence leaves ``corroboration`` empty. A Pass 4 near
+    neighbor is not copied here. ``doctrinal_verse_ids`` is empty unless the
+    verdict is approved and the caller asserted those verses. A blocked
+    payload is not an answer.
     """
 
     tier1: Tier1SearchResult
@@ -151,6 +160,7 @@ class SanitizedPayload:
     lower_tiers: Literal["closed"]
     pass4: Pass4State
     external_cross_references: Literal["excluded"]
+    corroboration: tuple[LowerTierClaim, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -198,8 +208,10 @@ def evaluate_si_response(
     missing speaker (``unknown``) or refuted veracity (``doctrinal_citation``
     false, or an explicitly-refuted attribution) blocks that assertion.
     Without the flag, the layer reports the cascade: speaks, contradicts, or
-    silent. Silence with any lower-tier claim is blocked. A Pass 4 hit below
-    the bleed coverage gate is a near neighbor and is removed.
+    silent. Silence with any lower-tier claim is blocked. A Tier 2 record
+    labeled as Tier 2 may be returned as corroboration only beside a Tier 1
+    result that has spoken. Presented as Tier 1, it is blocked. A Pass 4 hit
+    below the bleed coverage gate is a near neighbor and is removed.
     """
     _require_request(tier1, claim, doctrinal_assertion, asserted_verse_ids, lower_tier_claims)
     claims = _claims(lower_tier_claims)
@@ -221,7 +233,8 @@ def evaluate_si_response(
     foundation = _foundation(tier1, asserted, refuted, rejected)
     blocked = any(item.status == "fail" for item in checks) or bool(bleed)
     doctrinal_ids = () if blocked else _doctrinal_ids(tier1, asserted, refuted)
-    payload = _payload(tier1, contexts, foundation, doctrinal_ids, rejected)
+    corroboration = () if blocked or foundation == "silent" else _labeled_tier2(claims)
+    payload = _payload(tier1, contexts, foundation, doctrinal_ids, rejected, corroboration)
     return LogicVerdict(
         verdict="blocked" if blocked else "approved",
         foundation=foundation,
@@ -410,7 +423,7 @@ def _check_logic(
 
 def _check_worldview(tier1: Tier1SearchResult, claims: tuple[LowerTierClaim, ...]) -> CheckResult:
     bag = _Bag([], [])
-    if claims or tier1.lower_tiers != "closed":
+    if _promoting(claims) or tier1.lower_tiers != "closed":
         bag.fail(
             "check5.lower_tier_worldview",
             "A lower tier does not supply the worldview of a Tier 1 answer.",
@@ -492,9 +505,12 @@ def _bleed_violations(
     neighbor = _near_neighbor((claim, *(item.text for item in claims)))
     if neighbor is not None:
         add(neighbor)
-    silent = tier1.status != "speaks" or not tier1.hits
-    if silent and (claims or tier1.lower_tiers != "closed"):
-        labels = ", ".join(f"tier {item.tier} as {item.presented_as}" for item in claims) or tier1.lower_tiers
+    visible = any(hit.verse.verse_id not in rejected for hit in tier1.hits)
+    silent = tier1.status != "speaks" or not visible
+    promoting = _promoting(claims)
+    opened = tier1.lower_tiers != "closed"
+    if silent and (claims or opened):
+        labels = _tier_labels(claims) or tier1.lower_tiers
         add(
             LogicViolation(
                 "bleed",
@@ -503,8 +519,8 @@ def _bleed_violations(
                 None,
             )
         )
-    elif claims or tier1.lower_tiers != "closed":
-        labels = ", ".join(f"tier {item.tier} as {item.presented_as}" for item in claims) or tier1.lower_tiers
+    elif promoting or opened:
+        labels = _tier_labels(promoting) or tier1.lower_tiers
         add(
             LogicViolation(
                 "bleed",
@@ -636,6 +652,7 @@ def _payload(
     foundation: Foundation,
     doctrinal_ids: tuple[str, ...],
     rejected: frozenset[str],
+    corroboration: tuple[LowerTierClaim, ...],
 ) -> SanitizedPayload:
     earlier = any(hit.pass_id in (1, 2, 3) for hit in tier1.hits)
     kept: list[Tier1Hit] = []
@@ -660,6 +677,7 @@ def _payload(
         lower_tiers="closed",
         pass4=_pass4_label(tier1, tuple(kept)),
         external_cross_references="excluded",
+        corroboration=corroboration,
     )
 
 
@@ -977,6 +995,22 @@ def _add_corpus(
             verse_id,
         )
     )
+
+
+def _is_labeled_tier2(item: LowerTierClaim) -> bool:
+    return allows_labeled_corroboration(tier=item.tier, presented_as=item.presented_as, tier1_silent=False)
+
+
+def _labeled_tier2(claims: tuple[LowerTierClaim, ...]) -> tuple[LowerTierClaim, ...]:
+    return tuple(item for item in claims if _is_labeled_tier2(item))
+
+
+def _promoting(claims: tuple[LowerTierClaim, ...]) -> tuple[LowerTierClaim, ...]:
+    return tuple(item for item in claims if not _is_labeled_tier2(item))
+
+
+def _tier_labels(claims: tuple[LowerTierClaim, ...]) -> str:
+    return ", ".join(f"tier {item.tier} as {item.presented_as}" for item in claims)
 
 
 def _near_neighbor(texts: tuple[str | None, ...]) -> LogicViolation | None:

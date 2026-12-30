@@ -6,6 +6,9 @@ when that Hebrew or Greek word is written in the verse.
 
 This layer does not assign the speaker. The place list is not this layer.
 Pass 4 candidates are gated in logic_layers.
+
+Tier 2 corroboration is a separate question from the written word.
+Silence does not open it. A Tier 2 row presented as Tier 1 is refused.
 """
 
 from __future__ import annotations
@@ -57,6 +60,21 @@ def word_is_written(conn, verse_id: str, word: str) -> bool:
         if token_key(row["language"], row["lemma"], row["surface_text"]) == key:
             return True
     return False
+
+
+def allows_labeled_corroboration(*, tier: int, presented_as: str, tier1_silent: bool) -> bool:
+    """True only for a Tier 2 row labeled Tier 2 beside a Tier 1 result that spoke.
+
+    Silence does not open Tier 2. A Tier 2 row presented as Tier 1 is promotion.
+    Tiers 3 and 4 are not corroboration under this gate.
+    """
+    if type(tier) is not int or type(tier1_silent) is not bool:
+        raise ValueError("tier and tier1_silent must be an int and a bool")
+    if presented_as not in ("tier1", "tier2", "tier3", "tier4", "opinion"):
+        raise ValueError("presented_as is not a tier label")
+    if tier1_silent:
+        return False
+    return tier == 2 and presented_as == "tier2"
 
 
 def gate(
