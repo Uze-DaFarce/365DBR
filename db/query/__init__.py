@@ -25,6 +25,8 @@ Public API:
   search_tier2(conn, query) -> verified Observable Reality rows, each tagged tier = 2
   get_tier2_for_verses(conn, verse_ids) -> verified rows that corroborate those verses
     Every Tier 2 record includes assumptions_flagged (empty when none are stored).
+  search_tier3(conn, query) -> triaged Verified Wisdom rows, each tagged tier = 3
+    Optional source_org and verse_id filters. Metadata only. Not a Tier 1 answer.
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
@@ -66,6 +68,7 @@ from .search import (
 )
 from .tier1 import ask_tier1
 from .tier2 import Tier2Record, get_tier2_for_verses, search_tier2
+from .tier3 import Tier3Record, search_tier3
 from .verify import verify_verse
 from .word import search_word
 
@@ -110,6 +113,8 @@ __all__ = [
     "Tier2Record",
     "search_tier2",
     "get_tier2_for_verses",
+    "Tier3Record",
+    "search_tier3",
     "CrossReference",
     "list_cross_references",
 ]
