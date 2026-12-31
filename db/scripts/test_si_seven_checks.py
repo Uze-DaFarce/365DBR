@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""Patricia Engler's 7 checks and GET /api/v1/evaluate. Date seed 20261231.
+
+Tier 1 silence blocks lower-tier promotion. A speaking result surfaces
+Tier 2 assumptions_flagged. Vetted domains and YouTube channels are tier 4.
+Secular hosts and a generic YouTube watch URL stay tier None,
+beyond_vault_scope. The HTTP checks use an ephemeral localhost port and
+shut the server down in finally.
+
+Usage, from the monorepo root:
+  python3 db/scripts/test_si_seven_checks.py
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import random
+import sys
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlencode
+
+_SEED = 20261231
+_SPEAKING = "For in six days the LORD made heaven and earth"
+_SILENT_PHRASE = "Mount St. Helens"
+_BEYOND_MESSAGE = (
+    "Not confirmed within Tiers 1\u20134. Scriptural Intelligence cannot verify this source; "
+    "seek the consensus of man elsewhere."
+)
+_DOMAINS = (
+    "answersingenesis.org",
+    "answersresearchjournal.org",
+    "biblearchaeology.org",
+    "biblicalscienceinstitute.com",
+    "creation.com",
+    "creationresearch.org",
+    "crsq.creationresearch.org",
+    "gty.org",
+    "icr.org",
+)
+_CHANNELS = (
+    "@answersingenesis",
+    "@biblearchaeology",
+    "@biblicalscienceinstitute",
+    "@creationministries",
+    "@gracetoyou",
+    "@icrscience",
+    "@isgenesishistory",
+)
+_FLAG_POOL = ("uniformitarianism", "known_initial_conditions", "deep_time")
+_TIER1 = {"tier": 1, "verse_id": "EXO.20.11", "text": "For in six days the LORD made heaven and earth."}
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / "db"))
+    from query import query_vault as exported_query_vault
+    from query import run_seven_checks as exported_run_seven_checks
+    from query.engine import query_vault
+    from query.seven_checks import run_seven_checks
+    from query.tier4 import BEYOND_VAULT_MESSAGE
+
+    failures = 0
+
+    def check(name: str, cond: bool, detail: str = "") -> None:
+        nonlocal failures
+        status = "PASS" if cond else "FAIL"
+        suffix = f" — {detail}" if detail else ""
+        print(f"  [{status}] {name}{suffix}")
+        if not cond:
+            failures += 1
+
+    print("=== SI seven checks and /api/v1/evaluate ===")
+    rng = random.Random(_SEED)
+    flag = rng.choice(_FLAG_POOL)
+    domain = rng.choice(_DOMAINS)
+    handle = rng.choice(_CHANNELS)
+    print(f"  seed {_SEED} flag={flag} domain={domain} channel={handle}")
+    check("run_seven_checks is exported", exported_run_seven_checks is run_seven_checks)
+    check("query_vault is exported", exported_query_vault is query_vault)
+    check("stop message is pinned", BEYOND_VAULT_MESSAGE == _BEYOND_MESSAGE)
+    _synthetic(check, run_seven_checks, flag, domain, handle)
+    _live(check, query_vault, run_seven_checks)
+
+    server = _load_server(root)
+    httpd = server.make_server("127.0.0.1", 0)
+    host, port = httpd.server_address[:2]
+    base = f"http://{host}:{port}"
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        _http(check, base, query_vault, run_seven_checks)
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        thread.join(timeout=5)
+        check("evaluate server thread stopped", not thread.is_alive())
+
+    print("=" * 40)
+    if failures:
+        print(f"FAILED: {failures}")
+        return 1
+    print("ALL PASS")
+    return 0
+
+
+def _synthetic(check: Any, run_seven_checks: Any, flag: str, domain: str, handle: str) -> None:
+    tier2 = {
+        "tier": 2,
+        "slug": "seeded-row",
+        "assumptions_flagged": [flag, flag],
+        "primary_source": f"https://{domain}/seeded",
+        "verification_status": "verified",
+    }
+    first = run_seven_checks(_SPEAKING, tier1_hits=[dict(_TIER1)], tier2_hits=[tier2])
+    second = run_seven_checks(_SPEAKING, tier1_hits=[dict(_TIER1)], tier2_hits=[dict(tier2)])
+    check("synthetic speaking report is deterministic JSON", first == second and _json_ok(first))
+    check3 = _by_number(first, 3)
+    check4 = _by_number(first, 4)
+    check(
+        "Check 3 surfaces the seeded assumptions_flagged token",
+        first.get("status") == "requires_assumption_review"
+        and check3.get("data", {}).get("assumptions_flagged") == [flag]
+        and _has_flag(first, "assumptions_flagged", flag),
+        flag,
+    )
+    check(
+        "Check 4 reports the verified primary source",
+        check4.get("status") == "pass"
+        and check4.get("data", {}).get("count") == 1
+        and check4.get("data", {}).get("primary_sources") == [f"https://{domain}/seeded"],
+    )
+    silent_hits: list[dict[str, Any]] = []
+    promoted = {
+        "tier": 2,
+        "slug": "should-not-promote",
+        "assumptions_flagged": ["uniformitarianism"],
+        "primary_source": "http://pubs.usgs.gov/publication/cir850A",
+        "verification_status": "verified",
+    }
+    blocked = run_seven_checks(_SILENT_PHRASE, tier1_hits=silent_hits, tier2_hits=[promoted])
+    check6 = _by_number(blocked, 6)
+    check7 = _by_number(blocked, 7)
+    check(
+        "silent Tier 2 attachment stays tier1_silent_blocked",
+        blocked.get("status") == "tier1_silent_blocked"
+        and check6.get("status") == "fail"
+        and check6.get("data", {}).get("lower_tier_promoted") is True
+        and check6.get("data", {}).get("enforcement") == "tier1_silent_blocked"
+        and check7.get("status") == "tier1_silent_blocked",
+    )
+    held = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[])
+    held6 = _by_number(held, 6)
+    held7 = _by_number(held, 7)
+    check(
+        "silent empty lower tiers enforce tier1_silent_blocked",
+        held.get("status") == "tier1_silent_blocked"
+        and held6.get("status") == "pass"
+        and held6.get("data", {}).get("lower_tier_promoted") is False
+        and held6.get("data", {}).get("enforcement") == "tier1_silent_blocked"
+        and held7.get("status") == "tier1_silent_blocked"
+        and _by_number(held, 1).get("data", {}).get("tier1") == "silent",
+    )
+    terms = run_seven_checks("and the of", tier1_hits=[dict(_TIER1)], tier2_hits=[])
+    loaded = run_seven_checks(
+        "uniformitarianism explains the fossils",
+        tier1_hits=[dict(_TIER1)],
+        tier2_hits=[],
+    )
+    check(
+        "Check 2 flags stopword-only input and a loaded term",
+        _by_number(terms, 2).get("data", {}).get("stopword_only") is True
+        and _by_number(terms, 2).get("status") == "fail"
+        and "uniformitarianism" in _by_number(loaded, 2).get("data", {}).get("loaded_terms", [])
+        and loaded.get("status") == "supported_by_tier1",
+    )
+    trusted = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=f"https://{domain}/vault-check")
+    channel = run_seven_checks(
+        _SILENT_PHRASE,
+        tier1_hits=[],
+        tier2_hits=[],
+        source_url=f"https://www.youtube.com/{handle}",
+    )
+    creation = run_seven_checks(
+        _SILENT_PHRASE,
+        tier1_hits=[],
+        tier2_hits=[],
+        source_url="https://creation.com/geology/",
+    )
+    genesis = run_seven_checks(
+        _SILENT_PHRASE,
+        tier1_hits=[],
+        tier2_hits=[],
+        source_url="https://www.youtube.com/@isgenesishistory",
+    )
+    usgs = run_seven_checks(
+        _SILENT_PHRASE,
+        tier1_hits=[],
+        tier2_hits=[],
+        source_url="https://pubs.usgs.gov/publication/cir850A",
+    )
+    watch = run_seven_checks(
+        _SILENT_PHRASE,
+        tier1_hits=[],
+        tier2_hits=[],
+        source_url="https://www.youtube.com/watch?v=abc123",
+    )
+    check("seeded domain is tier 4", _source_tier(trusted) == 4 and _source_label(trusted) == "tier4_trusted_source", domain)
+    check("seeded channel is tier 4", _source_tier(channel) == 4 and _source_channel(channel) == handle, handle)
+    check(
+        "creation.com is tier 4",
+        _source_tier(creation) == 4
+        and _source_label(creation) == "tier4_trusted_source"
+        and _classification(creation).get("matched_domain") == "creation.com",
+    )
+    check(
+        "@isgenesishistory is tier 4",
+        _source_tier(genesis) == 4 and _source_channel(genesis) == "@isgenesishistory",
+    )
+    check("pubs.usgs.gov is beyond_vault_scope", _beyond(usgs), "pubs.usgs.gov")
+    check("generic youtube watch URL is beyond_vault_scope", _beyond(watch), "youtube.com/watch")
+    check(
+        "seven check numbers stay 1 through 7",
+        [item.get("number") for item in first.get("checks", [])] == [1, 2, 3, 4, 5, 6, 7],
+    )
+    encoded = json.dumps({"trusted": trusted, "usgs": usgs, "watch": watch})
+    check("synthetic reports do not use a removed fallback tier", "mans_opinion_or_speculative" not in encoded and '"tier": 5' not in encoded)
+    check("invalid source URL raises ValueError", _raises_value(run_seven_checks, "https://"))
+
+
+def _live(check: Any, query_vault: Any, run_seven_checks: Any) -> None:
+    speaking = query_vault(_SPEAKING, limit_t1=5, limit_t2=100, limit_t3=5)
+    silent = query_vault(_SILENT_PHRASE)
+    check("live speaking payload is JSON", _json_ok(speaking) and _json_ok(silent))
+    tier2 = speaking.get("tier2")
+    flags = sorted({flag for item in tier2 for flag in item.get("assumptions_flagged", [])}) if isinstance(tier2, list) else []
+    report = speaking.get("seven_checks")
+    check3 = _by_number(report, 3) if isinstance(report, dict) else {}
+    check(
+        "live Tier 1 speaking surfaces Tier 2 assumptions in Check 3",
+        speaking.get("status") == "tier1_speaks"
+        and speaking.get("bleed_blocked") is False
+        and isinstance(report, dict)
+        and report.get("status") == "requires_assumption_review"
+        and check3.get("data", {}).get("assumptions_flagged") == flags
+        and "known_initial_conditions" in flags
+        and report == run_seven_checks(_SPEAKING, tier1_hits=_hits(speaking), tier2_hits=tier2 if isinstance(tier2, list) else []),
+        str(flags),
+    )
+    silent_report = silent.get("seven_checks")
+    silent6 = _by_number(silent_report, 6) if isinstance(silent_report, dict) else {}
+    silent7 = _by_number(silent_report, 7) if isinstance(silent_report, dict) else {}
+    check(
+        "Mount St. Helens is bleed-blocked and tier1_silent_blocked",
+        silent.get("status") == "tier1_silent"
+        and silent.get("bleed_blocked") is True
+        and silent.get("tier2") == []
+        and silent.get("tier3") == []
+        and isinstance(silent_report, dict)
+        and silent_report.get("status") == "tier1_silent_blocked"
+        and silent6.get("data", {}).get("enforcement") == "tier1_silent_blocked"
+        and silent6.get("data", {}).get("lower_tier_promoted") is False
+        and silent7.get("status") == "tier1_silent_blocked"
+        and _by_number(silent_report, 3).get("data", {}).get("assumptions_flagged") == []
+        and _by_number(silent_report, 4).get("data", {}).get("count") == 0,
+        str(silent.get("reason")),
+    )
+
+
+def _http(check: Any, base: str, query_vault: Any, run_seven_checks: Any) -> None:
+    speaking_direct = query_vault(_SPEAKING, limit_t1=10, limit_t2=10, limit_t3=10)
+    silent_direct = query_vault(_SILENT_PHRASE)
+    code, speaking = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SPEAKING})}")
+    echoed = dict(speaking)
+    ok = echoed.pop("ok", None)
+    check(
+        "GET /api/v1/evaluate speaking round-trip",
+        code == 200 and ok is True and echoed == speaking_direct and echoed.get("bleed_blocked") is False,
+        f"code={code} status={speaking.get('status')}",
+    )
+    code, silent = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE})}")
+    silent_echo = dict(silent)
+    silent_ok = silent_echo.pop("ok", None)
+    check(
+        "GET /api/v1/evaluate silent round-trip",
+        code == 200
+        and silent_ok is True
+        and silent_echo == silent_direct
+        and silent_echo.get("bleed_blocked") is True
+        and _by_number(silent_echo.get("seven_checks"), 7).get("status") == "tier1_silent_blocked",
+        f"code={code}",
+    )
+    creation_url = "https://creation.com/geology/"
+    code, creation = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': creation_url})}")
+    check(
+        "GET /api/v1/evaluate creation.com",
+        code == 200 and creation.get("ok") is True and _source_tier(creation.get("seven_checks")) == 4,
+        f"code={code}",
+    )
+    genesis_url = "https://www.youtube.com/@isgenesishistory"
+    code, genesis = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': genesis_url})}")
+    check(
+        "GET /api/v1/evaluate @isgenesishistory",
+        code == 200 and genesis.get("ok") is True and _source_channel(genesis.get("seven_checks")) == "@isgenesishistory",
+        f"code={code}",
+    )
+    usgs_url = "https://pubs.usgs.gov/publication/cir850A"
+    code, usgs = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': usgs_url})}")
+    check("GET /api/v1/evaluate pubs.usgs.gov", code == 200 and _beyond(usgs.get("seven_checks")), f"code={code}")
+    watch_url = "https://www.youtube.com/watch?v=abc123"
+    code, watch = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': watch_url})}")
+    check("GET /api/v1/evaluate generic YouTube watch URL", code == 200 and _beyond(watch.get("seven_checks")), f"code={code}")
+    expected = run_seven_checks(
+        silent_direct["query"],
+        tier1_hits=_hits(silent_direct),
+        tier2_hits=silent_direct["tier2"],
+        source_url=usgs_url,
+    )
+    check(
+        "evaluate URL recomputes Check 5 from the same vault hits",
+        usgs.get("seven_checks") == expected and usgs.get("status") == "tier1_silent" and usgs.get("bleed_blocked") is True,
+    )
+    for path in (
+        "/api/v1/evaluate",
+        "/api/v1/evaluate?q=",
+        "/api/v1/evaluate?q=%20",
+        "/api/v1/evaluate?url=https%3A%2F%2Fcreation.com%2F",
+        "/api/v1/evaluate?q=Mount%20St.%20Helens&url=",
+        "/api/v1/evaluate?q=Mount%20St.%20Helens&url=notaurl",
+        "/api/v1/evaluate?q=Mount%20St.%20Helens&url=ftp%3A%2F%2Fcreation.com%2Fa",
+    ):
+        code, err = _get(f"{base}{path}")
+        check(f"HTTP 400 {path}", code == 400 and err.get("ok") is False and _clean_error(err), f"code={code} body={err}")
+    print("  SAMPLE speaking")
+    print(_sample(speaking))
+    print("  SAMPLE silent")
+    print(_sample(silent))
+
+
+def _sample(body: dict[str, Any]) -> str:
+    audit = body.get("audit")
+    audit_counts = audit if isinstance(audit, dict) else {}
+    projected = {
+        "ok": body.get("ok"),
+        "query": body.get("query"),
+        "status": body.get("status"),
+        "bleed_blocked": body.get("bleed_blocked"),
+        "reason": body.get("reason"),
+        "tier1_count": audit_counts.get("tier1_count"),
+        "tier2_count": audit_counts.get("tier2_count"),
+        "tier3_count": audit_counts.get("tier3_count"),
+        "seven_checks": body.get("seven_checks"),
+    }
+    return json.dumps(projected, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+def _hits(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    tier1 = payload.get("tier1")
+    if not isinstance(tier1, dict):
+        return []
+    hits = tier1.get("hits")
+    if not isinstance(hits, list):
+        return []
+    return [item for item in hits if isinstance(item, dict)]
+
+
+def _by_number(report: object, number: int) -> dict[str, Any]:
+    if not isinstance(report, dict):
+        return {}
+    checks = report.get("checks")
+    if not isinstance(checks, list):
+        return {}
+    for item in checks:
+        if isinstance(item, dict) and item.get("number") == number:
+            return item
+    return {}
+
+
+def _classification(report: object) -> dict[str, Any]:
+    data = _by_number(report, 5).get("data")
+    if not isinstance(data, dict):
+        return {}
+    classified = data.get("classification")
+    if not isinstance(classified, dict):
+        return {}
+    return classified
+
+
+def _source_tier(report: object) -> object:
+    return _classification(report).get("tier")
+
+
+def _source_label(report: object) -> object:
+    return _classification(report).get("label")
+
+
+def _source_channel(report: object) -> object:
+    return _classification(report).get("matched_channel")
+
+
+def _beyond(report: object) -> bool:
+    classified = _classification(report)
+    return (
+        classified.get("tier") is None
+        and classified.get("label") == "beyond_vault_scope"
+        and classified.get("message") == _BEYOND_MESSAGE
+        and classified.get("matched_domain") is None
+        and classified.get("matched_channel") is None
+    )
+
+
+def _has_flag(report: dict[str, Any], code: str, detail: str) -> bool:
+    flags = report.get("flags")
+    if not isinstance(flags, list):
+        return False
+    return any(isinstance(item, dict) and item.get("code") == code and item.get("detail") == detail for item in flags)
+
+
+def _raises_value(run_seven_checks: Any, url: str) -> bool:
+    try:
+        run_seven_checks("In the beginning", tier1_hits=[dict(_TIER1)], tier2_hits=[], source_url=url)
+    except ValueError:
+        return True
+    return False
+
+
+def _json_ok(payload: dict[str, Any]) -> bool:
+    try:
+        encoded = json.dumps(payload)
+    except TypeError:
+        return False
+    return json.loads(encoded) == payload
+
+
+def _clean_error(body: dict[str, Any]) -> bool:
+    encoded = json.dumps(body)
+    return "Traceback" not in encoded and 'File "' not in encoded and isinstance(body.get("error"), str)
+
+
+def _get(url: str) -> tuple[int, dict[str, Any]]:
+    request = urllib.request.Request(url, headers={"User-Agent": "365DBR-si-seven-checks"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            body = json.loads(response.read().decode("utf-8"))
+            status = response.status
+    except urllib.error.HTTPError as exc:
+        body = json.loads(exc.read().decode("utf-8"))
+        status = exc.code
+    if not isinstance(body, dict):
+        return status, {"ok": False, "error": "response was not an object"}
+    return status, body
+
+
+def _load_server(root: Path) -> Any:
+    spec = importlib.util.spec_from_file_location("serve_query_api_seven", root / "db" / "scripts" / "serve_query_api.py")
+    if spec is None or spec.loader is None:
+        raise RuntimeError("serve_query_api could not be loaded")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+if __name__ == "__main__":
+    sys.exit(main())

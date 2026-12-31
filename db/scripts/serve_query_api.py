@@ -22,6 +22,8 @@ Endpoints (JSON):
   GET /api/v1/query?q=           unified vault query; silence blocks Tier 2 and Tier 3
   GET /api/v1/tier2?q=&category=&verse_id=
   GET /api/v1/tier3?q=&source_org=&verse_id=
+  GET /api/v1/classify-source?url=   Tier 4 allowlist, else beyond_vault_scope
+  GET /api/v1/evaluate?q=&url=   read-only 7 checks; url is optional
 
 Usage (monorepo root):
   python db/scripts/serve_query_api.py
@@ -42,6 +44,7 @@ import sys
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,12 +59,14 @@ from query import (  # noqa: E402
     load_day,
     load_verse,
     query_vault,
+    run_seven_checks,
     search_strong,
     search_tier2,
     search_tier3,
     si_demo_query,
 )
 from query.engine import tier2_record_dict, tier3_record_dict, vault_health  # noqa: E402
+from query.tier4 import classify_external_source  # noqa: E402
 
 
 def _json_bytes(obj) -> bytes:
@@ -141,6 +146,8 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                         "GET /api/v1/query?q=",
                         "GET /api/v1/tier2?q=&category=&verse_id=",
                         "GET /api/v1/tier3?q=&source_org=&verse_id=",
+                        "GET /api/v1/classify-source?url=",
+                        "GET /api/v1/evaluate?q=&url=",
                     ],
                 },
             )
@@ -209,6 +216,12 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             if name == "tier3":
                 self._handle_v1_tier3(qs)
                 return
+            if name == "classify-source":
+                self._handle_v1_classify_source(qs)
+                return
+            if name == "evaluate":
+                self._handle_v1_evaluate(qs)
+                return
             self._err(404, "not found")
         except ValueError as exc:
             self._err(400, str(exc))
@@ -275,6 +288,28 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                 "rows": [tier3_record_dict(row) for row in rows],
             },
         )
+
+    def _handle_v1_classify_source(self, qs: dict[str, list[str]]) -> None:
+        classified = classify_external_source(_required_url(qs))
+        self._send(200, {"ok": True, **classified.as_dict()})
+
+    def _handle_v1_evaluate(self, qs: dict[str, list[str]]) -> None:
+        text = _required_q(qs)
+        source_url = _optional_http_url(qs)
+        payload = query_vault(text)
+        claim = payload.get("query")
+        tier1 = payload.get("tier1")
+        tier1_hits = tier1.get("hits") if isinstance(tier1, dict) else None
+        tier2_hits = payload.get("tier2")
+        if not isinstance(claim, str):
+            raise RuntimeError("vault payload is missing the query")
+        payload["seven_checks"] = run_seven_checks(
+            claim,
+            tier1_hits=_dict_rows(tier1_hits, "tier1 hits"),
+            tier2_hits=_dict_rows(tier2_hits, "tier2 hits"),
+            source_url=source_url,
+        )
+        self._send(200, {"ok": True, **payload})
 
     def _handle_verse(self, verse_id: str) -> None:
         conn = get_connection()
@@ -414,6 +449,37 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             self._err(400, str(e))
         finally:
             conn.close()
+
+
+def _dict_rows(value: object, name: str) -> list[dict[str, Any]]:
+    if not isinstance(value, list):
+        raise RuntimeError(f"{name} are missing")
+    rows: list[dict[str, Any]] = []
+    for item in value:
+        if not isinstance(item, dict):
+            raise RuntimeError(f"{name} are missing")
+        rows.append(dict(item))
+    return rows
+
+
+def _optional_http_url(qs: dict[str, list[str]]) -> str | None:
+    raw = qs.get("url")
+    if raw is None:
+        return None
+    if len(raw) != 1 or "\x00" in raw[0] or raw[0].strip() == "":
+        raise ValueError("url is required")
+    text = raw[0].strip()
+    classify_external_source(text)
+    return text
+
+
+def _required_url(qs: dict[str, list[str]]) -> str:
+    raw = qs.get("url")
+    if raw is None or len(raw) != 1:
+        raise ValueError("url is required")
+    if "\x00" in raw[0] or raw[0].strip() == "":
+        raise ValueError("url is required")
+    return raw[0].strip()
 
 
 def _required_q(qs: dict[str, list[str]]) -> str:

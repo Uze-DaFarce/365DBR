@@ -16,6 +16,7 @@ from .bleed import allows_labeled_corroboration
 from .connection import get_connection
 from .logic_layers import LowerTierClaim, evaluate_si_response
 from .search import Tier1Hit, Tier1SearchResult, search_tier1
+from .seven_checks import run_seven_checks
 from .tier2 import Tier2Record, get_tier2_for_verses, search_tier2
 from .tier3 import Tier3Record, get_tier3_for_verses, search_tier3
 
@@ -45,7 +46,8 @@ def query_vault(
     ``limit_t1``, ``limit_t2``, and ``limit_t3`` are integers from 1 to 100.
     ``source_org`` limits Tier 3 to AiG, ARJ, CRSQ, or ICR. A silent Tier 1
     result returns ``status`` ``tier1_silent``, ``bleed_blocked`` true, and
-    empty Tier 2 and Tier 3 lists. The payload is JSON-serializable.
+    empty Tier 2 and Tier 3 lists. The payload includes ``seven_checks`` and
+    is JSON-serializable.
     """
     text = _query(query)
     bounded_t1 = _limit(limit_t1, "limit_t1")
@@ -219,6 +221,7 @@ def _payload(
             "verdict": verdict_name,
             "pass4": shown.pass4,
         },
+        "seven_checks": run_seven_checks(text, tier1_hits=tier1_hits, tier2_hits=tier2),
     }
 
 

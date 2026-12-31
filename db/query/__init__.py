@@ -30,6 +30,9 @@ Public API:
     Optional source_org and verse_id filters. Metadata only. Not a Tier 1 answer.
   get_tier3_for_verses(conn, verse_ids) -> wisdom metadata that references those verses
   query_vault(query) -> Tier 1 first. Silence blocks Tier 2 and Tier 3.
+    The payload includes seven_checks from run_seven_checks.
+  run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None)
+    -> Engler's 7 checks. Tier 1 silence blocks lower-tier promotion.
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
@@ -70,6 +73,7 @@ from .search import (
     search_tier1,
     search_verses,
 )
+from .seven_checks import run_seven_checks
 from .tier1 import ask_tier1
 from .tier2 import Tier2Record, get_tier2_for_verses, search_tier2
 from .tier3 import Tier3Record, get_tier3_for_verses, search_tier3
@@ -107,6 +111,7 @@ __all__ = [
     "Tier1SearchResult",
     "search_tier1",
     "query_vault",
+    "run_seven_checks",
     "ENGLER_CHECKS",
     "CheckReason",
     "CheckResult",
