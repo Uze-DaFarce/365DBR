@@ -13,9 +13,12 @@ not fetched. www.creationresearch.org is checked for a sitemap; its commerce
 paths stay disallowed.
 
 The run is resumable. URLs already present in the TSV are not fetched again.
---limit walks a seeded order and fetches that many new pages. With --source
-all, that order alternates ICR then CRSQ. A .done marker is written only when
-a source's discovered catalog is fully indexed and the run had no fetch errors.
+A permanent failure (HTTP 404 or 410, any other non-retryable HTTP status, or
+a page that still will not parse) is appended to stage3a_failed.tsv or
+stage3b_failed.tsv and is not fetched again. Transient HTTP and network
+errors are retried with backoff. A .done marker is written only when every
+discovered URL is either indexed or recorded in that sidecar, and the run
+had no unresolved transient errors. --source crsq does not open the ICR file.
 
 Usage, from the monorepo root:
   python3 db/scripts/harvest_icr_crsq.py --source all --limit 10 --seed 20261230
@@ -26,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import random
 import re
 import sys
@@ -34,6 +38,8 @@ import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Literal
@@ -51,10 +57,15 @@ HTML_CAP = 4_000_000
 SITEMAP_CAP = 20_000_000
 ROBOTS_CAP = 256_000
 TIMEOUT_S = 45
+RETRY_ATTEMPTS = 3
+RETRY_BACKOFF_S = (2.0, 5.0)
+_TRANSIENT_HTTP = frozenset({408, 429, 500, 502, 503, 504})
 
 SourceName = Literal["icr", "crsq"]
 COLUMNS = ("source", "category", "title", "author", "publish_date", "url", "meta_description")
+FAILED_COLUMNS = ("url", "status_or_error", "timestamp")
 FILES = {"icr": "stage3a_icr.tsv", "crsq": "stage3b_crsq.tsv"}
+FAILED_FILES = {"icr": "stage3a_failed.tsv", "crsq": "stage3b_failed.tsv"}
 
 ICR_ORIGIN = "https://www.icr.org"
 CRS_ORIGIN = "https://www.creationresearch.org"
@@ -77,15 +88,33 @@ _MONTHS = {
     "december": 12,
 }
 _CHARSET = re.compile(r"charset=([\w.-]+)", re.IGNORECASE)
+_TITLE_TAG = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+_META_TAG = re.compile(
+    r"<meta\s+[^>]*(?:name|property)\s*=\s*['\"]([^'\"]+)['\"][^>]*content\s*=\s*['\"]([^'\"]*)['\"]"
+    r"|<meta\s+[^>]*content\s*=\s*['\"]([^'\"]*)['\"][^>]*(?:name|property)\s*=\s*['\"]([^'\"]+)['\"]",
+    re.IGNORECASE,
+)
 
 
 class FetchError(Exception):
     """One page could not be read. The message is a status, not a body."""
 
-    def __init__(self, url: str, status: int | None, message: str) -> None:
+    def __init__(self, url: str, status: int | None, message: str, *, transient: bool = False) -> None:
         super().__init__(f"{message} ({status}) {url}" if status is not None else f"{message} {url}")
         self.url = url
         self.status = status
+        self.message = message
+        self.transient = transient
+
+    def sidecar_status(self) -> str:
+        """One TSV cell: an HTTP status, or the transport message."""
+        if self.status is not None:
+            return f"HTTP {self.status}"
+        return _one_line(self.message)[:300]
+
+
+class ParseError(Exception):
+    """The page was fetched, and neither the parser nor the salvage pass could read it."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +163,26 @@ class PoliteClient:
             time.sleep(remain)
 
     def get_text(self, url: str, *, kind: str) -> str:
+        """Fetch one URL. Transient errors are retried with backoff."""
+        last: FetchError | None = None
+        for attempt in range(1, RETRY_ATTEMPTS + 1):
+            try:
+                return self._get_once(url, kind=kind)
+            except FetchError as exc:
+                last = exc
+                if not exc.transient or attempt == RETRY_ATTEMPTS:
+                    raise
+                wait = RETRY_BACKOFF_S[attempt - 1]
+                print(
+                    f"[harvest] retry {attempt}/{RETRY_ATTEMPTS - 1} in {wait:.0f}s after {exc}",
+                    file=sys.stderr,
+                )
+                time.sleep(wait)
+        if last is None:
+            raise FetchError(url, None, "network error: no attempt", transient=True)
+        raise last
+
+    def _get_once(self, url: str, *, kind: str) -> str:
         parsed = urlparse(url)
         if parsed.scheme not in ("https", "http") or parsed.netloc == "":
             raise FetchError(url, None, "refusing a non-http URL")
@@ -177,13 +226,14 @@ def main() -> int:
 
     print("[harvest] metadata only. Article bodies and PDFs are not stored.")
     print(f"[harvest] seed {args.seed} source {args.source} limit {args.limit if args.limit is not None else 'none'}")
+    active = _active_sources(args.source)
     client = PoliteClient()
     icr: list[str] = []
     crsq: list[str] = []
     try:
-        if args.source in ("icr", "all"):
+        if "icr" in active:
             icr = discover_icr(client)
-        if args.source in ("crsq", "all"):
+        if "crsq" in active:
             crsq = discover_crsq(client)
     except FetchError as exc:
         print(f"[harvest] discovery stopped: {exc}", file=sys.stderr)
@@ -191,27 +241,44 @@ def main() -> int:
 
     print(f"[harvest] discovered icr={len(icr)} crsq={len(crsq)}")
     order = build_order(icr, crsq, args.seed, args.limit)
-    paths = {name: out_dir / filename for name, filename in FILES.items()}
-    existing = {name: _read_existing(path) for name, path in paths.items()}
-    pending = [url for url in order if url not in existing[_source_of(url)]]
+    paths = {name: out_dir / FILES[name] for name in active}
+    fail_paths = {name: out_dir / FAILED_FILES[name] for name in active}
+    existing = {name: _read_existing(paths[name]) for name in active}
+    permanent = {name: _read_failed(fail_paths[name]) for name in active}
+    pending = [
+        url
+        for url in order
+        if url not in existing[_source_of(url)] and url not in permanent[_source_of(url)]
+    ]
     chosen = pending if args.limit is None else pending[: args.limit]
     skipped = len(order) - len(pending)
     print(f"[harvest] resume skipped {skipped} already-fetched URL(s); fetching {len(chosen)}")
 
-    failures = 0
+    transient_failures = 0
     written = {"icr": 0, "crsq": 0}
     for number, url in enumerate(chosen, start=1):
         source = _source_of(url)
         try:
             html = client.get_text(url, kind="html")
         except FetchError as exc:
-            failures += 1
-            print(f"[harvest] {number}/{len(chosen)} FAIL {exc}", file=sys.stderr)
+            if exc.transient:
+                transient_failures += 1
+                print(f"[harvest] {number}/{len(chosen)} FAIL {exc}", file=sys.stderr)
+                continue
+            _record_failure(fail_paths[source], permanent[source], url, exc.sidecar_status())
+            print(f"[harvest] {number}/{len(chosen)} PERMANENT {exc.sidecar_status()} {url}", file=sys.stderr)
             continue
-        row = extract_metadata(html, url, source)
+        try:
+            row = extract_metadata(html, url, source)
+        except ParseError as exc:
+            _record_failure(fail_paths[source], permanent[source], url, f"parse error: {_one_line(str(exc))[:240]}")
+            print(f"[harvest] {number}/{len(chosen)} PERMANENT parse error {url}", file=sys.stderr)
+            del html
+            continue
         del html
         if row is None:
-            print(f"[harvest] {number}/{len(chosen)} skip {url} (no title)")
+            _record_failure(fail_paths[source], permanent[source], url, "parse error: no title")
+            print(f"[harvest] {number}/{len(chosen)} PERMANENT parse error: no title {url}", file=sys.stderr)
             continue
         path = paths[source]
         _append_row(path, row, write_header=not path.exists() or path.stat().st_size == 0)
@@ -220,16 +287,21 @@ def main() -> int:
         print(f"[harvest] {number}/{len(chosen)} {row['source']} {row['category']} {row['publish_date']} {_short(row['title'])}")
 
     catalogs = {"icr": icr, "crsq": crsq}
-    for source, path in paths.items():
-        if args.source == "all" or args.source == source:
-            _mark_complete(path, catalogs[source], existing[source], failures)
+    for source in active:
+        _mark_complete(
+            paths[source],
+            catalogs[source],
+            existing[source],
+            transient_failures,
+            set(permanent[source]),
+        )
 
     print(
         f"[harvest] wrote icr={written['icr']} crsq={written['crsq']} "
-        f"files={written['icr'] + written['crsq']} failures={failures}"
+        f"files={written['icr'] + written['crsq']} transient_failures={transient_failures}"
     )
-    if failures:
-        print(f"[harvest] FAIL {failures} fetch(es)", file=sys.stderr)
+    if transient_failures:
+        print(f"[harvest] FAIL {transient_failures} transient fetch(es)", file=sys.stderr)
         return 1
     return 0
 
@@ -302,9 +374,7 @@ def build_order(icr: Sequence[str], crsq: Sequence[str], seed: int, limit: int |
 
 def extract_metadata(html: str, fetched_url: str, source: SourceName) -> IndexRow | None:
     """Pull the seven metadata fields. The article body is not copied out."""
-    parser = _MetaParser()
-    parser.feed(html)
-    parser.close()
+    parser = _read_markup(html)
     title = _clean(
         parser.field_title
         or _meta_first(parser.metas, "dc.title")
@@ -614,6 +684,40 @@ def _self_check() -> None:
         raise RuntimeError("mojibake title was not repaired")
     if _clean("Research\u2014Part") != "Research\u2014Part":
         raise RuntimeError("a real em dash was rewritten")
+    if _http_is_transient(404) or _http_is_transient(410) or not _http_is_transient(503) or not _http_is_transient(429):
+        raise RuntimeError("HTTP retry self-check failed")
+    if _active_sources("crsq") != ("crsq",) or _active_sources("icr") != ("icr",):
+        raise RuntimeError("active source self-check failed")
+    dead = FetchError("https://crsq.creationresearch.org/id/eprint/1/", 404, "HTTP error")
+    if dead.transient or dead.sidecar_status() != "HTTP 404":
+        raise RuntimeError("permanent HTTP sidecar self-check failed")
+    flaky = FetchError("https://crsq.creationresearch.org/id/eprint/1/", None, "network error: TimeoutError: timed out", transient=True)
+    if not flaky.transient or "\n" in flaky.sidecar_status():
+        raise RuntimeError("transient network sidecar self-check failed")
+
+    def _boom(_parser: _MetaParser, _html: str) -> None:
+        raise ValueError("bad tag\nsecond line")
+
+    salvaged = _read_markup(
+        "<title>Salvage &amp; Title</title><meta name=\"DC.creator\" content=\"Salvage, A.\">",
+        _boom,
+    )
+    if salvaged.title != "Salvage & Title" or salvaged.metas != [("dc.creator", "Salvage, A.")]:
+        raise RuntimeError("parser salvage self-check failed")
+    try:
+        _read_markup("<div>no title and no meta", _boom)
+    except ParseError as exc:
+        if "\n" in str(exc) or "bad tag" not in str(exc):
+            raise RuntimeError("parse error was not a single line") from exc
+    else:
+        raise RuntimeError("a page with no title or meta did not raise ParseError")
+    try:
+        _xml_locs("<html>not xml", "https://crsq.creationresearch.org/sitemap.xml")
+    except FetchError as exc:
+        if exc.transient or "sitemap XML parse error" not in exc.message:
+            raise RuntimeError("sitemap parse self-check failed") from exc
+    else:
+        raise RuntimeError("broken sitemap XML did not fail")
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "stage3a_icr.tsv"
         path.write_bytes(b"header\n")
@@ -625,6 +729,21 @@ def _self_check() -> None:
         _mark_complete(path, ["https://www.icr.org/article/a/", "https://www.icr.org/article/b/"], indexed, 0)
         if done.exists():
             raise RuntimeError("done marker remained while URLs were still pending")
+        failed_url = "https://www.icr.org/article/b/"
+        _mark_complete(path, ["https://www.icr.org/article/a/", failed_url], indexed, 0, {failed_url})
+        if done.read_bytes() != b"complete rows=1 failed=1\n":
+            raise RuntimeError("done marker did not accept a permanent failure")
+        _mark_complete(path, ["https://www.icr.org/article/a/"], indexed, 1)
+        if done.exists():
+            raise RuntimeError("done marker remained after a transient failure")
+        fail_path = Path(tmp) / "stage3b_failed.tsv"
+        known: dict[str, str] = {}
+        sample = "https://crsq.creationresearch.org/id/eprint/1/"
+        _record_failure(fail_path, known, sample, "HTTP 410")
+        _record_failure(fail_path, known, sample, "HTTP 404")
+        reread = _read_failed(fail_path)
+        if reread != {sample: "HTTP 410"} or fail_path.read_bytes().count(b"\n") != 2:
+            raise RuntimeError("failure sidecar self-check failed")
 
 
 def _args() -> argparse.Namespace:
@@ -655,7 +774,7 @@ def _resolve_out_dir(raw: str) -> Path:
 def _locs_from_sitemap(client: PoliteClient, body: str, host: str) -> list[str]:
     if _looks_like_html(body):
         raise FetchError(f"https://{host}/sitemap.xml", None, "sitemap returned HTML")
-    kind, locs = _xml_locs(body)
+    kind, locs = _xml_locs(body, f"https://{host}/sitemap.xml")
     if kind != "index":
         return locs
     found: list[str] = []
@@ -663,17 +782,25 @@ def _locs_from_sitemap(client: PoliteClient, body: str, host: str) -> list[str]:
         if _host(child) != host:
             continue
         child_body = client.get_text(child, kind="sitemap")
-        _kind, child_locs = _xml_locs(child_body)
+        _kind, child_locs = _xml_locs(child_body, child)
         found.extend(child_locs)
     return found
 
 
-def _mark_complete(path: Path, discovered: Sequence[str], indexed: dict[str, IndexRow], failures: int) -> None:
-    """Write path.done only when every discovered URL is already in the TSV."""
+def _mark_complete(
+    path: Path,
+    discovered: Sequence[str],
+    indexed: dict[str, IndexRow],
+    transient_failures: int,
+    failed: set[str] | None = None,
+) -> None:
+    """Write path.done when every discovered URL is indexed or permanently failed."""
+    failed_urls = failed or set()
     done = Path(str(path) + ".done")
-    pending = [url for url in discovered if url not in indexed]
-    if failures == 0 and discovered and not pending:
-        done.write_bytes(f"complete rows={len(indexed)}\n".encode())
+    pending = [url for url in discovered if url not in indexed and url not in failed_urls]
+    if transient_failures == 0 and discovered and not pending:
+        extra = f" failed={len(failed_urls)}" if failed_urls else ""
+        done.write_bytes(f"complete rows={len(indexed)}{extra}\n".encode())
         print(f"[harvest] wrote {done.name}")
         return
     if done.exists():
@@ -701,6 +828,113 @@ def _read_existing(path: Path) -> dict[str, IndexRow]:
     return found
 
 
+def _active_sources(source: str) -> tuple[SourceName, ...]:
+    """The files this run may open. A CRSQ run does not touch the ICR TSV."""
+    if source == "all":
+        return ("icr", "crsq")
+    if source == "icr":
+        return ("icr",)
+    return ("crsq",)
+
+
+def _read_failed(path: Path) -> dict[str, str]:
+    """Permanent failures already recorded. The key is the URL."""
+    if not path.exists() or path.stat().st_size == 0:
+        return {}
+    raw = path.read_bytes()
+    if b"\r" in raw:
+        raise SystemExit(f"[harvest] {path.name} must be LF-only")
+    reader = csv.DictReader(raw.decode("utf-8").splitlines(), delimiter="\t")
+    if tuple(reader.fieldnames or ()) != FAILED_COLUMNS:
+        raise SystemExit(f"[harvest] {path.name} header does not match the failure columns")
+    found: dict[str, str] = {}
+    for raw_row in reader:
+        url = (raw_row.get("url") or "").strip()
+        if url == "":
+            continue
+        found[url] = _one_line(raw_row.get("status_or_error") or "")
+    return found
+
+
+def _record_failure(path: Path, known: dict[str, str], url: str, status: str) -> None:
+    """Append one permanent failure. A URL already in the sidecar is left as it is."""
+    status_cell = _one_line(status)[:300]
+    if url in known:
+        return
+    _append_failure(path, url, status_cell, write_header=not path.exists() or path.stat().st_size == 0)
+    known[url] = status_cell
+
+
+def _append_failure(path: Path, url: str, status: str, *, write_header: bool) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with path.open("a", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_MINIMAL)
+        if write_header:
+            writer.writerow(FAILED_COLUMNS)
+        writer.writerow([url, status, stamp])
+        handle.flush()
+
+
+def _read_markup(html: str, feed: Callable[[_MetaParser, str], None] | None = None) -> _MetaParser:
+    """Parse metadata. A parser exception falls back to title and meta tags."""
+    parser = _MetaParser()
+    try:
+        if feed is None:
+            parser.feed(html)
+            parser.close()
+        else:
+            feed(parser, html)
+    except Exception as exc:
+        salvaged = _salvage_meta(html)
+        if salvaged is None:
+            detail = _one_line(str(exc)) or type(exc).__name__
+            raise ParseError(detail) from exc
+        return salvaged
+    return parser
+
+
+def _salvage_meta(html: str) -> _MetaParser | None:
+    """Read a title and meta tags when the HTML parser cannot finish the page."""
+    parser = _MetaParser()
+    title_match = _TITLE_TAG.search(html)
+    if title_match is not None:
+        parser.title = " ".join(unescape(title_match.group(1)).split())
+    for match in _META_TAG.finditer(html):
+        if match.group(1):
+            key, content = match.group(1), match.group(2)
+        else:
+            content, key = match.group(3) or "", match.group(4) or ""
+        key = key.strip().lower()
+        content = " ".join(unescape(content).split())
+        if key and content:
+            parser.metas.append((key, content))
+    if parser.title == "" and not parser.metas:
+        return None
+    return parser
+
+
+def _http_is_transient(status: int) -> bool:
+    """404 and 410 stay failed. 408, 429, and 5xx are retried."""
+    if status in _TRANSIENT_HTTP:
+        return True
+    return status >= 500
+
+
+def _reason_text(reason: object) -> str:
+    if reason is None:
+        return "unknown"
+    text = _one_line(str(reason))
+    name = type(reason).__name__
+    if text == "":
+        return name
+    return f"{name}: {text}"[:180]
+
+
+def _one_line(value: str) -> str:
+    return " ".join(value.replace("\x00", " ").split())
+
+
 def _append_row(path: Path, row: IndexRow, *, write_header: bool) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8", newline="") as handle:
@@ -717,7 +951,7 @@ def _request(url: str, limit: int) -> tuple[str, str, str]:
         with urlopen(request, timeout=TIMEOUT_S) as resp:
             status = getattr(resp, "status", 200)
             if isinstance(status, int) and status >= 400:
-                raise FetchError(url, status, "HTTP error")
+                raise FetchError(url, status, "HTTP error", transient=_http_is_transient(status))
             content_type = resp.headers.get("Content-Type", "")
             if not isinstance(content_type, str):
                 content_type = ""
@@ -725,12 +959,19 @@ def _request(url: str, limit: int) -> tuple[str, str, str]:
             final_url = final if isinstance(final, str) else url
             raw = _read_capped(resp, limit, url)
     except HTTPError as exc:
+        code = exc.code if isinstance(exc.code, int) else 0
         exc.close()
-        raise FetchError(url, exc.code, "HTTP error") from exc
+        raise FetchError(url, code, "HTTP error", transient=_http_is_transient(code)) from exc
     except URLError as exc:
-        raise FetchError(url, None, "network error") from exc
+        reason = exc.reason
+        if isinstance(reason, TimeoutError):
+            raise FetchError(url, None, "timeout", transient=True) from exc
+        raise FetchError(url, None, f"network error: {_reason_text(reason)}", transient=True) from exc
     except TimeoutError as exc:
-        raise FetchError(url, None, "timeout") from exc
+        raise FetchError(url, None, "timeout", transient=True) from exc
+    except (http.client.HTTPException, OSError) as exc:
+        detail = _reason_text(exc)
+        raise FetchError(url, None, f"network error: {detail}", transient=True) from exc
     return _decode(raw, content_type), final_url, content_type
 
 
@@ -772,8 +1013,12 @@ def _decode(raw: bytes, content_type: str) -> str:
         return raw.decode("utf-8", errors="replace")
 
 
-def _xml_locs(text: str) -> tuple[str, list[str]]:
-    root = ET.fromstring(text)
+def _xml_locs(text: str, url: str) -> tuple[str, list[str]]:
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as exc:
+        detail = _one_line(str(exc))[:180]
+        raise FetchError(url, None, f"sitemap XML parse error: {detail}") from exc
     kind = "index" if root.tag.endswith("sitemapindex") else "urlset"
     locs = [element.text.strip() for element in root.iter() if element.tag.endswith("loc") and element.text]
     return kind, locs
