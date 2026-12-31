@@ -2,12 +2,14 @@
 """Load db/data/tier2_observable_reality.tsv into tier2_observable_reality.
 
 The load is idempotent. Each slug is inserted or updated. created_at is
-left in place on conflict. corroborated_verses may be empty; an empty cell
-is stored as '{}' and is not checked against verses. Every non-empty verse
-id is checked against verses before any write. assumptions_flagged is a
-pipe-separated list of lowercase tokens in the TSV and a text array in
-Postgres. content_sha256 is the canonical digest from db/query/tier2.py,
-and the transaction rolls back if the stored row does not match that digest.
+left in place on conflict. Slugs that are no longer in the TSV are deleted
+in the same transaction, so a removed duplicate does not linger. corroborated_verses
+may be empty; an empty cell is stored as '{}' and is not checked against verses.
+Every non-empty verse id is checked against verses before any write.
+assumptions_flagged is a pipe-separated list of lowercase tokens in the TSV
+and a text array in Postgres. content_sha256 is the canonical digest from
+db/query/tier2.py, and the transaction rolls back if the stored row does not
+match that digest.
 
 This table is Tier 2 Observable Reality. It is not tier2_statement_veracity.
 
@@ -59,6 +61,10 @@ ON CONFLICT (slug) DO UPDATE SET
     assumptions_flagged = EXCLUDED.assumptions_flagged,
     content_sha256 = EXCLUDED.content_sha256
 """
+_DELETE_ABSENT: LiteralString = """
+DELETE FROM tier2_observable_reality
+WHERE NOT (slug = ANY(%s))
+"""
 _READ: LiteralString = """
 SELECT
     slug,
@@ -80,18 +86,19 @@ ORDER BY slug
 
 
 def main() -> int:
+    removed = 0
     try:
         rows = read_tsv(TSV_PATH)
         conn = get_connection()
         try:
             with conn.transaction():
-                apply_rows(conn, rows)
+                removed = apply_rows(conn, rows)
         finally:
             conn.close()
     except ValueError as exc:
         print(f"[tier2] {exc}", file=sys.stderr)
         return 1
-    print(f"[tier2] loaded {len(rows)} observable-reality rows")
+    print(f"[tier2] loaded {len(rows)} observable-reality rows; removed {removed} absent slug(s)")
     return 0
 
 
@@ -120,8 +127,8 @@ def read_tsv(path: Path) -> tuple[dict[str, Any], ...]:
     return tuple(rows)
 
 
-def apply_rows(conn: Any, rows: tuple[dict[str, Any], ...]) -> None:
-    """Upsert one TSV snapshot. Raises ValueError and rolls back on mismatch."""
+def apply_rows(conn: Any, rows: tuple[dict[str, Any], ...]) -> int:
+    """Upsert one TSV snapshot and delete absent slugs. Rolls back on mismatch."""
     wanted = sorted({verse_id for row in rows for verse_id in row["corroborated_verses"]})
     found: set[str] = set()
     if wanted:
@@ -150,9 +157,13 @@ def apply_rows(conn: Any, rows: tuple[dict[str, Any], ...]) -> None:
                     row["content_sha256"],
                 ),
             )
-        cur.execute(_READ, ([str(row["slug"]) for row in rows],))
+        slugs = [str(row["slug"]) for row in rows]
+        cur.execute(_DELETE_ABSENT, (slugs,))
+        removed = cur.rowcount
+        cur.execute(_READ, (slugs,))
         stored = cur.fetchall()
     _require_round_trip(rows, stored)
+    return removed
 
 
 def _parse_row(raw_row: dict[str, str | None], line_no: int) -> dict[str, Any]:
