@@ -8,7 +8,8 @@ not store an article body. These functions return only
 
 A Tier 3 row is not a Tier 1 hit and not a Tier 2 hit. Bleed does not let
 it corroborate. Silence does not let it answer. A claim that conflicts
-with Tier 1 stays blocked.
+with Tier 1 stays blocked. ``get_tier3_for_verses`` returns metadata for
+verses Tier 1 has already spoken. It does not answer a silent search.
 
 ``tier3_content_sha256`` is the canonical digest the loader stores.
 The digest covers the content fields. It does not cover ``id``,
@@ -138,6 +139,27 @@ ORDER BY
 LIMIT %s
 """
 
+_BY_VERSES: LiteralString = """
+SELECT
+    id,
+    slug,
+    source_org,
+    title,
+    author,
+    publish_date,
+    url,
+    summary_meta,
+    topic_tags,
+    referenced_verses,
+    verification_status,
+    content_sha256
+FROM tier3_verified_wisdom
+WHERE verification_status IN ('triaged', 'verified')
+  AND referenced_verses && %s
+  AND (%s::text IS NULL OR source_org = %s)
+ORDER BY slug ASC
+"""
+
 
 @dataclass(frozen=True, slots=True)
 class Tier3Record:
@@ -231,6 +253,29 @@ def search_tier3(
     sql = _search_sql(mode)
     with conn.cursor() as cur:
         cur.execute(sql, (text, text, text, text, text, org, org, verse, verse, text, text, bounded))
+        fetched = cur.fetchall()
+    return tuple(_record(row) for row in fetched)
+
+
+def get_tier3_for_verses(
+    conn: psycopg.Connection[dict[str, Any]],
+    verse_ids: Sequence[str],
+    *,
+    source_org: str | None = None,
+) -> tuple[Tier3Record, ...]:
+    """Triaged or verified rows whose ``referenced_verses`` overlap ``verse_ids``.
+
+    An unknown verse id matches nothing. Duplicate ids are read once.
+    ``source_org`` limits the row to AiG, ARJ, CRSQ, or ICR.
+    Each row is tagged ``tier = 3`` and ``kind = verified_wisdom``.
+    These rows are metadata. They are not a Tier 1 answer.
+    """
+    ids = _query_verse_ids(verse_ids)
+    if not ids:
+        return ()
+    org = _org_filter(source_org)
+    with conn.cursor() as cur:
+        cur.execute(_BY_VERSES, (list(ids), org, org))
         fetched = cur.fetchall()
     return tuple(_record(row) for row in fetched)
 
@@ -376,6 +421,24 @@ def _verse_tuple(value: object, where: str) -> tuple[str, ...]:
             raise ValueError(f"{where} has a verse id that is not a book.chapter.verse id")
         if verse_id in seen:
             raise ValueError(f"{where} repeats {verse_id}")
+        seen.add(verse_id)
+        found.append(verse_id)
+    return tuple(found)
+
+
+def _query_verse_ids(value: Sequence[str]) -> tuple[str, ...]:
+    if isinstance(value, str) or not isinstance(value, Sequence):
+        raise ValueError("verse_ids must be verse ids")
+    found: list[str] = []
+    seen: set[str] = set()
+    for item in value:
+        if not isinstance(item, str):
+            raise ValueError("verse_ids must be verse ids")
+        verse_id = item.strip()
+        if verse_id == "" or "\x00" in verse_id or _VERSE_ID.fullmatch(verse_id) is None:
+            raise ValueError("verse_ids has a verse id that is not a book.chapter.verse id")
+        if verse_id in seen:
+            continue
         seen.add(verse_id)
         found.append(verse_id)
     return tuple(found)

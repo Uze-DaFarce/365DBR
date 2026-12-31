@@ -23,10 +23,13 @@ Public API:
   evaluate_si_response(tier1) -> Engler's 7 checks and Bleed; Pass 4 is bleed-gated.
     A Tier 2 row may corroborate only when Tier 1 has spoken and the row is labeled tier 2.
   search_tier2(conn, query) -> verified Observable Reality rows, each tagged tier = 2
+    Optional category and verse_id filters. Omitted filters keep the phrase match.
   get_tier2_for_verses(conn, verse_ids) -> verified rows that corroborate those verses
     Every Tier 2 record includes assumptions_flagged (empty when none are stored).
   search_tier3(conn, query) -> triaged Verified Wisdom rows, each tagged tier = 3
     Optional source_org and verse_id filters. Metadata only. Not a Tier 1 answer.
+  get_tier3_for_verses(conn, verse_ids) -> wisdom metadata that references those verses
+  query_vault(query) -> Tier 1 first. Silence blocks Tier 2 and Tier 3.
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
@@ -40,6 +43,7 @@ from .annotations import (
 from .connection import get_connection
 from .cross_references import CrossReference, list_cross_references
 from .day_load import dual_read_day, load_day, load_verse, search_strong
+from .engine import query_vault
 from .logic_layers import (
     ENGLER_CHECKS,
     CheckReason,
@@ -68,7 +72,7 @@ from .search import (
 )
 from .tier1 import ask_tier1
 from .tier2 import Tier2Record, get_tier2_for_verses, search_tier2
-from .tier3 import Tier3Record, search_tier3
+from .tier3 import Tier3Record, get_tier3_for_verses, search_tier3
 from .verify import verify_verse
 from .word import search_word
 
@@ -102,6 +106,7 @@ __all__ = [
     "Tier1Hit",
     "Tier1SearchResult",
     "search_tier1",
+    "query_vault",
     "ENGLER_CHECKS",
     "CheckReason",
     "CheckResult",
@@ -115,6 +120,7 @@ __all__ = [
     "get_tier2_for_verses",
     "Tier3Record",
     "search_tier3",
+    "get_tier3_for_verses",
     "CrossReference",
     "list_cross_references",
 ]

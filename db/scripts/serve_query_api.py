@@ -18,6 +18,10 @@ Endpoints (JSON):
   GET /theme/{name}?limit=20     Phase 5 curated theme ranges
   GET /annotations/{verse_id}    annotations covering verse
   GET /si-demo?speaker=&theme=&strong=&limit=20
+  GET /api/v1/health             live Tier 1, Tier 2, and Tier 3 row counts
+  GET /api/v1/query?q=           unified vault query; silence blocks Tier 2 and Tier 3
+  GET /api/v1/tier2?q=&category=&verse_id=
+  GET /api/v1/tier3?q=&source_org=&verse_id=
 
 Usage (monorepo root):
   python db/scripts/serve_query_api.py
@@ -51,9 +55,13 @@ from query import (  # noqa: E402
     get_connection,
     load_day,
     load_verse,
+    query_vault,
     search_strong,
+    search_tier2,
+    search_tier3,
     si_demo_query,
 )
+from query.engine import tier2_record_dict, tier3_record_dict, vault_health  # noqa: E402
 
 
 def _json_bytes(obj) -> bytes:
@@ -65,9 +73,9 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
 
     server_version = "365DBR-QueryAPI/0.1"
 
-    def log_message(self, fmt: str, *args) -> None:
+    def log_message(self, format: str, *args: object) -> None:
         # Compact access log
-        sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
+        sys.stderr.write(f"{self.address_string()} - {format % args}\n")
 
     def _cors(self) -> None:
         # Local optional UI experiments only; not a public prod surface.
@@ -129,6 +137,10 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                         "GET /theme/{name}?limit=20",
                         "GET /annotations/{verse_id}",
                         "GET /si-demo?speaker=&theme=&strong=&limit=20",
+                        "GET /api/v1/health",
+                        "GET /api/v1/query?q=",
+                        "GET /api/v1/tier2?q=&category=&verse_id=",
+                        "GET /api/v1/tier3?q=&source_org=&verse_id=",
                     ],
                 },
             )
@@ -137,6 +149,11 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
         parts = [p for p in path.split("/") if p]
         if not parts:
             self._err(404, "not found")
+            return
+
+        if len(parts) >= 3 and parts[0].lower() == "api" and parts[1].lower() == "v1":
+            v1_qs = parse_qs(parsed.query or "", keep_blank_values=True)
+            self._route_v1(parts[2].lower(), v1_qs)
             return
 
         head = parts[0].lower()
@@ -177,6 +194,87 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             return
 
         self._err(404, f"unknown path: {path}")
+
+    def _route_v1(self, name: str, qs: dict[str, list[str]]) -> None:
+        try:
+            if name == "health":
+                self._handle_v1_health()
+                return
+            if name == "query":
+                self._handle_v1_query(qs)
+                return
+            if name == "tier2":
+                self._handle_v1_tier2(qs)
+                return
+            if name == "tier3":
+                self._handle_v1_tier3(qs)
+                return
+            self._err(404, "not found")
+        except ValueError as exc:
+            self._err(400, str(exc))
+        except Exception:
+            sys.stderr.write("api v1 request failed\n")
+            self._err(500, "internal error")
+
+    def _handle_v1_health(self) -> None:
+        counts = vault_health()
+        self._send(200, {"ok": True, "service": "365DBR-query-api", **counts})
+
+    def _handle_v1_query(self, qs: dict[str, list[str]]) -> None:
+        payload = query_vault(
+            _required_q(qs),
+            limit_t1=_limit_param(qs, "limit_t1"),
+            limit_t2=_limit_param(qs, "limit_t2"),
+            limit_t3=_limit_param(qs, "limit_t3"),
+            source_org=_optional_param(qs, "source_org"),
+        )
+        self._send(200, {"ok": True, **payload})
+
+    def _handle_v1_tier2(self, qs: dict[str, list[str]]) -> None:
+        text = _required_q(qs)
+        category = _optional_param(qs, "category")
+        verse_id = _optional_param(qs, "verse_id")
+        limit = _limit_param(qs, "limit")
+        conn = get_connection()
+        try:
+            conn.read_only = True
+            rows = search_tier2(conn, text, limit, category=category, verse_id=verse_id)
+        finally:
+            conn.close()
+        self._send(
+            200,
+            {
+                "ok": True,
+                "query": text,
+                "category": category,
+                "verse_id": verse_id,
+                "count": len(rows),
+                "rows": [tier2_record_dict(row) for row in rows],
+            },
+        )
+
+    def _handle_v1_tier3(self, qs: dict[str, list[str]]) -> None:
+        text = _required_q(qs)
+        source_org = _optional_param(qs, "source_org")
+        verse_id = _optional_param(qs, "verse_id")
+        limit = _limit_param(qs, "limit")
+        conn = get_connection()
+        try:
+            conn.read_only = True
+            rows = search_tier3(conn, text, limit, source_org=source_org, verse_id=verse_id)
+        finally:
+            conn.close()
+        self._send(
+            200,
+            {
+                "ok": True,
+                "query": text,
+                "source_org": source_org,
+                "verse_id": verse_id,
+                "count": len(rows),
+                "rows": [tier3_record_dict(row) for row in rows],
+            },
+        )
 
     def _handle_verse(self, verse_id: str) -> None:
         conn = get_connection()
@@ -318,6 +416,46 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             conn.close()
 
 
+def _required_q(qs: dict[str, list[str]]) -> str:
+    raw = qs.get("q")
+    if raw is None or len(raw) != 1:
+        raise ValueError("q is required")
+    if "\x00" in raw[0]:
+        raise ValueError("q must be text")
+    if raw[0].strip() == "":
+        raise ValueError("q is required")
+    return raw[0]
+
+
+def _optional_param(qs: dict[str, list[str]], name: str) -> str | None:
+    raw = qs.get(name)
+    if raw is None or raw == [""]:
+        return None
+    if len(raw) != 1:
+        raise ValueError(f"{name} must be a single value")
+    text = raw[0].strip()
+    if text == "" or "\x00" in text:
+        raise ValueError(f"{name} must be a single value")
+    return text
+
+
+def _limit_param(qs: dict[str, list[str]], name: str, *, default: int = 10) -> int:
+    raw = qs.get(name)
+    if raw is None or raw == [""]:
+        return default
+    if len(raw) != 1:
+        raise ValueError(f"{name} must be an integer from 1 to 100")
+    text = raw[0].strip()
+    if text == "":
+        return default
+    if not text.isascii() or not text.isdigit():
+        raise ValueError(f"{name} must be an integer from 1 to 100")
+    value = int(text)
+    if value < 1 or value > 100:
+        raise ValueError(f"{name} must be an integer from 1 to 100")
+    return value
+
+
 def make_server(host: str, port: int) -> ThreadingHTTPServer:
     return ThreadingHTTPServer((host, port), QueryAPIHandler)
 
@@ -333,7 +471,10 @@ def main() -> int:
         conn = get_connection()
         with conn.cursor() as cur:
             cur.execute("SELECT count(*) AS c FROM books")
-            n = cur.fetchone()["c"]
+            counted = cur.fetchone()
+            if counted is None:
+                raise RuntimeError("books count is missing")
+            n = counted["c"]
         conn.close()
     except Exception as e:
         print(f"ERROR: cannot connect to DB: {e}", file=sys.stderr)

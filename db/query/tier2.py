@@ -69,6 +69,8 @@ SELECT
 FROM tier2_observable_reality
 WHERE verification_status = 'verified'
   AND to_tsvector('english', title || ' ' || summary) @@ phraseto_tsquery('english', %s)
+  AND (%s::text IS NULL OR category = %s)
+  AND (%s::text IS NULL OR %s = ANY(corroborated_verses))
 ORDER BY ts_rank_cd(
         to_tsvector('english', title || ' ' || summary),
         phraseto_tsquery('english', %s)
@@ -171,16 +173,27 @@ def search_tier2(
     conn: psycopg.Connection[dict[str, Any]],
     query: str,
     limit: int = 10,
+    *,
+    category: str | None = None,
+    verse_id: str | None = None,
 ) -> tuple[Tier2Record, ...]:
     """Verified rows whose title or summary matches the English phrase.
 
     ``limit`` is an integer from 1 to 100. Each row is tagged ``tier = 2``.
-    Disputed and retired rows are not returned.
+    ``category`` limits the row to one Observable Reality category.
+    ``verse_id`` limits the row to that corroborated verse.
+    Omitted filters do not change the phrase match. Disputed and retired
+    rows are not returned.
     """
     text = _query(query)
     bounded = _limit(limit)
+    category_filter = _category_filter(category)
+    verse_filter = _verse_filter(verse_id)
     with conn.cursor() as cur:
-        cur.execute(_SEARCH, (text, text, bounded))
+        cur.execute(
+            _SEARCH,
+            (text, category_filter, category_filter, verse_filter, verse_filter, text, bounded),
+        )
         fetched = cur.fetchall()
     return tuple(_record(row) for row in fetched)
 
@@ -271,6 +284,23 @@ def _field_text(value: object, key: str) -> str:
             raise ValueError(f"slug {text} is not a Tier 2 slug")
         return text
     return _required(value, key)
+
+
+def _category_filter(value: str | None) -> str | None:
+    if value is None:
+        return None
+    return _category(value, "category")
+
+
+def _verse_filter(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("verse_id must be a verse id")
+    verse_id = value.strip()
+    if _VERSE_ID.fullmatch(verse_id) is None:
+        raise ValueError("verse_id is not a book.chapter.verse id")
+    return verse_id
 
 
 def _category(value: object, where: str) -> Category:
