@@ -29,6 +29,8 @@ Public API:
   search_tier3(conn, query) -> triaged Verified Wisdom rows, each tagged tier = 3
     Optional source_org and verse_id filters. Metadata only. Not a Tier 1 answer.
   get_tier3_for_verses(conn, verse_ids) -> wisdom metadata that references those verses
+  search_tier4_cache(query) -> verified frozen Tier 4 cache rows, each tagged tier = 4
+    Optional source_type and caption_quality filters. Reads the local table only.
   query_vault(query) -> Tier 1 first. Silence blocks Tier 2 and Tier 3.
     The payload includes seven_checks from run_seven_checks.
   run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None)
@@ -77,6 +79,7 @@ from .seven_checks import run_seven_checks
 from .tier1 import ask_tier1
 from .tier2 import Tier2Record, get_tier2_for_verses, search_tier2
 from .tier3 import Tier3Record, get_tier3_for_verses, search_tier3
+from .tier4 import Tier4CacheRecord, search_tier4_cache
 from .verify import verify_verse
 from .word import search_word
 
@@ -126,6 +129,8 @@ __all__ = [
     "Tier3Record",
     "search_tier3",
     "get_tier3_for_verses",
+    "Tier4CacheRecord",
+    "search_tier4_cache",
     "CrossReference",
     "list_cross_references",
 ]

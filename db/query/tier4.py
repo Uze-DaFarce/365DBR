@@ -10,14 +10,18 @@ Any other http(s) URL is outside Tiers 1–4: ``tier`` is None, ``label`` is
 ``beyond_vault_scope``, and ``message`` is the stop sentence. That result
 is not promoted into Tier 1, Tier 2, Tier 3, or Tier 4. A generic
 ``youtube.com`` watch URL is not a channel allowlist hit.
+
+``search_tier4_cache`` reads verified rows from ``tier4_cached_sources``.
+It does not open a web URL. The snapshot body stays in the frozen file.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal, LiteralString
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -269,3 +273,260 @@ def _longest_match(host: str, rows: tuple[TrustedDomain, ...]) -> TrustedDomain 
         if matched is None or len(row.domain) > len(matched.domain):
             matched = row
     return matched
+
+
+CacheSourceType = Literal["web_page", "youtube_transcript"]
+CacheCaption = Literal["manual_captions", "auto_captions", "n/a"]
+_CACHE_SOURCE_TYPES = frozenset({"web_page", "youtube_transcript"})
+_CACHE_CAPTIONS = frozenset({"manual_captions", "auto_captions", "n/a"})
+_CACHE_SHA = re.compile(r"^[0-9a-f]{64}$")
+
+_CACHE_COUNT: LiteralString = """
+SELECT COUNT(*)::int AS n
+FROM tier4_cached_sources
+WHERE verification_status = 'verified'
+"""
+
+_CACHE_SEARCH: LiteralString = """
+SELECT
+    id,
+    slug,
+    source_type,
+    source_org,
+    url,
+    canonical_source,
+    title,
+    caption_quality,
+    verification_status,
+    local_relpath,
+    content_sha256,
+    fetched_at,
+    verified_at,
+    summary_meta,
+    referenced_verses
+FROM tier4_cached_sources
+WHERE verification_status = 'verified'
+  AND (
+        (
+            phraseto_tsquery('english', %s) <> ''::tsquery
+            AND to_tsvector('english', title || ' ' || summary_meta) @@ phraseto_tsquery('english', %s)
+        )
+        OR (
+            phraseto_tsquery('english', %s) = ''::tsquery
+            AND (
+                strpos(lower(title), lower(%s)) > 0
+                OR strpos(lower(summary_meta), lower(%s)) > 0
+            )
+        )
+      )
+  AND (%s::text IS NULL OR source_type = %s)
+  AND (%s::text IS NULL OR caption_quality = %s)
+ORDER BY
+    CASE
+        WHEN phraseto_tsquery('english', %s) = ''::tsquery THEN 1
+        ELSE ts_rank_cd(
+            to_tsvector('english', title || ' ' || summary_meta),
+            phraseto_tsquery('english', %s)
+        )
+    END DESC,
+    slug ASC
+LIMIT %s
+"""
+
+
+@dataclass(frozen=True, slots=True)
+class Tier4CacheRecord:
+    """One verified frozen cache row. ``tier`` is 4. The body is not in the row."""
+
+    id: int
+    slug: str
+    source_type: CacheSourceType
+    source_org: str
+    url: str
+    canonical_source: str
+    title: str
+    caption_quality: CacheCaption
+    verification_status: Literal["verified"]
+    local_relpath: str
+    content_sha256: str
+    fetched_at: str
+    verified_at: str
+    summary_meta: str
+    referenced_verses: tuple[str, ...]
+    tier: Literal[4] = 4
+
+
+def search_tier4_cache(
+    query: str,
+    *,
+    source_type: str | None = None,
+    caption_quality: str | None = None,
+    limit: int = 10,
+) -> tuple[Tier4CacheRecord, ...]:
+    """Search verified frozen cache rows. This never requests the live URL.
+
+    ``source_type`` is ``web_page`` or ``youtube_transcript``.
+    ``caption_quality`` is ``manual_captions``, ``auto_captions``, or ``n/a``.
+    ``limit`` is an integer from 1 to 100. A missing filter is not applied.
+    """
+    text = _cache_query(query)
+    kind = _cache_choice(source_type, _CACHE_SOURCE_TYPES, "source_type must be web_page or youtube_transcript")
+    caption = _cache_choice(
+        caption_quality,
+        _CACHE_CAPTIONS,
+        "caption_quality must be manual_captions, auto_captions, or n/a",
+    )
+    bounded = _cache_limit(limit)
+    from .connection import get_connection
+
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(
+                _CACHE_SEARCH,
+                (text, text, text, text, text, kind, kind, caption, caption, text, text, bounded),
+            )
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    return tuple(_cache_record(row) for row in fetched)
+
+
+def count_tier4_cached_sources() -> int:
+    """Count verified frozen cache rows. This never requests the live URL."""
+    from .connection import get_connection
+
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_CACHE_COUNT)
+            row = cur.fetchone()
+    finally:
+        conn.close()
+    if not isinstance(row, dict) or type(row.get("n")) is not int:
+        raise ValueError("tier4_cached_sources count is missing")
+    counted = row["n"]
+    if type(counted) is not int or counted < 0:
+        raise ValueError("tier4_cached_sources count is missing")
+    return counted
+
+
+def tier4_cache_record_dict(row: Tier4CacheRecord) -> dict[str, object]:
+    """JSON object for one cache row. The snapshot body stays on disk."""
+    return {
+        "tier": row.tier,
+        "id": row.id,
+        "slug": row.slug,
+        "source_type": row.source_type,
+        "source_org": row.source_org,
+        "url": row.url,
+        "canonical_source": row.canonical_source,
+        "title": row.title,
+        "caption_quality": row.caption_quality,
+        "verification_status": row.verification_status,
+        "local_relpath": row.local_relpath,
+        "content_sha256": row.content_sha256,
+        "fetched_at": row.fetched_at,
+        "verified_at": row.verified_at,
+        "summary_meta": row.summary_meta,
+        "referenced_verses": list(row.referenced_verses),
+    }
+
+
+def _cache_query(value: object) -> str:
+    if not isinstance(value, str) or "\x00" in value:
+        raise ValueError("query must be text")
+    text = value.strip()
+    if text == "" or len(text) > 500:
+        raise ValueError("query must be text")
+    return text
+
+
+def _cache_limit(value: object) -> int:
+    if type(value) is not int or value < 1 or value > 100:
+        raise ValueError("limit must be an integer from 1 to 100")
+    return value
+
+
+def _cache_choice(value: str | None, allowed: frozenset[str], message: str) -> str | None:
+    if value is None:
+        return None
+    if value not in allowed:
+        raise ValueError(message)
+    return value
+
+
+def _cache_record(row: object) -> Tier4CacheRecord:
+    if not isinstance(row, dict):
+        raise ValueError("cache row is missing")
+    mapping: dict[str, Any] = row
+    slug = _cache_text(mapping.get("slug"), "slug")
+    source_type = _cache_source_type(mapping.get("source_type"), slug)
+    caption = _cache_caption(mapping.get("caption_quality"), slug)
+    record_id = mapping.get("id")
+    if type(record_id) is not int:
+        raise ValueError(f"{slug} id is missing")
+    if mapping.get("verification_status") != "verified":
+        raise ValueError(f"{slug} verification_status is not verified")
+    verses = mapping.get("referenced_verses")
+    if isinstance(verses, tuple):
+        verses = list(verses)
+    if not isinstance(verses, list) or any(not isinstance(item, str) for item in verses):
+        raise ValueError(f"{slug} referenced_verses is missing")
+    digest = _cache_text(mapping.get("content_sha256"), f"{slug} content_sha256")
+    if _CACHE_SHA.fullmatch(digest) is None:
+        raise ValueError(f"{slug} content_sha256 is not 64 hex characters")
+    return Tier4CacheRecord(
+        id=record_id,
+        slug=slug,
+        source_type=source_type,
+        source_org=_cache_text(mapping.get("source_org"), f"{slug} source_org"),
+        url=_cache_text(mapping.get("url"), f"{slug} url"),
+        canonical_source=_cache_text(mapping.get("canonical_source"), f"{slug} canonical_source"),
+        title=_cache_text(mapping.get("title"), f"{slug} title"),
+        caption_quality=caption,
+        verification_status="verified",
+        local_relpath=_cache_text(mapping.get("local_relpath"), f"{slug} local_relpath"),
+        content_sha256=digest,
+        fetched_at=_cache_instant(mapping.get("fetched_at"), f"{slug} fetched_at"),
+        verified_at=_cache_instant(mapping.get("verified_at"), f"{slug} verified_at"),
+        summary_meta=_cache_text(mapping.get("summary_meta"), f"{slug} summary_meta"),
+        referenced_verses=tuple(item for item in verses if isinstance(item, str)),
+        tier=4,
+    )
+
+
+def _cache_text(value: object, where: str) -> str:
+    if not isinstance(value, str) or value.strip() == "":
+        raise ValueError(f"{where} is missing")
+    return value
+
+
+def _cache_source_type(value: object, where: str) -> CacheSourceType:
+    if value == "web_page":
+        return "web_page"
+    if value == "youtube_transcript":
+        return "youtube_transcript"
+    raise ValueError(f"{where} source_type is missing")
+
+
+def _cache_caption(value: object, where: str) -> CacheCaption:
+    if value == "manual_captions":
+        return "manual_captions"
+    if value == "auto_captions":
+        return "auto_captions"
+    if value == "n/a":
+        return "n/a"
+    raise ValueError(f"{where} caption_quality is missing")
+
+
+def _cache_instant(value: object, where: str) -> str:
+    if not isinstance(value, datetime):
+        raise ValueError(f"{where} is missing")
+    return value.astimezone(UTC).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")

@@ -18,10 +18,11 @@ Endpoints (JSON):
   GET /theme/{name}?limit=20     Phase 5 curated theme ranges
   GET /annotations/{verse_id}    annotations covering verse
   GET /si-demo?speaker=&theme=&strong=&limit=20
-  GET /api/v1/health             live Tier 1, Tier 2, and Tier 3 row counts
+  GET /api/v1/health             live Tier 1, Tier 2, Tier 3, and Tier 4 cache counts
   GET /api/v1/query?q=           unified vault query; silence blocks Tier 2 and Tier 3
   GET /api/v1/tier2?q=&category=&verse_id=
   GET /api/v1/tier3?q=&source_org=&verse_id=
+  GET /api/v1/tier4-cache?q=&source_type=&caption_quality=
   GET /api/v1/classify-source?url=   Tier 4 allowlist, else beyond_vault_scope
   GET /api/v1/evaluate?q=&url=   read-only 7 checks; url is optional
 
@@ -66,7 +67,12 @@ from query import (  # noqa: E402
     si_demo_query,
 )
 from query.engine import tier2_record_dict, tier3_record_dict, vault_health  # noqa: E402
-from query.tier4 import classify_external_source  # noqa: E402
+from query.tier4 import (  # noqa: E402
+    classify_external_source,
+    count_tier4_cached_sources,
+    search_tier4_cache,
+    tier4_cache_record_dict,
+)
 
 
 def _json_bytes(obj) -> bytes:
@@ -146,6 +152,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                         "GET /api/v1/query?q=",
                         "GET /api/v1/tier2?q=&category=&verse_id=",
                         "GET /api/v1/tier3?q=&source_org=&verse_id=",
+                        "GET /api/v1/tier4-cache?q=&source_type=&caption_quality=",
                         "GET /api/v1/classify-source?url=",
                         "GET /api/v1/evaluate?q=&url=",
                     ],
@@ -216,6 +223,9 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             if name == "tier3":
                 self._handle_v1_tier3(qs)
                 return
+            if name == "tier4-cache":
+                self._handle_v1_tier4_cache(qs)
+                return
             if name == "classify-source":
                 self._handle_v1_classify_source(qs)
                 return
@@ -231,6 +241,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
 
     def _handle_v1_health(self) -> None:
         counts = vault_health()
+        counts["tier4_cached_sources"] = count_tier4_cached_sources()
         self._send(200, {"ok": True, "service": "365DBR-query-api", **counts})
 
     def _handle_v1_query(self, qs: dict[str, list[str]]) -> None:
@@ -286,6 +297,24 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                 "verse_id": verse_id,
                 "count": len(rows),
                 "rows": [tier3_record_dict(row) for row in rows],
+            },
+        )
+
+    def _handle_v1_tier4_cache(self, qs: dict[str, list[str]]) -> None:
+        text = _required_q(qs)
+        source_type = _optional_param(qs, "source_type")
+        caption_quality = _optional_param(qs, "caption_quality")
+        limit = _limit_param(qs, "limit")
+        rows = search_tier4_cache(text, source_type=source_type, caption_quality=caption_quality, limit=limit)
+        self._send(
+            200,
+            {
+                "ok": True,
+                "query": text,
+                "source_type": source_type,
+                "caption_quality": caption_quality,
+                "count": len(rows),
+                "rows": [tier4_cache_record_dict(row) for row in rows],
             },
         )
 
