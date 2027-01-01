@@ -1,0 +1,40 @@
+entity_id	entity_type	canonical_name	aliases	scope	collision_guard	anchor_verses	notes
+abraham	person	Abraham	Abram|Abraham			GEN.17.5	God renames Abram to Abraham.
+jacob_israel	person	Israel	Jacob|Israel			GEN.32.28	God renames Jacob to Israel. Later Scripture uses both names.
+paul_nt	person	Paul	Paul|Saul|Acts Saul	NT	king_saul_ot	ACT.13.9	NT apostle. Acts 13:9 equates Saul and Paul. Never the OT king.
+king_saul_ot	person	Saul	King Saul|Saul	OT	paul_nt	1SA.9.2	OT king, son of Kish. Never the NT apostle.
+peter_nt	person	Peter	Peter|Simon Peter|Cephas	NT		JHN.1.42	Jesus names Simon Cephas, Peter. NT scope.
+daniel	person	Daniel	Daniel|Belteshazzar			DAN.1.7	Babylonian name Belteshazzar.
+esther	person	Esther	Esther|Hadassah			EST.2.7	Hadassah is Esther.
+satan	person	Satan	Satan|Devil|Old Serpent|Dragon|Beelzebub|Lucifer			REV.12.9|REV.20.2|MAT.12.24|ISA.14.12	Revelation equates the dragon, the old serpent, the Devil, and Satan.
+elijah	person	Elijah	Elijah|Elias			1KI.17.1|MAT.17.3	Hebrew Elijah and Greek Elias are the same prophet.
+isaiah_prophet	person	Isaiah	Isaiah|Esaias			ISA.1.1|MAT.3.3	Hebrew Isaiah and Greek Esaias.
+noah	person	Noah	Noah|Noe			GEN.5.29|LUK.17.26	Hebrew Noah and Greek Noe.
+jeremiah	person	Jeremiah	Jeremiah|Jeremy			JER.1.1|MAT.2.17	Hebrew Jeremiah and Greek Jeremy.
+mary_mother	person	Mary	Mary|Mary the mother of Jesus	NT	mary_magdalene|mary_of_bethany	LUK.1.27	Mother of Jesus. Bare Mary also names other women.
+mary_magdalene	person	Mary Magdalene	Mary Magdalene|Mary	NT	mary_mother|mary_of_bethany	LUK.8.2	Mary called Magdalene. Bare Mary collides with the other Marys.
+mary_of_bethany	person	Mary of Bethany	Mary of Bethany|Mary	NT	mary_mother|mary_magdalene	JHN.11.1	Sister of Martha. Bare Mary collides with the other Marys.
+john_baptist	person	John the Baptist	John the Baptist|John	NT	john_apostle	MAT.3.1	The Baptist. Bare John also names the apostle.
+john_apostle	person	John	John|Apostle John	NT	john_baptist	MAT.4.21	Son of Zebedee. Bare John also names the Baptist.
+james_zebedee	person	James	James the son of Zebedee|James	NT	james_brother	MAT.4.21	Son of Zebedee. Bare James also names the Lord's brother.
+james_brother	person	James	James the Lord's brother|James	NT	james_zebedee	GAL.1.19	The Lord's brother. Bare James also names the son of Zebedee.
+judas_iscariot	person	Judas Iscariot	Judas Iscariot|Judas	NT	judas_not_iscariot	MAT.10.4	The betrayer. Bare Judas also names the other Judas.
+judas_not_iscariot	person	Judas	Judas not Iscariot|Judas	NT	judas_iscariot	JHN.14.22	Judas, not Iscariot. Bare Judas collides with Iscariot.
+herod_great	person	Herod	Herod the Great|Herod	NT	herod_antipas	MAT.2.1	Herod the king at Jesus' birth. Bare Herod also names the tetrarch.
+herod_antipas	person	Herod the tetrarch	Herod the tetrarch|Herod	NT	herod_great	MAT.14.1	Herod the tetrarch. Bare Herod also names Herod the king.
+pharaoh_exodus	person	Pharaoh	Pharaoh of the Exodus|Pharaoh	OT	pharaoh_abraham	EXO.5.1	Pharaoh of the Exodus. Bare Pharaoh also names earlier Pharaohs.
+pharaoh_abraham	person	Pharaoh	Pharaoh of Abraham|Pharaoh	OT	pharaoh_exodus	GEN.12.15	Pharaoh in Abraham's day. Bare Pharaoh collides with the Exodus king.
+sinai	place	Mount Sinai	Sinai|Mount Sinai|Horeb			EXO.3.1|EXO.19.11	Horeb and Mount Sinai name the same mountain.
+jerusalem	place	Jerusalem	Jerusalem|Jebus|Salem|Zion			JDG.19.10|PSA.76.2	Jebus, Salem, and Zion are names of the city.
+galilee_sea	place	Sea of Galilee	Sea of Galilee|Chinnereth|Gennesaret|Tiberias			NUM.34.11|LUK.5.1|JHN.6.1	Chinnereth, Gennesaret, Tiberias, and the Sea of Galilee.
+bethel	place	Bethel	Bethel|Beth-el|Luz			GEN.28.19	Luz is renamed Beth-el. KJV spells Beth-el.
+egypt	place	Egypt	Egypt|Mizraim			GEN.10.6	Mizraim is Egypt.
+god_yhwh	deity	God	God|LORD|YHWH|Elohim|Adonai|Jehovah|Yahweh			GEN.2.4|PSA.83.18	God, LORD, Jehovah, and the Hebrew titles. Greek strong_number stays uncertified.
+jesus	deity	Jesus	Jesus|Christ|Messiah|Messias|Son of God			MAT.1.21|JHN.1.41|JHN.20.31	Jesus, Christ, Messias, and Son of God.
+holy_spirit	deity	Holy Spirit	Holy Spirit|Holy Ghost|Comforter|Spirit of Truth			JHN.14.26|JHN.16.13	KJV Holy Ghost, the Comforter, and the Spirit of truth.
+cubit	unit	cubit	cubit				Forearm length in the tabernacle texts. No modern measure is certified here.
+shekel	unit	shekel	shekel				Weight of silver in the law. No modern weight is certified here.
+talent	unit	talent	talent				Large weight of metal. No modern weight is certified here.
+ephah	unit	ephah	ephah				Dry measure. No modern volume is certified here.
+abib_nisan	time	Abib	Abib|Nisan			EXO.13.4|EST.3.7	Abib is the older name. Esther 3:7 calls the first month Nisan.
+adar	time	Adar	Adar			EST.9.1	Twelfth month.
