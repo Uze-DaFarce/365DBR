@@ -1,11 +1,12 @@
 """Patricia Engler's 7 checks for one vault query. Read-only.
 
 The report says whether Tier 1 has spoken, surfaces Tier 2 assumptions and
-primary sources, classifies an optional external URL, and blocks a
-lower-tier promotion when Tier 1 is silent. A claim that directly
-contradicts Tier 1 returns ``refuted_by_tier1`` and names the refuting
-verses. It does not search the vault and it does not replace Bleed or
-``evaluate_si_response``.
+primary sources, and classifies an optional external URL. Tier 1 silence
+stays ``tier1_silent_blocked``. Labeled Tier 2 rows are subordinate
+provenance (``tier1_silent_proceed_with_provenance``). A mislabeled row is
+still a promotion. A direct contradiction returns ``refuted_by_tier1`` and
+halts lower tiers (``refuted_by_tier1_halted``). This module does not
+search the vault and it does not replace Bleed or ``evaluate_si_response``.
 """
 
 from __future__ import annotations
@@ -160,6 +161,31 @@ _CREATION_REASON = (
 )
 _LIE_REASON = "The claim says that God or Scripture lies. Tier 1 says God does not lie and his word is truth."
 _ATTRIBUTION_GAP = 8
+_QUERY_MODES = frozenset({"question", "assertion", "lookup"})
+_QUESTION_FRAMES = frozenset(
+    {
+        "?",
+        "are",
+        "can",
+        "could",
+        "did",
+        "do",
+        "does",
+        "how",
+        "is",
+        "should",
+        "was",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "who",
+        "why",
+        "will",
+        "would",
+    }
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -269,11 +295,14 @@ def run_seven_checks(
     tier1_hits: list[dict[str, Any]],
     tier2_hits: list[dict[str, Any]],
     source_url: str | None = None,
+    query_mode: str | None = None,
+    question_frame: str | None = None,
 ) -> dict[str, Any]:
     """Evaluate one claim against the hits already attached to it.
 
     ``tier1_hits`` and ``tier2_hits`` are the JSON rows from a vault query.
     ``source_url`` is optional. When it is set, Check 5 classifies it.
+    ``query_mode`` is ``question``, ``assertion``, ``lookup``, or omitted.
     The return value is JSON-serializable. Silence yields
     ``tier1_silent_blocked``. A direct contradiction of Tier 1 yields
     ``refuted_by_tier1``. Tier 1 plus Tier 2 ``assumptions_flagged``
@@ -281,6 +310,8 @@ def run_seven_checks(
     assumptions yields ``supported_by_tier1``.
     """
     text = _claim(claim)
+    mode = _query_mode(query_mode)
+    frame = _question_frame(question_frame)
     tier1 = _rows(tier1_hits, "tier1_hits")
     tier2 = _rows(tier2_hits, "tier2_hits")
     speaks = _speaks(tier1)
@@ -348,9 +379,9 @@ def run_seven_checks(
         {"supplied": source_url is not None, "classification": classification},
     )
     if contradiction is not None:
-        enforcement: str | None = "refuted_by_tier1"
+        enforcement: str | None = "refuted_by_tier1_halted"
     elif not speaks:
-        enforcement = "tier1_silent_blocked"
+        enforcement = "tier1_silent_proceed_with_provenance"
     else:
         enforcement = None
     check6_data: dict[str, Any] = {
@@ -369,13 +400,24 @@ def run_seven_checks(
     )
     verdict = _verdict(speaks, promoted, assumptions, contradiction is not None)
     summary = _unique([flag for check in (check1, check2, check3, check4, check5, check6) for flag in _flag_list(check)])
-    check7_data: dict[str, Any] = {"verdict": verdict}
+    check7_data: dict[str, Any] = {
+        "verdict": verdict,
+        "query_mode": mode,
+        "question_frame": frame,
+    }
     if contradiction is not None:
         check7_data["refuting_verses"] = refuting
     check7 = _check(
         7,
         verdict,
-        _verdict_detail(verdict, promoted, assumptions, None if contradiction is None else contradiction.reason),
+        _verdict_detail(
+            verdict,
+            promoted,
+            assumptions,
+            None if contradiction is None else contradiction.reason,
+            mode,
+            frame,
+        ),
         summary,
         check7_data,
     )
@@ -465,7 +507,11 @@ def _promoted(speaks: bool, tier1: list[dict[str, Any]], tier2: list[dict[str, A
         tier = row.get("tier")
         if type(tier) is not int:
             return True
-        if not allows_labeled_corroboration(tier=tier, presented_as="tier2", tier1_silent=not speaks):
+        if not speaks:
+            if tier != 2:
+                return True
+            continue
+        if not allows_labeled_corroboration(tier=tier, presented_as="tier2", tier1_silent=False):
             return True
     return False
 
@@ -551,11 +597,14 @@ def _source_detail(classification: dict[str, Any] | None) -> str:
 
 def _bleed_detail(speaks: bool, promoted: bool, contradiction: ClaimContradiction | None) -> str:
     if contradiction is not None:
-        return "The claim contradicts Tier 1. Lower tiers cannot endorse it."
+        return "The claim contradicts Tier 1. Lower tiers are halted."
     if not speaks and promoted:
         return "Tier 1 is silent. A lower-tier claim was promoted."
     if not speaks:
-        return "Tier 1 is silent. No lower-tier claim was promoted."
+        return (
+            "Tier 1 is silent. Silence is logged. "
+            "Lower tiers are subordinate provenance and are not Scriptural authority."
+        )
     if promoted:
         return "A lower-tier row was presented as something other than Tier 2."
     return "Tier 2 rows stay labeled corroboration beside Tier 1."
@@ -566,17 +615,45 @@ def _verdict_detail(
     promoted: bool,
     assumptions: list[str],
     contradiction_reason: str | None,
+    query_mode: str | None,
+    question_frame: str | None,
 ) -> str:
     if verdict == "refuted_by_tier1":
         reason = contradiction_reason or "The claim contradicts Tier 1."
-        return f"{reason} Lower tiers cannot endorse it."
-    if verdict == "tier1_silent_blocked":
-        return "Tier 1 is silent. Lower tiers cannot promote an answer."
-    if promoted and not assumptions:
-        return "Tier 1 has spoken. A lower-tier row was not left as labeled corroboration."
-    if verdict == "requires_assumption_review":
-        return "Tier 1 has spoken. Tier 2 assumptions remain under review."
-    return "Tier 1 has spoken. No Tier 2 assumption token was attached."
+        detail = f"{reason} Lower tiers are halted."
+    elif verdict == "tier1_silent_blocked":
+        detail = "Tier 1 is silent. Lower tiers cannot promote an answer."
+    elif promoted and not assumptions:
+        detail = "Tier 1 has spoken. A lower-tier row was not left as labeled corroboration."
+    elif verdict == "requires_assumption_review":
+        detail = "Tier 1 has spoken. Tier 2 assumptions remain under review."
+    else:
+        detail = "Tier 1 has spoken. No Tier 2 assumption token was attached."
+    return _with_mode(detail, query_mode, question_frame)
+
+
+def _with_mode(detail: str, query_mode: str | None, question_frame: str | None) -> str:
+    if query_mode == "question" and question_frame is not None:
+        return f"{detail} Query mode: question ({question_frame})."
+    if query_mode is not None:
+        return f"{detail} Query mode: {query_mode}."
+    return detail
+
+
+def _query_mode(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if value not in _QUERY_MODES:
+        raise ValueError("query_mode must be question, assertion, or lookup")
+    return value
+
+
+def _question_frame(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if value not in _QUESTION_FRAMES:
+        raise ValueError("question_frame is not recognized")
+    return value
 
 
 def _check(

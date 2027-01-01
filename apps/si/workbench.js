@@ -223,6 +223,8 @@
     byId("refuted").hidden = true;
     byId("bleed").hidden = true;
     byId("checks").hidden = true;
+    byId("filters").hidden = true;
+    byId("silence").hidden = true;
     byId("results").hidden = true;
   }
 
@@ -242,6 +244,9 @@
     if (isRefuted(payload)) {
       return "Refuted by Tier 1 (Scripture). " + counts + ".";
     }
+    if (payload.status === "tier1_silent") {
+      return "Tier 1 is silent. Lower tiers are provenance. " + counts + ".";
+    }
     if (payload.bleed_blocked === true) {
       return "Bleed blocked this claim. " + counts + ".";
     }
@@ -254,9 +259,11 @@
 
   function renderEvaluation(payload) {
     renderRefutation(payload);
-    renderBleed(payload);
+    renderBleed();
     renderChecks(payload);
     renderTiers(payload);
+    renderSilence(payload);
+    renderFilters(payload);
   }
 
   function renderRefutation(payload) {
@@ -302,26 +309,82 @@
     });
   }
 
-  function renderBleed(payload) {
+  function renderBleed() {
     var banner = byId("bleed");
     clear(banner);
-    if (isRefuted(payload) || payload.bleed_blocked !== true) {
+    banner.hidden = true;
+  }
+
+  function renderSilence(payload) {
+    var banner = byId("silence");
+    clear(banner);
+    if (isRefuted(payload) || payload.status !== "tier1_silent") {
       banner.hidden = true;
       return;
     }
     banner.hidden = false;
-    banner.appendChild(h("p", { className: "kicker", text: "Bleed" }));
-    banner.appendChild(h("p", { className: "bleed-title", text: "Tier 1 is silent" }));
+    banner.appendChild(h("p", { className: "kicker", text: "Tier 1 silence" }));
+    banner.appendChild(h("p", { className: "silence-title", text: "Tier 1 is silent" }));
     banner.appendChild(
       h("p", {
-        text: typeof payload.reason === "string" ? payload.reason : "Tiers 2, 3, and 4 are blocked.",
+        text: typeof payload.reason === "string" && payload.reason
+          ? payload.reason
+          : "Tier 1 is silent. Lower tiers are not Scriptural authority.",
       }),
     );
     banner.appendChild(
       h("p", {
-        text: "Tiers 2, 3, and 4 stay closed. A source outside Tiers 1–4 is beyond_vault_scope and is not an answer.",
+        text: "Matching Tier 2, Tier 3, and Tier 4 rows below are labeled provenance. They are not Scriptural authority.",
       }),
     );
+  }
+
+  function renderFilters(payload) {
+    var strip = byId("filters");
+    clear(strip);
+    var badges = filterBadges(payload.parsed_query);
+    if (!badges.length) {
+      strip.hidden = true;
+      return;
+    }
+    strip.hidden = false;
+    badges.forEach(function (label) {
+      strip.appendChild(h("span", { className: "badge", text: label }));
+    });
+  }
+
+  function filterBadges(parsed) {
+    if (!parsed || typeof parsed !== "object") {
+      return [];
+    }
+    var badges = [];
+    listOf(parsed.phrases).forEach(function (item) {
+      badges.push('"' + item + '"');
+    });
+    listOf(parsed.required).forEach(function (item) {
+      badges.push("+" + item);
+    });
+    listOf(parsed.excluded).forEach(function (item) {
+      badges.push("-" + item);
+    });
+    var filters = parsed.filters && typeof parsed.filters === "object" ? parsed.filters : {};
+    Object.keys(filters).forEach(function (key) {
+      var value = filters[key];
+      var text = Array.isArray(value) ? value.join(",") : String(value);
+      if (text !== "") {
+        badges.push(key + ":" + text);
+      }
+    });
+    return badges;
+  }
+
+  function listOf(value) {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+    return value.filter(function (item) {
+      return typeof item === "string" && item !== "";
+    });
   }
 
   function renderChecks(payload) {
@@ -415,19 +478,20 @@
   }
 
   function renderTiers(payload) {
-    var blocked = payload.bleed_blocked === true;
+    var halted = isRefuted(payload);
+    var silent = payload.status === "tier1_silent";
     var tier1 = payload.tier1 && Array.isArray(payload.tier1.hits) ? payload.tier1.hits : [];
-    var tier2 = rows(payload.tier2);
-    var tier3 = rows(payload.tier3);
-    var tier4 = rows(payload.tier4);
+    var tier2 = halted ? [] : rows(payload.tier2);
+    var tier3 = halted ? [] : rows(payload.tier3);
+    var tier4 = halted ? [] : rows(payload.tier4);
     byId("tab-tier1").textContent = "Tier 1 Scripture (" + tier1.length + ")";
     byId("tab-tier2").textContent = "Tier 2 Observable Reality (" + tier2.length + ")";
     byId("tab-tier3").textContent = "Tier 3 Verified Wisdom (" + tier3.length + ")";
     byId("tab-tier4").textContent = "Tier 4 Frozen Cache (" + tier4.length + ")";
-    fillPanel("panel-tier1", tier1Panel(tier1, blocked));
-    fillPanel("panel-tier2", tier2Panel(tier2, blocked));
-    fillPanel("panel-tier3", tier3Panel(tier3, blocked));
-    fillPanel("panel-tier4", tier4Panel(tier4, blocked));
+    fillPanel("panel-tier1", tier1Panel(tier1, silent));
+    fillPanel("panel-tier2", tier2Panel(tier2, halted, silent));
+    fillPanel("panel-tier3", tier3Panel(tier3, halted, silent));
+    fillPanel("panel-tier4", tier4Panel(tier4, halted, silent));
     byId("results").hidden = false;
     selectTab("tier1");
   }
@@ -444,7 +508,7 @@
     return Array.isArray(value) ? value.filter(function (row) { return row && typeof row === "object"; }) : [];
   }
 
-  function tier1Panel(hits, blocked) {
+  function tier1Panel(hits, silent) {
     var nodes = [
       h("p", {
         className: "note",
@@ -452,7 +516,7 @@
       }),
     ];
     if (!hits.length) {
-      nodes.push(h("p", { text: blocked ? "Tier 1 is silent on this claim." : "No Tier 1 row matched this claim." }));
+      nodes.push(h("p", { text: silent ? "Tier 1 is silent on this claim." : "No Tier 1 row matched this claim." }));
       return nodes;
     }
     var list = h("ul", { className: "card-list" });
@@ -486,22 +550,27 @@
     return nodes;
   }
 
-  function tier2Panel(hits, blocked) {
+  function tier2Panel(hits, halted, silent) {
     var nodes = [
       h("p", {
         className: "note",
-        text: blocked
-          ? "Tier 1 is silent. Tier 2 is blocked."
-          : "Observable reality sits beside Scripture only when Tier 1 has spoken. Assumptions stay visible.",
+        text: halted
+          ? "Refuted by Tier 1. Tier 2 is halted."
+          : silent
+            ? "Tier 1 is silent. These rows are Tier 2 provenance. They are not Scriptural authority."
+            : "Observable reality sits beside Scripture only when Tier 1 has spoken. Assumptions stay visible.",
       }),
     ];
     if (!hits.length) {
-      nodes.push(h("p", { text: blocked ? "No Tier 2 row is shown." : "No Tier 2 row matched this claim." }));
+      nodes.push(h("p", { text: halted ? "No Tier 2 row is shown." : "No Tier 2 row matched this claim." }));
       return nodes;
     }
     nodes.push(cardList(hits, function (row) {
       var card = h("li", { className: "card" });
       card.appendChild(h("h3", { text: textOf(row.title) }));
+      if (silent) {
+        card.appendChild(provenanceBadge(row, 2));
+      }
       card.appendChild(h("p", { text: textOf(row.summary) }));
       var badges = h("div", { className: "badge-row" });
       var flags = Array.isArray(row.assumptions_flagged) ? row.assumptions_flagged : [];
@@ -524,23 +593,28 @@
     return nodes;
   }
 
-  function tier3Panel(hits, blocked) {
+  function tier3Panel(hits, halted, silent) {
     var nodes = [
       h("p", {
         className: "note",
-        text: blocked
-          ? "Tier 1 is silent. Tier 3 is blocked."
-          : "Verified wisdom is metadata. It is not a Tier 1 answer.",
+        text: halted
+          ? "Refuted by Tier 1. Tier 3 is halted."
+          : silent
+            ? "Tier 1 is silent. These rows are Tier 3 provenance. They are not Scriptural authority."
+            : "Verified wisdom is metadata. It is not a Tier 1 answer.",
       }),
     ];
     if (!hits.length) {
-      nodes.push(h("p", { text: blocked ? "No Tier 3 row is shown." : "No Tier 3 row matched this claim." }));
+      nodes.push(h("p", { text: halted ? "No Tier 3 row is shown." : "No Tier 3 row matched this claim." }));
       return nodes;
     }
     nodes.push(cardList(hits, function (row) {
       var card = h("li", { className: "card" });
       var head = h("div", { className: "card-head" });
       head.appendChild(h("h3", { text: textOf(row.title) }));
+      if (silent) {
+        head.appendChild(provenanceBadge(row, 3));
+      }
       if (row.source_org) {
         head.appendChild(h("span", { className: "badge pass", text: textOf(row.source_org) }));
       }
@@ -560,17 +634,19 @@
     return nodes;
   }
 
-  function tier4Panel(hits, blocked) {
+  function tier4Panel(hits, halted, silent) {
     var nodes = [
       h("p", {
         className: "note",
-        text: blocked
-          ? "Tier 1 is silent. The frozen Tier 4 cache is blocked."
-          : "Frozen local cache. The live URL is not requested.",
+        text: halted
+          ? "Refuted by Tier 1. Tier 4 is halted."
+          : silent
+            ? "Tier 1 is silent. These rows are frozen Tier 4 provenance. They are not Scriptural authority."
+            : "Frozen local cache. The live URL is not requested.",
       }),
     ];
     if (!hits.length) {
-      nodes.push(h("p", { text: blocked ? "No Tier 4 row is shown." : "No frozen cache row matched this claim." }));
+      nodes.push(h("p", { text: halted ? "No Tier 4 row is shown." : "No frozen cache row matched this claim." }));
       return nodes;
     }
     nodes.push(cardList(hits, function (row) {
@@ -578,6 +654,9 @@
       var head = h("div", { className: "card-head" });
       head.appendChild(h("h3", { text: textOf(row.title) }));
       head.appendChild(h("span", { className: "badge pass", text: "Frozen cache" }));
+      if (silent) {
+        head.appendChild(provenanceBadge(row, 4));
+      }
       card.appendChild(head);
       card.appendChild(h("p", { text: textOf(row.summary_meta) }));
       var facts = h("dl", { className: "facts" });
@@ -594,6 +673,11 @@
       return card;
     }));
     return nodes;
+  }
+
+  function provenanceBadge(row, tier) {
+    var number = row && typeof row.tier === "number" ? row.tier : tier;
+    return h("span", { className: "badge flag", text: "Tier " + number + " · Not Scriptural authority" });
   }
 
   function cardList(items, build) {

@@ -2,8 +2,9 @@
 """Unified vault query and read-only /api/v1 routes. Date seed 20261231.
 
 Tier 1 speaks before Tier 2 or Tier 3 are attached. Silence sets
-bleed_blocked and returns empty lower tiers. The HTTP checks use an
-ephemeral localhost port and shut the server down in finally.
+bleed_blocked and returns matching lower tiers as labeled provenance.
+The HTTP checks use an ephemeral localhost port and shut the server down
+in finally.
 
 Usage, from the monorepo root:
   python3 db/scripts/test_si_engine_api.py
@@ -162,31 +163,38 @@ def _silent(check: Any, conn: Any, query_vault: Any, search_tier2: Any, search_t
     would_tier2 = search_tier2(conn, _SILENT_PHRASE, limit=10)
     would_tier3 = search_tier3(conn, _SILENT_PHRASE, limit=10)
     check(
-        "Mount St. Helens has subordinate rows to suppress",
+        "Mount St. Helens has subordinate rows to label",
         len(would_tier2) > 0 and len(would_tier3) > 0 and all(row.tier == 2 for row in would_tier2),
         f"t2={len(would_tier2)} t3={len(would_tier3)}",
     )
     payload = query_vault(_SILENT_PHRASE)
     check("silent payload is JSON", _json_ok(payload))
     reason = payload.get("reason")
+    tier2 = payload.get("tier2")
+    tier3 = payload.get("tier3")
+    flags = sorted({flag for item in tier2 for flag in item.get("assumptions_flagged", [])}) if isinstance(tier2, list) else []
     check(
-        "Tier 1 silence blocks Tier 2 and Tier 3",
+        "Tier 1 silence returns labeled Tier 2 and Tier 3 provenance",
         payload.get("status") == "tier1_silent"
         and payload.get("bleed_blocked") is True
-        and payload.get("tier2") == []
-        and payload.get("tier3") == []
+        and isinstance(tier2, list)
+        and len(tier2) > 0
+        and isinstance(tier3, list)
+        and len(tier3) > 0
+        and all(item.get("tier") == 2 and item.get("provenance") == "tier2" and item.get("scriptural_authority") is False for item in tier2)
+        and all(item.get("tier") == 3 and item.get("provenance") == "tier3" and item.get("scriptural_authority") is False for item in tier3)
         and isinstance(reason, str)
         and "Tier 1 is silent" in reason,
         str(reason),
     )
     audit = payload.get("audit")
     check(
-        "silent audit records the block",
+        "silent audit records the block and the provenance counts",
         isinstance(audit, dict)
         and audit.get("bleed_blocked") is True
-        and audit.get("tier2_count") == 0
-        and audit.get("tier3_count") == 0
-        and audit.get("assumptions_flagged_present") == [],
+        and audit.get("tier2_count") == len(tier2)
+        and audit.get("tier3_count") == len(tier3)
+        and audit.get("assumptions_flagged_present") == flags,
     )
 
 
@@ -232,9 +240,15 @@ def _http(check: Any, base: str, query_vault: Any) -> None:
     code, body = _get(f"{base}/api/v1/query?{query}")
     echoed = dict(body)
     ok = echoed.pop("ok", None)
+    echo_tier2 = echoed.get("tier2")
     check(
         "GET /api/v1/query silent round-trip",
-        code == 200 and ok is True and echoed == direct and echoed.get("bleed_blocked") is True and echoed.get("tier2") == [],
+        code == 200
+        and ok is True
+        and echoed == direct
+        and echoed.get("bleed_blocked") is True
+        and isinstance(echo_tier2, list)
+        and len(echo_tier2) > 0,
         f"code={code} status={body.get('status')}",
     )
 

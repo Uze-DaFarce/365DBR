@@ -21,7 +21,7 @@ Endpoints (JSON, plus the local workbench):
   GET /annotations/{verse_id}    annotations covering verse
   GET /si-demo?speaker=&theme=&strong=&limit=20
   GET /api/v1/health             live Tier 1, Tier 2, Tier 3, and Tier 4 cache counts
-  GET /api/v1/query?q=           unified vault query; silence blocks Tiers 2, 3, and 4
+  GET /api/v1/query?q=           unified vault query; silence returns labeled provenance
   GET /api/v1/tier2?q=&category=&verse_id=
   GET /api/v1/tier3?q=&source_org=&verse_id=
   GET /api/v1/tier4-cache?q=&source_type=&caption_quality=
@@ -426,11 +426,16 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
         tier2_hits = payload.get("tier2")
         if not isinstance(claim, str):
             raise RuntimeError("vault payload is missing the query")
+        parsed = payload.get("parsed_query")
+        mode = parsed.get("query_mode") if isinstance(parsed, dict) else None
+        frame = parsed.get("question_frame") if isinstance(parsed, dict) else None
         payload["seven_checks"] = run_seven_checks(
             claim,
             tier1_hits=_dict_rows(tier1_hits, "tier1 hits"),
             tier2_hits=_dict_rows(tier2_hits, "tier2 hits"),
             source_url=source_url,
+            query_mode=mode if isinstance(mode, str) else None,
+            question_frame=frame if isinstance(frame, str) else None,
         )
         self._send(200, {"ok": True, **payload})
 

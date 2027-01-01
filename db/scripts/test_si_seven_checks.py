@@ -146,22 +146,34 @@ def _synthetic(check: Any, run_seven_checks: Any, flag: str, domain: str, handle
     check6 = _by_number(blocked, 6)
     check7 = _by_number(blocked, 7)
     check(
-        "silent Tier 2 attachment stays tier1_silent_blocked",
+        "labeled silent Tier 2 is provenance, not a promotion",
         blocked.get("status") == "tier1_silent_blocked"
-        and check6.get("status") == "fail"
-        and check6.get("data", {}).get("lower_tier_promoted") is True
-        and check6.get("data", {}).get("enforcement") == "tier1_silent_blocked"
+        and check6.get("status") == "pass"
+        and check6.get("data", {}).get("lower_tier_promoted") is False
+        and check6.get("data", {}).get("enforcement") == "tier1_silent_proceed_with_provenance"
         and check7.get("status") == "tier1_silent_blocked",
+    )
+    mislabeled = run_seven_checks(
+        _SILENT_PHRASE,
+        tier1_hits=[],
+        tier2_hits=[{"tier": 1, "slug": "not-tier2", "verification_status": "verified"}],
+    )
+    check(
+        "a mislabeled silent row is still a promotion",
+        mislabeled.get("status") == "tier1_silent_blocked"
+        and _by_number(mislabeled, 6).get("status") == "fail"
+        and _by_number(mislabeled, 6).get("data", {}).get("lower_tier_promoted") is True
+        and _by_number(mislabeled, 6).get("data", {}).get("enforcement") == "tier1_silent_proceed_with_provenance",
     )
     held = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[])
     held6 = _by_number(held, 6)
     held7 = _by_number(held, 7)
     check(
-        "silent empty lower tiers enforce tier1_silent_blocked",
+        "silent empty lower tiers log provenance and stay tier1_silent_blocked",
         held.get("status") == "tier1_silent_blocked"
         and held6.get("status") == "pass"
         and held6.get("data", {}).get("lower_tier_promoted") is False
-        and held6.get("data", {}).get("enforcement") == "tier1_silent_blocked"
+        and held6.get("data", {}).get("enforcement") == "tier1_silent_proceed_with_provenance"
         and held7.get("status") == "tier1_silent_blocked"
         and _by_number(held, 1).get("data", {}).get("tier1") == "silent",
     )
@@ -248,25 +260,37 @@ def _live(check: Any, query_vault: Any, run_seven_checks: Any) -> None:
         and report.get("status") == "requires_assumption_review"
         and check3.get("data", {}).get("assumptions_flagged") == flags
         and "known_initial_conditions" in flags
-        and report == run_seven_checks(_SPEAKING, tier1_hits=_hits(speaking), tier2_hits=tier2 if isinstance(tier2, list) else []),
+        and report == _same_report(run_seven_checks, _SPEAKING, speaking),
         str(flags),
     )
     silent_report = silent.get("seven_checks")
     silent6 = _by_number(silent_report, 6) if isinstance(silent_report, dict) else {}
     silent7 = _by_number(silent_report, 7) if isinstance(silent_report, dict) else {}
+    silent_tier2 = silent.get("tier2")
+    silent_tier3 = silent.get("tier3")
+    silent_flags = (
+        sorted({flag for item in silent_tier2 for flag in item.get("assumptions_flagged", [])})
+        if isinstance(silent_tier2, list)
+        else []
+    )
     check(
-        "Mount St. Helens is bleed-blocked and tier1_silent_blocked",
+        "Mount St. Helens is bleed-blocked and returns labeled provenance",
         silent.get("status") == "tier1_silent"
         and silent.get("bleed_blocked") is True
-        and silent.get("tier2") == []
-        and silent.get("tier3") == []
+        and isinstance(silent_tier2, list)
+        and len(silent_tier2) > 0
+        and all(item.get("tier") == 2 and item.get("scriptural_authority") is False for item in silent_tier2)
+        and isinstance(silent_tier3, list)
+        and len(silent_tier3) > 0
+        and all(item.get("tier") == 3 for item in silent_tier3)
         and isinstance(silent_report, dict)
         and silent_report.get("status") == "tier1_silent_blocked"
-        and silent6.get("data", {}).get("enforcement") == "tier1_silent_blocked"
+        and silent6.get("data", {}).get("enforcement") == "tier1_silent_proceed_with_provenance"
         and silent6.get("data", {}).get("lower_tier_promoted") is False
         and silent7.get("status") == "tier1_silent_blocked"
-        and _by_number(silent_report, 3).get("data", {}).get("assumptions_flagged") == []
-        and _by_number(silent_report, 4).get("data", {}).get("count") == 0,
+        and silent7.get("data", {}).get("query_mode") == "lookup"
+        and _by_number(silent_report, 3).get("data", {}).get("assumptions_flagged") == silent_flags
+        and _by_number(silent_report, 4).get("data", {}).get("count") == len(silent_tier2),
         str(silent.get("reason")),
     )
 
@@ -314,12 +338,7 @@ def _http(check: Any, base: str, query_vault: Any, run_seven_checks: Any) -> Non
     watch_url = "https://www.youtube.com/watch?v=abc123"
     code, watch = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': watch_url})}")
     check("GET /api/v1/evaluate generic YouTube watch URL", code == 200 and _beyond(watch.get("seven_checks")), f"code={code}")
-    expected = run_seven_checks(
-        silent_direct["query"],
-        tier1_hits=_hits(silent_direct),
-        tier2_hits=silent_direct["tier2"],
-        source_url=usgs_url,
-    )
+    expected = _same_report(run_seven_checks, silent_direct["query"], silent_direct, usgs_url)
     check(
         "evaluate URL recomputes Check 5 from the same vault hits",
         usgs.get("seven_checks") == expected and usgs.get("status") == "tier1_silent" and usgs.get("bleed_blocked") is True,
@@ -356,6 +375,23 @@ def _sample(body: dict[str, Any]) -> str:
         "seven_checks": body.get("seven_checks"),
     }
     return json.dumps(projected, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+def _same_report(run_seven_checks: Any, claim: str, payload: dict[str, Any], source_url: str | None = None) -> dict[str, Any]:
+    parsed = payload.get("parsed_query")
+    mode = parsed.get("query_mode") if isinstance(parsed, dict) else None
+    frame = parsed.get("question_frame") if isinstance(parsed, dict) else None
+    report = run_seven_checks(
+        claim,
+        tier1_hits=_hits(payload),
+        tier2_hits=payload.get("tier2") if isinstance(payload.get("tier2"), list) else [],
+        source_url=source_url,
+        query_mode=mode if isinstance(mode, str) else None,
+        question_frame=frame if isinstance(frame, str) else None,
+    )
+    if not isinstance(report, dict):
+        raise ValueError("seven checks report is missing")
+    return report
 
 
 def _hits(payload: dict[str, Any]) -> list[dict[str, Any]]:

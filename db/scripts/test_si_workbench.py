@@ -101,20 +101,27 @@ def _vault(check: Any, query_vault: Any, token: str) -> None:
     silent_audit = silent.get("audit")
     folded = reason.casefold() if isinstance(reason, str) else ""
     check("silent payload is JSON", _json_ok(silent))
+    silent_tier2 = silent.get("tier2")
+    silent_tier3 = silent.get("tier3")
+    silent_tier4 = silent.get("tier4")
     check(
-        "Tier 1 silence blocks Tier 4",
+        "Tier 1 silence returns labeled provenance and keeps Tier 4 counted",
         silent.get("status") == "tier1_silent"
         and silent.get("bleed_blocked") is True
-        and silent.get("tier2") == []
-        and silent.get("tier3") == []
-        and silent.get("tier4") == []
+        and isinstance(silent_tier2, list)
+        and len(silent_tier2) > 0
+        and isinstance(silent_tier3, list)
+        and len(silent_tier3) > 0
+        and isinstance(silent_tier4, list)
+        and all(item.get("tier") == 2 and item.get("provenance") == "tier2" for item in silent_tier2)
+        and all(item.get("tier") == 3 and item.get("provenance") == "tier3" for item in silent_tier3)
         and isinstance(reason, str)
         and "tier 1 is silent" in folded
         and "tier 2" in folded
         and "tier 3" in folded
         and "tier 4" in folded
         and isinstance(silent_audit, dict)
-        and silent_audit.get("tier4_count") == 0
+        and silent_audit.get("tier4_count") == len(silent_tier4)
         and silent_audit.get("bleed_blocked") is True,
         str(reason),
     )

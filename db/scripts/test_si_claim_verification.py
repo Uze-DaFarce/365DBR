@@ -4,8 +4,9 @@
 "Mt. Sinai" expands to "Mount Sinai" and Tier 1 speaks.
 "Is Satan a liar" strips the question frame, equates Satan with the devil
 from Revelation 12:9, and returns John 8:44.
-"Satan created the earth" is refuted by Tier 1 and does not open Tiers 2–4.
-"Mount St. Helens" stays silent. The six-day creation sentence still speaks.
+"Satan created the earth" is refuted by Tier 1 and halts Tiers 2–4.
+"Mount St. Helens" stays silent and returns labeled lower-tier provenance.
+The six-day creation sentence still speaks.
 The HTTP checks use an ephemeral localhost port and shut the server down.
 
 Usage, from the monorepo root:
@@ -162,13 +163,20 @@ def _created(check: Any, payload: dict[str, Any]) -> None:
 
 
 def _silent_claim(check: Any, payload: dict[str, Any]) -> None:
+    tier2 = payload.get("tier2")
+    tier3 = payload.get("tier3")
+    tier4 = payload.get("tier4")
     check(
-        "Mount St. Helens stays tier1_silent and bleed-blocked",
+        "Mount St. Helens stays tier1_silent and returns labeled provenance",
         payload.get("status") == "tier1_silent"
         and payload.get("bleed_blocked") is True
-        and payload.get("tier2") == []
-        and payload.get("tier3") == []
-        and payload.get("tier4") == [],
+        and isinstance(tier2, list)
+        and len(tier2) > 0
+        and isinstance(tier3, list)
+        and len(tier3) > 0
+        and isinstance(tier4, list)
+        and all(item.get("tier") == 2 and item.get("scriptural_authority") is False for item in tier2)
+        and all(item.get("tier") == 3 and item.get("scriptural_authority") is False for item in tier3),
         str(payload.get("reason")),
     )
 

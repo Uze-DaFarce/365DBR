@@ -1,37 +1,49 @@
 """Unified vault query. Read-only.
 
-Tier 1 runs first. Engler's checks and Bleed decide whether Scripture has
-spoken. Silence blocks Tier 2, Tier 3, and the frozen Tier 4 cache from
-promoting an answer. A claim that directly contradicts Tier 1 returns
-``contradicts_tier1``, the refuting verses, and empty lower tiers. When
-Tier 1 has spoken, Tier 2 may sit beside it as labeled corroboration,
-Tier 3 stays metadata, and Tier 4 is the local frozen cache. No lower
-tier is copied into the Tier 1 hits. The cache search does not open a
-live URL.
+Tier 1 runs first. A claim that directly contradicts Tier 1 returns
+``contradicts_tier1``, the refuting verses, and empty lower tiers.
+When Tier 1 is silent the status stays ``tier1_silent`` and
+``bleed_blocked`` stays true: lower tiers are not Scriptural authority.
+Matching Tier 2, Tier 3, and frozen Tier 4 rows are still returned as
+labeled provenance. When Tier 1 has spoken, Tier 2 may sit beside it as
+labeled corroboration, Tier 3 stays metadata, and Tier 4 is the local
+frozen cache. No lower tier is copied into the Tier 1 hits. The cache
+search does not open a live URL.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any, LiteralString
 
 import psycopg
 
 from .bleed import allows_labeled_corroboration
 from .connection import get_connection
-from .logic_layers import LowerTierClaim, evaluate_si_response
+from .filters import (
+    load_tier2_matches,
+    load_tier3_matches,
+    load_tier4_matches,
+    narrow_tier2,
+    narrow_tier3,
+    tier1_hits,
+)
+from .logic_layers import evaluate_si_response
 from .normalize import NormalizedQuery, normalize_query
+from .parser import ParsedQuery, parse_query
 from .retrieval import retrieve_verified_verse
-from .search import TIER1_CORPORA, Tier1Hit, Tier1SearchResult, search_tier1
+from .search import TIER1_CORPORA, Pass4State, Tier1Hit, Tier1SearchResult, search_tier1
 from .seven_checks import ClaimContradiction, claim_contradiction, run_seven_checks
-from .tier2 import Tier2Record, get_tier2_for_verses, search_tier2
-from .tier3 import Tier3Record, get_tier3_for_verses, search_tier3
-from .tier4 import Tier4CacheRecord, search_tier4_cache, tier4_cache_record_dict
+from .tier2 import Tier2Record, get_tier2_for_verses
+from .tier3 import Tier3Record, get_tier3_for_verses
+from .tier4 import Tier4CacheRecord, tier4_cache_record_dict
 
 _ORGS = frozenset({"AiG", "ARJ", "CRSQ", "ICR"})
-_SILENCE_T2 = "Tier 2 corroboration stays subordinate."
-_SILENCE_T3 = "Tier 3 verified wisdom stays metadata."
-_SILENCE_T4 = "Tier 4 frozen cache stays closed."
-_SILENCE_FALLBACK = "Tier 1 is silent. Tiers 2, 3, and 4 cannot promote an answer."
+_SILENCE_PROCEED = (
+    "Tier 1 is silent. Silence is logged. "
+    "Tier 2, Tier 3, and Tier 4 are not Scriptural authority. "
+    "Matching rows are labeled provenance only."
+)
 
 _HEALTH_SQL: LiteralString = """
 SELECT
@@ -50,18 +62,17 @@ def query_vault(
     limit_t4: int = 10,
     source_org: str | None = None,
 ) -> dict[str, Any]:
-    """Search Tier 1, then attach subordinate rows only when Tier 1 has spoken.
+    """Search Tier 1, then attach subordinate rows with their tier labels.
 
     ``limit_t1``, ``limit_t2``, ``limit_t3``, and ``limit_t4`` are integers
     from 1 to 100. ``source_org`` limits Tier 3 to AiG, ARJ, CRSQ, or ICR.
-    A silent Tier 1 result returns ``status`` ``tier1_silent``,
-    ``bleed_blocked`` true, empty Tier 2, Tier 3, and Tier 4 lists, and a
-    Bleed reason that keeps Tiers 2, 3, and 4 closed. A claim that
-    contradicts Tier 1 returns ``status`` ``contradicts_tier1``,
+    A silent Tier 1 result returns ``status`` ``tier1_silent`` and
+    ``bleed_blocked`` true. Matching Tier 2, Tier 3, and frozen Tier 4 rows
+    are still returned, labeled as provenance and not Scriptural authority.
+    A claim that contradicts Tier 1 returns ``status`` ``contradicts_tier1``,
     ``bleed_blocked`` true, ``refuting_verses``, and empty lower tiers.
-    Tier 4 is ``search_tier4_cache`` on the frozen table and runs only
-    after Tier 1 has spoken. It does not open a live URL. The payload
-    includes ``seven_checks``, ``normalized_query``, and
+    Tier 4 reads the frozen cache and does not open a live URL. The payload
+    includes ``parsed_query``, ``seven_checks``, ``normalized_query``, and
     ``expansions_applied``, and is JSON-serializable.
     """
     text = _query(query)
@@ -70,27 +81,59 @@ def query_vault(
     bounded_t3 = _limit(limit_t3, "limit_t3")
     bounded_t4 = _limit(limit_t4, "limit_t4")
     org = _source_org(source_org)
-    prepared = normalize_query(text)
+    parsed = parse_query(text)
+    normalize_input = text if parsed.plain else (parsed.search_text or text)
+    prepared = normalize_query(normalize_input)
     contradicted = claim_contradiction(text)
     if contradicted is not None:
-        return _refuted_payload(text, prepared, contradicted)
-    tier1 = search_tier1(text, limit=bounded_t1)
+        return _refuted_payload(text, prepared, contradicted, parsed)
+    tier1 = _tier1_search(text, parsed, prepared, bounded_t1)
     verdict = evaluate_si_response(tier1)
     shown = verdict.payload.tier1
     foundation = verdict.payload.foundation
     silent = foundation == "silent" or shown.status != "speaks" or not shown.hits
-    if silent:
-        return _silent_payload(text, verdict.verdict, shown, foundation, prepared)
-    return _spoken_payload(
+    verse_ids = [] if silent else [hit.verse.verse_id for hit in shown.hits]
+    if not parsed.wants_tier(1):
+        shown = replace(shown, hits=())
+    tier2_rows, tier3_rows, tier4_rows = _lower_tiers(
         text,
-        verdict.verdict,
-        shown,
-        foundation,
+        parsed,
+        verse_ids,
         bounded_t2,
         bounded_t3,
         bounded_t4,
         org,
+        anchor=not silent,
+    )
+    if silent:
+        return _payload(
+            text,
+            "tier1_silent",
+            True,
+            _SILENCE_PROCEED,
+            verdict.verdict,
+            shown,
+            foundation,
+            tier2_rows,
+            tier3_rows,
+            tier4_rows,
+            prepared,
+            parsed,
+        )
+    status = "tier1_contradicts" if foundation == "contradicts" else "tier1_speaks"
+    return _payload(
+        text,
+        status,
+        False,
+        None,
+        verdict.verdict,
+        shown,
+        foundation,
+        tier2_rows,
+        tier3_rows,
+        tier4_rows,
         prepared,
+        parsed,
     )
 
 
@@ -155,13 +198,15 @@ def _refuted_payload(
     text: str,
     prepared: NormalizedQuery,
     contradiction: ClaimContradiction,
+    parsed: ParsedQuery,
 ) -> dict[str, Any]:
     hits = [_refuting_hit(verse_id) for verse_id in contradiction.refuting_verse_ids]
     reason = (
         f"{contradiction.reason} The claim contradicts Tier 1 Scripture. "
-        "Tiers 2, 3, and 4 cannot endorse it."
+        "Tiers 2, 3, and 4 are halted."
     )
     expansions = list(prepared.expansions_applied)
+    parsed_query = parsed.summary()
     return {
         "query": text,
         "status": "contradicts_tier1",
@@ -169,6 +214,7 @@ def _refuted_payload(
         "reason": reason,
         "normalized_query": prepared.normalized,
         "expansions_applied": expansions,
+        "parsed_query": parsed_query,
         "refuting_verses": hits,
         "tier1": {
             "tier": 1,
@@ -196,84 +242,111 @@ def _refuted_payload(
             "pass4": "not-run",
             "normalized_query": prepared.normalized,
             "expansions_applied": expansions,
+            "parsed_query": parsed_query,
         },
-        "seven_checks": run_seven_checks(text, tier1_hits=hits, tier2_hits=[]),
+        "seven_checks": _checks(text, parsed, hits, []),
     }
 
 
-def _spoken_payload(
+def _tier1_search(
     text: str,
-    verdict_name: str,
-    shown: Tier1SearchResult,
-    foundation: str,
+    parsed: ParsedQuery,
+    prepared: NormalizedQuery,
+    limit: int,
+) -> Tier1SearchResult:
+    """Plain prose stays on the cascade. Verse operators use parameterized SQL."""
+    if parsed.plain:
+        return search_tier1(text, limit=limit)
+    if parsed.tier1_uses_sql():
+        return _sql_tier1(text, parsed, prepared, limit)
+    if parsed.search_text:
+        return search_tier1(parsed.search_text, limit=limit)
+    return _empty_tier1(text, prepared)
+
+
+def _sql_tier1(
+    text: str,
+    parsed: ParsedQuery,
+    prepared: NormalizedQuery,
+    limit: int,
+) -> Tier1SearchResult:
+    conn = _read_conn()
+    try:
+        hits = tier1_hits(conn, parsed, limit)
+    finally:
+        conn.close()
+    status = "speaks" if hits else "silent"
+    pass4: Pass4State = "not-run" if hits else "none"
+    return Tier1SearchResult(
+        status=status,
+        query=text,
+        original_sequence=(),
+        corpora=TIER1_CORPORA,
+        hits=hits,
+        lower_tiers="closed",
+        pass4=pass4,
+        external_cross_references="excluded",
+        normalized_query=prepared.normalized,
+        expansions_applied=prepared.expansions_applied,
+    )
+
+
+def _empty_tier1(text: str, prepared: NormalizedQuery) -> Tier1SearchResult:
+    return Tier1SearchResult(
+        status="silent",
+        query=text,
+        original_sequence=(),
+        corpora=TIER1_CORPORA,
+        hits=(),
+        lower_tiers="closed",
+        pass4="none",
+        external_cross_references="excluded",
+        normalized_query=prepared.normalized,
+        expansions_applied=prepared.expansions_applied,
+    )
+
+
+def _lower_tiers(
+    text: str,
+    parsed: ParsedQuery,
+    verse_ids: list[str],
     limit_t2: int,
     limit_t3: int,
     limit_t4: int,
     source_org: str | None,
-    prepared: NormalizedQuery,
-) -> dict[str, Any]:
-    tier2_allowed = allows_labeled_corroboration(tier=2, presented_as="tier2", tier1_silent=False)
-    verse_ids = [hit.verse.verse_id for hit in shown.hits]
+    *,
+    anchor: bool,
+) -> tuple[tuple[Tier2Record, ...], tuple[Tier3Record, ...], tuple[Tier4CacheRecord, ...]]:
+    """Verse-anchored rows first when Tier 1 has spoken, then the phrase or SQL match."""
     conn = _read_conn()
     try:
-        if tier2_allowed:
-            anchored = get_tier2_for_verses(conn, verse_ids)
-            phrase = search_tier2(conn, text, limit_t2)
-            tier2_rows = _merge(anchored, phrase, limit_t2)
-        else:
-            tier2_rows = ()
-        anchored_t3 = get_tier3_for_verses(conn, verse_ids, source_org=source_org)
-        phrase_t3 = search_tier3(conn, text, limit_t3, source_org=source_org)
-        tier3_rows = _merge(anchored_t3, phrase_t3, limit_t3)
+        tier2_anchors: tuple[Tier2Record, ...] = ()
+        tier2_open = allows_labeled_corroboration(tier=2, presented_as="tier2", tier1_silent=False)
+        if anchor and parsed.wants_tier(2) and verse_ids and tier2_open:
+            tier2_anchors = get_tier2_for_verses(conn, verse_ids)
+            if not parsed.plain:
+                tier2_anchors = narrow_tier2(conn, tier2_anchors, parsed)
+        orgs = _matching_orgs(parsed, source_org)
+        org_blocked = source_org is not None and bool(parsed.orgs) and not orgs
+        tier3_anchors: tuple[Tier3Record, ...] = ()
+        if anchor and parsed.wants_tier(3) and verse_ids and not org_blocked:
+            tier3_anchors = get_tier3_for_verses(conn, verse_ids, source_org=source_org)
+            if not parsed.plain:
+                tier3_anchors = narrow_tier3(conn, tier3_anchors, parsed, orgs)
+        tier2 = _merge(tier2_anchors, load_tier2_matches(conn, parsed, text, limit_t2), limit_t2)
+        tier3 = _merge(tier3_anchors, load_tier3_matches(conn, parsed, text, limit_t3, source_org), limit_t3)
     finally:
         conn.close()
-    tier4_rows = search_tier4_cache(text, limit=limit_t4)
-    status = "tier1_contradicts" if foundation == "contradicts" else "tier1_speaks"
-    return _payload(
-        text,
-        status,
-        False,
-        None,
-        verdict_name,
-        shown,
-        foundation,
-        tier2_rows,
-        tier3_rows,
-        tier4_rows,
-        prepared,
-    )
+    tier4 = load_tier4_matches(parsed, text, limit_t4)
+    return tier2, tier3, tier4
 
 
-def _silent_payload(
-    text: str,
-    verdict_name: str,
-    shown: Tier1SearchResult,
-    foundation: str,
-    prepared: NormalizedQuery,
-) -> dict[str, Any]:
-    tier2_open = allows_labeled_corroboration(tier=2, presented_as="tier2", tier1_silent=True)
-    tier3_open = allows_labeled_corroboration(tier=3, presented_as="tier3", tier1_silent=True)
-    tier4_open = allows_labeled_corroboration(tier=4, presented_as="tier4", tier1_silent=True)
-    if tier2_open or tier3_open or tier4_open:
-        reason = _SILENCE_FALLBACK
-    else:
-        reason = _silence_reason(shown)
-    return _payload(text, "tier1_silent", True, reason, verdict_name, shown, foundation, (), (), (), prepared)
-
-
-def _silence_reason(shown: Tier1SearchResult) -> str:
-    probe = evaluate_si_response(
-        shown,
-        lower_tier_claims=(
-            LowerTierClaim(tier=2, text=_SILENCE_T2, presented_as="tier2"),
-            LowerTierClaim(tier=3, text=_SILENCE_T3, presented_as="tier3"),
-            LowerTierClaim(tier=4, text=_SILENCE_T4, presented_as="tier4"),
-        ),
-    )
-    for item in probe.violations:
-        if item.code == "bleed.silence_promotion":
-            return item.detail
-    return _SILENCE_FALLBACK
+def _matching_orgs(parsed: ParsedQuery, source_org: str | None) -> tuple[str, ...]:
+    if source_org is None:
+        return parsed.orgs
+    if not parsed.orgs:
+        return (source_org,)
+    return tuple(org for org in parsed.orgs if org == source_org)
 
 
 def _payload(
@@ -288,13 +361,16 @@ def _payload(
     tier3_rows: tuple[Tier3Record, ...],
     tier4_rows: tuple[Tier4CacheRecord, ...],
     prepared: NormalizedQuery,
+    parsed: ParsedQuery,
 ) -> dict[str, Any]:
-    tier1_hits = [_tier1_hit(hit) for hit in shown.hits]
-    tier2 = [tier2_record_dict(row) for row in tier2_rows]
-    tier3 = [tier3_record_dict(row) for row in tier3_rows]
-    tier4 = [tier4_cache_record_dict(row) for row in tier4_rows]
+    silent = status == "tier1_silent"
+    tier1_rows = [_tier1_hit(hit) for hit in shown.hits]
+    tier2 = _provenance([tier2_record_dict(row) for row in tier2_rows], "tier2", silent)
+    tier3 = _provenance([tier3_record_dict(row) for row in tier3_rows], "tier3", silent)
+    tier4 = _provenance([tier4_cache_record_dict(row) for row in tier4_rows], "tier4", silent)
     flags = sorted({flag for row in tier2 for flag in row["assumptions_flagged"]})
     expansions = list(prepared.expansions_applied)
+    parsed_query = parsed.summary()
     return {
         "query": text,
         "status": status,
@@ -302,6 +378,7 @@ def _payload(
         "reason": reason,
         "normalized_query": prepared.normalized,
         "expansions_applied": expansions,
+        "parsed_query": parsed_query,
         "refuting_verses": [],
         "tier1": {
             "tier": 1,
@@ -312,13 +389,13 @@ def _payload(
             "corpora": list(shown.corpora),
             "lower_tiers": shown.lower_tiers,
             "external_cross_references": shown.external_cross_references,
-            "hits": tier1_hits,
+            "hits": tier1_rows,
         },
         "tier2": tier2,
         "tier3": tier3,
         "tier4": tier4,
         "audit": {
-            "tier1_count": len(tier1_hits),
+            "tier1_count": len(tier1_rows),
             "tier2_count": len(tier2),
             "tier3_count": len(tier3),
             "tier4_count": len(tier4),
@@ -329,9 +406,38 @@ def _payload(
             "pass4": shown.pass4,
             "normalized_query": prepared.normalized,
             "expansions_applied": expansions,
+            "parsed_query": parsed_query,
         },
-        "seven_checks": run_seven_checks(text, tier1_hits=tier1_hits, tier2_hits=tier2),
+        "seven_checks": _checks(text, parsed, tier1_rows, tier2),
     }
+
+
+def _checks(
+    text: str,
+    parsed: ParsedQuery,
+    tier1_rows: list[dict[str, Any]],
+    tier2_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    return run_seven_checks(
+        text,
+        tier1_hits=tier1_rows,
+        tier2_hits=tier2_rows,
+        query_mode=parsed.query_mode,
+        question_frame=parsed.question_frame,
+    )
+
+
+def _provenance(rows: list[dict[str, Any]], label: str, silent: bool) -> list[dict[str, Any]]:
+    """Mark silent lower-tier rows as provenance. They are not Scriptural authority."""
+    if not silent:
+        return rows
+    labeled: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        item["provenance"] = label
+        item["scriptural_authority"] = False
+        labeled.append(item)
+    return labeled
 
 
 def _tier1_hit(hit: Tier1Hit) -> dict[str, Any]:

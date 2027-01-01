@@ -31,10 +31,13 @@ Public API:
   get_tier3_for_verses(conn, verse_ids) -> wisdom metadata that references those verses
   search_tier4_cache(query) -> verified frozen Tier 4 cache rows, each tagged tier = 4
     Optional source_type and caption_quality filters. Reads the local table only.
-  query_vault(query) -> Tier 1 first. Silence blocks Tiers 2, 3, and 4.
-    The payload includes tier4, tier4_count, and seven_checks.
-  run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None)
-    -> Engler's 7 checks. Tier 1 silence blocks lower-tier promotion.
+  parse_query(raw_query) -> ParsedQuery. Operators, query mode, and the raw string.
+  query_vault(query) -> Tier 1 first. Silence stays tier1_silent and bleed_blocked.
+    Matching Tier 2, Tier 3, and frozen Tier 4 rows return as labeled provenance.
+    A Tier 1 refutation returns the refuting verses and empty lower tiers.
+    The payload includes parsed_query, tier4, tier4_count, and seven_checks.
+  run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None, query_mode=None)
+    -> Engler's 7 checks. Silence logs provenance. A refutation halts lower tiers.
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
@@ -59,6 +62,7 @@ from .logic_layers import (
     SanitizedPayload,
     evaluate_si_response,
 )
+from .parser import ParsedQuery, parse_query
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .search import (
     ALLOWED_TRANSLATIONS,
@@ -113,6 +117,8 @@ __all__ = [
     "Tier1Hit",
     "Tier1SearchResult",
     "search_tier1",
+    "ParsedQuery",
+    "parse_query",
     "query_vault",
     "run_seven_checks",
     "ENGLER_CHECKS",
