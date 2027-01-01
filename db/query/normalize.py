@@ -10,6 +10,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .concepts import ConceptRoute, SecularPremiseRefutation, resolve_concepts
+from .lexical import EntityResolution, LexicalExpansion, resolve_lexical
+
 _ABBREVIATIONS: dict[str, str] = {
     "mt": "Mount",
     "mt.": "Mount",
@@ -213,6 +216,12 @@ class NormalizedQuery:
     expansions_applied: tuple[str, ...]
     equivalence_queries: tuple[str, ...]
     anchor_verse_ids: tuple[str, ...]
+    lexical_expansions: tuple[LexicalExpansion, ...] = ()
+    entities_resolved: tuple[EntityResolution, ...] = ()
+    testament_scope: str = ""
+    concept_routing: tuple[ConceptRoute, ...] = ()
+    secular_premise_refutation: SecularPremiseRefutation | None = None
+    literal_term_silent: bool = False
 
 
 def normalize_query(query: str) -> NormalizedQuery:
@@ -230,12 +239,31 @@ def normalize_query(query: str) -> NormalizedQuery:
     normalized = " ".join(tokens)
     notes = abbrev_notes + frame_notes
     queries, anchors, equiv_notes = _equivalence(tokens, normalized)
+    lexical = resolve_lexical(normalized)
+    merged_queries = list(queries)
+    merged_anchors = list(anchors)
+    for alternate in lexical.equivalence_queries:
+        if alternate not in merged_queries:
+            merged_queries.append(alternate)
+    for verse_id in lexical.anchor_verse_ids:
+        if verse_id not in merged_anchors:
+            merged_anchors.append(verse_id)
+    concepts = resolve_concepts(normalized)
+    for verse_id in concepts.anchor_verse_ids:
+        if verse_id not in merged_anchors:
+            merged_anchors.append(verse_id)
     return NormalizedQuery(
         original=original,
         normalized=normalized,
         expansions_applied=tuple(notes + equiv_notes),
-        equivalence_queries=tuple(queries),
-        anchor_verse_ids=anchors,
+        equivalence_queries=tuple(merged_queries),
+        anchor_verse_ids=tuple(merged_anchors),
+        lexical_expansions=lexical.lexical_expansions,
+        entities_resolved=lexical.entities_resolved,
+        testament_scope=lexical.testament_scope,
+        concept_routing=concepts.concept_routing,
+        secular_premise_refutation=concepts.secular_premise_refutation,
+        literal_term_silent=concepts.literal_term_silent,
     )
 
 

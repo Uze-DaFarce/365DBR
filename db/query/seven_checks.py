@@ -297,21 +297,24 @@ def run_seven_checks(
     source_url: str | None = None,
     query_mode: str | None = None,
     question_frame: str | None = None,
+    secular_premise_refutation: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Evaluate one claim against the hits already attached to it.
 
     ``tier1_hits`` and ``tier2_hits`` are the JSON rows from a vault query.
     ``source_url`` is optional. When it is set, Check 5 classifies it.
     ``query_mode`` is ``question``, ``assertion``, ``lookup``, or omitted.
-    The return value is JSON-serializable. Silence yields
-    ``tier1_silent_blocked``. A direct contradiction of Tier 1 yields
-    ``refuted_by_tier1``. Tier 1 plus Tier 2 ``assumptions_flagged``
-    yields ``requires_assumption_review``. Tier 1 with no flagged
-    assumptions yields ``supported_by_tier1``.
+    ``secular_premise_refutation`` names a flagged assumption and the Tier 1
+    correction. Check 3 and Check 7 surface it. The return value is
+    JSON-serializable. Silence yields ``tier1_silent_blocked``. A direct
+    contradiction of Tier 1 yields ``refuted_by_tier1``. Tier 1 plus Tier 2
+    ``assumptions_flagged`` yields ``requires_assumption_review``. Tier 1
+    with no flagged assumptions yields ``supported_by_tier1``.
     """
     text = _claim(claim)
     mode = _query_mode(query_mode)
     frame = _question_frame(question_frame)
+    premise = _premise(secular_premise_refutation)
     tier1 = _rows(tier1_hits, "tier1_hits")
     tier2 = _rows(tier2_hits, "tier2_hits")
     speaks = _speaks(tier1)
@@ -331,6 +334,8 @@ def run_seven_checks(
     if stopword_only:
         flags2.append(_flag("stopword_only", "The claim has no content word."))
     flags3 = [_flag("assumptions_flagged", token) for token in assumptions]
+    if premise is not None:
+        flags3.append(_flag("secular_premise_refutation", str(premise["flagged_assumption"])))
     flags5: list[dict[str, str]] = []
     if classification is not None and classification["label"] == "beyond_vault_scope":
         flags5.append(_flag("beyond_vault_scope", BEYOND_VAULT_MESSAGE))
@@ -357,12 +362,15 @@ def run_seven_checks(
         flags2,
         {"loaded_terms": loaded, "definition_collapsed": collapsed, "stopword_only": stopword_only},
     )
+    check3_data: dict[str, Any] = {"assumptions_flagged": assumptions}
+    if premise is not None:
+        check3_data["secular_premise_refutation"] = premise
     check3 = _check(
         3,
-        "warn" if assumptions else "pass",
-        "Tier 2 assumptions are surfaced for review." if assumptions else "No Tier 2 assumption token was attached.",
+        "warn" if assumptions or premise is not None else "pass",
+        _assumption_detail(assumptions, premise),
         flags3,
-        {"assumptions_flagged": assumptions},
+        check3_data,
     )
     check4 = _check(
         4,
@@ -407,6 +415,8 @@ def run_seven_checks(
     }
     if contradiction is not None:
         check7_data["refuting_verses"] = refuting
+    if premise is not None:
+        check7_data["secular_premise_refutation"] = premise
     check7 = _check(
         7,
         verdict,
@@ -428,6 +438,46 @@ def run_seven_checks(
         "refuting_verses": refuting,
         "checks": [check1, check2, check3, check4, check5, check6, check7],
     }
+
+
+def _assumption_detail(assumptions: list[str], premise: dict[str, Any] | None) -> str:
+    parts: list[str] = []
+    if assumptions:
+        parts.append("Tier 2 assumptions are surfaced for review.")
+    elif premise is None:
+        parts.append("No Tier 2 assumption token was attached.")
+    if premise is not None:
+        parts.append(
+            f"Secular premise {premise['flagged_assumption']} is refuted from Tier 1. {premise['tier1_correction']}"
+        )
+    return " ".join(parts)
+
+
+def _premise(value: object) -> dict[str, Any] | None:
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise ValueError("secular_premise_refutation must be an object")
+    _premise_text(value.get("premise_id"), "premise_id")
+    _premise_text(value.get("flagged_assumption"), "flagged_assumption")
+    _premise_text(value.get("tier1_correction"), "tier1_correction")
+    anchors = value.get("anchor_verses")
+    if isinstance(anchors, str) or not isinstance(anchors, list) or len(anchors) < 1:
+        raise ValueError("secular_premise_refutation anchor_verses must be a list")
+    for item in anchors:
+        _premise_text(item, "anchor_verses")
+    copied: dict[str, Any] = {}
+    for key, item in value.items():
+        if not isinstance(key, str):
+            raise ValueError("secular_premise_refutation keys must be text")
+        copied[key] = item
+    return copied
+
+
+def _premise_text(value: object, where: str) -> str:
+    if not isinstance(value, str) or value.strip() == "" or "\x00" in value:
+        raise ValueError(f"secular_premise_refutation {where} must be text")
+    return value
 
 
 def _claim(value: object) -> str:

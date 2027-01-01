@@ -429,6 +429,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
         parsed = payload.get("parsed_query")
         mode = parsed.get("query_mode") if isinstance(parsed, dict) else None
         frame = parsed.get("question_frame") if isinstance(parsed, dict) else None
+        refutation = payload.get("secular_premise_refutation")
         payload["seven_checks"] = run_seven_checks(
             claim,
             tier1_hits=_dict_rows(tier1_hits, "tier1 hits"),
@@ -436,6 +437,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             source_url=source_url,
             query_mode=mode if isinstance(mode, str) else None,
             question_frame=frame if isinstance(frame, str) else None,
+            secular_premise_refutation=refutation if isinstance(refutation, dict) else None,
         )
         self._send(200, {"ok": True, **payload})
 

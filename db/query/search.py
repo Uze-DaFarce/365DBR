@@ -70,6 +70,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Literal, LiteralString, cast
 
 from .connection import get_connection
+from .lexical import verse_in_testament
 from .normalize import NormalizedQuery, normalize_query
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .veracity import SourceName
@@ -79,6 +80,9 @@ SearchMode = Literal["PHRASE", "AND"]
 ALLOWED_TRANSLATIONS: tuple[str, ...] = ("KJV", "LSV", "YLT", "LSB")
 _TIER1: frozenset[str] = frozenset({"KJV", "LSV", "YLT"})
 _QUANTUM: Decimal = Decimal("0.000001")
+# Canonical order puts OT Saul ahead of NT Saul. A scoped alias search
+# over-fetches so the limit trim does not drop the other testament.
+_SCOPED_FETCH = 1000
 
 _FLAG_SQL: LiteralString = """
 SELECT allow_tier1_logic, is_non_commercial_only
@@ -1096,6 +1100,8 @@ FROM verses AS vs
 JOIN books AS b ON b.code = vs.book_code
 WHERE vs.id = ANY(%s)
 """
+# Hebrew numbering stubs sit in verses with no KJV, LSV, or YLT text.
+# The span still contains them so a context run splits instead of loading a null row.
 _UNIT_CONTEXT_SQL: LiteralString = """
 SELECT
     lu.unit_id,
@@ -1109,6 +1115,15 @@ JOIN literary_units AS lu ON lu.unit_id = anchor.unit_id
 JOIN literary_unit_verses AS member ON member.unit_id = lu.unit_id
 JOIN verses AS vs ON vs.id = member.verse_id
 WHERE anchor.verse_id = %s
+  AND EXISTS (
+    SELECT 1
+    FROM verse_translations AS vt
+    JOIN translations AS tr ON tr.id = vt.translation_id
+    WHERE vt.verse_id = vs.id
+      AND tr.code IN ('KJV', 'LSV', 'YLT')
+      AND vt.text IS NOT NULL
+      AND btrim(vt.text) <> ''
+  )
 ORDER BY lu.unit_id, vs.verse_order, vs.id
 """
 _WINDOW_CONTEXT_SQL: LiteralString = """
@@ -1123,6 +1138,15 @@ JOIN verses AS near
   ON near.book_code = hit.book_code
  AND near.verse_order BETWEEN hit.verse_order - %s AND hit.verse_order + %s
 WHERE hit.id = %s
+  AND EXISTS (
+    SELECT 1
+    FROM verse_translations AS vt
+    JOIN translations AS tr ON tr.id = vt.translation_id
+    WHERE vt.verse_id = near.id
+      AND tr.code IN ('KJV', 'LSV', 'YLT')
+      AND vt.text IS NOT NULL
+      AND btrim(vt.text) <> ''
+  )
 ORDER BY near.verse_order, near.id
 """
 _SPAN_SQL: LiteralString = """
@@ -1313,6 +1337,269 @@ class _Direct:
     bridge: Level1ABridge | None
 
 
+@dataclass(frozen=True, slots=True)
+class PericopeRecall:
+    """One literary unit whose title, summary, or Tier 1 text holds every story lexeme."""
+
+    unit_id: str
+    book: str
+    unit_index: int
+    start_verse_id: str
+    end_verse_id: str
+    title: str
+    summary: str
+
+
+_RECALL_FRAME = frozenset(
+    {
+        "a",
+        "about",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "bible",
+        "by",
+        "did",
+        "do",
+        "does",
+        "for",
+        "from",
+        "how",
+        "i",
+        "in",
+        "is",
+        "it",
+        "like",
+        "me",
+        "of",
+        "on",
+        "or",
+        "parable",
+        "passage",
+        "scripture",
+        "scriptures",
+        "story",
+        "talk",
+        "talks",
+        "tell",
+        "that",
+        "the",
+        "thing",
+        "things",
+        "this",
+        "those",
+        "to",
+        "verse",
+        "verses",
+        "was",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "who",
+        "why",
+        "with",
+    }
+)
+_RECALL_EDGE = ".,;:!?\"'”’()[]"
+_RECALL_COLUMNS = frozenset(
+    {"unit_id", "book", "unit_index", "start_verse_id", "end_verse_id", "title", "summary"}
+)
+_RECALL_SQL: LiteralString = """
+WITH wanted AS (
+    SELECT lexeme
+    FROM unnest(to_tsvector('english', %s)) AS u(lexeme, positions, weights)
+    WHERE length(u.lexeme) >= 3
+      AND u.lexeme ~ '^[a-z][a-z0-9]*$'
+),
+verse_hits AS (
+    SELECT luv.unit_id, vt.verse_id, w.lexeme
+    FROM wanted AS w
+    JOIN verse_translations AS vt
+      ON EXISTS (
+          SELECT 1
+          FROM unnest(vt.text_tsv) AS token(lexeme, positions, weights)
+          WHERE token.lexeme = w.lexeme
+      )
+    JOIN translations AS tr
+      ON tr.id = vt.translation_id
+     AND tr.code = ANY(%s)
+    JOIN literary_unit_verses AS luv ON luv.verse_id = vt.verse_id
+),
+label_hits AS (
+    SELECT lu.unit_id, w.lexeme
+    FROM wanted AS w
+    JOIN literary_units AS lu
+      ON EXISTS (
+          SELECT 1
+          FROM unnest(
+              to_tsvector(
+                  'english',
+                  COALESCE(lu.metadata->>'title', '') || ' ' || COALESCE(lu.metadata->>'summary', '')
+              )
+          ) AS token(lexeme, positions, weights)
+          WHERE token.lexeme = w.lexeme
+      )
+),
+hits AS (
+    SELECT unit_id, lexeme FROM verse_hits
+    UNION
+    SELECT unit_id, lexeme FROM label_hits
+)
+SELECT
+    lu.unit_id,
+    lu.book_code AS book,
+    lu.unit_index,
+    lu.start_verse_id,
+    lu.end_verse_id,
+    COALESCE(lu.metadata->>'title', '') AS title,
+    COALESCE(lu.metadata->>'summary', '') AS summary
+FROM hits
+JOIN literary_units AS lu ON lu.unit_id = hits.unit_id
+JOIN verses AS start_vs ON start_vs.id = lu.start_verse_id
+JOIN verses AS end_vs ON end_vs.id = lu.end_verse_id
+GROUP BY
+    lu.unit_id,
+    lu.book_code,
+    lu.unit_index,
+    lu.start_verse_id,
+    lu.end_verse_id,
+    COALESCE(lu.metadata->>'title', ''),
+    COALESCE(lu.metadata->>'summary', ''),
+    start_vs.verse_order,
+    end_vs.verse_order
+HAVING count(DISTINCT hits.lexeme) = (SELECT count(*)::int FROM wanted)
+   AND (SELECT count(*)::int FROM wanted) >= 2
+ORDER BY (
+        SELECT count(DISTINCT vh.verse_id)::int
+        FROM verse_hits AS vh
+        WHERE vh.unit_id = lu.unit_id
+    ) DESC,
+    (end_vs.verse_order - start_vs.verse_order) ASC,
+    lu.unit_id ASC
+LIMIT %s
+"""
+
+
+def recall_literary_units(query: str, *, limit: int = 5) -> tuple[PericopeRecall, ...]:
+    """Find literary units whose title, summary, or Tier 1 text contains every story lexeme.
+
+    Question words and the words ``scripture`` and ``parable`` are not required
+    to occur in the unit. A query with fewer than two content words does not
+    recall. Exact phrase search and Pass 4 Bleed are unchanged: callers run
+    this only after Passes 1-3 miss.
+    """
+    if not isinstance(query, str) or "\x00" in query:
+        raise ValueError("query must be text")
+    probe = _recall_probe(query)
+    if probe.count(" ") < 1:
+        return ()
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_RECALL_SQL, (probe, list(TIER1_CORPORA), _limit(limit)))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    return tuple(_recall_row(item, index) for index, item in enumerate(fetched, start=1))
+
+
+def _recall_probe(query: str) -> str:
+    kept: list[str] = []
+    for raw in query.split():
+        word = raw.strip(_RECALL_EDGE).casefold()
+        if len(word) >= 3 and word not in _RECALL_FRAME:
+            kept.append(word)
+    return " ".join(kept)
+
+
+def _recall_row(item: object, index: int) -> PericopeRecall:
+    where = f"pericope recall row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _RECALL_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    book = _label(mapping["book"], f"{where} book")
+    unit_index = _whole(mapping["unit_index"], f"{where} unit_index", minimum=1)
+    unit_id = _label(mapping["unit_id"], f"{where} unit_id")
+    if unit_id != f"{book}.{unit_index:04d}":
+        raise ValueError(f"Unit id mismatch at {unit_id}")
+    start_verse_id = _label(mapping["start_verse_id"], f"{where} start_verse_id")
+    end_verse_id = _label(mapping["end_verse_id"], f"{where} end_verse_id")
+    _require_verse_key(start_verse_id, book, *_chapter_verse(start_verse_id, where))
+    _require_verse_key(end_verse_id, book, *_chapter_verse(end_verse_id, where))
+    return PericopeRecall(
+        unit_id=unit_id,
+        book=book,
+        unit_index=unit_index,
+        start_verse_id=start_verse_id,
+        end_verse_id=end_verse_id,
+        title=_recall_text(mapping["title"], f"{where} title"),
+        summary=_recall_text(mapping["summary"], f"{where} summary"),
+    )
+
+
+def _recall_text(value: object, where: str) -> str:
+    if not isinstance(value, str) or any(char in value for char in "\r\n\x00"):
+        raise ValueError(f"Expected text at {where}")
+    return value.strip()
+
+
+def load_anchor_hits(verse_ids: Sequence[str], *, veracity_source: str = "static") -> tuple[Tier1Hit, ...]:
+    """Load Tier 1 hits for verses a concept or secular premise named directly."""
+    if isinstance(verse_ids, str) or not isinstance(verse_ids, Sequence):
+        raise ValueError("verse_ids must be a sequence of verse ids")
+    source = _source(veracity_source)
+    directs: list[_Direct] = []
+    for verse_id in verse_ids:
+        if not isinstance(verse_id, str) or verse_id.strip() == "":
+            raise ValueError("verse_ids must be a sequence of verse ids")
+        directs.append(
+            _Direct(
+                pass_id=1,
+                match="scripture-equivalence",
+                score=100.0,
+                translation="KJV",
+                verse_id=verse_id,
+                members=(verse_id,),
+                unit_ids=(),
+                bridge=None,
+            )
+        )
+    if not directs:
+        return ()
+    return tuple(_enrich_directs(directs, source))
+
+
+def _recall_hits(english: str, limit: int, source: SourceName, scope: str) -> list[Tier1Hit]:
+    units = recall_literary_units(english, limit=limit)
+    directs: list[_Direct] = []
+    for unit in units:
+        if scope in {"OT", "NT"} and not verse_in_testament(unit.start_verse_id, scope):
+            continue
+        directs.append(
+            _Direct(
+                pass_id=2,
+                match="pericope",
+                score=100.0,
+                translation="KJV",
+                verse_id=unit.start_verse_id,
+                members=(unit.start_verse_id,),
+                unit_ids=(unit.unit_id,),
+                bridge=None,
+            )
+        )
+    if not directs:
+        return []
+    return _scope_hits(_enrich_directs(directs, source), scope)
+
+
 def search_tier1(
     query: str,
     *,
@@ -1320,13 +1607,16 @@ def search_tier1(
     limit: int = 20,
     veracity_source: str = "static",
 ) -> Tier1SearchResult:
-    """Run Tier 1 Passes 1–3, then Pass 4 only when those passes are empty.
+    """Run Tier 1 Passes 1–3, then story recall, then Pass 4.
 
     KJV, LSV, and YLT are the only English corpora. ``LSB`` and ``WEB`` are
     not scored. An original sequence is consecutive lemma or surface tokens in
-    one language. Pass 4 is a weighted Boolean OR inside a literary unit.
-    Bleed drops a unit below the coverage gate. Zero kept hits returns status
-    ``silent`` and does not open a lower tier.
+    one language. When Passes 1-3 miss, ``recall_literary_units`` may return a
+    unit whose title, summary, or Tier 1 text contains every remaining content
+    lexeme. Pass 4 still runs only after that recall misses. Pass 4 is a
+    weighted Boolean OR inside a literary unit. Bleed drops a unit below the
+    coverage gate. Zero kept hits returns status ``silent`` and does not open
+    a lower tier.
     """
     normalized, sequence, english = _tier1_request(query, original_sequence)
     prepared = normalize_query(english) if english else None
@@ -1358,29 +1648,62 @@ def search_tier1(
                     pericopes[hit.unit_id] = hit
     lemma_ids = _lemma_verse_ids(sequence) if sequence is not None else []
     lemma_score = cover_score(len(sequence), len(sequence)) if sequence is not None else 0.0
+    scope = prepared.testament_scope if prepared is not None else ""
+    phrase, pericopes, lemma_ids = _scope_candidates(phrase, pericopes, lemma_ids, scope)
     equivalence = _equivalence_hits(prepared, row_limit, source)
     directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit, equivalence)
-    hits = _enrich_directs(directs, source)
+    hits = _scope_hits(_enrich_directs(directs, source), scope)
     audit_query, audit_notes = _normalization_audit(prepared, normalized)
     if hits:
         return _tier1_result(normalized, sequence, "speaks", tuple(hits), "not-run", audit_query, audit_notes)
     if not english:
         return _tier1_result(normalized, sequence, "silent", (), "not-run", audit_query, audit_notes)
+    # Story recall uses the original English query and requires every content
+    # lexeme in one literary unit. It does not replace an exact phrase hit,
+    # and it does not relax the Pass 4 Bleed gate.
+    recalled = _recall_hits(english, row_limit, source, scope)
+    if recalled:
+        return _tier1_result(normalized, sequence, "speaks", tuple(recalled), "not-run", audit_query, audit_notes)
     # Pass 4 keeps the original English query. Abbreviation expansion is for
     # phrase and pericope search. A widened weighted OR would treat a proper
     # name such as "Mount Saint Helens" as shared Bible vocabulary.
     gated = _pass4_hits(english, row_limit, source)
     if gated is None:
         return _tier1_result(normalized, sequence, "silent", (), "none", audit_query, audit_notes)
-    if not gated:
-        return _tier1_result(normalized, sequence, "silent", (), "rejected", audit_query, audit_notes)
-    return _tier1_result(normalized, sequence, "speaks", tuple(gated), "weighted-or", audit_query, audit_notes)
+    scoped_gate = _scope_hits(gated, scope)
+    if not scoped_gate:
+        state: Pass4State = "none" if scope in {"OT", "NT"} and gated else "rejected"
+        return _tier1_result(normalized, sequence, "silent", (), state, audit_query, audit_notes)
+    return _tier1_result(normalized, sequence, "speaks", tuple(scoped_gate), "weighted-or", audit_query, audit_notes)
 
 
 def _normalization_audit(prepared: NormalizedQuery | None, fallback: str) -> tuple[str, tuple[str, ...]]:
     if prepared is None:
         return fallback, ()
     return prepared.normalized or fallback, prepared.expansions_applied
+
+
+def _scope_candidates(
+    phrase: dict[str, SearchHit],
+    pericopes: dict[str, PericopeSearchHit],
+    lemma_ids: list[str],
+    scope: str,
+) -> tuple[dict[str, SearchHit], dict[str, PericopeSearchHit], list[str]]:
+    """Drop the other testament before the limit trim."""
+    if scope not in {"OT", "NT"}:
+        return phrase, pericopes, lemma_ids
+    kept_phrase = {verse_id: hit for verse_id, hit in phrase.items() if verse_in_testament(verse_id, scope)}
+    kept_pericopes = {
+        unit_id: hit for unit_id, hit in pericopes.items() if verse_in_testament(hit.start_verse_id, scope)
+    }
+    kept_lemmas = [verse_id for verse_id in lemma_ids if verse_in_testament(verse_id, scope)]
+    return kept_phrase, kept_pericopes, kept_lemmas
+
+
+def _scope_hits(hits: list[Tier1Hit], scope: str) -> list[Tier1Hit]:
+    if scope not in {"OT", "NT"}:
+        return hits
+    return [hit for hit in hits if verse_in_testament(hit.verse.verse_id, scope)]
 
 
 def _equivalence_hits(
@@ -1390,15 +1713,31 @@ def _equivalence_hits(
 ) -> tuple[tuple[str, float], ...]:
     if prepared is None or (not prepared.equivalence_queries and not prepared.anchor_verse_ids):
         return ()
+    scope = prepared.testament_scope
+    fetch_limit = max(limit, _SCOPED_FETCH) if scope in {"OT", "NT"} else limit
     scores: dict[str, float] = {}
     for alt in prepared.equivalence_queries:
-        for hit in search_verses(alt, mode="AND", translation="KJV", limit=limit, veracity_source=source):
+        try:
+            found = search_verses(alt, mode="AND", translation="KJV", limit=fetch_limit, veracity_source=source)
+        except ValueError as exc:
+            if "no searchable words" not in str(exc):
+                raise
+            continue
+        for hit in found:
+            if scope in {"OT", "NT"} and not verse_in_testament(hit.verse.verse_id, scope):
+                continue
             previous = scores.get(hit.verse.verse_id)
             if previous is None or hit.score > previous:
                 scores[hit.verse.verse_id] = hit.score
     for verse_id in prepared.anchor_verse_ids:
-        # Keep the verse that states the equivalence ahead of a loose AND hit.
-        scores.setdefault(verse_id, 100.0)
+        if scope in {"OT", "NT"} and not verse_in_testament(verse_id, scope):
+            continue
+        # The naming verse outranks a loose AND hit even when that verse
+        # was already found at a lower score. Otherwise canonical order
+        # fills the limit before the anchor is reached.
+        previous = scores.get(verse_id)
+        if previous is None or previous < 100.0:
+            scores[verse_id] = 100.0
     return tuple(scores.items())
 
 

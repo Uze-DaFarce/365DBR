@@ -38,6 +38,14 @@ Public API:
     The payload includes parsed_query, tier4, tier4_count, and seven_checks.
   run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None, query_mode=None)
     -> Engler's 7 checks. Silence logs provenance. A refutation halts lower tiers.
+  resolve_lexical(query) -> archaic/modern expansions and scoped entity resolution.
+    Quoted phrases are not rewritten. OT/NT scope and collision_guard are enforced.
+  resolve_concepts(query) -> modern-concept routes and one secular-premise refutation.
+    Literal modern terms stay silent and still return Tier 1 principle anchors.
+  recall_literary_units(query) -> literary units whose title, summary, or Tier 1
+    text contains every remaining story lexeme.
+  lookup_lemma_verses(conn, strongs=, lemmas=) -> original_tokens rows.
+    Greek strong_number is a stored tag and is not certified. No strong_norm column.
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external
 """
 
@@ -48,10 +56,24 @@ from .annotations import (
     find_by_theme,
     si_demo_query,
 )
+from .concepts import (
+    ConceptResolution,
+    ConceptRoute,
+    SecularPremiseRefutation,
+    resolve_concepts,
+)
 from .connection import get_connection
 from .cross_references import CrossReference, list_cross_references
 from .day_load import dual_read_day, load_day, load_verse, search_strong
 from .engine import query_vault
+from .lexical import (
+    EntityResolution,
+    LemmaVerse,
+    LexicalExpansion,
+    LexicalResolution,
+    lookup_lemma_verses,
+    resolve_lexical,
+)
 from .logic_layers import (
     ENGLER_CHECKS,
     CheckReason,
@@ -68,6 +90,7 @@ from .search import (
     ALLOWED_TRANSLATIONS,
     TIER1_CORPORA,
     Level1ABridge,
+    PericopeRecall,
     PericopeSearchHit,
     SearchHit,
     SearchMode,
@@ -75,6 +98,7 @@ from .search import (
     Tier1Hit,
     Tier1SearchResult,
     cover_score,
+    recall_literary_units,
     search_pericopes,
     search_tier1,
     search_verses,
@@ -120,6 +144,18 @@ __all__ = [
     "ParsedQuery",
     "parse_query",
     "query_vault",
+    "EntityResolution",
+    "LemmaVerse",
+    "LexicalExpansion",
+    "LexicalResolution",
+    "lookup_lemma_verses",
+    "resolve_lexical",
+    "ConceptResolution",
+    "ConceptRoute",
+    "SecularPremiseRefutation",
+    "resolve_concepts",
+    "PericopeRecall",
+    "recall_literary_units",
     "run_seven_checks",
     "ENGLER_CHECKS",
     "CheckReason",
