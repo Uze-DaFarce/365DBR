@@ -33,9 +33,10 @@ from .lexical import lookup_lemma_verses
 from .logic_layers import evaluate_si_response
 from .normalize import NormalizedQuery, normalize_query
 from .parser import ParsedQuery, parse_query
+from .propositions import PropositionAnalysis, apply_speaker_guardrail, evaluate_proposition
 from .retrieval import retrieve_verified_verse
 from .search import TIER1_CORPORA, Pass4State, Tier1Hit, Tier1SearchResult, load_anchor_hits, search_tier1
-from .seven_checks import ClaimContradiction, claim_contradiction, run_seven_checks
+from .seven_checks import run_seven_checks
 from .tier2 import Tier2Record, get_tier2_for_verses
 from .tier3 import Tier3Record, get_tier3_for_verses
 from .tier4 import Tier4CacheRecord, tier4_cache_record_dict
@@ -74,10 +75,11 @@ def query_vault(
     A claim that contradicts Tier 1 returns ``status`` ``contradicts_tier1``,
     ``bleed_blocked`` true, ``refuting_verses``, and empty lower tiers.
     Tier 4 reads the frozen cache and does not open a live URL. The payload
-    includes ``parsed_query``, ``seven_checks``, ``normalized_query``,
-    ``expansions_applied``, ``lexical_expansions``, ``entities_resolved``,
-    ``concept_routing``, ``secular_premise_refutation``, and
-    ``literal_term_silent``, and is JSON-serializable.
+    includes ``parsed_query``, ``seven_checks``, ``proposition_analysis``,
+    ``normalized_query``, ``expansions_applied``, ``lexical_expansions``,
+    ``entities_resolved``, ``concept_routing``, ``secular_premise_refutation``,
+    and ``literal_term_silent``, and is JSON-serializable. A refuted speaker
+    quote is badged and is not divine endorsement.
     """
     text = _query(query)
     bounded_t1 = _limit(limit_t1, "limit_t1")
@@ -89,10 +91,14 @@ def query_vault(
     normalize_input = text if parsed.plain else (parsed.search_text or text)
     prepared = normalize_query(normalize_input)
     bridge = _bridge(prepared, parsed)
-    contradicted = claim_contradiction(text)
-    if contradicted is not None:
-        return _refuted_payload(text, prepared, contradicted, parsed, bridge)
+    analysis = evaluate_proposition(text, query_mode=parsed.query_mode)
+    if analysis.halts:
+        return _with_analysis(_refuted_payload(text, prepared, analysis, parsed, bridge), analysis)
     tier1 = _with_concept_anchors(_tier1_search(text, parsed, prepared, bounded_t1), prepared, bounded_t1)
+    if analysis.verdict == "tier1_speaks" and analysis.verse_ids:
+        tier1 = _prepend_anchors(tier1, analysis.verse_ids, bounded_t1)
+    if _quotes_only(tier1):
+        return _with_analysis(_speaker_quote_payload(text, prepared, tier1, parsed, bridge), analysis)
     verdict = evaluate_si_response(tier1)
     shown = verdict.payload.tier1
     foundation = verdict.payload.foundation
@@ -114,11 +120,31 @@ def query_vault(
         ),
     )
     if silent:
-        return _payload(
+        return _with_analysis(
+            _payload(
+                text,
+                "tier1_silent",
+                True,
+                _SILENCE_PROCEED,
+                verdict.verdict,
+                shown,
+                foundation,
+                tier2_rows,
+                tier3_rows,
+                tier4_rows,
+                prepared,
+                parsed,
+                bridge,
+            ),
+            analysis,
+        )
+    status = "tier1_contradicts" if foundation == "contradicts" else "tier1_speaks"
+    return _with_analysis(
+        _payload(
             text,
-            "tier1_silent",
-            True,
-            _SILENCE_PROCEED,
+            status,
+            False,
+            None,
             verdict.verdict,
             shown,
             foundation,
@@ -128,22 +154,8 @@ def query_vault(
             prepared,
             parsed,
             bridge,
-        )
-    status = "tier1_contradicts" if foundation == "contradicts" else "tier1_speaks"
-    return _payload(
-        text,
-        status,
-        False,
-        None,
-        verdict.verdict,
-        shown,
-        foundation,
-        tier2_rows,
-        tier3_rows,
-        tier4_rows,
-        prepared,
-        parsed,
-        bridge,
+        ),
+        analysis,
     )
 
 
@@ -226,13 +238,13 @@ def _bridge(prepared: NormalizedQuery, parsed: ParsedQuery) -> dict[str, Any]:
 def _refuted_payload(
     text: str,
     prepared: NormalizedQuery,
-    contradiction: ClaimContradiction,
+    analysis: PropositionAnalysis,
     parsed: ParsedQuery,
     bridge: dict[str, Any],
 ) -> dict[str, Any]:
-    hits = [_refuting_hit(verse_id) for verse_id in contradiction.refuting_verse_ids]
+    hits = apply_speaker_guardrail([_refuting_hit(verse_id) for verse_id in analysis.verse_ids])
     reason = (
-        f"{contradiction.reason} The claim contradicts Tier 1 Scripture. "
+        f"{analysis.reason} The claim contradicts Tier 1 Scripture. "
         "Tiers 2, 3, and 4 are halted."
     )
     expansions = list(prepared.expansions_applied)
@@ -283,6 +295,125 @@ def _refuted_payload(
         },
         "seven_checks": _checks(text, parsed, hits, [], prepared),
     }
+
+
+def _speaker_quote_payload(
+    text: str,
+    prepared: NormalizedQuery,
+    tier1: Tier1SearchResult,
+    parsed: ParsedQuery,
+    bridge: dict[str, Any],
+) -> dict[str, Any]:
+    """Halt when every Tier 1 hit is a refuted speaker quote."""
+    quotes = apply_speaker_guardrail([_tier1_hit(hit) for hit in tier1.hits])
+    ref_ids: list[str] = []
+    for hit in quotes:
+        values = hit.get("refutation_verse_ids")
+        if isinstance(values, str) or not isinstance(values, list):
+            continue
+        for verse_id in values:
+            if isinstance(verse_id, str) and verse_id not in ref_ids:
+                ref_ids.append(verse_id)
+    refuting = apply_speaker_guardrail([_refuting_hit(verse_id) for verse_id in ref_ids])
+    reason = (
+        "The only Tier 1 hits are refuted speaker quotes. "
+        "The result means the word is written. It does not mean God said it. "
+        "Tiers 2, 3, and 4 are halted."
+    )
+    expansions = list(prepared.expansions_applied)
+    parsed_query = parsed.summary()
+    return {
+        "query": text,
+        "status": "contradicts_tier1",
+        "bleed_blocked": True,
+        "reason": reason,
+        "normalized_query": prepared.normalized,
+        "expansions_applied": expansions,
+        "lexical_expansions": bridge["lexical_expansions"],
+        "entities_resolved": bridge["entities_resolved"],
+        **_concept_fields(prepared),
+        "parsed_query": parsed_query,
+        "refuting_verses": refuting,
+        "tier1": {
+            "tier": 1,
+            "status": "contradicts",
+            "foundation": "contradicts",
+            "verdict": "blocked",
+            "pass4": tier1.pass4,
+            "corpora": list(tier1.corpora),
+            "lower_tiers": "closed",
+            "external_cross_references": "excluded",
+            "hits": quotes,
+        },
+        "tier2": [],
+        "tier3": [],
+        "tier4": [],
+        "audit": {
+            "tier1_count": len(quotes),
+            "tier2_count": 0,
+            "tier3_count": 0,
+            "tier4_count": 0,
+            "bleed_blocked": True,
+            "assumptions_flagged_present": [],
+            "foundation": "contradicts",
+            "verdict": "blocked",
+            "pass4": tier1.pass4,
+            "normalized_query": prepared.normalized,
+            "expansions_applied": expansions,
+            "lexical_expansions": bridge["lexical_expansions"],
+            "entities_resolved": bridge["entities_resolved"],
+            **_concept_fields(prepared),
+            "lemma_verses": bridge["lemma_verses"],
+            "parsed_query": parsed_query,
+        },
+        "seven_checks": _checks(text, parsed, quotes, [], prepared),
+    }
+
+
+def _quotes_only(result: Tier1SearchResult) -> bool:
+    if not result.hits:
+        return False
+    for hit in result.hits:
+        refuted = any(row.effective_veracity == "explicitly-refuted" for row in hit.verse.attributions)
+        if not refuted or hit.cited_as_god:
+            return False
+    return True
+
+
+def _prepend_anchors(result: Tier1SearchResult, verse_ids: tuple[str, ...], limit: int) -> Tier1SearchResult:
+    """Place proposition answer verses ahead of cascade hits."""
+    present = {hit.verse.verse_id for hit in result.hits}
+    missing = tuple(verse_id for verse_id in verse_ids if verse_id not in present)
+    loaded = {hit.verse.verse_id: hit for hit in load_anchor_hits(missing)} if missing else {}
+    by_id = {hit.verse.verse_id: hit for hit in result.hits}
+    by_id.update(loaded)
+    ordered: list[Tier1Hit] = []
+    seen: set[str] = set()
+    for verse_id in verse_ids:
+        hit = by_id.get(verse_id)
+        if hit is None or verse_id in seen:
+            continue
+        seen.add(verse_id)
+        ordered.append(hit)
+    for hit in result.hits:
+        if hit.verse.verse_id in seen:
+            continue
+        seen.add(hit.verse.verse_id)
+        ordered.append(hit)
+        if len(ordered) >= limit:
+            break
+    kept = tuple(ordered[:limit])
+    status = "speaks" if kept else result.status
+    return replace(result, status=status, hits=kept)
+
+
+def _with_analysis(payload: dict[str, Any], analysis: PropositionAnalysis) -> dict[str, Any]:
+    report = analysis.as_dict()
+    payload["proposition_analysis"] = report
+    audit = payload.get("audit")
+    if isinstance(audit, dict):
+        audit["proposition_analysis"] = report
+    return payload
 
 
 def _tier1_search(
@@ -403,7 +534,7 @@ def _payload(
 ) -> dict[str, Any]:
     silent = status == "tier1_silent"
     label_lower = silent or prepared.literal_term_silent
-    tier1_rows = [_tier1_hit(hit) for hit in shown.hits]
+    tier1_rows = apply_speaker_guardrail([_tier1_hit(hit) for hit in shown.hits])
     tier2 = _provenance([tier2_record_dict(row) for row in tier2_rows], "tier2", label_lower)
     tier3 = _provenance([tier3_record_dict(row) for row in tier3_rows], "tier3", label_lower)
     tier4 = _provenance([tier4_cache_record_dict(row) for row in tier4_rows], "tier4", label_lower)

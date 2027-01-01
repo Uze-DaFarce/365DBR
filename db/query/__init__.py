@@ -38,6 +38,8 @@ Public API:
     The payload includes parsed_query, tier4, tier4_count, and seven_checks.
   run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None, query_mode=None)
     -> Engler's 7 checks. Silence logs provenance. A refutation halts lower tiers.
+  evaluate_proposition(claim, query_mode=None) -> subject, predicate, object, negation, rule
+  apply_speaker_guardrail(hits) -> badge refuted speaker quotes; they are not divine endorsement
   resolve_lexical(query) -> archaic/modern expansions and scoped entity resolution.
     Quoted phrases are not rewritten. OT/NT scope and collision_guard are enforced.
   resolve_concepts(query) -> modern-concept routes and one secular-premise refutation.
@@ -85,6 +87,7 @@ from .logic_layers import (
     evaluate_si_response,
 )
 from .parser import ParsedQuery, parse_query
+from .propositions import PropositionAnalysis, apply_speaker_guardrail, evaluate_proposition
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .search import (
     ALLOWED_TRANSLATIONS,
@@ -143,6 +146,9 @@ __all__ = [
     "search_tier1",
     "ParsedQuery",
     "parse_query",
+    "PropositionAnalysis",
+    "evaluate_proposition",
+    "apply_speaker_guardrail",
     "query_vault",
     "EntityResolution",
     "LemmaVerse",

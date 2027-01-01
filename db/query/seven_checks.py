@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .bleed import allows_labeled_corroboration
+from .propositions import evaluate_proposition
 from .tier4 import BEYOND_VAULT_MESSAGE, classify_external_source
 
 _CHECK_NAMES: tuple[str, ...] = (
@@ -104,63 +105,10 @@ _DISTINCTION = ("not the same", "distinct", "different", "difference between")
 _TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 _EVOLUTION = re.compile(r"\bevolution\b")
 _MICRO = re.compile(r"\bmicro\b")
-_NEGATION = frozenset(
-    {
-        "aren't",
-        "cannot",
-        "can't",
-        "didn't",
-        "doesn't",
-        "don't",
-        "isn't",
-        "neither",
-        "never",
-        "nor",
-        "not",
-        "wasn't",
-        "weren't",
-        "won't",
-    }
+_SPEAKER_ONLY_REASON = (
+    "The only Tier 1 hits are refuted speaker quotes. "
+    "The result means the word is written. It does not mean God said it."
 )
-_FALSE_CREATORS: tuple[tuple[str, ...], ...] = (
-    ("old", "serpent"),
-    ("random", "chance"),
-    ("satan",),
-    ("devil",),
-    ("serpent",),
-    ("dragon",),
-    ("lucifer",),
-    ("mankind",),
-    ("humanity",),
-    ("humans",),
-    ("human",),
-    ("men",),
-    ("man",),
-    ("chance",),
-    ("accident",),
-)
-_CREATION_VERBS = frozenset({"create", "created", "creates", "creating", "make", "made", "makes", "making"})
-_CREATION_OBJECTS = frozenset({"heaven", "heavens", "earth", "world", "universe", "life", "sea", "seas"})
-_LIE_SUBJECTS: tuple[tuple[str, ...], ...] = (
-    ("word", "of", "god"),
-    ("the", "scriptures"),
-    ("scriptures",),
-    ("scripture",),
-    ("bible",),
-    ("yahweh",),
-    ("jehovah",),
-    ("god",),
-    ("lord",),
-)
-_LIE_PREDICATES = frozenset({"liar", "lies", "lied"})
-_CREATION_REFS = ("GEN.1.1", "EXO.20.11", "JHN.1.3", "COL.1.16")
-_LIE_REFS = ("NUM.23.19", "TIT.1.2", "HEB.6.18", "JHN.17.17")
-_CREATION_REASON = (
-    "The claim attributes creation of heaven, earth, or life to Satan, the devil, "
-    "the serpent, man, or chance instead of God."
-)
-_LIE_REASON = "The claim says that God or Scripture lies. Tier 1 says God does not lie and his word is truth."
-_ATTRIBUTION_GAP = 8
 _QUERY_MODES = frozenset({"question", "assertion", "lookup"})
 _QUESTION_FRAMES = frozenset(
     {
@@ -196,97 +144,37 @@ class ClaimContradiction:
     refuting_verse_ids: tuple[str, ...]
 
 
-def claim_contradiction(claim: str) -> ClaimContradiction | None:
-    """Return a Tier 1 refutation when the claim states a known false attribution.
+def claim_contradiction(claim: str, *, query_mode: str | None = None) -> ClaimContradiction | None:
+    """Return a Tier 1 refutation when an assertion matches a proposition rule.
 
-    Creation attributed to Satan, the devil, the serpent, man, or chance is
-    refuted by Genesis 1:1, Exodus 20:11, John 1:3, and Colossians 1:16.
-    A claim that God or Scripture lies is refuted by Numbers 23:19, Titus 1:2,
-    Hebrews 6:18, and John 17:17. A negation leaves the claim unflagged.
+    Questions are not treated as the asker's own false claim. A negated
+    agreement such as "God cannot lie" is not a refutation. The verse ids
+    and the reason come from ``tier1_propositions.tsv``.
     """
     if not isinstance(claim, str):
         return None
-    tokens = _TOKEN.findall(claim.casefold().replace("’", "'"))
-    if not tokens or any(token in _NEGATION for token in tokens):
+    analysis = evaluate_proposition(claim, query_mode=query_mode)
+    if not analysis.halts:
         return None
-    creators = _phrase_spans(tokens, _FALSE_CREATORS)
-    verbs = _word_spans(tokens, _CREATION_VERBS)
-    objects = _word_spans(tokens, _CREATION_OBJECTS)
-    if creators and verbs and objects and (_active(creators, verbs, objects) or _passive(tokens, creators, verbs, objects)):
-        return ClaimContradiction(_CREATION_REASON, _CREATION_REFS)
-    subjects = _phrase_spans(tokens, _LIE_SUBJECTS)
-    predicates = _word_spans(tokens, _LIE_PREDICATES)
-    if subjects and predicates and _precedes(subjects, predicates):
-        return ClaimContradiction(_LIE_REASON, _LIE_REFS)
-    return None
+    return ClaimContradiction(analysis.reason, analysis.verse_ids)
 
 
-def _phrase_spans(tokens: list[str], phrases: tuple[tuple[str, ...], ...]) -> list[tuple[int, int]]:
-    occupied = [False] * len(tokens)
-    spans: list[tuple[int, int]] = []
-    for phrase in sorted(phrases, key=len, reverse=True):
-        width = len(phrase)
-        for index in range(0, len(tokens) - width + 1):
-            if any(occupied[index : index + width]):
-                continue
-            if tuple(tokens[index : index + width]) != phrase:
-                continue
-            if phrase == ("man",) and index >= 2 and tuple(tokens[index - 2 : index]) == ("son", "of"):
-                continue
-            for cursor in range(index, index + width):
-                occupied[cursor] = True
-            spans.append((index, index + width))
-    spans.sort()
-    return spans
+def _refuted_quotes_only(rows: list[dict[str, Any]]) -> bool:
+    if not rows:
+        return False
+    return all(row.get("refuted_speaker_quote") is True for row in rows)
 
 
-def _word_spans(tokens: list[str], words: frozenset[str]) -> list[tuple[int, int]]:
-    return [(index, index + 1) for index, token in enumerate(tokens) if token in words]
-
-
-def _precedes(earlier: list[tuple[int, int]], later: list[tuple[int, int]]) -> bool:
-    for _start, end in earlier:
-        for start, _end in later:
-            if end <= start and start - end <= _ATTRIBUTION_GAP:
-                return True
-    return False
-
-
-def _active(
-    subjects: list[tuple[int, int]],
-    verbs: list[tuple[int, int]],
-    objects: list[tuple[int, int]],
-) -> bool:
-    for _start, subject_end in subjects:
-        for verb_start, verb_end in verbs:
-            if subject_end > verb_start or verb_start - subject_end > _ATTRIBUTION_GAP:
-                continue
-            for object_start, _object_end in objects:
-                if verb_end > object_start or object_start - verb_end > _ATTRIBUTION_GAP:
-                    continue
-                return True
-    return False
-
-
-def _passive(
-    tokens: list[str],
-    creators: list[tuple[int, int]],
-    verbs: list[tuple[int, int]],
-    objects: list[tuple[int, int]],
-) -> bool:
-    by_at = [index for index, token in enumerate(tokens) if token == "by"]
-    for _object_start, object_end in objects:
-        for verb_start, verb_end in verbs:
-            if object_end > verb_start or verb_start - object_end > _ATTRIBUTION_GAP:
-                continue
-            for by in by_at:
-                if verb_end > by or by - verb_end > _ATTRIBUTION_GAP:
-                    continue
-                for creator_start, _creator_end in creators:
-                    if by + 1 > creator_start or creator_start - (by + 1) > _ATTRIBUTION_GAP:
-                        continue
-                    return True
-    return False
+def _quote_refutations(rows: list[dict[str, Any]]) -> list[str]:
+    found: list[str] = []
+    for row in rows:
+        values = row.get("refutation_verse_ids")
+        if isinstance(values, str) or not isinstance(values, list):
+            continue
+        for verse_id in values:
+            if isinstance(verse_id, str) and verse_id not in found:
+                found.append(verse_id)
+    return found
 
 
 def run_seven_checks(
@@ -318,7 +206,9 @@ def run_seven_checks(
     tier1 = _rows(tier1_hits, "tier1_hits")
     tier2 = _rows(tier2_hits, "tier2_hits")
     speaks = _speaks(tier1)
-    contradiction = claim_contradiction(text)
+    contradiction = claim_contradiction(text, query_mode=mode)
+    if contradiction is None and _refuted_quotes_only(tier1):
+        contradiction = ClaimContradiction(_SPEAKER_ONLY_REASON, tuple(_quote_refutations(tier1)))
     assumptions = _assumptions(tier2)
     loaded, collapsed, stopword_only = _terms(text)
     promoted = _promoted(speaks, tier1, tier2)
