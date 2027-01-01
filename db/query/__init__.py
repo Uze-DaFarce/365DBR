@@ -31,8 +31,8 @@ Public API:
   get_tier3_for_verses(conn, verse_ids) -> wisdom metadata that references those verses
   search_tier4_cache(query) -> verified frozen Tier 4 cache rows, each tagged tier = 4
     Optional source_type and caption_quality filters. Reads the local table only.
-  query_vault(query) -> Tier 1 first. Silence blocks Tier 2 and Tier 3.
-    The payload includes seven_checks from run_seven_checks.
+  query_vault(query) -> Tier 1 first. Silence blocks Tiers 2, 3, and 4.
+    The payload includes tier4, tier4_count, and seven_checks.
   run_seven_checks(claim, tier1_hits=, tier2_hits=, source_url=None)
     -> Engler's 7 checks. Tier 1 silence blocks lower-tier promotion.
   list_cross_references(...) -> Tier 1 cross_references unless include_tier2_external

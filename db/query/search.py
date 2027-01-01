@@ -70,6 +70,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Literal, LiteralString, cast
 
 from .connection import get_connection
+from .normalize import NormalizedQuery, normalize_query
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .veracity import SourceName
 from .word import _query_key, _token_key_sql, token_key
@@ -1269,6 +1270,8 @@ class Tier1SearchResult:
     lower_tiers: str
     pass4: Pass4State
     external_cross_references: str
+    normalized_query: str = ""
+    expansions_applied: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -1326,14 +1329,16 @@ def search_tier1(
     ``silent`` and does not open a lower tier.
     """
     normalized, sequence, english = _tier1_request(query, original_sequence)
+    prepared = normalize_query(english) if english else None
+    search_english = prepared.normalized if prepared is not None and prepared.normalized else english
     row_limit = _limit(limit)
     source = _source(veracity_source)
     phrase: dict[str, SearchHit] = {}
     pericopes: dict[str, PericopeSearchHit] = {}
-    if english:
+    if search_english:
         for code in TIER1_CORPORA:
             for hit in search_verses(
-                english,
+                search_english,
                 mode="PHRASE",
                 translation=code,
                 limit=row_limit,
@@ -1342,7 +1347,7 @@ def search_tier1(
                 previous = phrase.get(hit.verse.verse_id)
                 if previous is None or _better_corpus(hit.score, hit.verse.translation, previous.score, previous.verse.translation):
                     phrase[hit.verse.verse_id] = hit
-            for hit in search_pericopes(english, translation=code, limit=row_limit, veracity_source=source):
+            for hit in search_pericopes(search_english, translation=code, limit=row_limit, veracity_source=source):
                 previous = pericopes.get(hit.unit_id)
                 if previous is None or _better_corpus(
                     hit.score,
@@ -1353,18 +1358,48 @@ def search_tier1(
                     pericopes[hit.unit_id] = hit
     lemma_ids = _lemma_verse_ids(sequence) if sequence is not None else []
     lemma_score = cover_score(len(sequence), len(sequence)) if sequence is not None else 0.0
-    directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit)
+    equivalence = _equivalence_hits(prepared, row_limit, source)
+    directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit, equivalence)
     hits = _enrich_directs(directs, source)
+    audit_query, audit_notes = _normalization_audit(prepared, normalized)
     if hits:
-        return _tier1_result(normalized, sequence, "speaks", tuple(hits), "not-run")
+        return _tier1_result(normalized, sequence, "speaks", tuple(hits), "not-run", audit_query, audit_notes)
     if not english:
-        return _tier1_result(normalized, sequence, "silent", (), "not-run")
+        return _tier1_result(normalized, sequence, "silent", (), "not-run", audit_query, audit_notes)
+    # Pass 4 keeps the original English query. Abbreviation expansion is for
+    # phrase and pericope search. A widened weighted OR would treat a proper
+    # name such as "Mount Saint Helens" as shared Bible vocabulary.
     gated = _pass4_hits(english, row_limit, source)
     if gated is None:
-        return _tier1_result(normalized, sequence, "silent", (), "none")
+        return _tier1_result(normalized, sequence, "silent", (), "none", audit_query, audit_notes)
     if not gated:
-        return _tier1_result(normalized, sequence, "silent", (), "rejected")
-    return _tier1_result(normalized, sequence, "speaks", tuple(gated), "weighted-or")
+        return _tier1_result(normalized, sequence, "silent", (), "rejected", audit_query, audit_notes)
+    return _tier1_result(normalized, sequence, "speaks", tuple(gated), "weighted-or", audit_query, audit_notes)
+
+
+def _normalization_audit(prepared: NormalizedQuery | None, fallback: str) -> tuple[str, tuple[str, ...]]:
+    if prepared is None:
+        return fallback, ()
+    return prepared.normalized or fallback, prepared.expansions_applied
+
+
+def _equivalence_hits(
+    prepared: NormalizedQuery | None,
+    limit: int,
+    source: SourceName,
+) -> tuple[tuple[str, float], ...]:
+    if prepared is None or (not prepared.equivalence_queries and not prepared.anchor_verse_ids):
+        return ()
+    scores: dict[str, float] = {}
+    for alt in prepared.equivalence_queries:
+        for hit in search_verses(alt, mode="AND", translation="KJV", limit=limit, veracity_source=source):
+            previous = scores.get(hit.verse.verse_id)
+            if previous is None or hit.score > previous:
+                scores[hit.verse.verse_id] = hit.score
+    for verse_id in prepared.anchor_verse_ids:
+        # Keep the verse that states the equivalence ahead of a loose AND hit.
+        scores.setdefault(verse_id, 100.0)
+    return tuple(scores.items())
 
 
 def _tier1_result(
@@ -1373,6 +1408,8 @@ def _tier1_result(
     status: str,
     hits: tuple[Tier1Hit, ...],
     pass4: Pass4State,
+    normalized_query: str,
+    expansions_applied: tuple[str, ...],
 ) -> Tier1SearchResult:
     return Tier1SearchResult(
         status=status,
@@ -1380,6 +1417,8 @@ def _tier1_result(
         original_sequence=sequence or (),
         corpora=TIER1_CORPORA,
         hits=hits,
+        normalized_query=normalized_query,
+        expansions_applied=expansions_applied,
         lower_tiers="closed",
         pass4=pass4,
         external_cross_references="excluded",
@@ -1573,9 +1612,11 @@ def _directs(
     lemma_ids: list[str],
     lemma_score: float,
     limit: int,
+    equivalence: tuple[tuple[str, float], ...] = (),
 ) -> list[_Direct]:
     needed = [hit.verse.verse_id for hit in phrase.values()]
     needed.extend(lemma_ids)
+    needed.extend(verse_id for verse_id, _score in equivalence)
     for hit in pericopes.values():
         needed.extend(item.verse_id for item in hit.passage)
     if not needed:
@@ -1598,6 +1639,23 @@ def _directs(
                 bridge=None,
             )
         )
+    pass1_ids = {hit.verse_id for hit in pass1}
+    for verse_id, score in equivalence:
+        if verse_id in pass1_ids:
+            continue
+        pass1.append(
+            _Direct(
+                pass_id=1,
+                match="scripture-equivalence",
+                score=score,
+                translation="KJV",
+                verse_id=verse_id,
+                members=(verse_id,),
+                unit_ids=(),
+                bridge=None,
+            )
+        )
+        pass1_ids.add(verse_id)
     pass1 = _trim(pass1, spots, limit)
     kept_ids = {hit.verse_id for hit in pass1}
     pass2: list[_Direct] = []
@@ -2312,7 +2370,7 @@ def _gate_pass4(hits: list[Tier1Hit], query: str) -> list[Tier1Hit]:
 
     approved: list[Tier1Hit] = []
     for hit in hits:
-        provisional = _tier1_result(query, None, "speaks", (hit,), "weighted-or")
+        provisional = _tier1_result(query, None, "speaks", (hit,), "weighted-or", query, ())
         verdict = evaluate_si_response(provisional)
         kept = verdict.payload.tier1.hits
         if verdict.verdict != "approved" or len(kept) != 1 or kept[0].verse.verse_id != hit.verse.verse_id:

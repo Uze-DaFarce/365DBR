@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Vault Workbench — Scriptural Intelligence</title>
+  <link rel="stylesheet" href="/si/workbench.css">
+</head>
+<body>
+  <a class="skip" href="#evaluator">Skip to the claim evaluator</a>
+  <header class="mast">
+    <div class="mast-copy">
+      <p class="eyebrow">Scriptural Intelligence</p>
+      <h1>Vault Workbench</h1>
+      <p class="lede">Local and read-only. Tier 1 speaks first. When Tier 1 is silent, Tiers 2, 3, and the frozen Tier 4 cache stay closed.</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle">Use dark theme</button>
+  </header>
+
+  <section class="health" id="health" aria-labelledby="health-title">
+    <div class="section-head">
+      <h2 id="health-title">Vault health</h2>
+      <p id="health-status" class="status-line">Reading the local vault…</p>
+    </div>
+    <dl class="health-grid" id="health-grid">
+      <div>
+        <dt>Tier 1 Scripture</dt>
+        <dd id="count-tier1">…</dd>
+      </div>
+      <div>
+        <dt>Tier 2 Observable Reality</dt>
+        <dd id="count-tier2">…</dd>
+      </div>
+      <div>
+        <dt>Tier 3 Verified Wisdom</dt>
+        <dd id="count-tier3">…</dd>
+      </div>
+      <div>
+        <dt>Tier 4 Cached</dt>
+        <dd id="count-tier4">…</dd>
+      </div>
+    </dl>
+  </section>
+
+  <main>
+    <section class="panel" id="evaluator" aria-labelledby="evaluator-title">
+      <div class="section-head">
+        <h2 id="evaluator-title">Claim and vault evaluator</h2>
+        <p>Runs Patricia Engler's 7 checks against the local vault. An optional URL is Check 5 only. The workbench does not open that URL.</p>
+      </div>
+      <form id="evaluate-form">
+        <label for="claim">Claim or query</label>
+        <textarea id="claim" name="q" rows="4" required maxlength="500" placeholder="For in six days the LORD made heaven and earth"></textarea>
+        <label for="source-url">Source URL for Check 5 <span class="optional">(optional)</span></label>
+        <input id="source-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="500" placeholder="https://www.icr.org/">
+        <button type="submit" id="evaluate-submit">Evaluate claim</button>
+      </form>
+      <p id="evaluate-status" class="status-line" role="status"></p>
+      <div id="refuted" class="refuted" hidden role="alert"></div>
+      <div id="bleed" class="bleed" hidden role="alert"></div>
+      <div id="checks" class="checks" hidden></div>
+      <div id="results" class="results" hidden>
+        <div class="tabs" role="tablist" aria-label="Vault tiers">
+          <button type="button" class="tab" id="tab-tier1" role="tab" aria-selected="true" aria-controls="panel-tier1">Tier 1 Scripture</button>
+          <button type="button" class="tab" id="tab-tier2" role="tab" aria-selected="false" aria-controls="panel-tier2" tabindex="-1">Tier 2 Observable Reality</button>
+          <button type="button" class="tab" id="tab-tier3" role="tab" aria-selected="false" aria-controls="panel-tier3" tabindex="-1">Tier 3 Verified Wisdom</button>
+          <button type="button" class="tab" id="tab-tier4" role="tab" aria-selected="false" aria-controls="panel-tier4" tabindex="-1">Tier 4 Frozen Cache</button>
+        </div>
+        <div id="panel-tier1" role="tabpanel" aria-labelledby="tab-tier1" tabindex="0"></div>
+        <div id="panel-tier2" role="tabpanel" aria-labelledby="tab-tier2" tabindex="0" hidden></div>
+        <div id="panel-tier3" role="tabpanel" aria-labelledby="tab-tier3" tabindex="0" hidden></div>
+        <div id="panel-tier4" role="tabpanel" aria-labelledby="tab-tier4" tabindex="0" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel" id="classifier" aria-labelledby="classifier-title">
+      <div class="section-head">
+        <h2 id="classifier-title">Source classifier</h2>
+        <p>Tests a URL against the Tier 4 allowlist. Anything outside Tiers 1–4 is beyond_vault_scope.</p>
+      </div>
+      <form id="classify-form">
+        <label for="classify-url">URL</label>
+        <input id="classify-url" name="url" type="text" required inputmode="url" autocomplete="off" spellcheck="false" maxlength="500" placeholder="https://pubs.usgs.gov/">
+        <button type="submit" id="classify-submit">Classify source</button>
+      </form>
+      <p id="classify-status" class="status-line" role="status"></p>
+      <div id="classify-result" hidden></div>
+    </section>
+  </main>
+  <footer>
+    <p>Frozen Tier 4 rows are local snapshots. This page never requests the live web.</p>
+  </footer>
+  <script src="/si/workbench.js"></script>
+</body>
+</html>

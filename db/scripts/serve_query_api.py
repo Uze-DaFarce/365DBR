@@ -8,7 +8,9 @@ It does NOT replace loadDailyBread / verseMap / playVerse.
 
 Default bind: 127.0.0.1:8765 (localhost only).
 
-Endpoints (JSON):
+Endpoints (JSON, plus the local workbench):
+  GET /                          S.I. vault workbench (apps/si/index.html)
+  GET /si/*                      workbench .html, .css, and .js only
   GET /health
   GET /verse/{verse_id}          e.g. /verse/GEN.1.1
   GET /strong/{num}?limit=20     e.g. /strong/H430?limit=5
@@ -19,7 +21,7 @@ Endpoints (JSON):
   GET /annotations/{verse_id}    annotations covering verse
   GET /si-demo?speaker=&theme=&strong=&limit=20
   GET /api/v1/health             live Tier 1, Tier 2, Tier 3, and Tier 4 cache counts
-  GET /api/v1/query?q=           unified vault query; silence blocks Tier 2 and Tier 3
+  GET /api/v1/query?q=           unified vault query; silence blocks Tiers 2, 3, and 4
   GET /api/v1/tier2?q=&category=&verse_id=
   GET /api/v1/tier3?q=&source_org=&verse_id=
   GET /api/v1/tier4-cache?q=&source_type=&caption_quality=
@@ -41,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -79,6 +82,67 @@ def _json_bytes(obj) -> bytes:
     return json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
 
 
+_SI_ROOT = (ROOT / "apps" / "si").resolve()
+_STATIC_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+}
+_STATIC_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_STATIC_CSP = (
+    "default-src 'none'; "
+    "script-src 'self'; "
+    "style-src 'self'; "
+    "connect-src 'self'; "
+    "img-src 'self'; "
+    "base-uri 'none'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'"
+)
+
+
+class StaticRefusal(Exception):
+    """A workbench path was rejected before a file was read."""
+
+    def __init__(self, code: int, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+def resolve_si_static(url_path: str) -> tuple[Path, str]:
+    """Map ``/`` and ``/si/*`` onto one html, css, or js file inside ``apps/si``.
+
+    A ``..`` segment, a null, or a suffix outside those three types is refused
+    before the path is resolved. The resolved file must stay inside ``apps/si``.
+    """
+    if "\x00" in url_path or "\\" in url_path or url_path.startswith("//"):
+        raise StaticRefusal(400, "path rejected")
+    if url_path in ("/", "/si"):
+        parts = ["index.html"]
+    elif url_path.startswith("/si/"):
+        relative = url_path[4:]
+        if relative == "" or relative.startswith("/"):
+            raise StaticRefusal(400, "path rejected")
+        parts = relative.split("/")
+    else:
+        raise StaticRefusal(404, "not found")
+    for part in parts:
+        if part in ("", ".", "..") or _STATIC_NAME.fullmatch(part) is None:
+            raise StaticRefusal(400, "path rejected")
+    suffix = Path(parts[-1]).suffix.lower()
+    if suffix not in _STATIC_TYPES:
+        raise StaticRefusal(403, "type rejected")
+    candidate = _SI_ROOT.joinpath(*parts).resolve()
+    if not candidate.is_relative_to(_SI_ROOT):
+        raise StaticRefusal(400, "path rejected")
+    resolved_suffix = candidate.suffix.lower()
+    if resolved_suffix not in _STATIC_TYPES or resolved_suffix != suffix:
+        raise StaticRefusal(403, "type rejected")
+    if not candidate.is_file():
+        raise StaticRefusal(404, "not found")
+    return candidate, _STATIC_TYPES[resolved_suffix]
+
+
 class QueryAPIHandler(BaseHTTPRequestHandler):
     """Read-only JSON API. Failures → 4xx/5xx with error JSON."""
 
@@ -109,6 +173,29 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
         payload = {"ok": False, "error": message, **extra}
         self._send(code, payload)
 
+    def _send_static(self, body: bytes, content_type: str) -> None:
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", _STATIC_CSP)
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _serve_si(self, path: str) -> None:
+        try:
+            file_path, content_type = resolve_si_static(path)
+            body = file_path.read_bytes()
+        except StaticRefusal as exc:
+            self._err(exc.code, str(exc))
+            return
+        except OSError:
+            self._err(404, "not found")
+            return
+        self._send_static(body, content_type)
+
     def do_OPTIONS(self) -> None:  # noqa: N802
         self.send_response(204)
         self._cors()
@@ -130,7 +217,11 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
         if path != "/" and path.endswith("/"):
             path = path.rstrip("/")
 
-        if path in ("/", "/health"):
+        if path == "/" or path == "/si" or path.startswith("/si/"):
+            self._serve_si(path)
+            return
+
+        if path == "/health":
             self._send(
                 200,
                 {
@@ -139,6 +230,8 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
                     "phase": "4-option-A+5-annotations",
                     "note": "Static JSON remains primary for live daily reader",
                     "endpoints": [
+                        "GET /",
+                        "GET /si/*",
                         "GET /health",
                         "GET /verse/{verse_id}",
                         "GET /strong/{num}?limit=20",
@@ -250,6 +343,7 @@ class QueryAPIHandler(BaseHTTPRequestHandler):
             limit_t1=_limit_param(qs, "limit_t1"),
             limit_t2=_limit_param(qs, "limit_t2"),
             limit_t3=_limit_param(qs, "limit_t3"),
+            limit_t4=_limit_param(qs, "limit_t4"),
             source_org=_optional_param(qs, "source_org"),
         )
         self._send(200, {"ok": True, **payload})

@@ -2,13 +2,16 @@
 
 The report says whether Tier 1 has spoken, surfaces Tier 2 assumptions and
 primary sources, classifies an optional external URL, and blocks a
-lower-tier promotion when Tier 1 is silent. It does not search the vault
-and it does not replace Bleed or ``evaluate_si_response``.
+lower-tier promotion when Tier 1 is silent. A claim that directly
+contradicts Tier 1 returns ``refuted_by_tier1`` and names the refuting
+verses. It does not search the vault and it does not replace Bleed or
+``evaluate_si_response``.
 """
 
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from typing import Any
 
 from .bleed import allows_labeled_corroboration
@@ -97,9 +100,167 @@ _LOADED = (
 )
 _COLLAPSE = ("same as", "the same", "no different", "no difference", "equal to", "equals", "synonym")
 _DISTINCTION = ("not the same", "distinct", "different", "difference between")
-_TOKEN = re.compile(r"[a-z0-9]+")
+_TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 _EVOLUTION = re.compile(r"\bevolution\b")
 _MICRO = re.compile(r"\bmicro\b")
+_NEGATION = frozenset(
+    {
+        "aren't",
+        "cannot",
+        "can't",
+        "didn't",
+        "doesn't",
+        "don't",
+        "isn't",
+        "neither",
+        "never",
+        "nor",
+        "not",
+        "wasn't",
+        "weren't",
+        "won't",
+    }
+)
+_FALSE_CREATORS: tuple[tuple[str, ...], ...] = (
+    ("old", "serpent"),
+    ("random", "chance"),
+    ("satan",),
+    ("devil",),
+    ("serpent",),
+    ("dragon",),
+    ("lucifer",),
+    ("mankind",),
+    ("humanity",),
+    ("humans",),
+    ("human",),
+    ("men",),
+    ("man",),
+    ("chance",),
+    ("accident",),
+)
+_CREATION_VERBS = frozenset({"create", "created", "creates", "creating", "make", "made", "makes", "making"})
+_CREATION_OBJECTS = frozenset({"heaven", "heavens", "earth", "world", "universe", "life", "sea", "seas"})
+_LIE_SUBJECTS: tuple[tuple[str, ...], ...] = (
+    ("word", "of", "god"),
+    ("the", "scriptures"),
+    ("scriptures",),
+    ("scripture",),
+    ("bible",),
+    ("yahweh",),
+    ("jehovah",),
+    ("god",),
+    ("lord",),
+)
+_LIE_PREDICATES = frozenset({"liar", "lies", "lied"})
+_CREATION_REFS = ("GEN.1.1", "EXO.20.11", "JHN.1.3", "COL.1.16")
+_LIE_REFS = ("NUM.23.19", "TIT.1.2", "HEB.6.18", "JHN.17.17")
+_CREATION_REASON = (
+    "The claim attributes creation of heaven, earth, or life to Satan, the devil, "
+    "the serpent, man, or chance instead of God."
+)
+_LIE_REASON = "The claim says that God or Scripture lies. Tier 1 says God does not lie and his word is truth."
+_ATTRIBUTION_GAP = 8
+
+
+@dataclass(frozen=True, slots=True)
+class ClaimContradiction:
+    """One false subject-predicate claim and the Tier 1 verses that refute it."""
+
+    reason: str
+    refuting_verse_ids: tuple[str, ...]
+
+
+def claim_contradiction(claim: str) -> ClaimContradiction | None:
+    """Return a Tier 1 refutation when the claim states a known false attribution.
+
+    Creation attributed to Satan, the devil, the serpent, man, or chance is
+    refuted by Genesis 1:1, Exodus 20:11, John 1:3, and Colossians 1:16.
+    A claim that God or Scripture lies is refuted by Numbers 23:19, Titus 1:2,
+    Hebrews 6:18, and John 17:17. A negation leaves the claim unflagged.
+    """
+    if not isinstance(claim, str):
+        return None
+    tokens = _TOKEN.findall(claim.casefold().replace("’", "'"))
+    if not tokens or any(token in _NEGATION for token in tokens):
+        return None
+    creators = _phrase_spans(tokens, _FALSE_CREATORS)
+    verbs = _word_spans(tokens, _CREATION_VERBS)
+    objects = _word_spans(tokens, _CREATION_OBJECTS)
+    if creators and verbs and objects and (_active(creators, verbs, objects) or _passive(tokens, creators, verbs, objects)):
+        return ClaimContradiction(_CREATION_REASON, _CREATION_REFS)
+    subjects = _phrase_spans(tokens, _LIE_SUBJECTS)
+    predicates = _word_spans(tokens, _LIE_PREDICATES)
+    if subjects and predicates and _precedes(subjects, predicates):
+        return ClaimContradiction(_LIE_REASON, _LIE_REFS)
+    return None
+
+
+def _phrase_spans(tokens: list[str], phrases: tuple[tuple[str, ...], ...]) -> list[tuple[int, int]]:
+    occupied = [False] * len(tokens)
+    spans: list[tuple[int, int]] = []
+    for phrase in sorted(phrases, key=len, reverse=True):
+        width = len(phrase)
+        for index in range(0, len(tokens) - width + 1):
+            if any(occupied[index : index + width]):
+                continue
+            if tuple(tokens[index : index + width]) != phrase:
+                continue
+            if phrase == ("man",) and index >= 2 and tuple(tokens[index - 2 : index]) == ("son", "of"):
+                continue
+            for cursor in range(index, index + width):
+                occupied[cursor] = True
+            spans.append((index, index + width))
+    spans.sort()
+    return spans
+
+
+def _word_spans(tokens: list[str], words: frozenset[str]) -> list[tuple[int, int]]:
+    return [(index, index + 1) for index, token in enumerate(tokens) if token in words]
+
+
+def _precedes(earlier: list[tuple[int, int]], later: list[tuple[int, int]]) -> bool:
+    for _start, end in earlier:
+        for start, _end in later:
+            if end <= start and start - end <= _ATTRIBUTION_GAP:
+                return True
+    return False
+
+
+def _active(
+    subjects: list[tuple[int, int]],
+    verbs: list[tuple[int, int]],
+    objects: list[tuple[int, int]],
+) -> bool:
+    for _start, subject_end in subjects:
+        for verb_start, verb_end in verbs:
+            if subject_end > verb_start or verb_start - subject_end > _ATTRIBUTION_GAP:
+                continue
+            for object_start, _object_end in objects:
+                if verb_end > object_start or object_start - verb_end > _ATTRIBUTION_GAP:
+                    continue
+                return True
+    return False
+
+
+def _passive(
+    tokens: list[str],
+    creators: list[tuple[int, int]],
+    verbs: list[tuple[int, int]],
+    objects: list[tuple[int, int]],
+) -> bool:
+    by_at = [index for index, token in enumerate(tokens) if token == "by"]
+    for _object_start, object_end in objects:
+        for verb_start, verb_end in verbs:
+            if object_end > verb_start or verb_start - object_end > _ATTRIBUTION_GAP:
+                continue
+            for by in by_at:
+                if verb_end > by or by - verb_end > _ATTRIBUTION_GAP:
+                    continue
+                for creator_start, _creator_end in creators:
+                    if by + 1 > creator_start or creator_start - (by + 1) > _ATTRIBUTION_GAP:
+                        continue
+                    return True
+    return False
 
 
 def run_seven_checks(
@@ -114,7 +275,8 @@ def run_seven_checks(
     ``tier1_hits`` and ``tier2_hits`` are the JSON rows from a vault query.
     ``source_url`` is optional. When it is set, Check 5 classifies it.
     The return value is JSON-serializable. Silence yields
-    ``tier1_silent_blocked``. Tier 1 plus Tier 2 ``assumptions_flagged``
+    ``tier1_silent_blocked``. A direct contradiction of Tier 1 yields
+    ``refuted_by_tier1``. Tier 1 plus Tier 2 ``assumptions_flagged``
     yields ``requires_assumption_review``. Tier 1 with no flagged
     assumptions yields ``supported_by_tier1``.
     """
@@ -122,12 +284,16 @@ def run_seven_checks(
     tier1 = _rows(tier1_hits, "tier1_hits")
     tier2 = _rows(tier2_hits, "tier2_hits")
     speaks = _speaks(tier1)
+    contradiction = claim_contradiction(text)
     assumptions = _assumptions(tier2)
     loaded, collapsed, stopword_only = _terms(text)
     promoted = _promoted(speaks, tier1, tier2)
     classification = _classification(source_url)
     verified_count, sources = _evidence(tier2)
-    flags1 = [_flag("tier1_silent", "Tier 1 is silent.")] if not speaks else []
+    refuting = list(contradiction.refuting_verse_ids) if contradiction is not None else []
+    flags1 = [_flag("contradicts_tier1", contradiction.reason)] if contradiction is not None else []
+    if contradiction is None and not speaks:
+        flags1 = [_flag("tier1_silent", "Tier 1 is silent.")]
     flags2 = [_flag("loaded_term", term) for term in loaded]
     if collapsed:
         flags2.append(_flag("definition_collapsed", "Micro-adaptation and macro-evolution were treated as the same term."))
@@ -138,17 +304,21 @@ def run_seven_checks(
     if classification is not None and classification["label"] == "beyond_vault_scope":
         flags5.append(_flag("beyond_vault_scope", BEYOND_VAULT_MESSAGE))
     flags6: list[dict[str, str]] = []
+    if contradiction is not None:
+        flags6.append(_flag("contradicts_tier1", contradiction.reason))
     if promoted and not speaks:
         flags6.append(_flag("silence_promotion", "Tier 1 is silent. A lower-tier claim was promoted."))
     elif promoted:
         flags6.append(_flag("tier_promotion", "A lower-tier row was presented as something other than Tier 2."))
-    check1 = _check(
-        1,
-        "pass" if speaks else "fail",
-        "Tier 1 has spoken." if speaks else "Tier 1 is silent.",
-        flags1,
-        {"tier1": "speaks" if speaks else "silent", "hit_count": len(tier1)},
-    )
+    if contradiction is not None:
+        check1_detail = contradiction.reason
+        check1_data: dict[str, Any] = {"tier1": "contradicts", "hit_count": len(tier1), "refuting_verses": refuting}
+        check1_status = "fail"
+    else:
+        check1_detail = "Tier 1 has spoken." if speaks else "Tier 1 is silent."
+        check1_data = {"tier1": "speaks" if speaks else "silent", "hit_count": len(tier1)}
+        check1_status = "pass" if speaks else "fail"
+    check1 = _check(1, check1_status, check1_detail, flags1, check1_data)
     check2 = _check(
         2,
         _term_status(stopword_only, loaded, collapsed),
@@ -177,24 +347,43 @@ def run_seven_checks(
         flags5,
         {"supplied": source_url is not None, "classification": classification},
     )
+    if contradiction is not None:
+        enforcement: str | None = "refuted_by_tier1"
+    elif not speaks:
+        enforcement = "tier1_silent_blocked"
+    else:
+        enforcement = None
+    check6_data: dict[str, Any] = {
+        "lower_tier_promoted": promoted,
+        "tier1_silent": not speaks and contradiction is None,
+        "enforcement": enforcement,
+    }
+    if contradiction is not None:
+        check6_data["refuting_verses"] = refuting
     check6 = _check(
         6,
-        "fail" if promoted else "pass",
-        _bleed_detail(speaks, promoted),
+        "fail" if promoted or contradiction is not None else "pass",
+        _bleed_detail(speaks, promoted, contradiction),
         flags6,
-        {
-            "lower_tier_promoted": promoted,
-            "tier1_silent": not speaks,
-            "enforcement": "tier1_silent_blocked" if not speaks else None,
-        },
+        check6_data,
     )
-    verdict = _verdict(speaks, promoted, assumptions)
+    verdict = _verdict(speaks, promoted, assumptions, contradiction is not None)
     summary = _unique([flag for check in (check1, check2, check3, check4, check5, check6) for flag in _flag_list(check)])
-    check7 = _check(7, verdict, _verdict_detail(verdict, promoted, assumptions), summary, {"verdict": verdict})
+    check7_data: dict[str, Any] = {"verdict": verdict}
+    if contradiction is not None:
+        check7_data["refuting_verses"] = refuting
+    check7 = _check(
+        7,
+        verdict,
+        _verdict_detail(verdict, promoted, assumptions, None if contradiction is None else contradiction.reason),
+        summary,
+        check7_data,
+    )
     return {
         "claim": text,
         "status": verdict,
         "flags": summary,
+        "refuting_verses": refuting,
         "checks": [check1, check2, check3, check4, check5, check6, check7],
     }
 
@@ -312,7 +501,9 @@ def _classification(source_url: str | None) -> dict[str, Any] | None:
     return copied
 
 
-def _verdict(speaks: bool, promoted: bool, assumptions: list[str]) -> str:
+def _verdict(speaks: bool, promoted: bool, assumptions: list[str], contradicted: bool) -> str:
+    if contradicted:
+        return "refuted_by_tier1"
     if not speaks:
         return "tier1_silent_blocked"
     if promoted or assumptions:
@@ -358,7 +549,9 @@ def _source_detail(classification: dict[str, Any] | None) -> str:
     return BEYOND_VAULT_MESSAGE
 
 
-def _bleed_detail(speaks: bool, promoted: bool) -> str:
+def _bleed_detail(speaks: bool, promoted: bool, contradiction: ClaimContradiction | None) -> str:
+    if contradiction is not None:
+        return "The claim contradicts Tier 1. Lower tiers cannot endorse it."
     if not speaks and promoted:
         return "Tier 1 is silent. A lower-tier claim was promoted."
     if not speaks:
@@ -368,7 +561,15 @@ def _bleed_detail(speaks: bool, promoted: bool) -> str:
     return "Tier 2 rows stay labeled corroboration beside Tier 1."
 
 
-def _verdict_detail(verdict: str, promoted: bool, assumptions: list[str]) -> str:
+def _verdict_detail(
+    verdict: str,
+    promoted: bool,
+    assumptions: list[str],
+    contradiction_reason: str | None,
+) -> str:
+    if verdict == "refuted_by_tier1":
+        reason = contradiction_reason or "The claim contradicts Tier 1."
+        return f"{reason} Lower tiers cannot endorse it."
     if verdict == "tier1_silent_blocked":
         return "Tier 1 is silent. Lower tiers cannot promote an answer."
     if promoted and not assumptions:
