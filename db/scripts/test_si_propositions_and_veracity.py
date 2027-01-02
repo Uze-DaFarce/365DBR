@@ -16,6 +16,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import random
+import re
 import sys
 import threading
 import urllib.error
@@ -35,6 +36,7 @@ _ORIGINS = ("GEN.1.1", "GEN.1.24", "EXO.20.11", "JHN.1.3", "COL.1.16")
 _DEEP = ("GEN.1.1", "GEN.1.31", "EXO.20.11", "MRK.10.6")
 _TREE = ("GEN.2.17", "GEN.3.3", "GEN.3.4", "GEN.3.6", "ROM.5.12")
 _SIN_FULL = ("ROM.3.23", "ECC.7.20", "1JN.1.8", "HEB.4.15", "2CO.5.21", "1PE.2.22", "1JN.3.5")
+_ONE_GOD = ("DEU.6.4", "ISA.43.10", "ISA.44.6", "ISA.45.5", "1CO.8.4", "1CO.8.5", "1CO.8.6")
 _UNRELATED = ("PRO.14.1", "ECC.1.12", "GEN.41.1", "2KI.25.27")
 _OT = frozenset(
     """
@@ -111,6 +113,7 @@ def main() -> int:
     _guard_helper(check, apply_speaker_guardrail, serpent)
     _d1(check, origins, began, chance, bang, deep, deep_q, eve_q, eve_op, eve_did, eve_deny, sin_plain)
     _moral(check, query_vault)
+    _polytheism(check, query_vault, direct_evaluate)
 
     server = _load_server(root)
     httpd = server.make_server("127.0.0.1", 0)
@@ -446,6 +449,106 @@ def _d1(
         and all(hit.verse.verse_id not in _UNRELATED for hit in guarded.hits),
         [(hit.pass_id, hit.verse.verse_id) for hit in guarded.hits],
     )
+
+
+def _polytheism(check: Any, query_vault: Any, evaluate_proposition: Any) -> None:
+    """Plural gods stay plural. A quantity word is a claim, not a stopword."""
+    from query.normalize import normalize_query
+    from query.search import search_tier1
+
+    many = evaluate_proposition("There are many gods", query_mode="assertion")
+    asked = evaluate_proposition("Are there many gods?", query_mode="question")
+    quoted_rule = evaluate_proposition('"many gods"', query_mode="lookup")
+    check(
+        "There are many gods refutes and keeps the plural",
+        many.halts is True
+        and many.verdict == "contradicts_tier1"
+        and many.rule_id == "polytheism_plural_deities"
+        and many.object_text == "gods"
+        and many.quantity_qualifiers == ("many",)
+        and many.verse_ids == _ONE_GOD,
+        many.as_dict(),
+    )
+    check(
+        "Are there many gods answers without accusing",
+        asked.halts is False
+        and asked.verdict == "tier1_speaks"
+        and asked.object_text == "gods"
+        and asked.quantity_qualifiers == ("many",)
+        and asked.verse_ids == _ONE_GOD,
+        asked.as_dict(),
+    )
+    check(
+        "a quoted many gods phrase is not stemmed to god",
+        quoted_rule.halts is False
+        and quoted_rule.verdict is None
+        and quoted_rule.object_text == "gods"
+        and quoted_rule.quantity_qualifiers == ("many",),
+        quoted_rule.as_dict(),
+    )
+    halted = query_vault("There are many gods")
+    question = query_vault("Are there many gods?")
+    existed = query_vault("Many gods exist")
+    quoted = query_vault('"many gods"')
+    _halt(check, "There are many gods", halted, _ONE_GOD)
+    _question(check, "Are there many gods?", question, _ONE_GOD, "are")
+    _halt(check, "Many gods exist", existed, _ONE_GOD)
+    prepared = normalize_query('"many gods"')
+    check(
+        "normalize keeps many and plural gods",
+        prepared.quantity_qualifiers == ("many",)
+        and "gods" in prepared.normalized.casefold()
+        and re.search(r"\bgods\b", prepared.normalized, re.IGNORECASE) is not None
+        and not any("gods -> god" in note for note in prepared.expansions_applied),
+        prepared.normalized,
+    )
+    _quoted_gods(check, quoted)
+    found = search_tier1('"many gods"', limit=8)
+    singular = search_tier1("God", limit=3)
+    check(
+        "search_tier1 quoted many gods never collapses to singular god",
+        len(found.hits) > 0
+        and all(_plural_gods_verse(hit.verse.text) for hit in found.hits)
+        and all(hit.verse.verse_id != "GEN.1.1" for hit in found.hits)
+        and len(singular.hits) > 0
+        and any(re.search(r"\bgod\b", hit.verse.text, re.IGNORECASE) for hit in singular.hits),
+        [(hit.verse.verse_id, hit.verse.text[:80]) for hit in found.hits],
+    )
+
+
+def _quoted_gods(check: Any, payload: dict[str, Any]) -> None:
+    hits = _hits(payload)
+    analysis = _analysis(payload)
+    report = payload.get("seven_checks")
+    qualifiers = analysis.get("quantity_qualifiers")
+    report_qualifiers = report.get("quantity_qualifiers") if isinstance(report, dict) else None
+    flags = report.get("flags") if isinstance(report, dict) else None
+    flagged = (
+        isinstance(flags, list)
+        and any(
+            isinstance(flag, dict) and flag.get("code") == "quantity_qualifier" and flag.get("detail") == "many"
+            for flag in flags
+        )
+    )
+    check(
+        '"many gods" keeps many, plural gods, and does not fall back to singular God',
+        payload.get("status") != "contradicts_tier1"
+        and analysis.get("object") == "gods"
+        and qualifiers == ["many"]
+        and report_qualifiers == ["many"]
+        and flagged
+        and len(hits) > 0
+        and all(_plural_gods_verse(str(hit.get("text") or "")) for hit in hits)
+        and all(hit.get("verse_id") != "GEN.1.1" for hit in hits),
+        f"status={payload.get('status')} analysis={analysis} hits={_ids(hits)}",
+    )
+
+
+def _plural_gods_verse(text: str) -> bool:
+    has_many = re.search(r"\bmany\b", text, re.IGNORECASE) is not None
+    has_gods = re.search(r"\bgods\b", text, re.IGNORECASE) is not None
+    singular_only = re.search(r"\bgod\b", text, re.IGNORECASE) is not None and not has_gods
+    return has_many and has_gods and not singular_only
 
 
 def _moral(check: Any, query_vault: Any) -> None:

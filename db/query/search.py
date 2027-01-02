@@ -80,7 +80,7 @@ from typing import Any, Literal, LiteralString, cast
 
 from .connection import get_connection
 from .lexical import verse_in_testament
-from .normalize import NormalizedQuery, normalize_query
+from .normalize import QUANTITY_WORDS, NormalizedQuery, literal_surface_tokens, normalize_query, plural_gods_in
 from .retrieval import VerifiedVerse, retrieve_verified_passage, retrieve_verified_verse
 from .veracity import SourceName
 from .word import _query_key, _token_key_sql, token_key
@@ -125,6 +125,7 @@ matched_verses AS (
     JOIN books AS b ON b.code = vs.book_code
     CROSS JOIN input AS i
     WHERE vt.text_tsv @@ i.query
+      AND (%s = '' OR vt.text ~* %s)
 ),
 scored AS (
     SELECT
@@ -378,9 +379,10 @@ def _fetch_rows(request: _Request) -> list[_Row]:
             _require_translation_flags(flag_rows, request.translation)
             cur.execute(_LEXEME_SQL, (request.query,))
             lexeme_count = _lexeme_count(cur.fetchall())
+            gods_pattern = r"\mgods\M" if plural_gods_in(request.query) else ""
             cur.execute(
                 _SEARCH_SQL[request.mode],
-                (request.query, request.query, request.translation, request.limit),
+                (request.query, request.query, request.translation, gods_pattern, gods_pattern, request.limit),
             )
             rows = [
                 _hit_row(item, index, lexeme_count) for index, item in enumerate(cur.fetchall(), start=1)
@@ -1682,10 +1684,19 @@ def search_tier1(
         relational,
         search_english,
     )
-    hits = _retain_operators(_scope_hits(_enrich_directs(directs, source), scope), normalized)
+    hits = _require_plural_gods(
+        _retain_operators(_scope_hits(_enrich_directs(directs, source), scope), normalized),
+        normalized,
+    )
     audit_query, audit_notes = _normalization_audit(prepared, normalized)
     if hits:
         return _tier1_result(normalized, sequence, "speaks", tuple(hits), "not-run", audit_query, audit_notes)
+    if plural_gods_in(normalized):
+        # Stemmed english lexemes collapse gods into god. Do not open recall or Pass 4.
+        surfaced = _surface_literal_hits(normalized, row_limit, source, scope)
+        if surfaced:
+            return _tier1_result(normalized, sequence, "speaks", tuple(surfaced), "not-run", audit_query, audit_notes)
+        return _tier1_result(normalized, sequence, "silent", (), "not-run", audit_query, audit_notes)
     if not english:
         return _tier1_result(normalized, sequence, "silent", (), "not-run", audit_query, audit_notes)
     # Story recall uses the original English query and requires every content
@@ -2842,6 +2853,27 @@ _WEAK_LEXEMES = frozenset(
 )
 _PLUS_TERM = re.compile(r"(?<![\w\"“”])\+([A-Za-z][A-Za-z']*)")
 _QUOTED_PHRASE = re.compile(r"[\"“”]([^\"“”]+)[\"“”]")
+_SURFACE_TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
+_LITERAL_GODS_SQL: LiteralString = """
+SELECT v.id AS verse_id, tr.code AS translation
+FROM verses AS v
+JOIN books AS b ON b.code = v.book_code
+JOIN verse_translations AS vt ON vt.verse_id = v.id
+JOIN translations AS tr
+  ON tr.id = vt.translation_id
+ AND tr.code = ANY(%s::text[])
+ AND tr.allow_tier1_logic IS TRUE
+ AND tr.is_non_commercial_only IS FALSE
+WHERE vt.text ~* '\\mgods\\M'
+  AND NOT EXISTS (
+      SELECT 1
+      FROM unnest(%s::text[]) AS tok(word)
+      WHERE vt.text !~* ('\\m' || tok.word || '\\M')
+  )
+ORDER BY b.order_canonical ASC, v.chapter ASC, v.verse ASC, v.id ASC,
+         CASE tr.code WHEN 'KJV' THEN 0 WHEN 'LSV' THEN 1 WHEN 'YLT' THEN 2 ELSE 3 END ASC
+LIMIT %s
+"""
 
 _MEANING_SQL: LiteralString = """
 SELECT DISTINCT u.lexeme
@@ -3175,12 +3207,91 @@ def _hit_has_constraints(hit: Tier1Hit, required: tuple[str, ...], phrases: tupl
     parts.extend(item.text for item in hit.passage)
     folded = " ".join(parts).casefold()
     for phrase in phrases:
+        tokens = tuple(_SURFACE_TOKEN.findall(phrase))
+        if "gods" in tokens or any(token in QUANTITY_WORDS for token in tokens):
+            # The anchor verse itself must carry the plural and the quantity word.
+            if not _verse_has_literals(hit.verse.text, tokens):
+                return False
+            continue
         if phrase not in folded:
             return False
     for word in required:
         if re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", folded) is None:
             return False
     return True
+
+
+def _require_plural_gods(hits: list[Tier1Hit], query: str) -> list[Tier1Hit]:
+    """Drop hits that satisfy ``gods`` only by stemming it to ``god``."""
+    if not plural_gods_in(query):
+        return hits
+    tokens = literal_surface_tokens(query)
+    if "gods" not in tokens:
+        tokens = ("gods",)
+    return [hit for hit in hits if _verse_has_literals(hit.verse.text, tokens)]
+
+
+def _verse_has_literals(text: str, tokens: tuple[str, ...]) -> bool:
+    for token in tokens:
+        if re.search(rf"\b{re.escape(token)}\b", text, re.IGNORECASE) is None:
+            return False
+    return True
+
+
+def _surface_literal_hits(query: str, limit: int, source: SourceName, scope: str) -> list[Tier1Hit]:
+    """Verses whose text contains plural ``gods`` and the other literal tokens.
+
+    PostgreSQL ``english`` stems ``gods`` to ``god``. This read uses word
+    boundaries so a singular ``God`` verse is not a match.
+    """
+    tokens = literal_surface_tokens(query)
+    if "gods" not in tokens:
+        return []
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_LITERAL_GODS_SQL, (list(TIER1_CORPORA), list(tokens), limit * len(TIER1_CORPORA)))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    directs: list[_Direct] = []
+    seen: set[str] = set()
+    for index, item in enumerate(fetched, start=1):
+        verse_id, translation = _surface_row(item, index)
+        if verse_id in seen:
+            continue
+        if scope in {"OT", "NT"} and not verse_in_testament(verse_id, scope):
+            continue
+        seen.add(verse_id)
+        directs.append(
+            _Direct(
+                pass_id=1,
+                match="phrase",
+                score=1.0,
+                translation=translation,
+                verse_id=verse_id,
+                members=(verse_id,),
+                unit_ids=(),
+                bridge=None,
+            )
+        )
+        if len(directs) >= limit:
+            break
+    return [hit for hit in _enrich_directs(directs, source) if _verse_has_literals(hit.verse.text, tokens)]
+
+
+def _surface_row(item: object, index: int) -> tuple[str, str]:
+    mapping = _mapping(item, f"literal gods row {index}")
+    if set(mapping) != {"verse_id", "translation"}:
+        raise ValueError(f"Unexpected keys at literal gods row {index}")
+    verse_id = _label(mapping["verse_id"], f"literal gods row {index} verse_id")
+    translation = _label(mapping["translation"], f"literal gods row {index} translation")
+    if translation not in TIER1_CORPORA:
+        raise ValueError(f"Literal gods row {index} left the Tier 1 corpora")
+    return verse_id, translation
 
 
 def _lexeme_ok(lexeme: str) -> bool:

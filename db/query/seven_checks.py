@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .bleed import allows_labeled_corroboration
+from .normalize import QUANTITY_WORDS, quantity_qualifiers
 from .propositions import evaluate_proposition
 from .tier4 import BEYOND_VAULT_MESSAGE, classify_external_source
 
@@ -53,7 +54,6 @@ _STOPWORDS = frozenset(
         "is",
         "it",
         "its",
-        "no",
         "nor",
         "not",
         "of",
@@ -210,7 +210,10 @@ def run_seven_checks(
     if contradiction is None and _refuted_quotes_only(tier1):
         contradiction = ClaimContradiction(_SPEAKER_ONLY_REASON, tuple(_quote_refutations(tier1)))
     assumptions = _assumptions(tier2)
+    qualifiers = list(quantity_qualifiers(text))
     loaded, collapsed, stopword_only = _terms(text)
+    if qualifiers:
+        stopword_only = False
     promoted = _promoted(speaks, tier1, tier2)
     classification = _classification(source_url)
     verified_count, sources = _evidence(tier2)
@@ -219,6 +222,7 @@ def run_seven_checks(
     if contradiction is None and not speaks:
         flags1 = [_flag("tier1_silent", "Tier 1 is silent.")]
     flags2 = [_flag("loaded_term", term) for term in loaded]
+    flags2.extend(_flag("quantity_qualifier", item) for item in qualifiers)
     if collapsed:
         flags2.append(_flag("definition_collapsed", "Micro-adaptation and macro-evolution were treated as the same term."))
     if stopword_only:
@@ -250,7 +254,12 @@ def run_seven_checks(
         _term_status(stopword_only, loaded, collapsed),
         _term_detail(stopword_only, loaded, collapsed),
         flags2,
-        {"loaded_terms": loaded, "definition_collapsed": collapsed, "stopword_only": stopword_only},
+        {
+            "loaded_terms": loaded,
+            "definition_collapsed": collapsed,
+            "stopword_only": stopword_only,
+            "quantity_qualifiers": qualifiers,
+        },
     )
     check3_data: dict[str, Any] = {"assumptions_flagged": assumptions}
     if premise is not None:
@@ -302,6 +311,7 @@ def run_seven_checks(
         "verdict": verdict,
         "query_mode": mode,
         "question_frame": frame,
+        "quantity_qualifiers": qualifiers,
     }
     if contradiction is not None:
         check7_data["refuting_verses"] = refuting
@@ -326,6 +336,7 @@ def run_seven_checks(
         "status": verdict,
         "flags": summary,
         "refuting_verses": refuting,
+        "quantity_qualifiers": qualifiers,
         "checks": [check1, check2, check3, check4, check5, check6, check7],
     }
 
@@ -428,7 +439,7 @@ def _terms(text: str) -> tuple[list[str], bool, bool]:
         loaded.append("evolution")
     collapsed = _collapsed(folded)
     tokens = _TOKEN.findall(folded)
-    stopword_only = not tokens or all(token in _STOPWORDS for token in tokens)
+    stopword_only = not tokens or all(token in _STOPWORDS and token not in QUANTITY_WORDS for token in tokens)
     return sorted(set(loaded)), collapsed, stopword_only
 
 

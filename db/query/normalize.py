@@ -8,6 +8,7 @@ in the vault payload. Callers keep both strings and ``expansions_applied``.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .concepts import ConceptRoute, SecularPremiseRefutation, resolve_concepts
@@ -166,6 +167,47 @@ _STOP = frozenset(
     }
 )
 _TRAIL = ".,;:!?\"'”’"
+# god and gods are different words. Token folding must not stem either one.
+_DEITY_NUMBER = {"god": "god", "gods": "gods"}
+# Quantity words stay in the claim. They are not stopwords in any tier.
+_QUANTITY_PHRASES: tuple[tuple[str, ...], ...] = (
+    ("more", "than", "one"),
+    ("only", "one"),
+)
+QUANTITY_WORDS = frozenset(
+    {
+        "all",
+        "many",
+        "multiple",
+        "no",
+        "none",
+        "one",
+        "several",
+        "three",
+        "two",
+    }
+)
+_TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
+_QUOTED = re.compile(r"[\"“”]([^\"“”]+)[\"“”]")
+_BARE_QUOTE = re.compile(r"^[\"“”]([^\"“”]+)[\"“”]$")
+_LITERAL_SKIP = frozenset(
+    {
+        "are",
+        "as",
+        "be",
+        "is",
+        "of",
+        "shall",
+        "that",
+        "the",
+        "there",
+        "thee",
+        "thou",
+        "to",
+        "unto",
+        "ye",
+    }
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -222,6 +264,7 @@ class NormalizedQuery:
     concept_routing: tuple[ConceptRoute, ...] = ()
     secular_premise_refutation: SecularPremiseRefutation | None = None
     literal_term_silent: bool = False
+    quantity_qualifiers: tuple[str, ...] = ()
 
 
 def normalize_query(query: str) -> NormalizedQuery:
@@ -264,7 +307,110 @@ def normalize_query(query: str) -> NormalizedQuery:
         concept_routing=concepts.concept_routing,
         secular_premise_refutation=concepts.secular_premise_refutation,
         literal_term_silent=concepts.literal_term_silent,
+        quantity_qualifiers=quantity_qualifiers(original),
     )
+
+
+def content_tokens(text: str) -> list[str]:
+    """Lowercase word tokens. ``god`` and ``gods`` are not stemmed."""
+    folded = text.casefold().replace("’", "'").replace("‘", "'")
+    return [_preserve_deity(token) for token in _TOKEN.findall(folded)]
+
+
+def quantity_qualifiers(text: str) -> tuple[str, ...]:
+    """Literal quantity claims in ``text``, longest phrase first.
+
+    ``more than one`` and ``only one`` are one claim. A covered ``one`` is
+    not also returned by itself. ``many`` stays ``many``.
+    """
+    return tuple(_quantity_in(content_tokens(text)))
+
+
+def plural_gods_in(text: str) -> bool:
+    """True when ``text`` contains the plural word ``gods``."""
+    return "gods" in content_tokens(text)
+
+
+def bare_quoted_deity(text: str) -> bool:
+    """True when ``text`` is only a quoted deity phrase such as ``\"many gods\"``.
+
+    An assertion or a question around that phrase is not a bare quote.
+    ``gods`` is not rewritten to ``god``.
+    """
+    match = _BARE_QUOTE.fullmatch(text.strip())
+    if match is None:
+        return False
+    tokens = content_tokens(match.group(1))
+    allowed = QUANTITY_WORDS | {"than", "god", "gods"}
+    deity = "god" in tokens or "gods" in tokens
+    return bool(tokens) and deity and all(token in allowed for token in tokens)
+
+
+def literal_surface_tokens(text: str) -> tuple[str, ...]:
+    """Surface tokens a plural-``gods`` query must find on the verse.
+
+    A quoted phrase supplies its own tokens, including quantity words.
+    ``gods`` is required as ``gods``. It is not replaced by ``god``.
+    """
+    phrases = _quoted_phrases(text)
+    if phrases:
+        found: list[str] = []
+        for phrase in phrases:
+            for token in content_tokens(phrase):
+                if token in _STOP and token not in QUANTITY_WORDS and token not in _DEITY_NUMBER:
+                    continue
+                if token not in found:
+                    found.append(token)
+        return tuple(found)
+    if not plural_gods_in(text):
+        return ()
+    found = []
+    for token in content_tokens(text):
+        if token in _LITERAL_SKIP and token not in QUANTITY_WORDS and token not in _DEITY_NUMBER:
+            continue
+        if token in _STOP and token not in QUANTITY_WORDS and token not in _DEITY_NUMBER:
+            continue
+        if token not in found:
+            found.append(token)
+    return tuple(found)
+
+
+def _preserve_deity(token: str) -> str:
+    preserved = _DEITY_NUMBER.get(token)
+    if preserved is not None:
+        return preserved
+    return token
+
+
+def _quoted_phrases(text: str) -> tuple[str, ...]:
+    found: list[str] = []
+    for match in _QUOTED.finditer(text):
+        phrase = " ".join(match.group(1).split()).casefold()
+        if phrase and phrase not in found:
+            found.append(phrase)
+    return tuple(found)
+
+
+def _quantity_in(tokens: list[str]) -> list[str]:
+    covered = [False] * len(tokens)
+    found: list[str] = []
+    for phrase in _QUANTITY_PHRASES:
+        width = len(phrase)
+        for index in range(0, len(tokens) - width + 1):
+            if any(covered[index : index + width]):
+                continue
+            if tuple(tokens[index : index + width]) != phrase:
+                continue
+            surface = " ".join(phrase)
+            if surface not in found:
+                found.append(surface)
+            for cursor in range(index, index + width):
+                covered[cursor] = True
+    for index, token in enumerate(tokens):
+        if covered[index] or token not in QUANTITY_WORDS or token in found:
+            continue
+        found.append(token)
+    return found
 
 
 def _abbreviations(tokens: list[str]) -> tuple[list[str], list[str]]:
@@ -306,7 +452,7 @@ def _frames(tokens: list[str]) -> tuple[list[str], list[str]]:
 
 
 def _word(token: str) -> str:
-    return token.casefold().strip(_TRAIL)
+    return _preserve_deity(token.casefold().strip(_TRAIL))
 
 
 def _equivalence(
@@ -350,7 +496,14 @@ def _outside(tokens: list[str], spans: list[tuple[int, int]]) -> bool:
     for start, end in spans:
         for index in range(start, end):
             covered[index] = True
-    return any(not covered[index] and tokens[index] not in _STOP for index in range(len(tokens)))
+    return any(not covered[index] and _content_token(tokens[index]) for index in range(len(tokens)))
+
+
+def _content_token(token: str) -> bool:
+    """Quantity words and both deity numbers count as content."""
+    if token in QUANTITY_WORDS or token in _DEITY_NUMBER:
+        return True
+    return token not in _STOP
 
 
 def _find_spans(tokens: list[str], phrases: tuple[tuple[str, ...], ...]) -> list[tuple[int, int]]:

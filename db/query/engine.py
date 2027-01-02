@@ -428,7 +428,9 @@ def _tier1_search(
     if parsed.tier1_uses_sql():
         return _sql_tier1(text, parsed, prepared, limit)
     if parsed.search_text:
-        return search_tier1(parsed.search_text, limit=limit)
+        # Keep quote marks so a quoted phrase is not stemmed or stopword-stripped.
+        cascade_query = text if parsed.phrases else parsed.search_text
+        return search_tier1(cascade_query, limit=limit)
     return _empty_tier1(text, prepared)
 
 
@@ -665,6 +667,7 @@ def _concept_fields(prepared: NormalizedQuery) -> dict[str, Any]:
         "concept_routing": [row.as_dict() for row in prepared.concept_routing],
         "secular_premise_refutation": None if refutation is None else refutation.as_dict(),
         "literal_term_silent": prepared.literal_term_silent,
+        "quantity_qualifiers": list(prepared.quantity_qualifiers),
     }
 
 

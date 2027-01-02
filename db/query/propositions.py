@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .normalize import bare_quoted_deity, quantity_qualifiers
 from .veracity import get_verse_attributions
 
 _PATH = Path(__file__).resolve().parents[1] / "data" / "tier1_propositions.tsv"
@@ -99,6 +100,7 @@ class PropositionAnalysis:
     reason: str
     verse_ids: tuple[str, ...]
     halts: bool
+    quantity_qualifiers: tuple[str, ...]
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -108,6 +110,7 @@ class PropositionAnalysis:
             "negated": self.negated,
             "rule_id": self.rule_id,
             "verdict": self.verdict,
+            "quantity_qualifiers": list(self.quantity_qualifiers),
         }
 
 
@@ -138,8 +141,12 @@ def evaluate_proposition(claim: str, *, query_mode: str | None = None) -> Propos
     mode = _mode(claim, query_mode)
     tokens = _tokens(claim)
     negated = _negated(tokens)
+    qualifiers = quantity_qualifiers(claim)
+    if bare_quoted_deity(claim):
+        obj = "gods" if "gods" in tokens else "god" if "god" in tokens else ""
+        return PropositionAnalysis("", "", obj, False, None, None, "", (), False, qualifiers)
     if not tokens:
-        return _empty(negated)
+        return _empty(negated, qualifiers)
     for rule in _RULES:
         if rule.polarity == "affirm" and negated:
             continue
@@ -149,9 +156,17 @@ def evaluate_proposition(claim: str, *, query_mode: str | None = None) -> Propos
         if matched is None:
             continue
         subject, predicate, object_text, phrase_negated = matched
-        return _outcome(rule, subject, predicate, object_text, phrase_negated or negated, mode)
+        return _outcome(
+            rule,
+            subject,
+            predicate,
+            object_text,
+            phrase_negated or negated,
+            mode,
+            qualifiers,
+        )
     subject, predicate, object_text = _best_effort(tokens)
-    return PropositionAnalysis(subject, predicate, object_text, negated, None, None, "", (), False)
+    return PropositionAnalysis(subject, predicate, object_text, negated, None, None, "", (), False, qualifiers)
 
 
 def apply_speaker_guardrail(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -178,6 +193,7 @@ def _outcome(
     object_text: str,
     negated: bool,
     mode: str,
+    qualifiers: tuple[str, ...],
 ) -> PropositionAnalysis:
     halts = rule.verdict == "contradicts_tier1" and mode != "question"
     verdict = "tier1_speaks" if rule.verdict == "contradicts_tier1" and mode == "question" else rule.verdict
@@ -191,11 +207,12 @@ def _outcome(
         rule.reason,
         rule.verses,
         halts,
+        qualifiers,
     )
 
 
-def _empty(negated: bool) -> PropositionAnalysis:
-    return PropositionAnalysis("", "", "", negated, None, None, "", (), False)
+def _empty(negated: bool, qualifiers: tuple[str, ...]) -> PropositionAnalysis:
+    return PropositionAnalysis("", "", "", negated, None, None, "", (), False, qualifiers)
 
 
 def _match_phrase(
@@ -236,8 +253,15 @@ def _phrase_tuple(phrase: list[str]) -> tuple[str, str, str, bool]:
         who = subject or "ye"
         return who, "die", "", True
     if "gods" in phrase:
+        qualifiers = _quantity_in(phrase)
+        if qualifiers:
+            who = "there" if "there" in phrase else subject
+            return who, qualifiers[0], "gods", False
         predicate = "become" if "become" in phrase else "be"
         return subject, predicate, "gods", False
+    if "god" in phrase and "more" in phrase and "than" in phrase and "one" in phrase:
+        who = "there" if "there" in phrase else subject
+        return who, "more than one", "god", False
     who = "lord" if "lord" in phrase and "god" not in phrase else "god" if "god" in phrase else subject
     if "real" in phrase:
         predicate = "real"
@@ -326,6 +350,10 @@ def _jesus_skip(tokens: list[str]) -> set[int]:
         if any(word in _EXCEPTION for word in window) or (window and window[-1] == "than"):
             skip.add(index)
     return skip
+
+
+def _quantity_in(tokens: list[str]) -> list[str]:
+    return list(quantity_qualifiers(" ".join(tokens)))
 
 
 def _surface(tokens: list[str], span: tuple[int, int] | None) -> str:
