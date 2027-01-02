@@ -25,13 +25,17 @@ accept the literary unit.
 
 ``search_pericopes`` is Pass 2. Every query lexeme must occur somewhere in
 the same literary unit. A unit may cross a chapter. The score uses the same
-cover formula on the unit's joined text.
+cover formula on the unit's joined text. The cascade cites a verse inside
+that unit that contains the matched lexemes. It does not cite the unit's
+opening verse when that verse does not contain them.
 
 An empty query, a query that yields no lexemes, an unknown mode, an unknown
 translation, or a limit below 1 raises ``ValueError``. ``LSB`` is accepted
-only when ``allow_lsb=True``. ``WEB`` is not searchable. ``pg_trgm`` is
-installed for annotation values and is not used here. There is no trigram
-index on verse text.
+only when ``allow_lsb=True``. ``search_verses`` and ``search_pericopes`` do
+not search ``WEB``. ``search_tier1`` may still match a ``verse_id`` when
+KJV, LSV, YLT, and WEB together cover the query. ``LSB`` is never one of
+those codes. ``pg_trgm`` is installed for annotation values and is not used
+here. There is no trigram index on verse text.
 
 ``search_tier1`` is the Tier 1 cascade. Pass 1 is ``phraseto_tsquery`` over
 KJV, LSV, and YLT, plus an optional consecutive original lemma or surface
@@ -1087,6 +1091,10 @@ def _chapter_verse(verse_id: str, where: str) -> tuple[int, int]:
 
 
 TIER1_CORPORA: tuple[str, ...] = ("KJV", "LSV", "YLT")
+# WEB is commercially safe and display-only in the translations table.
+# Tier 1 logic includes it by this explicit list. LSB is non-commercial
+# and is excluded by both the list and is_non_commercial_only.
+TIER1_LOGIC_CODES: tuple[str, ...] = ("KJV", "LSV", "YLT", "WEB")
 _LEVEL_1A_SOURCE = "vault-level-1a"
 _LEVEL_1A_REF_TYPE = "explicit_quote"
 _MIN_CONTEXT = 3
@@ -1584,9 +1592,14 @@ def load_anchor_hits(verse_ids: Sequence[str], *, veracity_source: str = "static
 
 def _recall_hits(english: str, limit: int, source: SourceName, scope: str) -> list[Tier1Hit]:
     units = recall_literary_units(english, limit=limit)
+    kept = [unit for unit in units if scope not in {"OT", "NT"} or verse_in_testament(unit.start_verse_id, scope)]
+    anchors = _best_unit_verses(english, [unit.unit_id for unit in kept])
     directs: list[_Direct] = []
-    for unit in units:
-        if scope in {"OT", "NT"} and not verse_in_testament(unit.start_verse_id, scope):
+    for unit in kept:
+        verse_id = anchors.get(unit.unit_id)
+        if verse_id is None:
+            continue
+        if scope in {"OT", "NT"} and not verse_in_testament(verse_id, scope):
             continue
         directs.append(
             _Direct(
@@ -1594,8 +1607,8 @@ def _recall_hits(english: str, limit: int, source: SourceName, scope: str) -> li
                 match="pericope",
                 score=100.0,
                 translation="KJV",
-                verse_id=unit.start_verse_id,
-                members=(unit.start_verse_id,),
+                verse_id=verse_id,
+                members=(verse_id,),
                 unit_ids=(unit.unit_id,),
                 bridge=None,
             )
@@ -1614,14 +1627,16 @@ def search_tier1(
 ) -> Tier1SearchResult:
     """Run Tier 1 Passes 1–3, then story recall, then Pass 4.
 
-    KJV, LSV, and YLT are the only English corpora. ``LSB`` and ``WEB`` are
-    not scored. An original sequence is consecutive lemma or surface tokens in
-    one language. When Passes 1-3 miss, ``recall_literary_units`` may return a
-    unit whose title, summary, or Tier 1 text contains every remaining content
-    lexeme. Pass 4 still runs only after that recall misses. Pass 4 is a
-    weighted Boolean OR inside a literary unit. Bleed drops a unit below the
-    coverage gate. Zero kept hits returns status ``silent`` and does not open
-    a lower tier.
+    Display text stays on KJV, LSV, and YLT. A relational match may use WEB
+    for the same ``verse_id`` when one literal has a query word the others
+    lack. ``LSB`` is not queried. An original sequence is consecutive lemma
+    or surface tokens in one language. When Passes 1-3 miss,
+    ``recall_literary_units`` may return a unit whose title, summary, or
+    Tier 1 text contains every remaining content lexeme, cited at a verse
+    that contains those lexemes. Pass 4 still runs only after that recall
+    misses. Pass 4 is a weighted Boolean OR inside a literary unit. Bleed
+    drops a unit below the coverage gate. Zero kept hits returns status
+    ``silent`` and does not open a lower tier.
     """
     normalized, sequence, english = _tier1_request(query, original_sequence)
     prepared = normalize_query(english) if english else None
@@ -1656,7 +1671,17 @@ def search_tier1(
     scope = prepared.testament_scope if prepared is not None else ""
     phrase, pericopes, lemma_ids = _scope_candidates(phrase, pericopes, lemma_ids, scope)
     equivalence = _equivalence_hits(prepared, row_limit, source)
-    directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit, equivalence)
+    relational = _relational_pairs(search_english, row_limit, scope) if search_english else ()
+    directs = _directs(
+        phrase,
+        pericopes,
+        lemma_ids,
+        lemma_score,
+        row_limit,
+        equivalence,
+        relational,
+        search_english,
+    )
     hits = _retain_operators(_scope_hits(_enrich_directs(directs, source), scope), normalized)
     audit_query, audit_notes = _normalization_audit(prepared, normalized)
     if hits:
@@ -1950,6 +1975,297 @@ def _nullable_text(value: object, where: str) -> str | None:
     return value
 
 
+_SURFACE_WORD = re.compile(r"^[a-z]+(?:-[a-z]+)+$|^[a-z]{10,}$")
+_RELATIONAL_COLUMNS = frozenset({"verse_id", "order_canonical", "chapter", "verse", "matched"})
+_ANCHOR_COLUMNS = frozenset({"unit_id", "verse_id", "matched", "verse_order"})
+# English stems use the GIN index. A hyphenated stem such as all-pow is compared
+# by lexeme equality because plainto_tsquery splits on the hyphen.
+# Greek strong_number is not certified and is not a join key. Hebrew may use
+# the stored strong_number or the lemma. WEB is in the code list. LSB is not.
+_RELATIONAL_SQL: LiteralString = """
+WITH lexemes AS (
+    SELECT DISTINCT u.lexeme
+    FROM unnest(to_tsvector('english', %s)) AS u(lexeme, positions, weights)
+    WHERE length(u.lexeme) >= 2
+),
+lexeme_count AS (
+    SELECT count(*)::int AS total
+    FROM lexemes
+),
+english_hits AS (
+    SELECT vt.verse_id, lex.lexeme
+    FROM lexemes AS lex
+    JOIN verse_translations AS vt
+      ON lex.lexeme ~ '^[a-z][a-z0-9]*$'
+     AND vt.text_tsv @@ to_tsquery('simple', lex.lexeme)
+    JOIN translations AS t
+      ON t.id = vt.translation_id
+     AND t.code = ANY(%s::text[])
+     AND t.is_non_commercial_only IS FALSE
+    GROUP BY vt.verse_id, lex.lexeme
+    UNION
+    SELECT vt.verse_id, lex.lexeme
+    FROM lexemes AS lex
+    JOIN verse_translations AS vt
+      ON lex.lexeme !~ '^[a-z][a-z0-9]*$'
+     AND EXISTS (
+         SELECT 1
+         FROM unnest(vt.text_tsv) AS w(lexeme, positions, weights)
+         WHERE w.lexeme = lex.lexeme
+     )
+    JOIN translations AS t
+      ON t.id = vt.translation_id
+     AND t.code = ANY(%s::text[])
+     AND t.is_non_commercial_only IS FALSE
+    GROUP BY vt.verse_id, lex.lexeme
+),
+gloss_rows AS (
+    SELECT sl.language, sl.base_strong, sl.extended_strong, sl.original_word, lex.lexeme
+    FROM lexemes AS lex
+    JOIN strongs_lexicon AS sl
+      ON EXISTS (
+          SELECT 1
+          FROM unnest(to_tsvector('english', coalesce(sl.gloss, ''))) AS g(lexeme, positions, weights)
+          WHERE g.lexeme = lex.lexeme
+      )
+    UNION
+    SELECT sl.language, sl.base_strong, sl.extended_strong, sl.original_word, lex.lexeme
+    FROM unnest(%s::text[]) AS surface(word)
+    JOIN strongs_lexicon AS sl
+      ON lower(sl.gloss) = surface.word
+      OR regexp_replace(coalesce(sl.definition_html, ''), '<[^>]+>', ' ', 'g')
+         ~* ('\\m' || surface.word || '\\M')
+    JOIN lexemes AS lex
+      ON EXISTS (
+          SELECT 1
+          FROM unnest(to_tsvector('english', surface.word)) AS g(lexeme, positions, weights)
+          WHERE g.lexeme = lex.lexeme
+      )
+),
+lemma_hits AS (
+    SELECT ot.verse_id, g.lexeme
+    FROM gloss_rows AS g
+    JOIN original_tokens AS ot
+      ON lower(ot.language) = 'hebrew'
+     AND lower(g.language) = 'hebrew'
+     AND g.base_strong <> ''
+     AND (
+         upper(coalesce(ot.strong_number, '')) = upper(g.base_strong)
+         OR (
+             g.extended_strong <> ''
+             AND upper(coalesce(ot.strong_number, '')) = upper(g.extended_strong)
+         )
+     )
+    UNION
+    SELECT ot.verse_id, g.lexeme
+    FROM gloss_rows AS g
+    JOIN original_tokens AS ot
+      ON lower(ot.language) = 'hebrew'
+     AND lower(g.language) = 'hebrew'
+     AND g.original_word <> ''
+     AND lower(split_part(coalesce(ot.lemma, ''), '+', 1)) = lower(g.original_word)
+    UNION
+    SELECT ot.verse_id, g.lexeme
+    FROM gloss_rows AS g
+    JOIN original_tokens AS ot
+      ON lower(ot.language) = 'greek'
+     AND lower(g.language) = 'greek'
+     AND g.original_word <> ''
+     AND lower(split_part(coalesce(ot.lemma, ''), '+', 1)) = lower(g.original_word)
+    UNION
+    SELECT ot.verse_id, lex.lexeme
+    FROM lexemes AS lex
+    JOIN original_tokens AS ot
+      ON lex.lexeme ~ '[^[:ascii:]]'
+     AND lower(split_part(coalesce(ot.lemma, ''), '+', 1)) = lex.lexeme
+),
+covered AS (
+    SELECT verse_id, lexeme FROM english_hits
+    UNION
+    SELECT verse_id, lexeme FROM lemma_hits
+)
+SELECT
+    vs.id AS verse_id,
+    b.order_canonical,
+    vs.chapter,
+    vs.verse,
+    count(*)::int AS matched
+FROM covered
+JOIN verses AS vs ON vs.id = covered.verse_id
+JOIN books AS b ON b.code = vs.book_code
+CROSS JOIN lexeme_count AS lc
+GROUP BY vs.id, b.order_canonical, vs.chapter, vs.verse, lc.total
+HAVING count(*) = lc.total
+   AND lc.total >= 1
+ORDER BY b.order_canonical ASC, vs.chapter ASC, vs.verse ASC, vs.id ASC
+LIMIT %s
+"""
+_UNIT_ANCHOR_SQL: LiteralString = """
+WITH lexemes AS (
+    SELECT DISTINCT u.lexeme
+    FROM unnest(to_tsvector('english', %s)) AS u(lexeme, positions, weights)
+    WHERE length(u.lexeme) >= 2
+),
+plain_hits AS (
+    SELECT luv.unit_id, vt.verse_id, vs.verse_order, lex.lexeme
+    FROM lexemes AS lex
+    JOIN verse_translations AS vt
+      ON lex.lexeme ~ '^[a-z][a-z0-9]*$'
+     AND vt.text_tsv @@ to_tsquery('simple', lex.lexeme)
+    JOIN translations AS t
+      ON t.id = vt.translation_id
+     AND t.code = ANY(%s::text[])
+     AND t.is_non_commercial_only IS FALSE
+    JOIN literary_unit_verses AS luv
+      ON luv.verse_id = vt.verse_id
+     AND luv.unit_id = ANY(%s::text[])
+    JOIN verses AS vs ON vs.id = vt.verse_id
+    GROUP BY luv.unit_id, vt.verse_id, vs.verse_order, lex.lexeme
+),
+marked_hits AS (
+    SELECT luv.unit_id, vt.verse_id, vs.verse_order, lex.lexeme
+    FROM lexemes AS lex
+    JOIN verse_translations AS vt
+      ON lex.lexeme !~ '^[a-z][a-z0-9]*$'
+     AND EXISTS (
+         SELECT 1
+         FROM unnest(vt.text_tsv) AS w(lexeme, positions, weights)
+         WHERE w.lexeme = lex.lexeme
+     )
+    JOIN translations AS t
+      ON t.id = vt.translation_id
+     AND t.code = ANY(%s::text[])
+     AND t.is_non_commercial_only IS FALSE
+    JOIN literary_unit_verses AS luv
+      ON luv.verse_id = vt.verse_id
+     AND luv.unit_id = ANY(%s::text[])
+    JOIN verses AS vs ON vs.id = vt.verse_id
+    GROUP BY luv.unit_id, vt.verse_id, vs.verse_order, lex.lexeme
+),
+hits AS (
+    SELECT unit_id, verse_id, verse_order, lexeme FROM plain_hits
+    UNION
+    SELECT unit_id, verse_id, verse_order, lexeme FROM marked_hits
+)
+SELECT
+    unit_id,
+    verse_id,
+    count(*)::int AS matched,
+    verse_order
+FROM hits
+GROUP BY unit_id, verse_id, verse_order
+"""
+
+
+def _surface_words(query: str) -> list[str]:
+    """Hyphenated compounds and long modern words, for gloss and definition."""
+    found: list[str] = []
+    for raw in query.split():
+        word = raw.strip(_RECALL_EDGE).casefold()
+        if _SURFACE_WORD.fullmatch(word) is None or word in found:
+            continue
+        found.append(word)
+    return found
+
+
+def _relational_pairs(query: str, limit: int, scope: str) -> tuple[tuple[str, float], ...]:
+    """Verse ids whose KJV, LSV, YLT, and WEB text, or original lemmas, cover every lexeme."""
+    if query.strip() == "":
+        return ()
+    fetch = max(limit, _SCOPED_FETCH) if scope in {"OT", "NT"} else limit
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(
+                _RELATIONAL_SQL,
+                (query, list(TIER1_LOGIC_CODES), list(TIER1_LOGIC_CODES), _surface_words(query), fetch),
+            )
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    pairs: list[tuple[str, float]] = []
+    seen: set[str] = set()
+    previous: tuple[int, int, int, str] | None = None
+    for index, item in enumerate(fetched, start=1):
+        verse_id, order_canonical, chapter, verse, matched = _relational_row(item, index)
+        key = (order_canonical, chapter, verse, verse_id)
+        if previous is not None and key < previous:
+            raise ValueError(f"Relational order is not deterministic at {verse_id}")
+        previous = key
+        if verse_id in seen:
+            raise ValueError(f"Duplicate relational hit {verse_id}")
+        seen.add(verse_id)
+        if scope in {"OT", "NT"} and not verse_in_testament(verse_id, scope):
+            continue
+        pairs.append((verse_id, cover_score(matched, matched)))
+        if len(pairs) >= limit:
+            break
+    return tuple(pairs)
+
+
+def _relational_row(item: object, index: int) -> tuple[str, int, int, int, int]:
+    where = f"relational row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _RELATIONAL_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+    chapter = _whole(mapping["chapter"], f"{where} chapter", minimum=1)
+    verse = _whole(mapping["verse"], f"{where} verse", minimum=0)
+    _require_verse_key(verse_id, verse_id.split(".")[0], chapter, verse)
+    matched = _whole(mapping["matched"], f"{where} matched", minimum=1)
+    order_canonical = _whole(mapping["order_canonical"], f"{where} order_canonical", minimum=1)
+    return verse_id, order_canonical, chapter, verse, matched
+
+
+def _best_unit_verses(query: str, unit_ids: Sequence[str]) -> dict[str, str]:
+    """The verse in each unit that contains the most query lexemes.
+
+    A unit with no verse that contains a query lexeme is omitted. The opening
+    verse is not used as a stand-in.
+    """
+    if query.strip() == "" or not unit_ids:
+        return {}
+    unique = list(dict.fromkeys(unit_ids))
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(
+                _UNIT_ANCHOR_SQL,
+                (query, list(TIER1_LOGIC_CODES), unique, list(TIER1_LOGIC_CODES), unique),
+            )
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    chosen: dict[str, tuple[int, int, str]] = {}
+    for index, item in enumerate(fetched, start=1):
+        unit_id, verse_id, matched, verse_order = _anchor_row(item, index)
+        if unit_id not in unique:
+            raise ValueError(f"Anchor unit {unit_id} was not requested")
+        current = chosen.get(unit_id)
+        if current is None or (matched, -verse_order) > (current[0], -current[1]):
+            chosen[unit_id] = (matched, verse_order, verse_id)
+    return {unit_id: item[2] for unit_id, item in chosen.items() if item[0] >= 1}
+
+
+def _anchor_row(item: object, index: int) -> tuple[str, str, int, int]:
+    where = f"anchor row {index}"
+    mapping = _mapping(item, where)
+    if set(mapping) != _ANCHOR_COLUMNS:
+        raise ValueError(f"Unexpected keys at {where}")
+    unit_id = _label(mapping["unit_id"], f"{where} unit_id")
+    verse_id = _label(mapping["verse_id"], f"{where} verse_id")
+    _require_verse_key(verse_id, verse_id.split(".")[0], *_chapter_verse(verse_id, where))
+    matched = _whole(mapping["matched"], f"{where} matched", minimum=1)
+    verse_order = _whole(mapping["verse_order"], f"{where} verse_order", minimum=1)
+    return unit_id, verse_id, matched, verse_order
+
+
 def _directs(
     phrase: dict[str, SearchHit],
     pericopes: dict[str, PericopeSearchHit],
@@ -1957,10 +2273,13 @@ def _directs(
     lemma_score: float,
     limit: int,
     equivalence: tuple[tuple[str, float], ...] = (),
+    relational: tuple[tuple[str, float], ...] = (),
+    query: str = "",
 ) -> list[_Direct]:
     needed = [hit.verse.verse_id for hit in phrase.values()]
     needed.extend(lemma_ids)
     needed.extend(verse_id for verse_id, _score in equivalence)
+    needed.extend(verse_id for verse_id, _score in relational)
     for hit in pericopes.values():
         needed.extend(item.verse_id for item in hit.passage)
     if not needed:
@@ -2000,8 +2319,26 @@ def _directs(
             )
         )
         pass1_ids.add(verse_id)
+    for verse_id, score in relational:
+        if verse_id in pass1_ids:
+            continue
+        pass1.append(
+            _Direct(
+                pass_id=1,
+                match="relational",
+                score=score,
+                translation="KJV",
+                verse_id=verse_id,
+                members=(verse_id,),
+                unit_ids=(),
+                bridge=None,
+            )
+        )
+        pass1_ids.add(verse_id)
     pass1 = _trim(pass1, spots, limit)
     kept_ids = {hit.verse_id for hit in pass1}
+    unit_ids = [hit.unit_id for hit in pericopes.values()]
+    anchors = _best_unit_verses(query, unit_ids) if query and unit_ids else {}
     pass2: list[_Direct] = []
     for hit in pericopes.values():
         members = tuple(item.verse_id for item in hit.passage)
@@ -2009,13 +2346,16 @@ def _directs(
             continue
         if not members or hit.passage[0].translation not in TIER1_CORPORA:
             raise ValueError(f"Pericope {hit.unit_id} is not a Tier 1 corpus")
+        anchor = anchors.get(hit.unit_id)
+        if anchor is None or anchor not in members:
+            continue
         pass2.append(
             _Direct(
                 pass_id=2,
                 match="pericope",
                 score=hit.score,
                 translation=hit.passage[0].translation,
-                verse_id=hit.start_verse_id,
+                verse_id=anchor,
                 members=members,
                 unit_ids=(hit.unit_id,),
                 bridge=None,

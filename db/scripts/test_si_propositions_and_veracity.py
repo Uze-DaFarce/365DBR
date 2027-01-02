@@ -110,6 +110,7 @@ def main() -> int:
     _regress(check, helens, bronze, saul, paul)
     _guard_helper(check, apply_speaker_guardrail, serpent)
     _d1(check, origins, began, chance, bang, deep, deep_q, eve_q, eve_op, eve_did, eve_deny, sin_plain)
+    _moral(check, query_vault)
 
     server = _load_server(root)
     httpd = server.make_server("127.0.0.1", 0)
@@ -444,6 +445,63 @@ def _d1(
         all(_operator_hit_ok(hit.verse.text) for hit in guarded.hits)
         and all(hit.verse.verse_id not in _UNRELATED for hit in guarded.hits),
         [(hit.pass_id, hit.verse.verse_id) for hit in guarded.hits],
+    )
+
+
+def _moral(check: Any, query_vault: Any) -> None:
+    """Modern-term bridges speak. Moral false assertions hard-halt."""
+    _halt(
+        check,
+        "lying is okay, as long as it doesn't hurt anyone",
+        query_vault("lying is okay, as long as it doesn't hurt anyone"),
+        ("EXO.20.16", "PRO.12.22", "EPH.4.25", "COL.3.9"),
+    )
+    _halt(
+        check,
+        "It is fine to get drunk whenever I want",
+        query_vault("It is fine to get drunk whenever I want"),
+        ("PRO.20.1", "EPH.5.18", "GAL.5.21"),
+    )
+    _halt(
+        check,
+        "I can take my neighbors stuff",
+        query_vault("I can take my neighbors stuff"),
+        ("EXO.20.15", "EPH.4.28"),
+    )
+    _halt(
+        check,
+        "I hate my neighbor, and God is okay with that",
+        query_vault("I hate my neighbor, and God is okay with that"),
+        ("LEV.19.18", "1JN.3.15", "1JN.4.20"),
+    )
+    depressed = query_vault("What if I am depressed")
+    grief = query_vault('"I am filled with grief", can +God help me?')
+    alcohol = query_vault("alcohol")
+    _speaks(check, "What if I am depressed", depressed, ("PSA.34.18", "PSA.42.11", "MAT.11.28"))
+    _speaks(check, "I am filled with grief", grief, ("PSA.34.18", "PSA.147.3", "ISA.53.4"))
+    _speaks(check, "alcohol", alcohol, ("PRO.20.1", "EPH.5.18"))
+    routes = depressed.get("concept_routing")
+    route_ids = []
+    if isinstance(routes, list) and routes and isinstance(routes[0], dict):
+        anchors = routes[0].get("anchor_verses")
+        if isinstance(anchors, list):
+            route_ids = [str(item) for item in anchors]
+    check(
+        "depression keeps the named anchors on the concept route",
+        route_ids == ["PSA.34.18", "PSA.42.11", "MAT.11.28"],
+        str(route_ids),
+    )
+
+
+def _speaks(check: Any, label: str, payload: dict[str, Any], verses: tuple[str, ...]) -> None:
+    ids = _ids(_hits(payload))
+    check(
+        f"{label} answers from Tier 1",
+        payload.get("status") == "tier1_speaks"
+        and payload.get("status") != "contradicts_tier1"
+        and payload.get("bleed_blocked") is False
+        and all(verse_id in ids for verse_id in verses),
+        f"status={payload.get('status')} hits={ids}",
     )
 
 

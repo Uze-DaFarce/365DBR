@@ -8,7 +8,8 @@ Search does not bypass verified retrieval.
 
 The 2026-12-28 cascade section checks Passes 1–3 on vectors other than
 GEN.1.1 and MAT.1.1. The 2026-12-29 section checks Pass 4 on ISA.0184.
-Silence stays silent. LSB and WEB are not scored.
+Silence stays silent. LSB is not scored. WEB may contribute a verse_id
+inside search_tier1. Display stays on KJV, LSV, and YLT.
 
 Usage, from the monorepo root:
   python3 db/scripts/test_si_search.py
@@ -452,7 +453,7 @@ def main() -> int:
         "ISA.0184 pericope | "
         "GEN.3.4 refuted | "
         "silent | "
-        "LSB/WEB excluded | "
+        "LSB excluded | "
         "pass4 ISA.0184 | "
         "pass4 bleed silent"
     )
@@ -463,7 +464,7 @@ def _cascade_checks(check: object, raises: object) -> None:
     """2026-12-28 vectors. GEN.1.1 and MAT.1.1 are not used."""
     if not callable(check) or not callable(raises):
         raise TypeError("cascade checks need check and raises")
-    from query.search import TIER1_CORPORA, search_tier1
+    from query.search import TIER1_CORPORA, TIER1_LOGIC_CODES, search_tier1
 
     check("cascade corpora are KJV LSV YLT", TIER1_CORPORA == ("KJV", "LSV", "YLT"))
     source = Path(__file__).resolve().parents[1].joinpath("query", "search.py").read_text(encoding="utf-8")
@@ -635,18 +636,39 @@ def _cascade_checks(check: object, raises: object) -> None:
         and lone.lower_tiers == "closed"
         and "ISA.52.13" not in [hit.verse.verse_id for hit in lone.hits],
     )
-    # Yahweh is LSB-only (thousands of LSB rows). acacia is a WEB lexeme with no KJV/LSV/YLT row.
+    # Yahweh is LSB-only. acacia is in WEB and absent from KJV, LSV, and YLT wording.
     licensed = search_tier1("Yahweh")
     web_only = search_tier1("acacia")
-    displayed = (phrase, lemma, peri, refuted, silent, licensed, web_only, weighted, weak, lone)
+    omnipotence = search_tier1("is God all-powerful")
+    drunk = search_tier1("drunk on wine")
+    displayed = (
+        phrase,
+        lemma,
+        peri,
+        refuted,
+        silent,
+        licensed,
+        web_only,
+        weighted,
+        weak,
+        lone,
+        omnipotence,
+        drunk,
+    )
     codes = [item.translation for result in displayed for hit in result.hits for item in hit.passage]
     codes.extend(hit.translation for result in displayed for hit in result.hits)
+    relational_sql = source.split("_RELATIONAL_SQL", 1)[1].split("_UNIT_ANCHOR_SQL", 1)[0]
     check(
-        "LSB and WEB never appear in cascade results",
+        "LSB stays out of Tier 1 logic and display never uses WEB or LSB",
         licensed.status == "silent"
         and licensed.hits == ()
-        and web_only.status == "silent"
-        and web_only.hits == ()
+        and web_only.status == "speaks"
+        and web_only.hits != ()
+        and all(hit.match == "relational" for hit in web_only.hits)
+        and TIER1_LOGIC_CODES == ("KJV", "LSV", "YLT", "WEB")
+        and "LSB" not in TIER1_LOGIC_CODES
+        and "LSB" not in relational_sql
+        and "is_non_commercial_only IS FALSE" in relational_sql
         and "LSB" not in TIER1_CORPORA
         and "WEB" not in TIER1_CORPORA
         and all(code in TIER1_CORPORA for code in codes)
@@ -654,10 +676,69 @@ def _cascade_checks(check: object, raises: object) -> None:
         and "WEB" not in codes,
         str(sorted(set(codes))),
     )
+    _omnipotence(check, omnipotence)
+    _drunk(check, drunk)
     raises("cascade empty query is rejected", lambda: search_tier1(""))
     raises("cascade blank query is rejected", lambda: search_tier1("   "))
     raises("cascade limit 0 is rejected", lambda: search_tier1("Yahweh", limit=0))
     raises("cascade one-token sequence is rejected", lambda: search_tier1("Yahweh", original_sequence=("γραφή",)))
+
+
+def _omnipotence(check: Any, result: Any) -> None:
+    """God all-powerful cites Almighty anchors, not an unrelated unit opener."""
+    ids = [hit.verse.verse_id for hit in result.hits]
+    anchors = {"GEN.17.1", "JER.32.17", "MAT.19.26", "REV.19.6"}
+    unrelated = {"GEN.28.10", "DEU.32.1", "JOB.36.1", "DEU.9.1", "ISA.37.1"}
+    check(
+        "is God all-powerful cites Almighty anchors and not unrelated unit openers",
+        result.status == "speaks"
+        and result.pass4 == "not-run"
+        and anchors <= set(ids)
+        and unrelated.isdisjoint(ids)
+        and len(ids) == len(set(ids))
+        and all(hit.translation in {"KJV", "LSV", "YLT"} for hit in result.hits),
+        str(ids[:8]),
+    )
+
+
+def _drunk(check: Any, result: Any) -> None:
+    """Every drunk-on-wine citation contains drunk or wine. The unit opener is not a stand-in."""
+    from query.connection import get_connection
+    from query.search import TIER1_LOGIC_CODES
+
+    ids = [hit.verse.verse_id for hit in result.hits]
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT vt.verse_id, string_agg(vt.text, ' ') AS text
+                FROM verse_translations AS vt
+                JOIN translations AS t ON t.id = vt.translation_id
+                WHERE vt.verse_id = ANY(%s)
+                  AND t.code = ANY(%s)
+                  AND t.is_non_commercial_only IS FALSE
+                GROUP BY vt.verse_id
+                """,
+                (ids, list(TIER1_LOGIC_CODES)),
+            )
+            texts = {row["verse_id"]: str(row["text"]).casefold() for row in cur.fetchall()}
+    finally:
+        conn.close()
+    missing = [verse_id for verse_id in ids if "drunk" not in texts.get(verse_id, "") and "wine" not in texts.get(verse_id, "")]
+    check(
+        "drunk on wine cites only verses that say drunk or wine",
+        result.status == "speaks"
+        and result.pass4 == "not-run"
+        and "DEU.29.6" in ids
+        and "DEU.29.2" not in ids
+        and len(ids) == len(set(ids))
+        and missing == []
+        and all(hit.pass_id in (1, 2) for hit in result.hits)
+        and all(hit.translation in {"KJV", "LSV", "YLT"} for hit in result.hits),
+        str(missing),
+    )
 
 
 def _pass4_hit(check: Any, weighted: Any) -> None:

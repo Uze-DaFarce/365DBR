@@ -74,6 +74,7 @@ _EXTERNAL_RE = re.compile(
 )
 _SPEAKER_RULE = "The result means the word is written. It does not mean God said it."
 
+# A Hebrew numbering stub has no KJV, LSV, or YLT text. It is not a missing neighbor.
 _WINDOW_SQL: LiteralString = """
 SELECT
     anchor.id AS anchor_id,
@@ -83,6 +84,15 @@ JOIN verses AS near
   ON near.book_code = anchor.book_code
  AND near.verse_order BETWEEN anchor.verse_order - %s AND anchor.verse_order + %s
 WHERE anchor.id = ANY(%s)
+  AND EXISTS (
+    SELECT 1
+    FROM verse_translations AS vt
+    JOIN translations AS tr ON tr.id = vt.translation_id
+    WHERE vt.verse_id = near.id
+      AND tr.code IN ('KJV', 'LSV', 'YLT')
+      AND vt.text IS NOT NULL
+      AND btrim(vt.text) <> ''
+  )
 ORDER BY anchor.id, near.verse_order, near.id
 """
 _UNIT_SQL: LiteralString = """

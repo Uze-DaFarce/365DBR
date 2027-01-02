@@ -12,6 +12,10 @@ ask	beseech	archaic_english	KJV beseech.
 immediately	straightway	archaic_english	KJV straightway.
 truth	verily	archaic_english	KJV verily.
 porn|pornography	lust|adultery|lasciviousness	modern_equivalent	Modern sexual labels for lust, adultery, and lasciviousness.
-depression|depressed	downcast|sorrow|heaviness|despair	modern_equivalent	Modern depression language for downcast, sorrow, heaviness, and despair.
+depression|depressed	downcast|sorrow|heaviness|despair|cast down|brokenhearted	modern_equivalent	Modern depression language for cast down, brokenhearted, sorrow, and heaviness.
 addiction	bondage|drunkenness|slavery	modern_equivalent	Modern addiction language for bondage, drunkenness, and slavery.
 anxiety|anxious	careful|troubled|fear	modern_equivalent	KJV careful and troubled often carry the sense of anxiety.
+sad|grief	mourn|lamentation	modern_equivalent	Sadness and grief beside mourn and lamentation. Sorrow stays on the depression row.
+alcohol	wine|strong drink	modern_equivalent	Alcohol is absent from the literal text. Tier 1 says wine and strong drink.
+all-powerful|omnipotent	almighty|nothing too hard	modern_equivalent	All-powerful and omnipotent are modern labels for God Almighty.
+suicide	do thyself no harm	modern_equivalent	Suicide is absent from the literal text. Tier 1 says do thyself no harm.

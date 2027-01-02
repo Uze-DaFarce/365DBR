@@ -2,7 +2,9 @@
 
 Loads ``db/data/tier1_archaic_modern.tsv`` and ``db/data/tier1_entities.tsv``.
 Exact quoted phrases are not rewritten. A pure lookup adds equivalent
-search strings. ``scope`` (``OT`` / ``NT``) and ``collision_guard`` keep
+search strings. A longer query keeps its other words: the equivalent
+replaces only its own term, and a name anchor is kept when the query is
+only that name. ``scope`` (``OT`` / ``NT``) and ``collision_guard`` keep
 OT King Saul out of NT Paul, and NT Paul out of King Saul.
 
 ``lookup_lemma_verses`` reads ``original_tokens`` and ``strongs_lexicon``.
@@ -540,7 +542,8 @@ def _pure(folded: list[str], locked: list[bool], covered: list[bool]) -> bool:
 def _add_lexical_queries(expansions: list[LexicalExpansion], full: str, queries: list[str]) -> None:
     for item in expansions:
         for equivalent in item.equivalents:
-            _add_query(queries, equivalent, full)
+            text = equivalent if _spans_whole(item.term, full) else _substitute(full, item.term, equivalent)
+            _add_query(queries, text, full)
 
 
 def _add_entity_queries(
@@ -564,16 +567,48 @@ def _add_entity_queries(
         if _audit_only(hit.tokens):
             continue
         matched = " ".join(hit.tokens)
+        whole = _spans_whole(matched, full)
         for alias in hit.entity.aliases:
             folded_alias = alias.casefold()
             if folded_alias in {matched, full} or folded_alias in _AUDIT_ONLY:
                 continue
-            _add_query(queries, alias, full)
+            text = alias if whole else _substitute(full, matched, alias)
+            _add_query(queries, text, full)
+        if not whole:
+            continue
         for verse_id in hit.entity.anchor_verses:
             if scope in {"OT", "NT"} and not verse_in_testament(verse_id, scope):
                 continue
             if verse_id not in anchors:
                 anchors.append(verse_id)
+
+
+def _content(text: str) -> tuple[str, ...]:
+    words: list[str] = []
+    for raw in text.casefold().split():
+        word = raw.strip(_EDGE)
+        if word and word not in _STOP:
+            words.append(word)
+    return tuple(words)
+
+
+def _spans_whole(surface: str, full: str) -> bool:
+    """True when ``surface`` is the whole content of ``full``."""
+    return _content(surface) == _content(full)
+
+
+def _substitute(full: str, surface: str, replacement: str) -> str:
+    """Replace the first ``surface`` span and keep the other query words."""
+    tokens = full.split()
+    surface_tokens = surface.split()
+    width = len(surface_tokens)
+    folded = [token.casefold() for token in tokens]
+    wanted = [token.casefold() for token in surface_tokens]
+    for index in range(0, len(tokens) - width + 1):
+        if folded[index : index + width] != wanted:
+            continue
+        return " ".join([*tokens[:index], *replacement.split(), *tokens[index + width :]])
+    return replacement
 
 
 def _audit_only(tokens: tuple[str, ...]) -> bool:
