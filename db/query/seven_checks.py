@@ -1,7 +1,8 @@
 """Patricia Engler's 7 checks for one vault query. Read-only.
 
 The report says whether Tier 1 has spoken, surfaces Tier 2 assumptions and
-primary sources, and classifies an optional external URL. Tier 1 silence
+primary sources, and classifies the epistemic basis of the claim. An optional
+external URL is noted. It is not required. Tier 1 silence
 stays ``tier1_silent_blocked``. Labeled Tier 2 rows are subordinate
 provenance (``tier1_silent_proceed_with_provenance``). A mislabeled row is
 still a promotion. A direct contradiction returns ``refuted_by_tier1`` and
@@ -18,7 +19,7 @@ from typing import Any
 from .bleed import allows_labeled_corroboration
 from .normalize import QUANTITY_WORDS, quantity_qualifiers
 from .propositions import evaluate_proposition
-from .tier4 import BEYOND_VAULT_MESSAGE, classify_external_source
+from .tier4 import _http_host
 
 _CHECK_NAMES: tuple[str, ...] = (
     "Scriptural Alignment",
@@ -190,7 +191,9 @@ def run_seven_checks(
     """Evaluate one claim against the hits already attached to it.
 
     ``tier1_hits`` and ``tier2_hits`` are the JSON rows from a vault query.
-    ``source_url`` is optional. When it is set, Check 5 classifies it.
+    ``source_url`` is optional. Check 5 classifies the claim's epistemic basis.
+    A valid http(s) URL is noted as a cited external source. It is not required,
+    and it is not compared to a whitelist. A non-http(s) URL raises ValueError.
     ``query_mode`` is ``question``, ``assertion``, ``lookup``, or omitted.
     ``secular_premise_refutation`` names a flagged assumption and the Tier 1
     correction. Check 3 and Check 7 surface it. The return value is
@@ -215,7 +218,8 @@ def run_seven_checks(
     if qualifiers:
         stopword_only = False
     promoted = _promoted(speaks, tier1, tier2)
-    classification = _classification(source_url)
+    cited = _cited_external_source(source_url)
+    basis, cues = _claim_basis(text)
     verified_count, sources = _evidence(tier2)
     refuting = list(contradiction.refuting_verse_ids) if contradiction is not None else []
     flags1 = [_flag("contradicts_tier1", contradiction.reason)] if contradiction is not None else []
@@ -230,9 +234,6 @@ def run_seven_checks(
     flags3 = [_flag("assumptions_flagged", token) for token in assumptions]
     if premise is not None:
         flags3.append(_flag("secular_premise_refutation", str(premise["flagged_assumption"])))
-    flags5: list[dict[str, str]] = []
-    if classification is not None and classification["label"] == "beyond_vault_scope":
-        flags5.append(_flag("beyond_vault_scope", BEYOND_VAULT_MESSAGE))
     flags6: list[dict[str, str]] = []
     if contradiction is not None:
         flags6.append(_flag("contradicts_tier1", contradiction.reason))
@@ -280,10 +281,16 @@ def run_seven_checks(
     )
     check5 = _check(
         5,
-        _source_status(classification),
-        _source_detail(classification),
-        flags5,
-        {"supplied": source_url is not None, "classification": classification},
+        "pass",
+        _basis_detail(basis, cited),
+        [],
+        {
+            "basis": basis,
+            "cues": cues,
+            "cited_external_source": cited,
+            "supplied": cited is not None,
+            "tier1_evidence": _tier1_evidence(speaks, contradiction is not None),
+        },
     )
     if contradiction is not None:
         enforcement: str | None = "refuted_by_tier1_halted"
@@ -487,15 +494,55 @@ def _evidence(rows: list[dict[str, Any]]) -> tuple[int, list[str]]:
     return count, sorted(sources)
 
 
-def _classification(source_url: str | None) -> dict[str, Any] | None:
+_BASIS_CUES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "scriptural_claim",
+        ("the bible says", "bible says", "god said", "god says", "god saith", "scripture says"),
+    ),
+    ("scientific_claim", ("studies show", "scientists say", "research proves")),
+    ("education_or_textbook", ("taught in school", "textbooks say", "textbook says")),
+    ("consensus_or_hearsay", ("everyone says", "people say", "most people believe")),
+)
+_BASIS_DETAIL = {
+    "scriptural_claim": "The claimant bases the claim on Scripture.",
+    "scientific_claim": "The claimant bases the claim on a scientific assertion.",
+    "education_or_textbook": "The claimant bases the claim on schooling or a textbook.",
+    "consensus_or_hearsay": "The claimant bases the claim on consensus or hearsay.",
+    "unstated_basis": "The claimant did not state what the claim is based on.",
+}
+
+
+def _claim_basis(claim: str) -> tuple[str, list[str]]:
+    folded = " ".join(claim.casefold().split())
+    for basis, cues in _BASIS_CUES:
+        matched = [cue for cue in cues if cue in folded]
+        if matched:
+            return basis, matched
+    return "unstated_basis", []
+
+
+def _cited_external_source(source_url: str | None) -> str | None:
     if source_url is None:
         return None
     if not isinstance(source_url, str):
         raise ValueError("source_url must be an http(s) URL")
-    copied: dict[str, Any] = {}
-    for key, value in classify_external_source(source_url).as_dict().items():
-        copied[key] = value
-    return copied
+    text, _host = _http_host(source_url)
+    return text
+
+
+def _tier1_evidence(speaks: bool, contradicted: bool) -> str:
+    if contradicted:
+        return "contradicts"
+    if speaks:
+        return "speaks"
+    return "silent"
+
+
+def _basis_detail(basis: str, cited: str | None) -> str:
+    detail = _BASIS_DETAIL.get(basis, _BASIS_DETAIL["unstated_basis"])
+    if cited is None:
+        return detail
+    return f"{detail} An external source was cited."
 
 
 def _verdict(speaks: bool, promoted: bool, assumptions: list[str], contradicted: bool) -> str:
@@ -527,23 +574,6 @@ def _term_detail(stopword_only: bool, loaded: list[str], collapsed: bool) -> str
     if parts:
         return " ".join(parts)
     return "No ambiguous or loaded term was flagged."
-
-
-def _source_status(classification: dict[str, Any] | None) -> str:
-    if classification is None or classification.get("tier") == 4:
-        return "pass"
-    return "fail"
-
-
-def _source_detail(classification: dict[str, Any] | None) -> str:
-    if classification is None:
-        return "No external source URL was supplied."
-    if classification.get("tier") == 4:
-        return "The URL is a Tier 4 vetted source."
-    message = classification.get("message")
-    if isinstance(message, str) and message != "":
-        return message
-    return BEYOND_VAULT_MESSAGE
 
 
 def _bleed_detail(speaks: bool, promoted: bool, contradiction: ClaimContradiction | None) -> str:

@@ -8,10 +8,14 @@ The result means the word is written. It does not mean God said it.
 
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import LiteralString
 
 from .connection import get_connection
+from .tier4 import Tier4CacheRecord, _cache_record
 from .veracity import (
     SourceName,
     VeracityRecord,
@@ -244,3 +248,107 @@ def _whole(value: object, where: str, *, minimum: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
         raise ValueError(f"Expected integer >= {minimum} at {where}")
     return value
+
+
+_FRAMING = frozenset({"are", "not", "in", "the", "bible", "is", "what", "if"})
+_WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
+_CACHE_DIR = Path(__file__).resolve().parents[1] / "data" / "tier4_cache"
+_TIER4_BY_SLUGS: LiteralString = """
+SELECT
+    id,
+    slug,
+    source_type,
+    source_org,
+    url,
+    canonical_source,
+    title,
+    caption_quality,
+    verification_status,
+    local_relpath,
+    content_sha256,
+    fetched_at,
+    verified_at,
+    summary_meta,
+    referenced_verses
+FROM tier4_cached_sources
+WHERE verification_status = 'verified'
+  AND slug = ANY(%s)
+ORDER BY slug ASC
+LIMIT %s
+"""
+
+
+def content_match_query(text: str) -> tuple[str, bool]:
+    """Drop sentence framing and stem a trailing plural ``s``.
+
+    ``bible`` is framing here only. It is not a Tier 1 stopword.
+    ``framing_was_stripped`` is true only when a framing token was dropped
+    and at least one content stem remains. ``god`` and ``gods`` are not stemmed.
+    """
+    if not isinstance(text, str):
+        return "", False
+    folded = text.casefold().replace("\u2019", "'").replace("\u2018", "'")
+    stems: list[str] = []
+    stripped = False
+    for token in _WORD.findall(folded):
+        if token in _FRAMING:
+            stripped = True
+            continue
+        stems.append(_content_stem(token))
+    if not stems:
+        return "", False
+    return " ".join(stems), stripped
+
+
+def tier4_body_matches(query: str, limit: int) -> tuple[Tier4CacheRecord, ...]:
+    """Verified cache rows whose frozen body contains every content stem.
+
+    Reads the frozen JSON. Does not write the cache and does not open a URL.
+    """
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+        return ()
+    stems = tuple(_content_stem(token) for token in _WORD.findall(query.casefold()) if token not in _FRAMING)
+    if not stems:
+        return ()
+    slugs: list[str] = []
+    if _CACHE_DIR.is_dir():
+        for path in sorted(_CACHE_DIR.glob("*.json")):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                continue
+            body = payload.get("normalized_text")
+            slug = payload.get("slug")
+            if not isinstance(body, str) or not isinstance(slug, str) or slug == "":
+                continue
+            present = _body_stems(body)
+            if all(stem in present for stem in stems):
+                slugs.append(slug)
+    if not slugs:
+        return ()
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_TIER4_BY_SLUGS, (slugs, limit))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    return tuple(_cache_record(row) for row in fetched)
+
+
+def _content_stem(token: str) -> str:
+    if token in {"god", "gods"}:
+        return token
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
+
+def _body_stems(text: str) -> set[str]:
+    found: set[str] = set()
+    for token in _WORD.findall(text.casefold()):
+        found.add(token)
+        found.add(_content_stem(token))
+    return found

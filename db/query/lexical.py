@@ -476,21 +476,54 @@ def _lexical_hits(
             covered[index] = True
     expansions: list[LexicalExpansion] = []
     seen: set[int] = set()
+    index = 0
+    while index < len(folded):
+        if locked[index] or covered[index]:
+            index += 1
+            continue
+        matched_width = 0
+        for phrase, group in _PHRASES:
+            width = len(phrase)
+            if index + width > len(folded):
+                continue
+            if tuple(folded[index : index + width]) != phrase:
+                continue
+            if any(locked[index : index + width]) or any(covered[index : index + width]):
+                continue
+            for cursor in range(index, index + width):
+                covered[cursor] = True
+            _remember(group, " ".join(phrase), expansions, seen)
+            matched_width = width
+            break
+        index += matched_width or 1
     for index, word in enumerate(folded):
         if locked[index] or covered[index]:
             continue
         group = _BY_TERM.get(word)
+        surface = word
+        span = 1
+        if group is None and index + 1 < len(folded) and not locked[index + 1] and not covered[index + 1]:
+            joined = f"{word}-{folded[index + 1]}"
+            group = _BY_TERM.get(joined)
+            if group is not None:
+                surface = joined
+                span = 2
         if group is None:
             continue
-        covered[index] = True
-        marker = id(group)
-        if marker in seen:
-            continue
-        seen.add(marker)
-        surface = next(term for term in group.terms if term.casefold() == word)
-        others = tuple(term for term in group.terms if term.casefold() != word)
-        expansions.append(LexicalExpansion(surface, others, group.category))
+        for cursor in range(index, index + span):
+            covered[cursor] = True
+        _remember(group, surface, expansions, seen)
     return expansions, covered
+
+
+def _remember(group: _Group, surface_key: str, expansions: list[LexicalExpansion], seen: set[int]) -> None:
+    marker = id(group)
+    if marker in seen:
+        return
+    seen.add(marker)
+    surface = next((term for term in group.terms if term.casefold() == surface_key), surface_key)
+    others = tuple(term for term in group.terms if term.casefold() != surface.casefold())
+    expansions.append(LexicalExpansion(surface, others, group.category))
 
 
 def _entity_rows(
@@ -845,5 +878,21 @@ def _anchors(value: str, entity_id: str) -> tuple[str, ...]:
     return tuple(found)
 
 
+def _phrase_table(index: dict[str, _Group]) -> tuple[tuple[tuple[str, ...], _Group], ...]:
+    rows: list[tuple[tuple[str, ...], _Group]] = []
+    seen: set[tuple[str, ...]] = set()
+    for term, group in index.items():
+        if " " not in term:
+            continue
+        tokens = tuple(term.split())
+        if not tokens or tokens in seen:
+            continue
+        seen.add(tokens)
+        rows.append((tokens, group))
+    rows.sort(key=lambda item: len(item[0]), reverse=True)
+    return tuple(rows)
+
+
 _BY_TERM = _load_archaic()
+_PHRASES = _phrase_table(_BY_TERM)
 _ALIASES, _MAX_ALIAS = _load_entities()

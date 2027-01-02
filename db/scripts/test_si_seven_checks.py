@@ -2,9 +2,9 @@
 """Patricia Engler's 7 checks and GET /api/v1/evaluate. Date seed 20261231.
 
 Tier 1 silence blocks lower-tier promotion. A speaking result surfaces
-Tier 2 assumptions_flagged. Vetted domains and YouTube channels are tier 4.
-Secular hosts and a generic YouTube watch URL stay tier None,
-beyond_vault_scope. The HTTP checks use an ephemeral localhost port and
+Tier 2 assumptions_flagged. Check 5 classifies the epistemic basis of the
+claim. An optional http(s) URL is noted and is not required. A non-http(s)
+URL raises ValueError. The HTTP checks use an ephemeral localhost port and
 shut the server down in finally.
 
 Usage, from the monorepo root:
@@ -190,51 +190,41 @@ def _synthetic(check: Any, run_seven_checks: Any, flag: str, domain: str, handle
         and "uniformitarianism" in _by_number(loaded, 2).get("data", {}).get("loaded_terms", [])
         and loaded.get("status") == "supported_by_tier1",
     )
-    trusted = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=f"https://{domain}/vault-check")
-    channel = run_seven_checks(
-        _SILENT_PHRASE,
-        tier1_hits=[],
-        tier2_hits=[],
-        source_url=f"https://www.youtube.com/{handle}",
-    )
-    creation = run_seven_checks(
-        _SILENT_PHRASE,
-        tier1_hits=[],
-        tier2_hits=[],
-        source_url="https://creation.com/geology/",
-    )
-    genesis = run_seven_checks(
-        _SILENT_PHRASE,
-        tier1_hits=[],
-        tier2_hits=[],
-        source_url="https://www.youtube.com/@isgenesishistory",
-    )
-    usgs = run_seven_checks(
-        _SILENT_PHRASE,
-        tier1_hits=[],
-        tier2_hits=[],
-        source_url="https://pubs.usgs.gov/publication/cir850A",
-    )
-    watch = run_seven_checks(
-        _SILENT_PHRASE,
-        tier1_hits=[],
-        tier2_hits=[],
-        source_url="https://www.youtube.com/watch?v=abc123",
-    )
-    check("seeded domain is tier 4", _source_tier(trusted) == 4 and _source_label(trusted) == "tier4_trusted_source", domain)
-    check("seeded channel is tier 4", _source_tier(channel) == 4 and _source_channel(channel) == handle, handle)
+    trusted_url = f"https://{domain}/vault-check"
+    channel_url = f"https://www.youtube.com/{handle}"
+    creation_url = "https://creation.com/geology/"
+    genesis_url = "https://www.youtube.com/@isgenesishistory"
+    usgs_url = "https://pubs.usgs.gov/publication/cir850A"
+    watch_url = "https://www.youtube.com/watch?v=abc123"
+    trusted = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=trusted_url)
+    channel = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=channel_url)
+    creation = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=creation_url)
+    genesis = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=genesis_url)
+    usgs = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=usgs_url)
+    watch = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[], source_url=watch_url)
+    bare = run_seven_checks(_SILENT_PHRASE, tier1_hits=[], tier2_hits=[])
+    check("Check 5 without a URL is an unstated basis and passes", _basis_pass(bare, "unstated_basis", None))
+    check("a cited domain is noted and Check 5 still passes", _basis_pass(trusted, "unstated_basis", trusted_url), domain)
+    check("a cited channel is noted and Check 5 still passes", _basis_pass(channel, "unstated_basis", channel_url), handle)
+    check("creation.com is a cited source, not a Check 5 failure", _basis_pass(creation, "unstated_basis", creation_url))
+    check("@isgenesishistory is a cited source, not a Check 5 failure", _basis_pass(genesis, "unstated_basis", genesis_url))
+    check("pubs.usgs.gov is cited and does not fail Check 5", _basis_pass(usgs, "unstated_basis", usgs_url))
+    check("a generic YouTube watch URL is cited and does not fail Check 5", _basis_pass(watch, "unstated_basis", watch_url))
+    hearsay = run_seven_checks("everyone says the earth is old", tier1_hits=[], tier2_hits=[])
+    school = run_seven_checks("textbooks say the earth is old", tier1_hits=[], tier2_hits=[])
+    science = run_seven_checks("studies show the earth is old", tier1_hits=[], tier2_hits=[])
+    scripture = run_seven_checks("the Bible says the earth is old", tier1_hits=[], tier2_hits=[])
+    check("everyone says is consensus_or_hearsay", _basis_pass(hearsay, "consensus_or_hearsay", None))
+    check("textbooks say is education_or_textbook", _basis_pass(school, "education_or_textbook", None))
+    check("studies show is scientific_claim", _basis_pass(science, "scientific_claim", None))
+    check("the Bible says is scriptural_claim", _basis_pass(scripture, "scriptural_claim", None))
+    nested = run_seven_checks("God said I can lie", tier1_hits=[], tier2_hits=[])
     check(
-        "creation.com is tier 4",
-        _source_tier(creation) == 4
-        and _source_label(creation) == "tier4_trusted_source"
-        and _classification(creation).get("matched_domain") == "creation.com",
+        "God said I can lie is a scriptural basis and still refutes",
+        nested.get("status") == "refuted_by_tier1"
+        and _basis_pass(nested, "scriptural_claim", None)
+        and "EXO.20.16" in nested.get("refuting_verses", []),
     )
-    check(
-        "@isgenesishistory is tier 4",
-        _source_tier(genesis) == 4 and _source_channel(genesis) == "@isgenesishistory",
-    )
-    check("pubs.usgs.gov is beyond_vault_scope", _beyond(usgs), "pubs.usgs.gov")
-    check("generic youtube watch URL is beyond_vault_scope", _beyond(watch), "youtube.com/watch")
     check(
         "seven check numbers stay 1 through 7",
         [item.get("number") for item in first.get("checks", [])] == [1, 2, 3, 4, 5, 6, 7],
@@ -321,23 +311,31 @@ def _http(check: Any, base: str, query_vault: Any, run_seven_checks: Any) -> Non
     creation_url = "https://creation.com/geology/"
     code, creation = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': creation_url})}")
     check(
-        "GET /api/v1/evaluate creation.com",
-        code == 200 and creation.get("ok") is True and _source_tier(creation.get("seven_checks")) == 4,
+        "GET /api/v1/evaluate creation.com notes the URL",
+        code == 200 and creation.get("ok") is True and _basis_pass(creation.get("seven_checks"), "unstated_basis", creation_url),
         f"code={code}",
     )
     genesis_url = "https://www.youtube.com/@isgenesishistory"
     code, genesis = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': genesis_url})}")
     check(
-        "GET /api/v1/evaluate @isgenesishistory",
-        code == 200 and genesis.get("ok") is True and _source_channel(genesis.get("seven_checks")) == "@isgenesishistory",
+        "GET /api/v1/evaluate @isgenesishistory notes the URL",
+        code == 200 and genesis.get("ok") is True and _basis_pass(genesis.get("seven_checks"), "unstated_basis", genesis_url),
         f"code={code}",
     )
     usgs_url = "https://pubs.usgs.gov/publication/cir850A"
     code, usgs = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': usgs_url})}")
-    check("GET /api/v1/evaluate pubs.usgs.gov", code == 200 and _beyond(usgs.get("seven_checks")), f"code={code}")
+    check(
+        "GET /api/v1/evaluate pubs.usgs.gov notes the URL",
+        code == 200 and _basis_pass(usgs.get("seven_checks"), "unstated_basis", usgs_url),
+        f"code={code}",
+    )
     watch_url = "https://www.youtube.com/watch?v=abc123"
     code, watch = _get(f"{base}/api/v1/evaluate?{urlencode({'q': _SILENT_PHRASE, 'url': watch_url})}")
-    check("GET /api/v1/evaluate generic YouTube watch URL", code == 200 and _beyond(watch.get("seven_checks")), f"code={code}")
+    check(
+        "GET /api/v1/evaluate generic YouTube watch URL notes the URL",
+        code == 200 and _basis_pass(watch.get("seven_checks"), "unstated_basis", watch_url),
+        f"code={code}",
+    )
     expected = _same_report(run_seven_checks, silent_direct["query"], silent_direct, usgs_url)
     check(
         "evaluate URL recomputes Check 5 from the same vault hits",
@@ -416,36 +414,19 @@ def _by_number(report: object, number: int) -> dict[str, Any]:
     return {}
 
 
-def _classification(report: object) -> dict[str, Any]:
-    data = _by_number(report, 5).get("data")
+def _basis_pass(report: object, basis: str, cited: str | None) -> bool:
+    check5 = _by_number(report, 5)
+    data = check5.get("data")
     if not isinstance(data, dict):
-        return {}
-    classified = data.get("classification")
-    if not isinstance(classified, dict):
-        return {}
-    return classified
-
-
-def _source_tier(report: object) -> object:
-    return _classification(report).get("tier")
-
-
-def _source_label(report: object) -> object:
-    return _classification(report).get("label")
-
-
-def _source_channel(report: object) -> object:
-    return _classification(report).get("matched_channel")
-
-
-def _beyond(report: object) -> bool:
-    classified = _classification(report)
+        return False
+    flags = check5.get("flags")
     return (
-        classified.get("tier") is None
-        and classified.get("label") == "beyond_vault_scope"
-        and classified.get("message") == _BEYOND_MESSAGE
-        and classified.get("matched_domain") is None
-        and classified.get("matched_channel") is None
+        check5.get("status") == "pass"
+        and data.get("basis") == basis
+        and data.get("cited_external_source") == cited
+        and data.get("supplied") is (cited is not None)
+        and isinstance(flags, list)
+        and flags == []
     )
 
 

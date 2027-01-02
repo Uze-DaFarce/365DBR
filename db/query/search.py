@@ -1115,8 +1115,10 @@ FROM verses AS vs
 JOIN books AS b ON b.code = vs.book_code
 WHERE vs.id = ANY(%s)
 """
-# Hebrew numbering stubs sit in verses with no KJV, LSV, or YLT text.
-# The span still contains them so a context run splits instead of loading a null row.
+# Order by chapter and verse, the same order retrieve_verified_passage returns.
+# Shared verse_order from Hebrew and English numbering is not a canonical sequence.
+# Stubs with no KJV, LSV, or YLT text stay in the span so a context run splits
+# instead of loading a null row.
 _UNIT_CONTEXT_SQL: LiteralString = """
 SELECT
     lu.unit_id,
@@ -1173,8 +1175,9 @@ SELECT
     vs.verse_order
 FROM verses AS vs
 WHERE vs.book_code = %s
-  AND vs.verse_order BETWEEN %s AND %s
-ORDER BY vs.verse_order, vs.id
+  AND (vs.chapter, vs.verse) >= (%s, %s)
+  AND (vs.chapter, vs.verse) <= (%s, %s)
+ORDER BY vs.chapter, vs.verse, vs.id
 """
 _BRIDGE_SQL: LiteralString = """
 SELECT
@@ -2658,8 +2661,10 @@ def _context_plan(cur: Any, verse_id: str) -> tuple[tuple[str, ...], tuple[_Run,
         wanted[place_verse_id] = (place_book, chapter, verse, verse_order)
     if verse_id not in wanted:
         raise ValueError(f"Context window missed {verse_id}")
-    orders = [item[3] for item in wanted.values()]
-    cur.execute(_SPAN_SQL, (book, min(orders), max(orders)))
+    places = list(wanted.values())
+    start_chapter, start_verse = min((item[1], item[2]) for item in places)
+    end_chapter, end_verse = max((item[1], item[2]) for item in places)
+    cur.execute(_SPAN_SQL, (book, start_chapter, start_verse, end_chapter, end_verse))
     span = [_place(item, index, "span") for index, item in enumerate(cur.fetchall(), start=1)]
     runs = _context_runs(verse_id, set(wanted), span)
     return tuple(unit_ids), runs

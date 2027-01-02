@@ -125,9 +125,12 @@ class _Premise:
 def resolve_concepts(query: str) -> ConceptResolution:
     """Match ``query`` against the concept and secular-premise registries.
 
-    Trigger phrases match whole tokens. A one- or two-letter trigger matches
-    only inside a longer query, so a bare place name such as Ai is left
-    alone. The caller's words are not rewritten.
+    Trigger phrases match whole tokens. Hyphenated compounds match their parts,
+    so ``all-knowing`` and ``all knowing`` are the same trigger. A trigger
+    that contains ``+`` matches when each part is present anywhere in the
+    query. A one- or two-letter trigger matches only inside a longer query,
+    so a bare place name such as Ai is left alone. The caller's words are
+    not rewritten.
     """
     if not isinstance(query, str) or "\x00" in query:
         raise ValueError("query must be text")
@@ -223,6 +226,9 @@ def _best_trigger(
 
 
 def _contains(tokens: tuple[str, ...], phrase: tuple[str, ...]) -> bool:
+    if phrase and phrase[0] == "+":
+        needed = phrase[1:]
+        return bool(needed) and all(part in tokens for part in needed)
     width = len(phrase)
     if width == 0 or width > len(tokens):
         return False
@@ -237,8 +243,36 @@ def _tokens(text: str) -> tuple[str, ...]:
     for raw in text.split():
         word = raw.strip(_EDGE).casefold()
         if word:
-            found.append(word)
+            found.extend(_split_compound(word))
     return tuple(found)
+
+
+def _split_compound(word: str) -> tuple[str, ...]:
+    """Same hyphen split as a content token. ``all-knowing`` is ``all``, ``knowing``."""
+    parts = tuple(part for part in word.split("-") if part)
+    return parts if parts else (word,)
+
+
+def _phrase_tokens(phrase: str) -> tuple[str, ...]:
+    if "+" in phrase:
+        pieces: list[str] = []
+        for part in phrase.split("+"):
+            cleaned = part.strip()
+            if cleaned == "":
+                return ()
+            for word in cleaned.split():
+                token = word.strip(_EDGE).casefold()
+                if token:
+                    pieces.extend(_split_compound(token))
+        if not pieces:
+            return ()
+        return ("+", *pieces)
+    tokens: list[str] = []
+    for part in phrase.split():
+        token = part.strip(_EDGE).casefold()
+        if token:
+            tokens.extend(_split_compound(token))
+    return tuple(tokens)
 
 
 def _load_concepts() -> tuple[_Concept, ...]:
@@ -323,7 +357,7 @@ def _trigger_pairs(
     triggers: list[tuple[str, ...]] = []
     texts: list[str] = []
     for phrase in phrases:
-        tokens = tuple(part.strip(_EDGE).casefold() for part in phrase.split())
+        tokens = _phrase_tokens(phrase)
         if not tokens or any(part == "" for part in tokens):
             raise ValueError(f"{owner} has an empty trigger")
         if tokens in seen:

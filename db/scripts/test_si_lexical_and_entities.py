@@ -154,7 +154,7 @@ def _registries(check: Any, root: Path) -> None:
     entities = _rows(data / "tier1_entities.tsv")
     check(
         "archaic TSV is LF-only with the locked header",
-        archaic is not None and archaic[0] == _ARCHAIC_COLUMNS and len(archaic) == 21,
+        archaic is not None and archaic[0] == _ARCHAIC_COLUMNS and len(archaic) == 23,
         f"rows={0 if archaic is None else len(archaic) - 1}",
     )
     check(

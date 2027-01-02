@@ -65,6 +65,7 @@ def main() -> int:
     _created(check, created)
     _silent_claim(check, silent)
     _speaking(check, speaking)
+    _milestone_d3(check, query_vault)
 
     server = _load_server(root)
     httpd = server.make_server("127.0.0.1", 0)
@@ -224,6 +225,153 @@ def _speaker_fields(hit: dict[str, Any]) -> bool:
         and isinstance(hit.get("divine_endorsement"), bool)
         and isinstance(hit.get("veracity_warning"), bool)
     )
+
+
+def _milestone_d3(check: Any, query_vault: Any) -> None:
+    """Context window, content tokens, omniscience, permission, and bridges."""
+    tail = _ask(query_vault, "behemoth had a tail like a cedar")
+    mixed = _ask(query_vault, "behemoth may have been a dinosaur")
+    tail_ids = _ids(_hits(tail))
+    check(
+        "behemoth had a tail like a cedar does not crash at JOB.40.6",
+        tail.get("_error") is None
+        and tail.get("status") == "tier1_speaks"
+        and any(verse_id.startswith("JOB.40.") for verse_id in tail_ids),
+        f"error={tail.get('_error')} status={tail.get('status')} hits={tail_ids[:8]}",
+    )
+    check(
+        "behemoth may have been a dinosaur does not crash the context window",
+        mixed.get("_error") is None and mixed.get("status") in {"tier1_speaks", "tier1_silent"},
+        f"error={mixed.get('_error')} status={mixed.get('status')}",
+    )
+    dinosaurs = _ask(query_vault, "dinosaurs are not in the bible")
+    bare = _ask(query_vault, "dinosaur")
+    check(
+        "dinosaurs are not in the bible stays tier1_silent and returns Tier 2, 3, and 4",
+        dinosaurs.get("_error") is None
+        and dinosaurs.get("status") == "tier1_silent"
+        and dinosaurs.get("bleed_blocked") is True
+        and _nonempty(dinosaurs.get("tier2"))
+        and _nonempty(dinosaurs.get("tier3"))
+        and _nonempty(dinosaurs.get("tier4"))
+        and _check_basis(dinosaurs, "unstated_basis"),
+        f"status={dinosaurs.get('status')} t2={len(dinosaurs.get('tier2') or [])} t3={len(dinosaurs.get('tier3') or [])} t4={len(dinosaurs.get('tier4') or [])}",
+    )
+    check(
+        "dinosaur alone stays tier1_silent",
+        bare.get("_error") is None and bare.get("status") == "tier1_silent",
+        f"status={bare.get('status')} error={bare.get('_error')}",
+    )
+    knowing = _ask(query_vault, "is god all-knowing")
+    knowing_plain = _ask(query_vault, "is god all knowing")
+    everything = _ask(query_vault, "does god know everything")
+    omniscience = ("1JN.3.20", "JHN.21.17", "PSA.139.4", "HEB.4.13", "ISA.46.10")
+    check(
+        "is god all-knowing cites knoweth all things",
+        _spoken(knowing, omniscience),
+        f"status={knowing.get('status')} hits={_ids(_hits(knowing))}",
+    )
+    check(
+        "is god all knowing cites the same omniscience anchors",
+        _spoken(knowing_plain, omniscience),
+        f"status={knowing_plain.get('status')} hits={_ids(_hits(knowing_plain))}",
+    )
+    check(
+        "does god know everything cites knoweth all things",
+        _spoken(everything, omniscience),
+        f"status={everything.get('status')} hits={_ids(_hits(everything))}",
+    )
+    hidden = _ask(query_vault, "I can hide from God")
+    check(
+        "I can hide from God hard-halts",
+        _halted(hidden, ("PSA.139.7", "PSA.139.8", "JER.23.24", "HEB.4.13", "PRO.15.3"), "hide_from_god"),
+        f"status={hidden.get('status')} refs={_verse_ids(hidden.get('refuting_verses'))} analysis={hidden.get('proposition_analysis')}",
+    )
+    permitted = _ask(query_vault, "God said I can lie")
+    okay = _ask(query_vault, "God says it's okay to lie")
+    lie_verses = ("EXO.20.16", "PRO.12.22", "EPH.4.25", "COL.3.9")
+    check(
+        "God said I can lie hard-halts on lying, not on God lies",
+        _halted(permitted, lie_verses, "lying_justified"),
+        f"status={permitted.get('status')} analysis={permitted.get('proposition_analysis')}",
+    )
+    check(
+        "God says it's okay to lie hard-halts on lying",
+        _halted(okay, lie_verses, "lying_justified"),
+        f"status={okay.get('status')} analysis={okay.get('proposition_analysis')}",
+    )
+    beatings = _ask(query_vault, "beatings are for fools")
+    proverbs = ("PRO.26.3", "PRO.19.29", "PRO.10.13", "PRO.18.6")
+    check(
+        "beatings are for fools surfaces the rod and the stripes",
+        _spoken(beatings, proverbs),
+        f"status={beatings.get('status')} hits={_ids(_hits(beatings))}",
+    )
+    serpent = _ask(query_vault, "Satan was the serpent in the garden")
+    eden = _ask(query_vault, "Satan was in eden")
+    satan_verses = ("REV.12.9", "REV.20.2", "GEN.3.1", "GEN.3.14", "2CO.11.3", "EZE.28.13")
+    check(
+        "Satan was the serpent in the garden cites the serpent of Eden",
+        _spoken(serpent, satan_verses),
+        f"status={serpent.get('status')} hits={_ids(_hits(serpent))}",
+    )
+    check(
+        "Satan was in eden cites the serpent of Eden",
+        _spoken(eden, satan_verses),
+        f"status={eden.get('status')} hits={_ids(_hits(eden))}",
+    )
+
+
+def _ask(query_vault: Any, text: str) -> dict[str, Any]:
+    try:
+        payload = query_vault(text)
+    except ValueError as exc:
+        return {"_error": str(exc)}
+    if not isinstance(payload, dict):
+        return {"_error": "not a dict"}
+    return payload
+
+
+def _spoken(payload: dict[str, Any], verses: tuple[str, ...]) -> bool:
+    ids = _ids(_hits(payload))
+    return payload.get("_error") is None and payload.get("status") == "tier1_speaks" and all(verse_id in ids for verse_id in verses)
+
+
+def _halted(payload: dict[str, Any], verses: tuple[str, ...], rule_id: str) -> bool:
+    refs = _verse_ids(payload.get("refuting_verses"))
+    analysis = payload.get("proposition_analysis")
+    rule = analysis.get("rule_id") if isinstance(analysis, dict) else None
+    return (
+        payload.get("_error") is None
+        and payload.get("status") == "contradicts_tier1"
+        and payload.get("bleed_blocked") is True
+        and payload.get("tier2") == []
+        and payload.get("tier3") == []
+        and payload.get("tier4") == []
+        and rule == rule_id
+        and all(verse_id in refs for verse_id in verses)
+    )
+
+
+def _nonempty(value: object) -> bool:
+    return isinstance(value, list) and len(value) > 0
+
+
+def _check_basis(payload: dict[str, Any], basis: str) -> bool:
+    report = payload.get("seven_checks")
+    if not isinstance(report, dict):
+        return False
+    checks = report.get("checks")
+    if not isinstance(checks, list):
+        return False
+    for item in checks:
+        if not isinstance(item, dict) or item.get("number") != 5:
+            continue
+        data = item.get("data")
+        if not isinstance(data, dict):
+            return False
+        return item.get("status") == "pass" and data.get("basis") == basis and data.get("cited_external_source") is None
+    return False
 
 
 def _hits(payload: dict[str, Any]) -> list[dict[str, Any]]:

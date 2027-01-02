@@ -133,7 +133,7 @@ def _registries(check: Any, root: Path) -> None:
     premises = _rows(data / "tier1_secular_premises.tsv")
     check(
         "concept TSV is LF-only with the locked header",
-        concepts is not None and concepts[0] == _CONCEPT_COLUMNS and len(concepts) == 11,
+        concepts is not None and concepts[0] == _CONCEPT_COLUMNS and len(concepts) == 14,
         f"rows={0 if concepts is None else len(concepts) - 1}",
     )
     check(

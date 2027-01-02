@@ -147,24 +147,18 @@ def evaluate_proposition(claim: str, *, query_mode: str | None = None) -> Propos
         return PropositionAnalysis("", "", obj, False, None, None, "", (), False, qualifiers)
     if not tokens:
         return _empty(negated, qualifiers)
-    for rule in _RULES:
-        if rule.polarity == "affirm" and negated:
-            continue
-        if rule.polarity == "negated" and not negated:
-            continue
-        matched = _match_phrase(rule, tokens) if rule.phrase else _match_spo(rule, tokens)
-        if matched is None:
-            continue
-        subject, predicate, object_text, phrase_negated = matched
-        return _outcome(
-            rule,
-            subject,
-            predicate,
-            object_text,
-            phrase_negated or negated,
-            mode,
-            qualifiers,
-        )
+    remainder = _permission_remainder(tokens)
+    if remainder:
+        inner = _match_rules(remainder, mode, qualifiers)
+        if inner is not None:
+            return inner
+        if not _negated(remainder):
+            acted = _permission_action(remainder, mode, qualifiers)
+            if acted is not None:
+                return acted
+    matched = _match_rules(tokens, mode, qualifiers)
+    if matched is not None:
+        return matched
     subject, predicate, object_text = _best_effort(tokens)
     return PropositionAnalysis(subject, predicate, object_text, negated, None, None, "", (), False, qualifiers)
 
@@ -184,6 +178,106 @@ def apply_speaker_guardrail(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
             raise ValueError("hits must be a list of objects")
         guarded.append(_guard_hit(hit))
     return guarded
+
+
+_DEITY_WORDS = frozenset({"god", "lord", "jesus", "yahweh", "jehovah"})
+_SPEECH_WORDS = frozenset({"said", "says", "saith", "told"})
+_PERMISSION_WORDS = frozenset({"can", "may", "okay", "ok", "fine"})
+_PERMISSION_FILLERS = frozenset(
+    {
+        "a",
+        "an",
+        "can",
+        "fine",
+        "i",
+        "is",
+        "it",
+        "it's",
+        "its",
+        "may",
+        "my",
+        "ok",
+        "okay",
+        "that",
+        "the",
+        "to",
+        "you",
+    }
+)
+_PERMISSION_ACTIONS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("get", "drunk"), "drunkenness_justified"),
+    (("be", "drunk"), "drunkenness_justified"),
+    (("lying",), "lying_justified"),
+    (("lie",), "lying_justified"),
+    (("stealing",), "theft_justified"),
+    (("steal",), "theft_justified"),
+    (("hating",), "hatred_justified"),
+    (("hate",), "hatred_justified"),
+    (("drunk",), "drunkenness_justified"),
+)
+
+
+def _match_rules(
+    tokens: list[str],
+    mode: str,
+    qualifiers: tuple[str, ...],
+) -> PropositionAnalysis | None:
+    negated = _negated(tokens)
+    for rule in _RULES:
+        if rule.polarity == "affirm" and negated:
+            continue
+        if rule.polarity == "negated" and not negated:
+            continue
+        matched = _match_phrase(rule, tokens) if rule.phrase else _match_spo(rule, tokens)
+        if matched is None:
+            continue
+        subject, predicate, object_text, phrase_negated = matched
+        return _outcome(rule, subject, predicate, object_text, phrase_negated or negated, mode, qualifiers)
+    return None
+
+
+def _permission_remainder(tokens: list[str]) -> list[str] | None:
+    """Inner claim when God is cited as permitting a human action.
+
+    ``cannot`` is not a permission word. The remainder keeps the action so
+    ``okay to lie`` still matches before fillers are stripped.
+    """
+    for index, token in enumerate(tokens):
+        if token not in _SPEECH_WORDS:
+            continue
+        start = max(0, index - _GAP)
+        if not any(item in _DEITY_WORDS for item in tokens[start:index]):
+            continue
+        rest = tokens[index + 1 :]
+        if any(item in _PERMISSION_WORDS for item in rest):
+            return rest
+    return None
+
+
+def _permission_action(
+    tokens: list[str],
+    mode: str,
+    qualifiers: tuple[str, ...],
+) -> PropositionAnalysis | None:
+    kept = [token for token in tokens if token not in _PERMISSION_FILLERS]
+    for phrase, rule_id in _PERMISSION_ACTIONS:
+        if not _contains_tokens(kept, phrase):
+            continue
+        rule = _BY_ID[rule_id]
+        subject = "i" if "i" in tokens else "you" if "you" in tokens else ""
+        return _outcome(rule, subject, " ".join(phrase), "", False, mode, qualifiers)
+    return None
+
+
+def _contains_tokens(tokens: list[str], phrase: tuple[str, ...]) -> bool:
+    width = len(phrase)
+    if width == 0 or width > len(tokens):
+        return False
+    phrase_list = list(phrase)
+    for index in range(0, len(tokens) - width + 1):
+        if tokens[index : index + width] == phrase_list:
+            return True
+    return False
 
 
 def _outcome(
@@ -498,3 +592,4 @@ def _verses(value: str, rule_id: str) -> tuple[str, ...]:
 
 
 _RULES = _load_rules()
+_BY_ID = {rule.rule_id: rule for rule in _RULES}

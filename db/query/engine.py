@@ -34,7 +34,7 @@ from .logic_layers import evaluate_si_response
 from .normalize import NormalizedQuery, normalize_query
 from .parser import ParsedQuery, parse_query
 from .propositions import PropositionAnalysis, apply_speaker_guardrail, evaluate_proposition
-from .retrieval import retrieve_verified_verse
+from .retrieval import content_match_query, retrieve_verified_verse, tier4_body_matches
 from .search import TIER1_CORPORA, Pass4State, Tier1Hit, Tier1SearchResult, load_anchor_hits, search_tier1
 from .seven_checks import run_seven_checks
 from .tier2 import Tier2Record, get_tier2_for_verses
@@ -488,6 +488,8 @@ def _lower_tiers(
     anchor: bool,
 ) -> tuple[tuple[Tier2Record, ...], tuple[Tier3Record, ...], tuple[Tier4CacheRecord, ...]]:
     """Verse-anchored rows first when Tier 1 has spoken, then the phrase or SQL match."""
+    reduced = ""
+    framing_stripped = False
     conn = _read_conn()
     try:
         tier2_anchors: tuple[Tier2Record, ...] = ()
@@ -505,9 +507,19 @@ def _lower_tiers(
                 tier3_anchors = narrow_tier3(conn, tier3_anchors, parsed, orgs)
         tier2 = _merge(tier2_anchors, load_tier2_matches(conn, parsed, text, limit_t2), limit_t2)
         tier3 = _merge(tier3_anchors, load_tier3_matches(conn, parsed, text, limit_t3, source_org), limit_t3)
+        reduced, framing_stripped = content_match_query(text)
+        if parsed.plain and framing_stripped:
+            if not tier2:
+                tier2 = _merge(tier2_anchors, load_tier2_matches(conn, parsed, reduced, limit_t2), limit_t2)
+            if not tier3:
+                tier3 = _merge(tier3_anchors, load_tier3_matches(conn, parsed, reduced, limit_t3, source_org), limit_t3)
     finally:
         conn.close()
     tier4 = load_tier4_matches(parsed, text, limit_t4)
+    if parsed.plain and framing_stripped and not tier4:
+        tier4 = load_tier4_matches(parsed, reduced, limit_t4)
+        if not tier4:
+            tier4 = tier4_body_matches(reduced, limit_t4)
     return tier2, tier3, tier4
 
 
