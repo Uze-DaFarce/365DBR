@@ -226,6 +226,12 @@ def _match_spo(rule: _Rule, tokens: list[str]) -> tuple[str, str, str, bool] | N
 
 def _phrase_tuple(phrase: list[str]) -> tuple[str, str, str, bool]:
     subject = "you" if "you" in phrase else "ye" if "ye" in phrase else "thou" if "thou" in phrase else ""
+    if "billions" in phrase or "millions" in phrase:
+        who = "earth" if "earth" in phrase else "world" if "world" in phrase else "universe"
+        return who, "old", "years", False
+    if "eve" in phrase or "tree" in phrase:
+        denied = "die" in phrase or "kill" in phrase or "won't" in phrase or "not" in phrase
+        return "eve", "die" if denied else "live", "tree", denied
     if "die" in phrase:
         who = subject or "ye"
         return who, "die", "", True
@@ -239,7 +245,7 @@ def _phrase_tuple(phrase: list[str]) -> tuple[str, str, str, bool]:
         predicate = "exists"
     else:
         predicate = "exists"
-    return who, predicate, "", True
+    return who, predicate, "", False
 
 
 def _best_effort(tokens: list[str]) -> tuple[str, str, str]:
@@ -264,12 +270,17 @@ def _ordered(
     predicate: tuple[int, int],
     obj: tuple[int, int],
 ) -> bool:
+    # Subject, predicate, object: "Evolution created life".
     if _before(subject, predicate) and _before(predicate, obj):
         return True
+    # Subject, object, predicate: "Evolution is how life began".
+    if _before(subject, obj) and _before(obj, predicate):
+        return True
+    # Object, predicate, by/from, subject: "Life began by evolution".
     if not _before(obj, predicate):
         return False
     for index in range(predicate[1], min(len(tokens), predicate[1] + _GAP + 1)):
-        if tokens[index] != "by":
+        if tokens[index] not in {"by", "from"}:
             continue
         if subject[0] >= index + 1 and subject[0] - (index + 1) <= _GAP:
             return True

@@ -107,7 +107,7 @@ def _list_local_days() -> list[str]:
     out = []
     for p in LOCAL_DATA.iterdir():
         if p.is_dir() and len(p.name) == 4 and p.name.isdigit():
-            if (p / "manifest.json").exists():
+            if (p / "canonical_map.json").exists():
                 out.append(p.name)
     return sorted(out)
 
@@ -159,6 +159,16 @@ def _stratified_sample(all_days: list[str], limit: int, rng: random.Random) -> l
     return chosen[:limit]
 
 
+def _count(row: dict | None) -> int:
+    """Narrow a COUNT(*) fetchone() so a missing row fails the test loudly."""
+    if row is None:
+        raise RuntimeError("expected a count row")
+    value = row["c"]
+    if isinstance(value, int):
+        return value
+    raise RuntimeError(f"expected int count, got {value!r}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Phase 4 real-world stress tests")
     ap.add_argument("--dual-read-limit", type=int, default=48, help="Max days for dual-read")
@@ -207,12 +217,12 @@ def main() -> int:
                     """,
                     (vid,),
                 )
-                nt = cur.fetchone()["c"]
+                nt = _count(cur.fetchone())
                 cur.execute(
                     "SELECT count(*) AS c FROM original_tokens WHERE verse_id = %s",
                     (vid,),
                 )
-                ntok = cur.fetchone()["c"]
+                ntok = _count(cur.fetchone())
                 cur.execute(
                     """
                     SELECT source_verse_id FROM verse_alignments
@@ -284,7 +294,7 @@ def main() -> int:
                 WHERE annotation_type IN ('superscription','title')
                 """
             )
-            n_titles = cur.fetchone()["c"]
+            n_titles = _count(cur.fetchone())
             check("title/superscription annotations present", n_titles >= 1, f"count={n_titles}")
 
         # --- D. Day loads on hard calendar / complex days ---
@@ -300,7 +310,7 @@ def main() -> int:
                 )
                 # Every display verse with LSV should have string text
                 bad = 0
-                for vid, ent in payload["verseMap"].items():
+                for _vid, ent in payload["verseMap"].items():
                     if "lsv" in ent and not isinstance(ent["lsv"].get("text"), str):
                         bad += 1
                 check(f"load_day {d} lsv flattened", bad == 0, f"bad={bad}")
@@ -390,7 +400,7 @@ def main() -> int:
                 WHERE v.id IS NULL
                 """
             )
-            orphans = cur.fetchone()["c"]
+            orphans = _count(cur.fetchone())
             check("no original_tokens without verses row", orphans == 0, f"orphans={orphans}")
 
             cur.execute(
@@ -401,7 +411,7 @@ def main() -> int:
                 WHERE v.id IS NULL
                 """
             )
-            orphans_t = cur.fetchone()["c"]
+            orphans_t = _count(cur.fetchone())
             check(
                 "no verse_translations without verses row",
                 orphans_t == 0,
@@ -414,7 +424,7 @@ def main() -> int:
                 WHERE v.verse_order >= 90000000
                 """
             )
-            synthetic = cur.fetchone()["c"]
+            synthetic = _count(cur.fetchone())
             # English-only BCVs may use neighbor order now; synthetic still ok to note
             print(f"  [INFO] verses with synthetic high verse_order: {synthetic}")
 
@@ -445,7 +455,7 @@ def main() -> int:
                 )
                 """
             )
-            dual_claim = cur.fetchone()["c"]
+            dual_claim = _count(cur.fetchone())
             check(
                 "no dual-claim empty originals (cross-day wipe)",
                 dual_claim == 0,
@@ -453,7 +463,7 @@ def main() -> int:
             )
             # Spot known boundary that was wiped before the clear fix
             cur.execute("SELECT count(*) AS c FROM original_tokens WHERE verse_id = 'GEN.31.55'")
-            gen_tok = cur.fetchone()["c"]
+            gen_tok = _count(cur.fetchone())
             check(
                 "GEN.31.55 has original tokens after adjacent-day populate",
                 gen_tok > 0,
@@ -471,7 +481,7 @@ def main() -> int:
                 ) e
                 """
             )
-            empty_n = cur.fetchone()["c"]
+            empty_n = _count(cur.fetchone())
             # Residual empties (English split / placeholder) are ok in small number
             if empty_n > 20:
                 warn(

@@ -161,13 +161,25 @@ Runs **once up front** on every raw query with a transparent audit trail before 
 5. **Modern-Concept, Pericope & Secular-Premise Mapping:**
    * Indexes `literary_units` for story/parable recall; routes modern inventions (e.g., Internet, AI) by logging literal silence while applying Tier 1 biblical principles + vetted Tiers 3–4; refutes secular labels (e.g., *"Bronze Age"*) directly from Tier 1 (e.g., Gen 4:22) and their flagged assumptions.
 
-### Build Roadmap
-* **Milestone A (In Progress):** Core flow (`tier1_silent` proceeds with provenance; `contradicts_tier1` halts), `query_mode` preservation, and `db/query/parser.py`.
-* **Milestone B:** Archaic-to-Modern English, Hebrew/Greek Lemma Bridge, and Disambiguated Entity Registry (aliases + homonym collision guards + places/units).
-* **Milestone C:** Modern-Concept/Situation -> Biblical-Principle map + `literary_units` parable/story recall + flagged-assumption refutation rules.
-* **Milestone D:** General Subject–Predicate–Object + negation proposition engine wired to `veracity.py` speaker enforcement.
+## Logic Layer Implementation Status (Milestones A–D.1 Complete)
 
----
+**Status:** Complete & Verified (2027-01-01) — All S.I. test and Vault integrity gates passing (`ruff check` and `basedpyright` clean).
+
+### Completed Milestones
+* **Milestone A — Core Flow & Operator Parser**
+  * Implemented `db/query/parser.py` supporting explicit search operators (`book:`, `+`, `-`, `"quoted phrases"`, `t:1`, `t:2`).
+  * Locked core evaluation flow: **Tier 1 Refutation** (`contradicts_tier1`) triggers a hard halt (Tiers 2–4 returned empty `[]`); **Tier 1 Silence** (`tier1_silent`) logs silence, blocks bleed (`bleed_blocked = True`), and proceeds to lower tiers with explicit tier/source provenance.
+* **Milestone B — Lexical Bridge & Entity Disambiguation**
+  * Added `db/data/tier1_archaic_modern.tsv`, `db/data/tier1_entities.tsv`, and `db/query/lexical.py`.
+  * Bridges archaic KJV/literal terminology to modern query terms and disambiguates homonymous biblical entities (e.g., OT King Saul vs. NT Apostle Paul).
+* **Milestone C — Concept Routing, Parable Recall & Secular-Premise Refutation**
+  * Added `db/data/tier1_concepts_and_principles.tsv`, `db/data/tier1_secular_premises.tsv`, and `db/query/concepts.py`.
+  * Routes modern concepts absent from Scripture (e.g., `"internet"`, `"ai"`) with `literal_term_silent = True` while anchoring to applicable Tier 1 principles, recalls full `literary_units` for parables (e.g., Matthew 25:1–13), and flags/refutes secular presuppositions (e.g., `"bronze age"`, `"uniformitarianism"`).
+* **Milestone D & D.1 — Proposition Engine, Speaker Veracity & Search Hardening**
+  * Added `db/data/tier1_propositions.tsv`, `db/query/propositions.py`, and `db/scripts/test_si_propositions_and_veracity.py`.
+  * Evaluates `(subject, predicate, object, negated)` tuples against `tier1_propositions.tsv`: false assertions (e.g., origins/evolution, deep-time assertions, denial of creation, serpent's lie) hard-halt at Tier 1; questions (e.g., `"Did Satan create the earth?"`, `"Is there anyone who has never sinned?"`) return authoritative Tier 1 answers—including the sinless exception of Jesus Christ (`HEB.4.15`, `2CO.5.21`, `1PE.2.22`, `1JN.3.5`)—without falsely accusing the user.
+  * Wired `db/query/veracity.py` speaker guardrails across `engine.py` and `seven_checks.py`: refuted speaker quotes (e.g., Serpent in `GEN.3.4`) are explicitly badged (`"The result means the word is written. It does not mean God said it."`) and never marked `supported_by_tier1`.
+  * Hardened `db/query/search.py` to strictly enforce `+term` and `"quoted phrase"` requirements and strip weak-verb stopword bleed (`began`, `came`, `went`, `how`, etc.) from Pass 4 matching.
 
 ## Production Status Update
 

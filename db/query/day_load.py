@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "db"))
 sys.path.insert(0, str(ROOT / "apps" / "365DBR"))
 
 from etl.parse_passage import (  # noqa: E402
+    collect_english_verse_text_v2,
     language_for_book,
     parse_passage_payload,
 )
@@ -542,29 +543,49 @@ def _fetch_json_url(url: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _flatten_canonical_english(nodes: object) -> str:
+    """Join English text nodes from one canonical_map verse slot."""
+    if not isinstance(nodes, list):
+        return ""
+    by_vid = collect_english_verse_text_v2(nodes)
+    if not by_vid:
+        return ""
+    if len(by_vid) == 1:
+        return next(iter(by_vid.values()))
+    return " ".join(by_vid.values())
+
+
+def _translations_from_canonical_map(path: Path) -> dict[str, dict[str, str]]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: canonical map is not an object")
+    out: dict[str, dict[str, str]] = {"LSV": {}, "KJV": {}}
+    for key, block in raw.items():
+        if not isinstance(block, dict):
+            continue
+        vid = block.get("displayVid") or key
+        if not isinstance(vid, str) or not vid:
+            continue
+        verses = block.get("verses")
+        if not isinstance(verses, dict):
+            continue
+        for code in ("LSV", "KJV"):
+            text = _flatten_canonical_english(verses.get(code))
+            if text:
+                out[code][vid] = text
+    if not out["LSV"] and not out["KJV"]:
+        raise ValueError(f"{path}: no LSV or KJV text")
+    return out
+
+
 def _load_local_pack_translations(day: str) -> dict[str, dict[str, str]]:
     """
-    Parse local day pack → { 'LSV'|'KJV': { verse_id: text } }.
+    Parse local canonical_map.json → { 'LSV'|'KJV': { verse_id: text } }.
     """
-    day_dir = LOCAL_DATA / day
-    manifest_path = day_dir / "manifest.json"
-    if not manifest_path.exists():
-        raise FileNotFoundError(f"local manifest missing: {manifest_path}")
-
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    out: dict[str, dict[str, str]] = {"LSV": {}, "KJV": {}}
-
-    for fname in manifest.get("files", []):
-        path = day_dir / fname
-        if not path.exists():
-            raise FileNotFoundError(f"missing passage file: {path}")
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        parsed = parse_passage_payload(raw, fname)
-        for code, vmap in (parsed.get("translations") or {}).items():
-            if code not in out:
-                out[code] = {}
-            out[code].update(vmap)
-    return out
+    canon_path = LOCAL_DATA / day / "canonical_map.json"
+    if not canon_path.is_file():
+        raise FileNotFoundError(f"local canonical map missing: {canon_path}")
+    return _translations_from_canonical_map(canon_path)
 
 
 def _load_prod_pack_translations(day: str) -> dict[str, dict[str, str]]:

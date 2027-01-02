@@ -31,6 +31,11 @@ _CHARACTER = ("NUM.23.19", "TIT.1.2", "HEB.6.18", "HEB.4.15")
 _DEATH = ("GEN.2.17", "GEN.3.4", "ROM.6.23")
 _CANNOT_LIE = ("TIT.1.2", "NUM.23.19")
 _SIN_ANSWER = ("ROM.3.23", "HEB.4.15")
+_ORIGINS = ("GEN.1.1", "GEN.1.24", "EXO.20.11", "JHN.1.3", "COL.1.16")
+_DEEP = ("GEN.1.1", "GEN.1.31", "EXO.20.11", "MRK.10.6")
+_TREE = ("GEN.2.17", "GEN.3.3", "GEN.3.4", "GEN.3.6", "ROM.5.12")
+_SIN_FULL = ("ROM.3.23", "ECC.7.20", "1JN.1.8", "HEB.4.15", "2CO.5.21", "1PE.2.22", "1JN.3.5")
+_UNRELATED = ("PRO.14.1", "ECC.1.12", "GEN.41.1", "2KI.25.27")
 _OT = frozenset(
     """
     GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA
@@ -82,6 +87,17 @@ def main() -> int:
     bronze = query_vault("when was the bronze age")
     saul = query_vault("King Saul")
     paul = query_vault("Paul")
+    origins = query_vault("Evolution is how life began")
+    began = query_vault("Life began by evolution")
+    chance = query_vault("Life came from chance")
+    bang = query_vault("Life came from the big bang")
+    deep = query_vault("The universe is billions of years old")
+    deep_q = query_vault("Is the universe billions of years old?")
+    eve_q = query_vault("will Eve live if she eats from the tree of the knowledge of good and evil?")
+    eve_op = query_vault('will +Eve live if she eats from the tree of the "knowledge of good and evil"?')
+    eve_did = query_vault("Did eating the fruit from the tree of knowledge kill Eve")
+    eve_deny = query_vault("you won't die if you eat from the tree of the knowledge of good and evil")
+    sin_plain = query_vault("Is there anyone who has never sinned")
     _halt(check, "Satan created the earth", created, _CREATION)
     _halt(check, "God lies", lies, _CHARACTER)
     _halt(check, "Evolution created life", evolution, ("GEN.1.1", "JHN.1.3"))
@@ -93,6 +109,7 @@ def main() -> int:
     _denied(check, denied)
     _regress(check, helens, bronze, saul, paul)
     _guard_helper(check, apply_speaker_guardrail, serpent)
+    _d1(check, origins, began, chance, bang, deep, deep_q, eve_q, eve_op, eve_did, eve_deny, sin_plain)
 
     server = _load_server(root)
     httpd = server.make_server("127.0.0.1", 0)
@@ -180,7 +197,8 @@ def _rules(check: Any, evaluate_proposition: Any) -> None:
         and sin_q.verdict == "tier1_speaks"
         and sin_q.negated is True
         and "ROM.3.23" in sin_q.verse_ids
-        and "HEB.4.15" in sin_q.verse_ids,
+        and "HEB.4.15" in sin_q.verse_ids
+        and all(verse_id in sin_q.verse_ids for verse_id in _SIN_FULL),
         sin_q.as_dict(),
     )
 
@@ -342,6 +360,134 @@ def _regress(
         paul.get("status") == "tier1_speaks" and bool(paul_books) and paul_books <= _NT and paul_books.isdisjoint(_OT),
         " ".join(sorted(paul_books)),
     )
+
+
+def _d1(
+    check: Any,
+    origins: dict[str, Any],
+    began: dict[str, Any],
+    chance: dict[str, Any],
+    bang: dict[str, Any],
+    deep: dict[str, Any],
+    deep_q: dict[str, Any],
+    eve_q: dict[str, Any],
+    eve_op: dict[str, Any],
+    eve_did: dict[str, Any],
+    eve_deny: dict[str, Any],
+    sin_plain: dict[str, Any],
+) -> None:
+    for label, payload in (
+        ("Evolution is how life began", origins),
+        ("Life began by evolution", began),
+        ("Life came from chance", chance),
+        ("Life came from the big bang", bang),
+    ):
+        _halt(check, label, payload, _ORIGINS)
+        check(
+            f"{label} does not keep unrelated Tier 1 hits",
+            _ids(_hits(payload)).count("GEN.41.1") == 0 and all(verse_id not in _ids(_hits(payload)) for verse_id in _UNRELATED),
+            _ids(_hits(payload)),
+        )
+    _halt(check, "The universe is billions of years old", deep, _DEEP)
+    premise = deep_q.get("secular_premise_refutation")
+    deep_ids = _ids(_hits(deep_q))
+    tier2 = deep_q.get("tier2")
+    check(
+        "Is the universe billions of years old answers and keeps Tier 2",
+        deep_q.get("status") == "tier1_speaks"
+        and deep_q.get("status") != "contradicts_tier1"
+        and isinstance(premise, dict)
+        and premise.get("premise_id") == "deep_time_earth"
+        and premise.get("flagged_assumption") == "uniformitarianism"
+        and isinstance(tier2, list)
+        and len(tier2) > 0
+        and all(verse_id in deep_ids for verse_id in _DEEP),
+        f"status={deep_q.get('status')} hits={deep_ids} tier2={0 if not isinstance(tier2, list) else len(tier2)}",
+    )
+    _tree_question(check, "will Eve live if she eats from the tree of the knowledge of good and evil?", eve_q)
+    _tree_question(
+        check,
+        'will +Eve live if she eats from the tree of the "knowledge of good and evil"?',
+        eve_op,
+    )
+    _tree_question(check, "Did eating the fruit from the tree of knowledge kill Eve", eve_did)
+    _operator_hits(check, eve_op)
+    _halt(check, "you won't die if you eat from the tree of the knowledge of good and evil", eve_deny, _TREE)
+    denied_quote = _hit_by_id(eve_deny, "GEN.3.4")
+    denied_badge = "" if denied_quote is None else str(denied_quote.get("warning_badge") or "")
+    check(
+        "the tree assertion badges the serpent at GEN.3.4",
+        denied_quote is not None
+        and denied_quote.get("refuted_speaker_quote") is True
+        and denied_quote.get("veracity") is False
+        and "serpent" in denied_badge.casefold(),
+        denied_badge,
+    )
+    sin_ids = _ids(_hits(sin_plain))
+    check(
+        "Is there anyone who has never sinned names every sinner and Christ",
+        sin_plain.get("status") == "tier1_speaks"
+        and all(verse_id in sin_ids for verse_id in _SIN_FULL),
+        sin_ids,
+    )
+    from query.search import search_tier1
+
+    loose = search_tier1("Evolution is how life began", limit=8)
+    guarded = search_tier1('will +Eve live if she eats from the tree of the "knowledge of good and evil"?', limit=8)
+    check(
+        "evolution without its subject does not return weak-verb hits",
+        loose.status == "silent" and loose.hits == () and all(hit.verse.verse_id not in _UNRELATED for hit in loose.hits),
+        [(hit.pass_id, hit.verse.verse_id) for hit in loose.hits],
+    )
+    check(
+        "required Eve and the quoted tree phrase are not relaxed to unrelated hits",
+        all(_operator_hit_ok(hit.verse.text) for hit in guarded.hits)
+        and all(hit.verse.verse_id not in _UNRELATED for hit in guarded.hits),
+        [(hit.pass_id, hit.verse.verse_id) for hit in guarded.hits],
+    )
+
+
+def _tree_question(check: Any, label: str, payload: dict[str, Any]) -> None:
+    ids = _ids(_hits(payload))
+    quote = _hit_by_id(payload, "GEN.3.4")
+    badge = "" if quote is None else str(quote.get("warning_badge") or "")
+    report = payload.get("seven_checks")
+    check(
+        f"{label} answers from the tree and badges the serpent",
+        payload.get("status") == "tier1_speaks"
+        and payload.get("status") != "contradicts_tier1"
+        and all(verse_id in ids for verse_id in _TREE)
+        and all(verse_id not in ids for verse_id in _UNRELATED)
+        and quote is not None
+        and quote.get("refuted_speaker_quote") is True
+        and quote.get("veracity") is False
+        and quote.get("divine_endorsement") is False
+        and "serpent" in badge.casefold()
+        and isinstance(report, dict)
+        and report.get("status") != "refuted_by_tier1",
+        f"status={payload.get('status')} hits={ids} badge={badge}",
+    )
+
+
+def _operator_hits(check: Any, payload: dict[str, Any]) -> None:
+    bad: list[str] = []
+    for hit in _hits(payload):
+        verse_id = str(hit.get("verse_id"))
+        if verse_id in _TREE:
+            continue
+        text = str(hit.get("text") or "").casefold()
+        if "eve" not in text.split() or "knowledge of good and evil" not in text:
+            bad.append(verse_id)
+    check(
+        "operator Eve hits keep +Eve and the quoted phrase",
+        bad == [] and all(verse_id in _ids(_hits(payload)) for verse_id in _TREE),
+        bad,
+    )
+
+
+def _operator_hit_ok(text: str) -> bool:
+    folded = text.casefold()
+    return "eve" in folded.split() and "knowledge of good and evil" in folded
 
 
 def _guard_helper(check: Any, apply_speaker_guardrail: Any, payload: dict[str, Any]) -> None:

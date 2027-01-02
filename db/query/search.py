@@ -41,8 +41,12 @@ a Pass 1 verse. Pass 3 adds the other side of a Level 1A quote (``source =
 cross-reference table is not read. Each hit includes its literary unit and at
 least three verses of context on each side when the book has them, the Tier 1
 speaker row (a missing row is unknown), and the veracity flag. No hits from
-Passes 1–3 opens Pass 4, a weighted Boolean OR inside a literary unit. Bleed
-rejects a unit that does not carry at least two thirds of the meaningful
+Passes 1–3 opens Pass 4, a weighted Boolean OR inside a literary unit. Weak
+verbs (began, come, went, and their stems) are not meaningful lexemes. A
+lexeme that is written anywhere in Tier 1 must still be present in the unit;
+Pass 4 does not trade a real subject such as evolution for those weak verbs.
+A required ``+term`` and a quoted phrase must occur in the returned verse.
+Bleed rejects a unit that does not carry at least two thirds of the meaningful
 lexemes. If Bleed rejects every candidate, the status is ``silent`` and those
 rows are not returned. Lower tiers stay closed.
 
@@ -64,6 +68,7 @@ and ``verse_id`` ascending. The same arguments return the same order.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
@@ -1652,7 +1657,7 @@ def search_tier1(
     phrase, pericopes, lemma_ids = _scope_candidates(phrase, pericopes, lemma_ids, scope)
     equivalence = _equivalence_hits(prepared, row_limit, source)
     directs = _directs(phrase, pericopes, lemma_ids, lemma_score, row_limit, equivalence)
-    hits = _scope_hits(_enrich_directs(directs, source), scope)
+    hits = _retain_operators(_scope_hits(_enrich_directs(directs, source), scope), normalized)
     audit_query, audit_notes = _normalization_audit(prepared, normalized)
     if hits:
         return _tier1_result(normalized, sequence, "speaks", tuple(hits), "not-run", audit_query, audit_notes)
@@ -1661,7 +1666,7 @@ def search_tier1(
     # Story recall uses the original English query and requires every content
     # lexeme in one literary unit. It does not replace an exact phrase hit,
     # and it does not relax the Pass 4 Bleed gate.
-    recalled = _recall_hits(english, row_limit, source, scope)
+    recalled = _retain_operators(_recall_hits(english, row_limit, source, scope), normalized)
     if recalled:
         return _tier1_result(normalized, sequence, "speaks", tuple(recalled), "not-run", audit_query, audit_notes)
     # Pass 4 keeps the original English query. Abbreviation expansion is for
@@ -1670,7 +1675,7 @@ def search_tier1(
     gated = _pass4_hits(english, row_limit, source)
     if gated is None:
         return _tier1_result(normalized, sequence, "silent", (), "none", audit_query, audit_notes)
-    scoped_gate = _scope_hits(gated, scope)
+    scoped_gate = _retain_operators(_scope_hits(gated, scope), normalized)
     if not scoped_gate:
         state: Pass4State = "none" if scope in {"OT", "NT"} and gated else "rejected"
         return _tier1_result(normalized, sequence, "silent", (), state, audit_query, audit_notes)
@@ -2480,6 +2485,23 @@ PASS4_SQL_DEN = 2
 PASS4_BLEED_NUM = 2
 PASS4_BLEED_DEN = 3
 PASS4_MIN_RANK = Decimal("0.100000")
+# These stems are too common to carry a Pass 4 hit when the subject is absent.
+_WEAK_LEXEMES = frozenset(
+    {
+        "began",
+        "begin",
+        "begun",
+        "came",
+        "come",
+        "comes",
+        "go",
+        "gone",
+        "how",
+        "went",
+    }
+)
+_PLUS_TERM = re.compile(r"(?<![\w\"“”])\+([A-Za-z][A-Za-z']*)")
+_QUOTED_PHRASE = re.compile(r"[\"“”]([^\"“”]+)[\"“”]")
 
 _MEANING_SQL: LiteralString = """
 SELECT DISTINCT u.lexeme
@@ -2487,6 +2509,21 @@ FROM unnest(to_tsvector('english', %s)) AS u(lexeme, positions, weights)
 WHERE length(u.lexeme) >= 3
   AND u.lexeme ~ '^[a-z][a-z0-9]*$'
 ORDER BY u.lexeme
+"""
+_PRESENT_SQL: LiteralString = """
+SELECT lex.lexeme
+FROM unnest(%s::text[]) AS lex(lexeme)
+WHERE EXISTS (
+    SELECT 1
+    FROM verse_translations AS vt
+    JOIN translations AS t
+      ON t.id = vt.translation_id
+     AND t.code = ANY(%s::text[])
+     AND t.allow_tier1_logic IS TRUE
+     AND t.is_non_commercial_only IS FALSE
+    WHERE vt.text_tsv @@ to_tsquery('simple', lex.lexeme)
+)
+ORDER BY lex.lexeme
 """
 _PASS4_SQL: LiteralString = """
 WITH terms AS (
@@ -2522,6 +2559,7 @@ covered AS (
     HAVING count(*) >= 2
        AND count(*) * 2 >= tc.total
        AND tc.total >= 2
+       AND count(*) FILTER (WHERE vh.lexeme = ANY(%s::text[])) = cardinality(%s::text[])
 ),
 unit_docs AS (
     SELECT
@@ -2696,7 +2734,7 @@ def _pass4_hits(query: str, limit: int, source: SourceName) -> list[Tier1Hit] | 
     lexemes = _meaningful_lexemes(query)
     if len(lexemes) < PASS4_MIN_MATCHED:
         return None
-    rows = _fetch_pass4(lexemes, limit)
+    rows = _fetch_pass4(lexemes, _corpus_lexemes(lexemes), limit)
     if not rows:
         return None
     spots = _load_spots([row.verse_id for row in rows])
@@ -2737,11 +2775,72 @@ def _meaningful_lexemes(query: str) -> tuple[str, ...]:
         if set(mapping) != {"lexeme"}:
             raise ValueError(f"Unexpected keys at lexeme row {index}")
         lexeme = _label(mapping["lexeme"], f"lexeme row {index} lexeme")
-        if not _lexeme_ok(lexeme):
+        if not _lexeme_ok(lexeme) or lexeme in _WEAK_LEXEMES:
             continue
         if lexeme not in lexemes:
             lexemes.append(lexeme)
     return tuple(lexemes)
+
+
+def _corpus_lexemes(lexemes: tuple[str, ...]) -> tuple[str, ...]:
+    """Lexemes from ``lexemes`` that are written in KJV, LSV, or YLT."""
+    if not lexemes:
+        return ()
+    conn = get_connection()
+    try:
+        conn.read_only = True
+        if conn.read_only is not True:
+            raise ValueError("Postgres connection is not read-only")
+        with conn.cursor() as cur:
+            cur.execute(_PRESENT_SQL, (list(lexemes), list(TIER1_CORPORA)))
+            fetched = cur.fetchall()
+    finally:
+        conn.close()
+    found: list[str] = []
+    allowed = set(lexemes)
+    for index, item in enumerate(fetched, start=1):
+        mapping = _mapping(item, f"corpus lexeme {index}")
+        if set(mapping) != {"lexeme"}:
+            raise ValueError(f"Unexpected keys at corpus lexeme {index}")
+        lexeme = _label(mapping["lexeme"], f"corpus lexeme {index}")
+        if lexeme in allowed and lexeme not in found:
+            found.append(lexeme)
+    return tuple(found)
+
+
+def _retain_operators(hits: list[Tier1Hit], query: str) -> list[Tier1Hit]:
+    """Drop hits that omit a required ``+term`` or a quoted phrase."""
+    required, phrases = _operator_constraints(query)
+    if not required and not phrases:
+        return hits
+    return [hit for hit in hits if _hit_has_constraints(hit, required, phrases)]
+
+
+def _operator_constraints(query: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    required: list[str] = []
+    for match in _PLUS_TERM.finditer(query):
+        word = match.group(1).casefold()
+        if word not in required:
+            required.append(word)
+    phrases: list[str] = []
+    for match in _QUOTED_PHRASE.finditer(query):
+        phrase = " ".join(match.group(1).split()).casefold()
+        if phrase and phrase not in phrases:
+            phrases.append(phrase)
+    return tuple(required), tuple(phrases)
+
+
+def _hit_has_constraints(hit: Tier1Hit, required: tuple[str, ...], phrases: tuple[str, ...]) -> bool:
+    parts = [hit.verse.text]
+    parts.extend(item.text for item in hit.passage)
+    folded = " ".join(parts).casefold()
+    for phrase in phrases:
+        if phrase not in folded:
+            return False
+    for word in required:
+        if re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", folded) is None:
+            return False
+    return True
 
 
 def _lexeme_ok(lexeme: str) -> bool:
@@ -2755,7 +2854,7 @@ def _unit_label(unit_id: str) -> bool:
     return len(parts) == 2 and parts[0] != "" and len(parts[1]) == 4 and parts[1].isdigit()
 
 
-def _fetch_pass4(lexemes: tuple[str, ...], limit: int) -> list[_Direct]:
+def _fetch_pass4(lexemes: tuple[str, ...], required: tuple[str, ...], limit: int) -> list[_Direct]:
     conn = get_connection()
     try:
         conn.read_only = True
@@ -2765,7 +2864,16 @@ def _fetch_pass4(lexemes: tuple[str, ...], limit: int) -> list[_Direct]:
             for code in TIER1_CORPORA:
                 cur.execute(_FLAG_SQL, (code,))
                 _require_translation_flags(cur.fetchall(), code)
-            cur.execute(_PASS4_SQL, (list(lexemes), list(TIER1_CORPORA), limit * len(TIER1_CORPORA)))
+            cur.execute(
+                _PASS4_SQL,
+                (
+                    list(lexemes),
+                    list(TIER1_CORPORA),
+                    list(required),
+                    list(required),
+                    limit * len(TIER1_CORPORA),
+                ),
+            )
             fetched = cur.fetchall()
     finally:
         conn.close()
